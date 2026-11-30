@@ -1,5 +1,8 @@
 package dev.riversandroots.beaver.engineering;
 
+import it.unimi.dsi.fastutil.longs.LongIterator;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.*;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.NbtCompound;
@@ -8,6 +11,7 @@ import net.minecraft.nbt.NbtHelper;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.PersistentState;
@@ -19,15 +23,49 @@ public final class BeaverEngineeringState extends PersistentState {
             new Type<>(BeaverEngineeringState::new, BeaverEngineeringState::readNbt, null);
     static final int MAX_COLONIES = 1024, MAX_WORK = 24576, MAX_POOL = 16384, MAX_PLACED = 524288, MAX_BOUNDARY = 4096;
     final LinkedHashMap<UUID, Colony> colonies = new LinkedHashMap<>();
-    final Set<Long> playerPlaced = new HashSet<>();
+    /**
+     * Blocks placed by players that still exist. Primitive long sets keep a full record to a few megabytes; a
+     * {@code HashSet<Long>} of the same size costs roughly 30 MB per dimension.
+     */
+    final LongSet playerPlaced = new LongOpenHashSet();
     /** Durable teardown intentions for structures crossing an unloaded chunk edge. */
     record LodgeDismantle(Direction facing, boolean drop) {}
 
     final Map<Long, LodgeDismantle> pendingLodgeDismantles = new LinkedHashMap<>();
     /** Distinguish planted trees from deliberately placed structural logs after growth. */
-    final Set<Long> plantedRoots = new HashSet<>(), placedLogs = new HashSet<>();
+    final LongSet plantedRoots = new LongOpenHashSet(), placedLogs = new LongOpenHashSet();
 
+    /** Set when a placement could not be recorded; beaver changes pause until the record has room again. */
     boolean placementOverflow;
+
+    /** Forgets one placement record, returning true when something was removed. */
+    boolean forgetPlacement(long pos) {
+        if (!playerPlaced.remove(pos)) return false;
+        plantedRoots.remove(pos);
+        placedLogs.remove(pos);
+        markDirty();
+        return true;
+    }
+
+    /**
+     * Drops records for loaded positions that are now air. Such blocks were removed by something other than a player
+     * mining them (explosions, pistons, commands, other mods), so they are no longer player builds.
+     */
+    int pruneClearedPlacements(ServerWorld world) {
+        int removed = 0;
+        for (LongIterator it = playerPlaced.iterator(); it.hasNext(); ) {
+            long packed = it.nextLong();
+            int chunkX = BlockPos.unpackLongX(packed) >> 4, chunkZ = BlockPos.unpackLongZ(packed) >> 4;
+            if (world.getChunkManager().getWorldChunk(chunkX, chunkZ) == null) continue;
+            if (!world.getBlockState(BlockPos.fromLong(packed)).isAir()) continue;
+            it.remove();
+            plantedRoots.remove(packed);
+            placedLogs.remove(packed);
+            removed++;
+        }
+        if (removed > 0) markDirty();
+        return removed;
+    }
 
     enum Phase {
         PLANNING,
@@ -129,12 +167,9 @@ public final class BeaverEngineeringState extends PersistentState {
     public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
         nbt.putInt("Schema", 1);
         nbt.putBoolean("PlacementOverflow", placementOverflow);
-        nbt.putLongArray(
-                "PlayerPlaced", playerPlaced.stream().mapToLong(Long::longValue).toArray());
-        nbt.putLongArray(
-                "PlantedRoots", plantedRoots.stream().mapToLong(Long::longValue).toArray());
-        nbt.putLongArray(
-                "PlacedLogs", placedLogs.stream().mapToLong(Long::longValue).toArray());
+        nbt.putLongArray("PlayerPlaced", playerPlaced.toLongArray());
+        nbt.putLongArray("PlantedRoots", plantedRoots.toLongArray());
+        nbt.putLongArray("PlacedLogs", placedLogs.toLongArray());
         NbtList dismantles = new NbtList();
         pendingLodgeDismantles.forEach((pos, request) -> {
             NbtCompound entry = new NbtCompound();
