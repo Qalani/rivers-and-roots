@@ -3,7 +3,8 @@
   "package": "dev.riversandroots.test.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "TestRunContextMixin"
+    "TestRunContextMixin",
+    "TestStructurePlacerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
