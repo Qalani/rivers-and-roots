@@ -102,6 +102,9 @@
       "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests"
     ]
   },
+  "mixins": [
+    "riversandroots-test.mixins.json"
+  ],
   "depends": {
     "riversandroots": "*",
     "fabric-gametest-api-v1": "*"
