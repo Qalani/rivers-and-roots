@@ -773,8 +773,6 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
         nbt.putLong("FractionalCatch", fractionalCatch);
         nbt.putLong("TripUnits", tripUnits);
         nbt.putLong("TripBaseUnits", tripBaseUnits);
-        nbt.putLongArray(
-                "WaterRoute", route.stream().mapToLong(BlockPos::asLong).toArray());
         nbt.putString("Status", status);
         nbt.putInt("TripDuration", tripDuration);
         nbt.putInt("DockCount", docks);

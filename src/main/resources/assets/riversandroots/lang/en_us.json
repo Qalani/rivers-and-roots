@@ -215,6 +215,7 @@
   "delivery.riversandroots.status.17": "Waiting for the assigned skiff",
   "item.riversandroots.transport_skiff": "Transport Skiff",
   "entity.riversandroots.transport_skiff": "Transport Skiff",
+  "entity.riversandroots.falling_timber": "Falling Timber",
   "block.riversandroots.transport_hub": "Transport Hub",
   "block.riversandroots.transport_hub.planning_hint": "Planning desk for routes between Delivery Landings. Cargo and dock workers belong at the landings.",
   "block.riversandroots.delivery_range_extender": "Delivery Range Tower",

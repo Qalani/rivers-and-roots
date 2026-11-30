@@ -16,6 +16,7 @@ import dev.riversandroots.watershed.WatershedSettings;
 import dev.riversandroots.worldgen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
@@ -67,6 +68,10 @@ public final class RiversAndRoots implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS)
                 .register(entries -> entries.add(ModEntities.HERON_SPAWN_EGG));
         LOGGER.info(
-                "Rivers and Roots 1.29.0: cached river routes, full cargo holds and independent return deliveries.");
+                "Rivers and Roots {} initialised",
+                FabricLoader.getInstance()
+                        .getModContainer(MOD_ID)
+                        .map(mod -> mod.getMetadata().getVersion().getFriendlyString())
+                        .orElse("(unknown version)"));
     }
 }

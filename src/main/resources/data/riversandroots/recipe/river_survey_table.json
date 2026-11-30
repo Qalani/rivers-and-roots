@@ -14,7 +14,7 @@
       "item": "minecraft:compass"
     },
     "P": {
-      "item": "minecraft:oak_planks"
+      "tag": "minecraft:planks"
     },
     "B": {
       "item": "minecraft:book"

@@ -1,5 +1,7 @@
 package dev.riversandroots.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.riversandroots.beaver.engineering.BeaverEngineering;
 import dev.riversandroots.beaver.engineering.BeaverRiverCondition;
 import net.minecraft.block.BlockState;
@@ -16,7 +18,6 @@ import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BucketItem.class)
@@ -34,7 +35,8 @@ public abstract class BeaverBucketPlacementMixin {
                 && !world.getFluidState(pos).isEmpty()) BeaverEngineering.recordPlayerPlacement(server, player, pos);
     }
 
-    @Redirect(
+    // WrapOperation rather than Redirect so other mods can also wrap fluid draining.
+    @WrapOperation(
             method = "use",
             at =
                     @At(
@@ -46,8 +48,9 @@ public abstract class BeaverBucketPlacementMixin {
             @Nullable PlayerEntity player,
             WorldAccess world,
             BlockPos pos,
-            BlockState state) {
-        ItemStack result = drainable.tryDrainFluid(player, world, pos, state);
+            BlockState state,
+            Operation<ItemStack> original) {
+        ItemStack result = original.call(drainable, player, world, pos, state);
         // The water changed, but a waterlogged slab, stair or other owned structure
         // may remain. Invalidate habitat evidence without erasing its protection.
         if (!result.isEmpty() && world instanceof ServerWorld server) BeaverRiverCondition.invalidate(server, pos);
