@@ -1,5 +1,6 @@
 package dev.riversandroots.performance;
 
+import dev.riversandroots.beaver.engineering.BeaverEngineering;
 import dev.riversandroots.beaver.engineering.BeaverTreeEligibilityCache;
 import dev.riversandroots.entity.HeronHabitat;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
@@ -53,6 +54,7 @@ public final class AiPerformance {
         BeaverTreeEligibilityCache.blockChanged(world, pos);
         HeronHabitat.blockChanged(world, pos);
         AiWorldRevision.blockChanged(world, pos);
+        BeaverEngineering.blockStateChanged(world, pos);
     }
 
     private static void chunkChanged(ServerWorld world, int x, int z) {

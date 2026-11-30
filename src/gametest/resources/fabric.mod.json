@@ -37,6 +37,7 @@
       "dev.riversandroots.beaver.engineering.BeaverRestorationCompatibilityGameTests",
       "dev.riversandroots.beaver.engineering.BeaverTimberHaulingGameTests",
       "dev.riversandroots.beaver.engineering.BeaverMaterialProtectionGameTests",
+      "dev.riversandroots.beaver.engineering.BeaverBuildProtectionGameTests",
       "dev.riversandroots.test.BeaverTreeFellingGameTests",
       "dev.riversandroots.beaver.engineering.BeaverStockpileGameTests",
       "dev.riversandroots.beaver.engineering.BeaverDamLayoutGameTests",

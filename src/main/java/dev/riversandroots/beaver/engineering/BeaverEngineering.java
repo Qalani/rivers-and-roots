@@ -32,6 +32,9 @@ import org.jetbrains.annotations.Nullable;
 
 /** Server-authoritative, bounded colony engineering. Every environmental edit is separately revalidated. */
 public final class BeaverEngineering {
+    /** Free records needed before construction resumes after an overflow, so it does not flap. */
+    static final int OVERFLOW_RESUME_MARGIN = 4096;
+
     public static final int HABITAT_RADIUS = 64, POOL_RADIUS = 48, MAX_RISE = 2;
     /** The full recruitment selector, including lateral scout positions and width probes. */
     public static final int FORAGE_SCOUT_RADIUS = 34;
@@ -912,8 +915,7 @@ public final class BeaverEngineering {
             data.markDirty();
             return;
         }
-        if (data.playerPlaced.size() < BeaverEngineeringState.MAX_PLACED) data.playerPlaced.add(pos.asLong());
-        else data.placementOverflow = true;
+        recordPlacement(world, data, pos.asLong());
         if (placed.isIn(BlockTags.SAPLINGS)) {
             data.plantedRoots.add(pos.asLong());
             data.placedLogs.remove(pos.asLong());
@@ -951,6 +953,46 @@ public final class BeaverEngineering {
                         .isEmpty()) return c.id;
             }
         return null;
+    }
+
+    private static void recordPlacement(ServerWorld world, BeaverEngineeringState data, long pos) {
+        if (data.playerPlaced.size() >= BeaverEngineeringState.MAX_PLACED && !data.playerPlaced.contains(pos)) {
+            int pruned = data.pruneClearedPlacements(world);
+            if (pruned > 0)
+                RiversAndRoots.LOGGER.info(
+                        "Pruned {} stale beaver build-protection records in {}",
+                        pruned,
+                        world.getRegistryKey().getValue());
+        }
+        if (data.playerPlaced.size() < BeaverEngineeringState.MAX_PLACED) {
+            data.playerPlaced.add(pos);
+            return;
+        }
+        if (!data.placementOverflow)
+            RiversAndRoots.LOGGER.warn(
+                    "Beaver build-protection records are full in {} ({} placed blocks). Beaver construction is paused"
+                            + " there until records free up, so player builds stay safe.",
+                    world.getRegistryKey().getValue(),
+                    data.playerPlaced.size());
+        data.placementOverflow = true;
+    }
+
+    /**
+     * Called for every successful server block change. A recorded player placement that has become air is no longer
+     * a player build, whatever removed it. Before this, records only shrank when a player mined the block, so they
+     * filled up over time and permanently paused beaver construction in the dimension.
+     */
+    public static void blockStateChanged(ServerWorld world, BlockPos pos) {
+        if (!world.getBlockState(pos).isAir()) return;
+        var data = state(world);
+        if (data.playerPlaced.isEmpty() || !data.forgetPlacement(pos.asLong())) return;
+        if (data.placementOverflow
+                && data.playerPlaced.size() < BeaverEngineeringState.MAX_PLACED - OVERFLOW_RESUME_MARGIN) {
+            data.placementOverflow = false;
+            RiversAndRoots.LOGGER.info(
+                    "Beaver build-protection records in {} have room again; beaver construction resumes.",
+                    world.getRegistryKey().getValue());
+        }
     }
 
     public static void recordPlayerBreak(ServerWorld world, BlockPos pos) {
