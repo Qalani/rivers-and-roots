@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Fix beaver construction pausing permanently in long-lived worlds. Player build-protection records now forget blocks that no longer exist, whatever removed them; a full record prunes stale entries before pausing, logs a warning, and resumes once records free up. The records use about a fifth of the memory.
+- Write newly added options into existing `riversandroots.json` files while keeping players' values.
+- Log the real mod version at startup.
+- Stop saving a duplicate fishery route copy in chunk data.
+- Track block and bucket placement with MixinExtras `@WrapOperation` instead of `@Redirect`, so other mods can wrap the same calls without a startup conflict.
+- Name the Falling Timber entity, unlock the beaver access ramp in the recipe book, and accept any planks for the River Survey Table.
+- Development: restore the repository as a normal source tree, format all Java with palantir-java-format (verified bytecode-identical), share one column-key helper instead of 20 copies, and add CI that runs Spotless, JUnit tests and GameTests.
+
 ## 1.29.0 — cached route planning, fuller holds and return cargo
 
 - Start direct, resumable multi-target breadth-first searches when a Transport Hub opens. Discover routes between nearby loaded landing entrances without waiting for a full ecological survey or survey-index pass. Publish usable connections progressively within a shared per-world work allowance.

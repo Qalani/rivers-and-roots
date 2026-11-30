@@ -422,7 +422,7 @@ macOS/Linux:  ./gradlew build
 
 The remapped mod is written to `build/libs/rivers-and-roots-1.29.0.jar`. Use this jar for installation; the `-sources.jar` is for reading code.
 
-The build runs habitat, restoration, daily-schedule and animation policy tests, plus Minecraft server GameTests covering the actual blocks, entities, persistence and project rewards. To run just the gameplay suite use `./gradlew runGameTest`. Development launch commands are `./gradlew runClient` and `./gradlew runServer`. A normal development server has Minecraft's usual EULA requirement.
+The build runs habitat, restoration, daily-schedule and animation policy tests, plus Minecraft server GameTests covering the actual blocks, entities, persistence and project rewards. To run just the gameplay suite use `./gradlew runGameTest`. Java sources are formatted with palantir-java-format: run `./gradlew spotlessApply` before committing, because `build` fails on unformatted code. GitHub Actions runs the full build, including every GameTest, on each push and pull request. Development launch commands are `./gradlew runClient` and `./gradlew runServer`. A normal development server has Minecraft's usual EULA requirement.
 
 ## Validation and limitations
 
