@@ -2,6 +2,8 @@ package dev.riversandroots;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -58,25 +60,33 @@ public final class ModConfig {
     public boolean aiDiagnosticsEnabled = false;
 
     public static ModConfig load() {
-        Path path = FabricLoader.getInstance().getConfigDir().resolve("riversandroots.json");
+        return load(FabricLoader.getInstance().getConfigDir().resolve("riversandroots.json"));
+    }
+
+    static ModConfig load(Path path) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         ModConfig config = new ModConfig();
-        if (Files.exists(path)) {
-            try (var reader = Files.newBufferedReader(path)) {
-                ModConfig parsed = gson.fromJson(reader, ModConfig.class);
+        boolean write = !Files.exists(path);
+        if (!write) {
+            try {
+                JsonObject json = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+                ModConfig parsed = gson.fromJson(json, ModConfig.class);
                 if (parsed != null) config = parsed;
+                // Options added by an update are filled from defaults; write them out so players can find them.
+                write = gson.toJsonTree(config).getAsJsonObject().keySet().stream()
+                        .anyMatch(key -> !json.has(key));
             } catch (IOException | RuntimeException ex) {
                 RiversAndRoots.LOGGER.warn(
                         "Could not read {}; using safe defaults. The existing file is preserved.", path, ex);
             }
         }
         config.validate();
-        if (!Files.exists(path)) {
+        if (write) {
             try {
                 Files.createDirectories(path.getParent());
                 Files.writeString(path, gson.toJson(config) + "\n");
             } catch (IOException ex) {
-                RiversAndRoots.LOGGER.warn("Could not write default configuration", ex);
+                RiversAndRoots.LOGGER.warn("Could not write configuration {}", path, ex);
             }
         }
         return config;
