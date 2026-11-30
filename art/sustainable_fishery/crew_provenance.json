@@ -1,0 +1,39 @@
+{
+  "release": "1.19.0",
+  "models": [
+    "fishery_skiff",
+    "fishery_crew_body",
+    "fishery_crew_head",
+    "fishery_crew_brow"
+  ],
+  "new_texture_pixels": false,
+  "method": "Existing operator split into articulated body and head; shared solid-union clipping for each moving part",
+  "crew_base_model_pixels": [
+    8,
+    3.5,
+    8.5
+  ],
+  "head_pivot_relative_pixels": [
+    0,
+    4,
+    0
+  ],
+  "cargo_positions_world_blocks": [
+    [
+      -0.09,
+      0.17,
+      -0.15
+    ],
+    [
+      0.09,
+      0.17,
+      -0.15
+    ]
+  ],
+  "animations": [
+    "backward tumble and hands on hips",
+    "sideways topple and straighten hat",
+    "forward stumble and dust apron",
+    "opposite tumble and indignant shrug"
+  ]
+}

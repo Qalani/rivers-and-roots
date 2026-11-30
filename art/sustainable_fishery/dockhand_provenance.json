@@ -1,0 +1,14 @@
+{
+  "release": "1.20.0",
+  "native_models": [
+    "fishery_dockhand_body",
+    "fishery_dockhand_arm",
+    "fishery_dockhand_leg",
+    "fishery_dockhand_head"
+  ],
+  "method": "Original articulated cuboids and independent head using the existing skiff palette; solid-union face clipping",
+  "scale": 0.6,
+  "height_model_pixels": 13.1,
+  "shared_materials": true,
+  "new_texture_pixels": false
+}

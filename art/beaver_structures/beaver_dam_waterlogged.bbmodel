@@ -1,0 +1,746 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "beaver_dam_waterlogged",
+  "parent": "minecraft:block/block",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "mud_submerged_foundation",
+      "from": [
+        0.1,
+        -0.05,
+        0.2
+      ],
+      "to": [
+        15.9,
+        0.75,
+        15.8
+      ],
+      "origin": [
+        8.0,
+        0.35,
+        8.0
+      ],
+      "rotation": [
+        0.7,
+        2.3,
+        0.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            15.8,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            15.8,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            15.6,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            15.6,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            15.8,
+            15.6
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            15.8,
+            15.6
+          ],
+          "rotation": 0,
+          "texture": 1
+        }
+      },
+      "uuid": "302ed942-8684-59db-b444-edb83decdfb7",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "rescale": false
+    },
+    {
+      "name": "log_recessed_sill_0",
+      "from": [
+        5.915,
+        -2.482149366,
+        -12.9
+      ],
+      "to": [
+        9.915,
+        1.517850634,
+        19.1
+      ],
+      "origin": [
+        7.915,
+        -0.482149366,
+        3.1
+      ],
+      "rotation": [
+        1.1,
+        87.6,
+        0.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "rotation": 0,
+          "texture": 0
+        }
+      },
+      "uuid": "4636526e-112d-5ae6-ac6a-10182907c543",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "rescale": false
+    },
+    {
+      "name": "log_recessed_sill_1",
+      "from": [
+        2.215,
+        -2.406782963,
+        -7.9
+      ],
+      "to": [
+        6.215,
+        1.593217037,
+        24.1
+      ],
+      "origin": [
+        4.215,
+        -0.406782963,
+        8.1
+      ],
+      "rotation": [
+        -0.7,
+        14.8,
+        0.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "rotation": 0,
+          "texture": 0
+        }
+      },
+      "uuid": "52ef5a85-d68c-54bf-bf11-0686619493ad",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "rescale": false
+    },
+    {
+      "name": "log_recessed_sill_2",
+      "from": [
+        7.915,
+        -2.127268063,
+        -4.4
+      ],
+      "to": [
+        11.915,
+        1.872731937,
+        27.6
+      ],
+      "origin": [
+        9.915,
+        -0.127268063,
+        11.6
+      ],
+      "rotation": [
+        0.5,
+        -47.1,
+        -0.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "rotation": 0,
+          "texture": 0
+        }
+      },
+      "uuid": "c1046e14-1db3-53ea-9661-427501e6a35c",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "rescale": false
+    },
+    {
+      "name": "mud_between_lower_logs_a",
+      "from": [
+        1.1,
+        0.3,
+        4.3
+      ],
+      "to": [
+        6.9,
+        1.0,
+        8.9
+      ],
+      "origin": [
+        4.0,
+        0.65,
+        6.6
+      ],
+      "rotation": [
+        1.3,
+        11.2,
+        -0.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5.8,
+            0.7
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5.8,
+            0.7
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            0.7
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            0.7
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.8,
+            4.6
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5.8,
+            4.6
+          ],
+          "rotation": 0,
+          "texture": 1
+        }
+      },
+      "uuid": "09861a69-13f6-5212-846d-f14b64722431",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "rescale": false
+    },
+    {
+      "name": "mud_between_lower_logs_b",
+      "from": [
+        8.5,
+        0.3,
+        7.55
+      ],
+      "to": [
+        13.7,
+        1.1,
+        12.65
+      ],
+      "origin": [
+        11.1,
+        0.7,
+        10.1
+      ],
+      "rotation": [
+        -1.1,
+        -8.1,
+        0.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5.2,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5.2,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5.1,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5.1,
+            0.8
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.2,
+            5.1
+          ],
+          "rotation": 0,
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5.2,
+            5.1
+          ],
+          "rotation": 0,
+          "texture": 1
+        }
+      },
+      "uuid": "799fe33e-941b-5ca7-9ad2-1c8579d3a19f",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "rescale": false
+    }
+  ],
+  "groups": [
+    {
+      "name": "Full-size source logs",
+      "uuid": "718c7afa-3bbf-5b7d-9163-bc9b17035e85",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "children": [],
+      "color": 0
+    },
+    {
+      "name": "Recessed mud packing",
+      "uuid": "ad18246f-a9ca-5985-a1bc-fbc4ea2de194",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true,
+      "children": [],
+      "color": 1
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "718c7afa-3bbf-5b7d-9163-bc9b17035e85",
+      "isOpen": true,
+      "children": [
+        "4636526e-112d-5ae6-ac6a-10182907c543",
+        "52ef5a85-d68c-54bf-bf11-0686619493ad",
+        "c1046e14-1db3-53ea-9661-427501e6a35c"
+      ]
+    },
+    {
+      "uuid": "ad18246f-a9ca-5985-a1bc-fbc4ea2de194",
+      "isOpen": true,
+      "children": [
+        "302ed942-8684-59db-b444-edb83decdfb7",
+        "09861a69-13f6-5212-846d-f14b64722431",
+        "799fe33e-941b-5ca7-9ad2-1c8579d3a19f"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "9988108a-aeed-5209-8288-c9a1d974abee",
+      "id": "0",
+      "name": "long-log.png",
+      "namespace": "riversandroots",
+      "folder": "block",
+      "width": 64,
+      "height": 64,
+      "uv_width": 16,
+      "uv_height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE50lEQVR4AeyaW2wVRRjH/7Mt7bG09HBpaUFKC6WFVuQuPBhEfML4QhSjiYlPGC/RRBMTja/yYHxRoxHEeMcEBLzhLVEgaIxy6ylCobRYaCk5RSj0Yul93d+kpzZK05zwcMJ0N/md2d2Zk+z3ff+Z+XZmvSceWObDG8/d48PTD6304a6ls31YVVngw+olRT48uWG5D/wHtrx4rw+vP7vWh6ceXOHDMw+v8mHzC+v8kdAWHlu/2Ael+PDS0tIENeeuCLq6ugRlRVFZiqerLKB4xmRB1clmQW3QHj7cExN8tve04NjpuOB4/UXBJ9/9oevheZ4gxfbL6+vrEyyeN12Qnp4uWFpeKAhUILh7eYngkXULBetXzxGsXVEqWLNsjuC20nzB/OIpAs6hcm6eRuL7vkApPrzYqQuCj789Jqj585Jg2/fHBR98XSUgyrBrf71g+4+nBLG6uOBMc6ugbGaOAGeOJC+aI8CpwDmk2H555SUFAqIBRB84B2OMjDGaMGGCpXz2ZMHCQDEwuzBXkJudITgT7xLE6loCx7ToxNlWy95D9QKcCgdPxgVK8eFlRdIEGAPIFR69b7Fg9ZJiwcqKQsGy+TMEieguCiQP03KzBe2dPYKTDZcFpwIHQGlRnqCsKGrHlrmBUiDF9svjoSFhUFtHt+D9r44Kfo6dE/xS3SjY8VOt4NMfTggSA1xsqCtMys4UJPp7UX5EkJHuC7KysgQMvKAUH96BqrMC+jPw8IAagIEMKuZME5QUThQsWTBTQBsonhENZomoent7LQyscKa5Ixgb/uX36gYBqgGl+PDo54uCEX/D2jLb140xik6M2KnxjspZOt141Y7W/f392n/knLbsrjLw2rZfDby145CBN7cfNPDO5zEDtIH9R84a2He4wcBvJ+IGNm7aYyDF9ssb6wE6unr06ksbLXcumjlW85uuPshFPFUWT9HOfXWaNytXDc1XrBFNLR3q6enR0vJ8e83P0dqLFE4xpgLqm1r1/KatWv/4K04ZnjDGW1Ay1fb9gYEBWyYqKMkH9h5utH2a8nDNBcN9lxhTAS4Zez1bbB7Q1NJp64wxQQ5wLZjOctXV3a/EfVvp6M+4U8B/4zjsgNvLCux8T4PBwUGbzHDuOsMOcN3Q0ezzigpydKmt00ac3NwYo8Z4h10T+Otqx2j/c+Z+qADmf15ggpTQLmWR/RFexoHMzExOnSZUANleXVNbkPMX2hUf3gwJuTHOJX2Y9T9CBdDnUUFVsJzN2kBGRoaudF6znpp0S4YtXf4JFVB7vl33rykVmxwVwbIXKqgIVn6ZFVyOfMK2UAGJHKC7u9tmgyiAcQAFFE6NJBzlbBkqIBKJ2LyfklVgIs8KMLMDSnA29EOGOa+AITtHLTyiTS1b4rFgP493gEM1560qeE+gzmVCBRBl3v+nTZlko0602b7mG4CPvqnm0mlCBbAKlAgxH0qwoRlv7bGfvbDpmahztQwVwHx/uf1v3ZqfbT9aIg/gmi3xvGiOq4EftitUwLtfHjNv7zxiNu86atjH37K7yl5v/aLavPzeAeeXhUIFDHeGcXoSKmCcBn7Y7FABw64YpyfOKSDZOIYOSNZjrrUPFeBaRJO1J1RAsh5zrX2oANcimqw9oQKS9Zhr7UMFuBbRZO0JFZCsx1xrHyrgZo/ojT7/PwAAAP//JtUPzgAAAAZJREFUAwAglF+fsdkbMgAAAABJRU5ErkJggg=="
+    },
+    {
+      "uuid": "72bfd575-e599-5cfd-82fb-ee35cea1cb17",
+      "id": "1",
+      "name": "mud.png",
+      "namespace": "minecraft",
+      "folder": "block",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "path": "minecraft/textures/block/mud.png",
+      "internal": false
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

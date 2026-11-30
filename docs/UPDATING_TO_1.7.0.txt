@@ -1,0 +1,42 @@
+RIVERS AND ROOTS 1.7.0 — BEAVER SITE SURVEY
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Fully close Minecraft and stop a separate server before replacing the older
+Rivers and Roots JAR with rivers-and-roots-1.7.0.jar. Keep one version of this
+mod and one compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+Use your existing world and Survey Tables. No new world or replacement
+table is required. Existing colonies, rewards and completed work are kept.
+
+FIND A BEAVER LOCATION
+
+Open a River Survey Table and choose Beavers (Sites on a compact screen).
+The table assesses sampled banks along the selected connected reach.
+Select a result to focus its exact forage-bundle placement block and view
+the proposed pond, dam and lodge.
+
+Green: suitable under the current checks.
+Amber: the plan is viable but needs usable natural trees.
+Red: the site was rejected; read its reason.
+Grey: explore the surrounding bank before a complete assessment is possible.
+
+The preview does not spend items, create colonies or change terrain. Place
+your own Beaver Forage Bundle at a suitable marked position to start the
+normal arrival and settlement process. Refresh after changing a site.
+
+The results are sampled alternatives, not an exhaustive survey or reserved
+plots. A newly settled colony can affect nearby alternatives.
+
+EXISTING COLONY CONTROLS
+
+Normal right-click on its forage cache shows progress or the completed
+failure reason. Sneak-right-click with both hands empty deliberately retries
+an eligible failed, unbuilt colony after you address the reported problem.
+The previous terrain-loading and inspection-loop fixes are included.
+
+BEAVER_SITE_SURVEY.md explains the new view. VALIDATION.md records this
+release's completed checks and their scope.

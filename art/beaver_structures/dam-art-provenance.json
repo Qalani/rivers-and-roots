@@ -1,0 +1,185 @@
+{
+  "release": "1.8.4",
+  "source_log_sha256": "03a0e5a8f0849ff279441ce6d7cd5c6c68ef859bf7effc7b40050307973dcd45",
+  "source_atlas_sha256": "7e414b3e48cc10b3cab45f1f8f1e3d734fc3a43aa6a0a856b078030bf17c5892",
+  "source_dimensions": [
+    4,
+    4,
+    32
+  ],
+  "source_dimensions_blocks": [
+    0.25,
+    0.25,
+    2
+  ],
+  "log_scale": 1,
+  "log_uvs_copied_exactly": true,
+  "mud_material": "minecraft:block/mud",
+  "wet_sill_max_y": 2,
+  "wet_stacked_passage_from_y": 2,
+  "wet_stacked_passage_to_y": 13,
+  "mud_texture_pixels_embedded": false,
+  "source_atlas_pixels_changed": false,
+  "models": {
+    "beaver_dam": {
+      "cuboids": 19,
+      "logs": 10,
+      "mud_pieces": 9,
+      "quads": 114,
+      "bounds": {
+        "from": [
+          -8.583195465,
+          -0.612773764,
+          -8.092604043
+        ],
+        "to": [
+          25.039035547,
+          17.75,
+          26.475278411
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_mesh.json",
+      "blockbench": "beaver_dam.bbmodel"
+    },
+    "beaver_dam_waterlogged": {
+      "cuboids": 6,
+      "logs": 3,
+      "mud_pieces": 3,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.176342545,
+          -2.664298732,
+          -7.902534628
+        ],
+        "to": [
+          24.006342545,
+          1.94,
+          24.102534628
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_waterlogged_mesh.json",
+      "blockbench": "beaver_dam_waterlogged.bbmodel"
+    },
+    "beaver_dam_alt1": {
+      "cuboids": 19,
+      "logs": 10,
+      "mud_pieces": 9,
+      "quads": 114,
+      "bounds": {
+        "from": [
+          -9.198774084,
+          -0.614804614,
+          -8.01258779
+        ],
+        "to": [
+          24.701188356,
+          17.83,
+          26.299039655
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_alt1_mesh.json",
+      "blockbench": "beaver_dam_alt1.bbmodel"
+    },
+    "beaver_dam_waterlogged_alt1": {
+      "cuboids": 6,
+      "logs": 3,
+      "mud_pieces": 3,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -7.940151504,
+          -2.684324049,
+          -7.619413372
+        ],
+        "to": [
+          24.150151504,
+          1.94,
+          24.48604045
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_waterlogged_alt1_mesh.json",
+      "blockbench": "beaver_dam_waterlogged_alt1.bbmodel"
+    },
+    "beaver_dam_alt2": {
+      "cuboids": 19,
+      "logs": 10,
+      "mud_pieces": 9,
+      "quads": 114,
+      "bounds": {
+        "from": [
+          -9.134065789,
+          -0.616790337,
+          -7.910308381
+        ],
+        "to": [
+          24.310541978,
+          17.91,
+          26.097601966
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_alt2_mesh.json",
+      "blockbench": "beaver_dam_alt2.bbmodel"
+    },
+    "beaver_dam_waterlogged_alt2": {
+      "cuboids": 6,
+      "logs": 3,
+      "mud_pieces": 3,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -7.76331069,
+          -2.705719846,
+          -7.741779875
+        ],
+        "to": [
+          24.35331069,
+          1.94,
+          24.572467205
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_waterlogged_alt2_mesh.json",
+      "blockbench": "beaver_dam_waterlogged_alt2.bbmodel"
+    },
+    "beaver_dam_alt3": {
+      "cuboids": 19,
+      "logs": 10,
+      "mud_pieces": 9,
+      "quads": 114,
+      "bounds": {
+        "from": [
+          -8.738607362,
+          -0.618730327,
+          -7.785912239
+        ],
+        "to": [
+          25.202603605,
+          17.99,
+          25.87128875
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_alt3_mesh.json",
+      "blockbench": "beaver_dam_alt3.bbmodel"
+    },
+    "beaver_dam_waterlogged_alt3": {
+      "cuboids": 6,
+      "logs": 3,
+      "mud_pieces": 3,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -7.618584577,
+          -2.727949135,
+          -7.429715243
+        ],
+        "to": [
+          24.588584577,
+          1.94,
+          25.067094673
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_waterlogged_alt3_mesh.json",
+      "blockbench": "beaver_dam_waterlogged_alt3.bbmodel"
+    }
+  }
+}

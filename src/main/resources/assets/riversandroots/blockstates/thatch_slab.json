@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riversandroots:block/thatch_slab"
+    },
+    "type=top": {
+      "model": "riversandroots:block/thatch_slab_top"
+    },
+    "type=double": {
+      "model": "riversandroots:block/thatch"
+    }
+  }
+}

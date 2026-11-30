@@ -1,0 +1,432 @@
+{
+  "credit": "Rivers and Roots \u2014 editable native Minecraft model",
+  "texture_size": [
+    16,
+    16
+  ],
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "log": "riversandroots:block/beaver_long_log",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "dark": "riversandroots:block/fishery_wet_timber",
+    "particle": "riversandroots:block/fishery_weathered_timber"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.6,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.24,
+        0.24,
+        0.24
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "cork_float_west_0",
+      "from": [
+        -0.8,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_east_0",
+      "from": [
+        -0.8,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_down_0",
+      "from": [
+        -0.8,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            1.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_up_0",
+      "from": [
+        -0.8,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        -0.5,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.30000000000000004,
+            1.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_up_1",
+      "from": [
+        0.5,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            1.3,
+            0.0,
+            1.6,
+            1.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_up_2",
+      "from": [
+        -0.5,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.30000000000000004,
+            0.0,
+            1.3,
+            0.30000000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_up_3",
+      "from": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "to": [
+        0.5,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.30000000000000004,
+            1.3,
+            1.3,
+            1.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_north_0",
+      "from": [
+        -0.8,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "cork_float_south_0",
+      "from": [
+        -0.8,
+        -0.5,
+        -0.8
+      ],
+      "to": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_float_tip_west_0",
+      "from": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.1,
+        0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.6000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_float_tip_east_0",
+      "from": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.1,
+        0.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.6000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_float_tip_up_0",
+      "from": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.1,
+        0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_float_tip_north_0",
+      "from": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.1,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.6000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_float_tip_south_0",
+      "from": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "to": [
+        0.5,
+        1.1,
+        0.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.6000000000000001
+          ]
+        }
+      }
+    }
+  ]
+}

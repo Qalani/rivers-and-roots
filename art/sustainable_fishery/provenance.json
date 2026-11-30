@@ -1,0 +1,79 @@
+{
+  "release": "1.16.0",
+  "native_models": 12,
+  "palette": "Weathered river timber, darker wet piles, woven rope, thatch, aged and patinated copper",
+  "textures": [
+    {
+      "file": "fishery_weathered_timber.png",
+      "sha256": "712f38aef407fa317ca54bb58569a36f0e83c0e697622727828c82ea76992fba"
+    },
+    {
+      "file": "fishery_wet_timber.png",
+      "sha256": "243f71fb4e29c3775324a238b617b5eeb84f31a201f306d7e76dbdffd528c6bb"
+    },
+    {
+      "file": "fishery_rope.png",
+      "sha256": "bb3d288b6e8e60a850435ea4036b940f75338a332e15ab534cdade35fc604e3a"
+    },
+    {
+      "file": "fishery_aged_copper.png",
+      "sha256": "9d769f902917173d320a09f6fe2fff1bc8ae7acc7e89e323d433d8da4af0f38b"
+    },
+    {
+      "file": "fishery_patinated_copper.png",
+      "sha256": "5e56edb1cf2d9549fde015f7f4b8b472700c384e5f8df15c4d8cad319c39445e"
+    }
+  ],
+  "texture_method": "Original deterministic 16x16 pixel art drawn by this generator",
+  "axis_aligned_surfaces": "Solid-union clipping removes internal and coplanar overlapping faces",
+  "layout_model_pixels": {
+    "core": [
+      0,
+      0,
+      0
+    ],
+    "landing": [
+      0,
+      -16,
+      -16
+    ],
+    "docks": [
+      [
+        -32,
+        -16,
+        -16
+      ],
+      [
+        -16,
+        -16,
+        -16
+      ],
+      [
+        16,
+        -16,
+        -16
+      ],
+      [
+        32,
+        -16,
+        -16
+      ]
+    ],
+    "scanner": [
+      0,
+      16,
+      0
+    ],
+    "catch_store": [
+      0,
+      0,
+      16
+    ]
+  },
+  "water_height_in_dock": 14.222222222222221,
+  "deck_top_in_dock": 18,
+  "landing_step_top": 19,
+  "legacy_core_models_identical": true,
+  "vanilla_texture_pixels_embedded": false,
+  "source_log_atlas_changed": false
+}

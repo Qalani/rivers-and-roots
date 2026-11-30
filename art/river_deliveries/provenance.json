@@ -1,0 +1,52 @@
+{
+  "release": "1.25.0",
+  "authoring": "Original native cuboid geometry and existing articulated part assemblies",
+  "generator": "art/river_delivery_assets.py",
+  "original_assets_license": "MIT",
+  "new_raster_assets": [],
+  "vanilla_texture_pixels_embedded": false,
+  "materials": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "log": "riversandroots:block/beaver_long_log",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "dark": "riversandroots:block/fishery_wet_timber",
+    "particle": "riversandroots:block/fishery_weathered_timber",
+    "paper": "minecraft:block/white_wool"
+  },
+  "deck_top_pixels": 18,
+  "mooring_post_top_pixels": 23.2,
+  "surfaces": "New opaque geometry clipped against its solid union to remove internal and coplanar faces",
+  "cargo": "One open timber parcel around the actual stack; same parcel follows tray and both actors hands",
+  "craft_item_models": [
+    "fishery_skiff",
+    "river_crew",
+    "river_waybill",
+    "delivery_landing"
+  ],
+  "worker_appearance": "Craft item assembled from the same body, head, arms and legs as its real entity",
+  "landing_revision": "1.28.0",
+  "landing_materials": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "log": "riversandroots:block/beaver_long_log",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "dark": "riversandroots:block/fishery_wet_timber",
+    "particle": "riversandroots:block/fishery_weathered_timber",
+    "paper": "minecraft:block/white_wool",
+    "teal": "minecraft:block/warped_planks",
+    "bright_copper": "minecraft:block/cut_copper",
+    "rear": "minecraft:block/stripped_dark_oak_log"
+  },
+  "landing_orientation_audit": "art/landing_orientation/resource-audit.json"
+}

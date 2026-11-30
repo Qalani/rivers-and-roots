@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "riversandroots:reed_bed",
+    "minecraft:grass_block",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:sugar_cane",
+    "minecraft:seagrass",
+    "minecraft:tall_seagrass",
+    "minecraft:lily_pad",
+    "minecraft:vine",
+    "minecraft:mangrove_roots",
+    "minecraft:muddy_mangrove_roots",
+    "#minecraft:leaves",
+    "#minecraft:flowers",
+    "#minecraft:saplings",
+    "riversandroots:rushes",
+    "riversandroots:marsh_iris",
+    "riversandroots:gnawed_log",
+    "riversandroots:beaver_lodge"
+  ]
+}

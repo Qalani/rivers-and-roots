@@ -1,0 +1,180 @@
+{
+  "variants": {
+    "capped=false,facing=north": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3",
+        "y": 0,
+        "weight": 1
+      }
+    ],
+    "capped=true,facing=north": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_capped",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1_capped",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2_capped",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3_capped",
+        "y": 0,
+        "weight": 1
+      }
+    ],
+    "capped=false,facing=east": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "capped=true,facing=east": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_capped",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1_capped",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2_capped",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3_capped",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "capped=false,facing=south": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "capped=true,facing=south": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_capped",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1_capped",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2_capped",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3_capped",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "capped=false,facing=west": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "capped=true,facing=west": [
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_capped",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt1_capped",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt2_capped",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "riversandroots:block/beaver_reinforced_mud_alt3_capped",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

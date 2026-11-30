@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "riversandroots:reed_bed"
+    }
+  ],
+  "result": {
+    "id": "riversandroots:field_journal",
+    "count": 1
+  }
+}

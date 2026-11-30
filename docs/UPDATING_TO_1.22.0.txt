@@ -1,0 +1,29 @@
+Rivers and Roots 1.22.0 — Minecraft Java 1.21.1 / Fabric / Java 21
+
+1. Close Minecraft (and stop the multiplayer server, if applicable).
+2. Keep a backup of the world before updating.
+3. Replace the previous Rivers and Roots JAR with rivers-and-roots-1.22.0.jar.
+   Keep exactly one Rivers and Roots JAR in the mods folder.
+4. Keep Fabric API for Minecraft 1.21.1 installed. The release bundle includes
+   the tested fabric-api-0.116.3+1.21.1.jar; keep only one API copy.
+5. Update multiplayer clients and server together, then load the world.
+
+The mod remains for Minecraft 1.21.1. Its own new version number does not change
+the Minecraft target. Fabric Loader 0.16.14 or later and Java 21 are required.
+
+Existing boat operators and dockhands gain a saved nickname, personality,
+outfit variation and accent colour automatically. Sneak-right-click with an
+empty hand to inspect one. Custom entity names still take display priority.
+
+Water voles can gradually arrive in existing assessed, planted freshwater banks.
+Join four distinct vegetation blocks along a traversable bank beside water.
+Place a crafted burrow with a dry accessible entrance; its recipe is two reed beds above two sticks
+above two dirt in a crafting table. Occasional natural shelters are restricted
+to newly generated chunks. The previous Riverkeeper building collection is
+included, and planted habitat baskets can help connect vole cover.
+
+Saved restoration Marks, task receipts, colonies, building upgrades, boat cargo,
+pennants and earlier journal discoveries remain available.
+
+Read docs/CREW_AND_WATER_VOLES.md for behaviours, food, habitat and controls.
+Read VALIDATION.md for the checks actually run and their limits.

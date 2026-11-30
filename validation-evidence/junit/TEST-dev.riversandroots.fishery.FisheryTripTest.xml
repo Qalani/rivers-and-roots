@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.fishery.FisheryTripTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:36" hostname="474c3fd02591" time="0.301">
+  <properties/>
+  <testcase name="roundedBendsKeepARealHullInsideOneBlockWaterAndBoundCruisingSpeed()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.076"/>
+  <testcase name="newTripsGetIndependentDepartureSpeedPausesAndFishingTimes()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.063"/>
+  <testcase name="cancellingAtAnyPhaseStartsTheReturnAtTheActualHullPosition()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.004"/>
+  <testcase name="transportCurvesKeepTheFullLargerHullInsideNarrowBendsAndRetainCancellationPosition()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.014"/>
+  <testcase name="newPlansCastAndLandAccordingToTheirOwnClock()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.0"/>
+  <testcase name="forwardPaddlingUsesReversedRotationAndStopsDuringACruisePause()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.0"/>
+  <testcase name="saveEquivalentPlansReproduceMotionAndSettleAtTheStationsMooringYaw()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.003"/>
+  <testcase name="splittingFractionalCatchAcrossIndependentlyReturnedBoatsConservesEveryUnit()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.011"/>
+  <testcase name="evenLongTripsStayOverTheirWaterPathAndReturnExactlyToLaunch()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.037"/>
+  <testcase name="straightWaterCruiseReallyReachesTheRequestedOneToOnePointThreeBlocksPerSecond()" classname="dev.riversandroots.fishery.FisheryTripTest" time="0.088"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

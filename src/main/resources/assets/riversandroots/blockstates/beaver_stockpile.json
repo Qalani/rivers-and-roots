@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,level=0": {
+      "model": "riversandroots:block/beaver_stockpile_empty",
+      "y": 0
+    },
+    "facing=east,level=0": {
+      "model": "riversandroots:block/beaver_stockpile_empty",
+      "y": 90
+    },
+    "facing=south,level=0": {
+      "model": "riversandroots:block/beaver_stockpile_empty",
+      "y": 180
+    },
+    "facing=west,level=0": {
+      "model": "riversandroots:block/beaver_stockpile_empty",
+      "y": 270
+    },
+    "facing=north,level=1": {
+      "model": "riversandroots:block/beaver_stockpile_low",
+      "y": 0
+    },
+    "facing=east,level=1": {
+      "model": "riversandroots:block/beaver_stockpile_low",
+      "y": 90
+    },
+    "facing=south,level=1": {
+      "model": "riversandroots:block/beaver_stockpile_low",
+      "y": 180
+    },
+    "facing=west,level=1": {
+      "model": "riversandroots:block/beaver_stockpile_low",
+      "y": 270
+    },
+    "facing=north,level=2": {
+      "model": "riversandroots:block/beaver_stockpile_stocked",
+      "y": 0
+    },
+    "facing=east,level=2": {
+      "model": "riversandroots:block/beaver_stockpile_stocked",
+      "y": 90
+    },
+    "facing=south,level=2": {
+      "model": "riversandroots:block/beaver_stockpile_stocked",
+      "y": 180
+    },
+    "facing=west,level=2": {
+      "model": "riversandroots:block/beaver_stockpile_stocked",
+      "y": 270
+    },
+    "facing=north,level=3": {
+      "model": "riversandroots:block/beaver_stockpile_overflowing",
+      "y": 0
+    },
+    "facing=east,level=3": {
+      "model": "riversandroots:block/beaver_stockpile_overflowing",
+      "y": 90
+    },
+    "facing=south,level=3": {
+      "model": "riversandroots:block/beaver_stockpile_overflowing",
+      "y": 180
+    },
+    "facing=west,level=3": {
+      "model": "riversandroots:block/beaver_stockpile_overflowing",
+      "y": 270
+    }
+  }
+}

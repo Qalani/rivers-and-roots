@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fishery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riversandroots:sustainable_fishery",
+              "riversandroots:sustainable_fishery_2",
+              "riversandroots:sustainable_fishery_3",
+              "riversandroots:sustainable_fishery_4",
+              "riversandroots:fishery_dock"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_fishery"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riversandroots:fishery_landing"
+    ]
+  }
+}

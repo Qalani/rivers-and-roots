@@ -1,0 +1,46 @@
+RIVERS AND ROOTS 1.11.0 — STOCKPILES AND COLONY CONSTRUCTION
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+Close Minecraft and stop a separate server before updating. Back up the
+save, replace the previous mod with rivers-and-roots-1.11.0.jar and keep
+only one Rivers and Roots JAR. Update clients and server together.
+Use Fabric API 0.116.3+1.21.1 (included) and Fabric Loader 0.16.14 or
+later; 0.16.14 is the tested loader. A new world is not required.
+
+COLONY WORK
+Workers prepare a shared Stockpile beside the works, then fell safe
+natural trees intersecting the actual footprint before placing banks,
+dams or lodge parts. Every load returns to the pile. Gnaws 1–4 always
+produce the small mouth log. Only the fifth actual fall produces the
+full two-block dragging log. The mouth model clears after delivery and
+does not remain stuck after construction. Approved soft-ground access
+cuts can precede stockpile setup without undermining live trees.
+
+STOCKPILES
+Four visible tiers: Empty (0), Low (1–31), Stocked (32–95), Overflowing
+(96+). Right-click for exact supply and colony status. Craft one from
+three logs and four sticks. Keep its staging space and approaches clear.
+Filled piles preserve their timber when collected and placed again.
+Old workers deliver their old reserve once; it is not duplicated.
+
+STRUCTURES
+Reinforced mud uses official Minecraft mud with logs passing through it.
+Mud in water is limited to original columns at most two blocks deep and
+within two orthogonal steps of dry shore. Deeper/offshore support uses
+solid dam blocks. Dams have a framed 2x1, 2x2 or 3x2 underwater passage
+appropriate to their span and available depth, clear through its depth.
+
+Existing recorded dams are upgraded conservatively in bounded steps.
+The passage is established before old submerged sills become solid.
+Changed/player-protected blocks are preserved. Existing pond ownership,
+colony identity, gnaw progress and the supplied lodge model are retained.
+
+MOVEMENT AND PROTECTION
+Approaches account for mud height, broad growing piles, changed paths
+and water exits. Underwater workers surface and refill their air before
+resuming work, retaining their carried wood. Survey tables remain neutral
+and indestructible to beavers; cobblestone, obsidian and other strong
+blocks stay immune.
+Good river condition (60/100 by default) remains the attraction gate.
+
+See BEAVER_TIMBER_GUIDE.md, BEAVER_GUIDE.md and VALIDATION.md for details.

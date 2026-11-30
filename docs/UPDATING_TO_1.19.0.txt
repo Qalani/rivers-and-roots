@@ -1,0 +1,25 @@
+RIVERS AND ROOTS 1.19.0 — MINECRAFT JAVA 1.21.1 / FABRIC
+
+INSTALL
+
+Close Minecraft, then replace your existing Rivers and Roots JAR with rivers-and-roots-1.19.0.jar. Keep one version of the mod. Update both the server and all clients for multiplayer.
+
+Use Java 21, Minecraft Java 1.21.1, Fabric Loader 0.16.14 or newer, and Fabric API for 1.21.1. The complete bundle includes fabric-api-0.116.3+1.21.1.jar if needed. Keep only one Fabric API copy. The C2ME build from your previous profile has its own higher Loader requirement; keep its compatible Loader when using it.
+
+EXISTING WORLD
+
+Your animals, inventories, colonies, construction progress, fishery upgrades, stored fish and tracked fieldwork remain saved. No new fishery recipes or upgrade placement changes are required. Existing boat plans retain their positions and migrate to individual route clocks; each boat's return can now be unloaded independently.
+
+Each beaver has its own saved construction supply, separate from the colony stockpile and raw hauled log. A worker must collect supplies nearby before using them at a work site. Construction no longer spends the stockpile from a distance.
+
+Lodges use the same item and block identity. Their new lining needs a clear loaded 3×3 footprint and room for the upper roof parts. Existing obstructed lodges keep their previous safe model/collision until expansion is possible. Protected blocks, unavailable chunks and occupied expansion space are not overwritten. The new shape has a proper entrance and drops one lodge when dismantled.
+
+TRY THE CHANGES
+
+Open the River Survey Table and select Fish. A sustainable fishery bound to that table, with a Scanner Canopy, supplies the same patches used by its boats. Select a patch to focus it. Scores are habitat estimates, not a census of fish mobs. The map refreshes while the table is open; Refresh reads the newest available patches.
+
+Watch boats cruise at 1.0–1.3 blocks/second, slowing for tighter turns and docking. Hulls bump apart and their operators fall over, recover and perform different annoyed gestures. Docked boats have ropes to their own berth posts. Each returning catch can be collected immediately, and cod/salmon no longer overlap in the tray.
+
+Sleeping herons wake and attempt to fly away as soon as damage is accepted. Blocked escapes retry. Deep-water recovery no longer repeatedly triggers ground jumps, and herons also have curious watching and bill-wiping gestures.
+
+See docs/WILDLIFE_AND_FISHERIES_1.19.0.md for detail, VALIDATION.md for exact release checks, and docs/AI_PERFORMANCE_1.18.0.md for the retained optional AI diagnostics and pathfinding settings. New previews are derived from native Minecraft model geometry; they are not screenshots of your world.

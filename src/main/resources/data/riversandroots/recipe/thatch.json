@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "riversandroots:reed_bed"
+    }
+  },
+  "result": {
+    "id": "riversandroots:thatch",
+    "count": 2
+  }
+}

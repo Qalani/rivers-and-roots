@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "riversandroots:river_steward_plaque"
+    },
+    "title": {
+      "text": "A Living River"
+    },
+    "description": {
+      "text": "Complete the connected river survey challenges and collect a plaque."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ],
+  "parent": "riversandroots:restoration/open_channel",
+  "rewards": {
+    "experience": 100
+  }
+}

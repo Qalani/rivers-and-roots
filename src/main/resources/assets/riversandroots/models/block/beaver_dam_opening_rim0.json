@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "log": "riversandroots:block/beaver_long_log",
+    "mud": "minecraft:block/mud",
+    "particle": "minecraft:block/mud"
+  },
+  "elements": []
+}

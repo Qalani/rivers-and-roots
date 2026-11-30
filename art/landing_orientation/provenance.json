@@ -1,0 +1,11 @@
+{
+  "release": "1.28.0",
+  "authoring": "Original native cuboids and UV/material references",
+  "generator": "art/river_delivery_assets.py --landing-only",
+  "audit_and_preview": "art/landing_orientation_audit.py",
+  "license": "MIT",
+  "new_raster_assets": [],
+  "vanilla_texture_pixels_embedded": false,
+  "design": "Teal north-facing open berth, copper arrow and front caps, dark rear plank and post caps.",
+  "preserved": "Worker centre-to-front lane, collision shape, saved FACING semantics, item model and cardinal rotations."
+}

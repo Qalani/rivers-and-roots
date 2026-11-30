@@ -1,0 +1,16 @@
+RIVERS AND ROOTS 1.16.0 — MINECRAFT 1.21.1 / FABRIC
+
+Close Minecraft and replace the previous Rivers and Roots JAR with rivers-and-roots-1.16.0.jar. Keep one mod copy. Update clients and server together. Keep Fabric API for Minecraft 1.21.1; the bundle includes the tested version if needed.
+
+THE FISHERY LAYOUT HAS CHANGED
+1. Keep the main fishery on a dry supported bank, facing the water.
+2. Craft a Fishery Landing. Place it in the water one block in front of the core and one block lower. Aim at the waterside face of the bank block supporting the core.
+3. Move old side docks to the landing's height, one or two to each side. An outer dock needs the inner dock. The landing and docks must be waterlogged.
+4. Leave an open water cell immediately in front of every berth.
+5. Keep the scanner canopy directly above the core and catch store directly behind it on the bank.
+
+One central landing gives one skiff; four side docks increase this to five. Old building tiers now behave as one standard core; separate physical upgrades determine performance. Existing stored fish, earned fractions and catch-store contents remain. Old fast trips restart using the relaxed movement model.
+
+The scanner now finds several separated habitat patches, sends skiffs there for a 1.25–1.50× catch bonus and gently attracts some nearby idle cod/salmon. Journeys are deliberately slower; catch amounts are per completed fleet trip, not guaranteed per-minute rates.
+
+Read docs/FISHERY_1.16.0_GUIDE.md for all four upgrade recipes and placement details. Heron and beaver improvements from 1.15 remain included.

@@ -1,0 +1,44 @@
+RIVERS AND ROOTS 1.13.0 — MINECRAFT JAVA 1.21.1 / FABRIC
+
+INSTALL
+Close Minecraft and back up the world. Remove the old Rivers and Roots JAR and
+install rivers-and-roots-1.13.0.jar. Keep one Fabric API for 1.21.1; the tested
+version is 0.116.3+1.21.1. Use Java 21 and Fabric Loader 0.16.14 or later.
+Multiplayer clients and the server need the same new mod version.
+
+EXISTING WORLDS
+No new world or colony reset is required. Existing beavers receive the route
+recovery logic. Carried timber, Stockpile quantities, colony queues, gnaw stages,
+fragment state and exact ownership of added water remain saved.
+
+Existing lodge blocks receive the open vaulted mud interior immediately.
+Existing gnawed logs receive the real recessed geometry and vanilla texture
+references. All 32 Creative stage/wood variants remain available.
+
+New colony plans can add occasional supported pairs of Beaver Access Ramps.
+An unfinished building colony may also queue a local ramp repair after a worker
+reports a genuinely stalled route. This needs dry solid footings, headroom and
+already deposited Stockpile wood. Completed colonies are not automatically
+remodelled. The retaining seal, pool and protected construction remain intact.
+
+The ramp is also in the Rivers and Roots Creative tab and Creative Search.
+Craft two ramps with this arrangement (M = mud, L = any log):
+  top row: empty, M
+  bottom row: L, M
+
+WHAT CHANGED
+- Valid detours are kept active. Bobbing and repeated jumps no longer masquerade
+  as route progress, and repeated failed approaches have a bounded memory.
+- Small ramp pairs have real quarter-block steps and the supplied full-size
+  cross timbers. Their construction does not credit a carried log remotely.
+- Separate tapered mud walls and a vaulted roof replace the lodge's inner box;
+  its supplied exterior and original texture are preserved.
+- Every supported vanilla wood has four physically recessed gnaw stages, with
+  intact original ends and matching collision on all log axes.
+- Fourth-stage Creative icons now use the fourth-stage model.
+
+TIMING
+The normal gathering and building cadence is unchanged. A high requested tick
+rate speeds up simulation only as far as the server can sustain it; it does not
+make an impossible route usable. The fix changes route handling and physical
+access. Validation details and limits accompany this release.

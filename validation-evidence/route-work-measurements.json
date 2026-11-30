@@ -1,0 +1,8 @@
+{
+  "direct_first_route_work": 39,
+  "observed_index_first_route_work": 1335,
+  "basin_cells": 1296,
+  "direct_navigation_checks": 50,
+  "observed_index_navigation_checks": 50,
+  "scope": "Controlled Minecraft fixture: current direct BFS versus observed-basin indexing mode; work units, not CPU time or FPS."
+}

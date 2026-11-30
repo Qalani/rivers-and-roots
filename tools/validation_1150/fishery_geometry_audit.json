@@ -1,0 +1,80 @@
+{
+  "release": "1.15.0",
+  "test": "Exact emitted axis-aligned native-model geometry",
+  "pass": true,
+  "models": [
+    {
+      "model": "sustainable_fishery",
+      "sha256": "43c0064071626553b7edb0fa9e79c115679807b66b01efde3046d59c85f99c8b",
+      "elements": 210,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "sustainable_fishery_2",
+      "sha256": "9f397999a138745e94e6f9e8cd505efc0e63ee7824f4f9ab31ca90b64c26bfbf",
+      "elements": 232,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "sustainable_fishery_3",
+      "sha256": "a19c503a65ce172a757d4cb0f5a141730371bd6c9be2cc9fb218097799d1a5d9",
+      "elements": 254,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "sustainable_fishery_4",
+      "sha256": "7925c1ba6894f3b49870f86107858f2dd0e11e406ede42a499bdf5d4aa4663fb",
+      "elements": 279,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "fishery_dock",
+      "sha256": "6ec22e8df5ea968f29d35f3708d956442cd326c5a44db2981a8d5e858964c2e6",
+      "elements": 112,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "fishery_scanner",
+      "sha256": "00c7577152c54159f7e5b5d32812a3d52615d6cfd8c925672dd1c9943f9d499d",
+      "elements": 118,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "fishery_catch_store",
+      "sha256": "1e3b5a9fc991b9d3d2cec2493fe2e31f15558b4b7ef82aa44fc06820f354801b",
+      "elements": 135,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "fishery_paddlewheel",
+      "sha256": "2a7e6c979c67b9256d4a5bbc5df85d01ea0772be71561622a283091c21fd67bd",
+      "elements": 70,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    },
+    {
+      "model": "fishery_skiff",
+      "sha256": "470b37eef39e6e2717d7a241c74a40c6b144648bfaae2ad040c0046ff2e768c8",
+      "elements": 91,
+      "invalid": [],
+      "coplanar_overlaps": [],
+      "rotated_unchecked": []
+    }
+  ],
+  "limitation": "Checks native geometry; shader and in-game visual appearance require client inspection."
+}

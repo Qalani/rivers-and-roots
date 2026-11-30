@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "spent=false": {
+      "model": "riversandroots:block/beaver_forage_cache_false"
+    },
+    "spent=true": {
+      "model": "riversandroots:block/beaver_forage_cache_true"
+    }
+  }
+}

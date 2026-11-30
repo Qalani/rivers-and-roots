@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.restoration.survey.SurveyChallengesTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:36" hostname="474c3fd02591" time="0.115">
+  <properties/>
+  <testcase name="canopyEvidenceDoesNotInventAFifthBiodiversityGroup()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.024"/>
+  <testcase name="pristineBalancedHabitatDoesNotReceiveCompulsoryExcavation()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.004"/>
+  <testcase name="manyPlantsOfOneGroupDoNotPretendToBeBiodiverse()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.004"/>
+  <testcase name="aLegacyTinyPondStillHasAchievableLocalGoalsButCannotClaimAHugeTier()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.004"/>
+  <testcase name="drainedSurveyNeverCompletesAPlan()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.003"/>
+  <testcase name="largeTiersCreateMoreWorkSpreadAlongTheMeasuredReach()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.038"/>
+  <testcase name="capacityTruncationIsExplicitAndCannotEarnTierEligibility()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.001"/>
+  <testcase name="plansAreDeterministicAndDoNotChangeOnResurvey()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.012"/>
+  <testcase name="anUnknownFrontierCannotBeReportedFresh()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.0"/>
+  <testcase name="constrictedReachGetsActualChannelWork()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.006"/>
+  <testcase name="retainedObservationAgeIsNotResetByANewScanTimestamp()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.0"/>
+  <testcase name="tierEligibilityUsesRealMeasuredWaterAndSpan()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.001"/>
+  <testcase name="deepVegetatedRiverGetsDifferentWorkFromBareShallows()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.003"/>
+  <testcase name="aDeepGravelBedIsNotAShallowRiffle()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.001"/>
+  <testcase name="deteriorationRemovesCurrentCompletion()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.002"/>
+  <testcase name="generatedDeficiencyTasksCanBeCompletedWithoutMovingTheirAnchors()" classname="dev.riversandroots.restoration.survey.SurveyChallengesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

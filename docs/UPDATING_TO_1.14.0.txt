@@ -1,0 +1,42 @@
+RIVERS AND ROOTS 1.14.0 — LIVING RIVER FISHERIES
+
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+Close Minecraft. Replace your previous Rivers and Roots JAR with
+rivers-and-roots-1.14.0.jar. Keep one Fabric API for Minecraft 1.21.1.
+Update the server and all clients together. Keep a backup of valued saves.
+
+River quality now scales supplemental fish populations continuously. Nearby
+assessed freshwater has a blended colour and ambient activity: silt and algal
+flecks in poor rivers, blue-green water, ripples and daylight bank insects in
+healthy ones. These changes work in existing loaded rivers after assessment.
+
+Four Sustainable Fishery tiers use Beaver Teeth in their recipes. Place one
+beside connected open water near a River Survey Table. Quality must be at
+least 80/100, and the selected zone must meet its actual measured size.
+Clockwork log skiffs visibly cast and return; fish are deposited only after
+the 600-tick trip. Higher quality, larger measured zones and higher tiers
+increase the catch. Nearby stations share the surveyed allowance. Nearby
+herons can physically approach and steal a single stored fish occasionally.
+
+Right-click a station for its 27-slot storage; sneak-right-click to rebind it
+to a nearby survey table. Hoppers extract fish. Fresh survey evidence, loaded
+terrain, an open skiff route and storage space are required for work. There
+is no offline catch-up. See SUSTAINABLE_FISHERY_GUIDE.md for recipes, rates
+and placement distances.
+
+Unfinished beaver colonies now clear safe trees across the entire enclosed
+works, including interior dry islands. Actual gnawing, fifth-cut felling,
+hauling and stockpile deposits precede structural building. An empty staging
+stockpile outside the works remains available to receive those deliveries.
+Established colonies are not cleared retroactively.
+
+Reinforced mud fills the top two-pixel seam when another real block is above
+it. Removing that cover restores its low exposed profile. Existing stacked
+banks repair on loaded chunks. The official mud material and supplied logs
+are retained.
+
+Existing colony identities, stockpiles, carried loads, gnaw stages, surveys,
+restoration rewards and ownership of beaver pond water remain compatible.
+The new fishery recipes are automatically available in the recipe book once
+you obtain a Beaver Tooth. All four tiers are in Creative and Search.

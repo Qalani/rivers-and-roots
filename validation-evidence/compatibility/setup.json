@@ -1,0 +1,190 @@
+{
+  "counts": [
+    {
+      "class": "dev.riversandroots.riverkeeper.RiverkeeperBuildingsGameTests",
+      "tests": 12,
+      "source_sha256": "d682d1a1d53e9a462d5b004e5b66f84518d8d1137a489e3822df06cb77b46f98"
+    },
+    {
+      "class": "dev.riversandroots.riverkeeper.RiverkeeperPennantGameTests",
+      "tests": 9,
+      "source_sha256": "929575a971fd08068a9c21cb392b62c75e924a68acccd79b1f491fa72ca32620"
+    },
+    {
+      "class": "dev.riversandroots.test.RiverkeeperCollectionGameTests",
+      "tests": 4,
+      "source_sha256": "3d60e99032da1db058dc2a133e2caa090261b28e4cefe00495ad40b07af05619"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisherySkiffGameTests",
+      "tests": 5,
+      "source_sha256": "179e001bb0acdadcdae321170e1cef17923db9842f8fe1f56e95504cadbfba4a"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryDockhandGameTests",
+      "tests": 3,
+      "source_sha256": "c3ac2416e96c40db01c2a03751579d015ecbba78e67894bb15b02e0f8d45331d"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryInteractionsGameTests",
+      "tests": 5,
+      "source_sha256": "dd659df0c9b7e697c0000e2d2d665213c48de47b664c2f4a1f06a46f8cceecf4"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisherySocialGameTests",
+      "tests": 7,
+      "source_sha256": "914c9748a68ebf5b26f44fc93b5e432ce1fdb3ef640d58f24a9053e493491494"
+    },
+    {
+      "class": "dev.riversandroots.test.HeronContinuityGameTests",
+      "tests": 5,
+      "source_sha256": "d5242322f4c24c73c2a7abba32f337952e773ec66e29f8ad015b926cda0bae8d"
+    },
+    {
+      "class": "dev.riversandroots.test.HeronRecoveryGameTests",
+      "tests": 10,
+      "source_sha256": "5b4d3f15fe99a290530b092b2cae4971b5eacd1ecca959aa36280cf9d58ee83f"
+    },
+    {
+      "class": "dev.riversandroots.test.RestorationRewardGameTests",
+      "tests": 7,
+      "source_sha256": "8b8078f8692e0c180b938f35882785c7cd365eaa8e4ec2fcd0e70fd2d7b47d82"
+    },
+    {
+      "class": "dev.riversandroots.test.RestorationTaskRewardGameTests",
+      "tests": 7,
+      "source_sha256": "4d1b5eab114f6206f400f636b36dda64bd985b0cf2e41b90418bc6d4b8dfa39c"
+    },
+    {
+      "class": "dev.riversandroots.beaver.engineering.BeaverCreativeInventoryGameTests",
+      "tests": 3,
+      "source_sha256": "fdd6c5847a82b53dca94de59525de3653be6956032657118beffdf85b03b43ff"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryCrewPersonalityGameTests",
+      "tests": 5,
+      "source_sha256": "456c719f13fc4241a1cc2f9c1cfc249d6fe9c4fd95c22f2bbd08c38db3bfd525"
+    },
+    {
+      "class": "dev.riversandroots.vole.WaterVoleGameTests",
+      "tests": 15,
+      "source_sha256": "913f1fd5e80f336eee5f9256a21ad975e82cd2af3901f95af17a90d810ae7cc5"
+    },
+    {
+      "class": "dev.riversandroots.worldgen.WaterVoleBurrowGenerationGameTests",
+      "tests": 3,
+      "source_sha256": "79757d2a10b6ae645774db5c7985d3e63d96ecd288297870a66dbb5b5025e13a"
+    },
+    {
+      "class": "dev.riversandroots.test.RiverLifeIntegrationGameTests",
+      "tests": 3,
+      "source_sha256": "ad35c607ef71ebbd7449047e47cb868dd668a09e581d98228e18d9c2ba51717c"
+    },
+    {
+      "class": "dev.riversandroots.performance.AiPerformanceGameTests",
+      "tests": 3,
+      "source_sha256": "67271d379cb6f10619e5458ce65ca45b0603521078358887c2b04d3129d5a599"
+    },
+    {
+      "class": "dev.riversandroots.sound.RiverSoundsGameTests",
+      "tests": 5,
+      "source_sha256": "d663ac1e3abd38adfbbd342723fb59f4d2c6cb509ce0752ac3cf1a306fdeb8e1"
+    },
+    {
+      "class": "dev.riversandroots.fishery.SustainableFisheryGameTests",
+      "tests": 13,
+      "source_sha256": "311d7d4393c29e9a87b0c1bbb699b0deecb99a5de834989da77d23c14fcebc5b"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryBerthRecoveryGameTests",
+      "tests": 1,
+      "source_sha256": "ffcafa8c18b15cba5173dabc646043d72a86a5c24c86a769b7fec78f8c22f500"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryAnimationAudioGameTests",
+      "tests": 1,
+      "source_sha256": "512a633958173d8553d2eef6436c718f164ae85f0cd141c76e23ddc9808550c8"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryTrafficGameTests",
+      "tests": 5,
+      "source_sha256": "85f00cb20a973eaf6c80fea5b7c6c50cc1e8d0e88a2482d16f6a3862686796a3"
+    },
+    {
+      "class": "dev.riversandroots.sound.WildlifeAnimationSoundGameTests",
+      "tests": 2,
+      "source_sha256": "8d3070b1b9af10b8129c73d7c801b0b46adc8ec47b1664fe355e1c5eb711dc9d"
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryCommissioningGameTests",
+      "tests": 5,
+      "source_sha256": "e38c87454ad2cbfd7d42a0f7a2f52b2754aad63fe036cc1eae2470db88232d3f"
+    },
+    {
+      "class": "dev.riversandroots.fishery.RiverDeliveryGameTests",
+      "tests": 8,
+      "source_sha256": "fe9a324455ad1793e502bcdb13bd80fe0239738ca154aff81a24af810b863e1b"
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportHubGameTests",
+      "tests": 6,
+      "source_sha256": "4287fdd13b352ef602647c071b6abafb20c6dc2ad4f6b151aee96866037673dc"
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportSkiffGameTests",
+      "tests": 6,
+      "source_sha256": "c35894c33c16153b30de96609cbcf6adcf2ca9fa5ced62a82ec3b862d915c957"
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLandingUpgradeGameTests",
+      "tests": 6,
+      "source_sha256": "ef6c011dfd769944857b75523f6d861be9b1e826ca11af1341e3c517cd3b3c48"
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportRoutePlanningGameTests",
+      "tests": 6,
+      "source_sha256": "93301c8f088f07327dd9690f577a0e3448d51b3fb0829f72a1d767177ac24102"
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLandingManagementGameTests",
+      "tests": 5,
+      "source_sha256": "1e882e124422a83ef49b0d1ab723ee3bc16007f56608a7febd7508e126e43d08"
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLandingOrientationGameTests",
+      "tests": 3,
+      "source_sha256": "667943aaf2cf831ad6f388ad45ebf8cb9d111ee0435fe1f697d535352946fa47"
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLoadingRecoveryGameTests",
+      "tests": 5,
+      "source_sha256": "c6daa946d7ce7a9691e41834d35743e23f108285f8b1e8962a720663fcb9dbd9"
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportReliabilityGameTests",
+      "tests": 4,
+      "source_sha256": "5af5fe42e83f06a412e439ce9b50d820ddbcd013b442e2c996c8f3c8b99b7224"
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportRoundTripControlGameTests",
+      "tests": 4,
+      "source_sha256": "2bab66b4b888981e22eb10ae04823b8e85f7b7fc2aed537af41ed3d890a66a5b"
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportRouteCacheGameTests",
+      "tests": 5,
+      "source_sha256": "6966d10bdb865f1deca96f9716d98d2aa8cbb2f83b02e89c111a42595f13ca03"
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryRoundTripCapacityGameTests",
+      "tests": 9,
+      "source_sha256": "de66fdbd1706270d8ee0d006d43dda1a15a50fb3d4ce7b6f7ea03471b651eb63"
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests",
+      "tests": 6,
+      "source_sha256": "a0be61b541dea312d79b9a1d3a1c1a28569d9f686727cef3b653333e8f7ec249"
+    }
+  ],
+  "expected": 211
+}

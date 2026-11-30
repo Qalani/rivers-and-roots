@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "eggs=0,hatch=0": {
+      "model": "riversandroots:block/heron_nest_eggs_0_hatch_0"
+    },
+    "eggs=0,hatch=1": {
+      "model": "riversandroots:block/heron_nest_eggs_0_hatch_1"
+    },
+    "eggs=0,hatch=2": {
+      "model": "riversandroots:block/heron_nest_eggs_0_hatch_2"
+    },
+    "eggs=1,hatch=0": {
+      "model": "riversandroots:block/heron_nest_eggs_1_hatch_0"
+    },
+    "eggs=1,hatch=1": {
+      "model": "riversandroots:block/heron_nest_eggs_1_hatch_1"
+    },
+    "eggs=1,hatch=2": {
+      "model": "riversandroots:block/heron_nest_eggs_1_hatch_2"
+    },
+    "eggs=2,hatch=0": {
+      "model": "riversandroots:block/heron_nest_eggs_2_hatch_0"
+    },
+    "eggs=2,hatch=1": {
+      "model": "riversandroots:block/heron_nest_eggs_2_hatch_1"
+    },
+    "eggs=2,hatch=2": {
+      "model": "riversandroots:block/heron_nest_eggs_2_hatch_2"
+    }
+  }
+}

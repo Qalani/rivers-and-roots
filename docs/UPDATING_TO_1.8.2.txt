@@ -1,0 +1,51 @@
+RIVERS AND ROOTS 1.8.2 — NATURAL LODGE MOUNDS
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Fully close Minecraft and stop a separate server before replacing the older
+Rivers and Roots JAR with rivers-and-roots-1.8.2.jar. Keep one version of this
+mod and one compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+Use your existing world. Previously built lodges receive the new models
+when the world loads. Their saved facing direction and colony data remain.
+
+THE NEW LODGE
+
+Both lodge layouts now form broad, irregular mounds with sloping sides,
+tangled branches, an uneven dome and mud packed beneath the wood. The
+user's reference photographs and diagrams guided the shape. The entrance
+is recessed into the mound and retains room for an adult beaver to enter.
+
+The supplied long-log.png atlas provides the bark and cut ends unchanged.
+Variation comes from branch lengths, thicknesses, direction, layering and
+texture placement. Minecraft's own mud resource supplies the filling.
+The reference photographs are not included or used as texture pixels.
+
+COMPLETED LODGE SHAPE
+
+New plans omit the three old full-height backing blocks behind the lodge.
+These were separate lodge construction pieces, not the river's retaining
+dam. Retiring them removes the straight rear wall from the finished mound.
+
+For existing colonies, a bounded correction uses saved construction jobs
+and completed progress to identify old colony-built backing. It preserves
+player-marked blocks, changed or ambiguous pieces and actual retaining
+dams. It respects loaded terrain, the world border, protection checks and
+mobGriefing; deferred corrections wait until those checks permit the work.
+The correction does not force chunks to load or reset the colony or pool.
+
+The layered dam artwork, thin submerged sill, lodge chamber collision,
+adaptive earthworks, timber gathering and survey controls remain available.
+
+BEAVER_STRUCTURE_ART.md explains the assets. LODGE_MOUND_PREVIEW.png shows
+the actual new models. VALIDATION.md records the executed release checks
+and distinguishes model renders from graphical Minecraft playtesting.
+
+If you are also moving from a version before 1.8.0, the adaptive planning
+guide remains in ADAPTIVE_BEAVER_ENGINEERING.md. Refresh the table's beaver
+site assessment to use those options. An eligible colony that failed before
+construction can request a fresh plan by sneak-right-clicking its forage
+cache with both hands empty.

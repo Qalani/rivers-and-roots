@@ -1,0 +1,464 @@
+RIVERS AND ROOTS 1.6.0
+River Survey Table, fieldwork and restoration tools
+Minecraft Java Edition 1.21.1 / Fabric
+
+
+START AT THE BANK
+
+Craft a River Survey Table and place it on a dry bank within 12 horizontal
+blocks of exposed freshwater. Right-click it to open the survey. Your actual
+game camera rises above the connected waterway and looks straight down at
+live terrain, water, vegetation and wildlife. Coloured markers identify
+real places to inspect and improve.
+
+Choose a project size in the Size dropdown. The survey follows connected
+water from the table's river anchor and measures the reach before selecting
+local challenges. The tasks respond to that river's actual deficiencies.
+A bare shallow channel, an enclosed deep channel and a leafy wetland receive
+different plans. Healthy features can be left intact.
+
+Select an improvement, read its instructions, and click Track task. Close
+with Esc or Close & work. Its markers and a small progress panel now remain
+visible while you walk and build. Return to the table to inspect the full
+plan or collect the reward. R or Refresh requests an updated assessment.
+
+There is no healthy-condition waiting timer. Complete the selected physical
+improvements and keep them healthy together. The table remembers their
+locations between visits; normal rescans update progress without moving
+the goals around.
+
+
+PROJECT SIZES AND ACTUAL REACH REQUIREMENTS
+
+The Size dropdown offers four connected-water ranges:
+
+  Small: 50 water steps; up to 5 goals; final quality 70/100.
+    Needs at least 20 measured water steps and 40 connected water columns.
+
+  Medium: 100 water steps; up to 8 goals; final quality 73/100.
+    Needs at least 70 measured water steps and 160 connected water columns.
+
+  Large: 175 water steps; up to 12 goals; final quality 76/100.
+    Needs at least 130 measured water steps and 350 connected water columns.
+
+  Huge: 300 water steps; up to 16 goals; final quality 79/100.
+    Needs at least 230 measured water steps and 700 connected water columns.
+
+The measured step count is the farthest connected path reached from the
+anchor. Water columns count the connected surface area. Both requirements
+must be met: selecting Huge does not turn a small pond into a Huge project.
+The sidebar explains the measured result and any unmet requirement.
+
+Goal counts are maxima and include the final overall-quality goal. The
+planner chooses useful work from the deficiencies it actually finds, so a
+healthy reach may need fewer tasks. Larger projects can include several
+separate patches of the same improvement and require more habitat work.
+
+Changing size keeps the river anchor and the physical improvements you
+have made, but generates a new plan after surveying the selected range.
+It also clears the previously tracked task. Choose a task from the new
+plan when the survey is ready. Changing size does not reset earned rewards.
+
+
+SURVEY AN EXTENDED REACH ON FOOT
+
+For a large project, some connected water may be outside loaded terrain.
+Before a full plan can be chosen, the table shows Survey this reach.
+Select it, click Track task, close the camera and walk along the marked
+frontier. The HUD gives a nearby target and its coordinates. As your
+ordinary movement loads the next stretch, the table adds it to the survey.
+
+Already inspected water and banks remain recorded while you explore, even
+when those parts fall outside your current loaded area. Tracking temporarily
+keeps the table's own chunk available so that fieldwork can continue. It
+does not load the entire selected river or generate distant chunks for you.
+
+Normal refresh requests occur about every ten seconds at 20 ticks per
+second. Scans share a bounded queue, so large reaches or busy servers can
+take longer. Let the current scan finish, then continue towards any newly
+identified frontier. The complete known reach must also meet the selected
+size's step and water-column requirements before it receives a plan.
+
+Tracking ends when you clear it, disconnect, change worlds, die, lose the
+table, or move farther than the selected range plus 64 horizontal blocks
+from the table. Changing the table's project size also clears tracking.
+Closing the overhead camera by itself keeps an explicitly tracked task.
+
+The table saves its anchor, selected size and fixed plan in the world.
+Field observations are refreshed after the table is unloaded or the world
+is reloaded. For a reward, the observations used to verify the reach must be no more
+than five game minutes old when the accepted survey begins. Time spent
+running that survey is allowed. If observations are older, revisit those
+parts of the river before collecting the reward.
+
+
+LIVE CAMERA AND FIELDWORK CONTROLS
+
+W, A, S, D or arrow keys
+  Pan over the selected reach. Hold Shift to pan faster.
+
+Left drag or middle drag over the world view
+  Grab and pan the live terrain.
+
+Q / E
+  Rotate the camera around its focus.
+
+Mouse wheel over the world view, or + / -
+  Zoom in or out. The on-screen + and - buttons do the same thing.
+  Over the sidebar, the wheel scrolls the challenge list instead.
+
+Right drag over the world view
+  Rotate and tilt the live camera.
+
+T, or the Tilt view / Bird's-eye button
+  Toggle the optional tilted view and the straight-down view.
+  Opening the table starts with the straight-down view.
+
+H, or Home
+  Recenter the straight-down overview on available surveyed water.
+
+Size dropdown
+  Select Small, Medium, Large or Huge. Changing size starts a fresh plan
+  at the same river anchor and clears the old tracked task.
+
+Click a challenge
+  Select it, show its full instructions and progress, and highlight its
+  targets. The camera focuses on the first available loaded target.
+
+F, or Next target
+  Cycle through that task's loaded target locations. If a location is
+  unloaded, track the task and approach it on foot.
+
+Track task / Untrack
+  Keep one selected task visible while walking, or stop tracking it.
+  Selecting a task for inspection alone does not begin field tracking.
+
+J, by default
+  Clear the tracked task, its field markers and its HUD panel. Rebind this
+  in Controls > Rivers and Roots > Clear tracked restoration task.
+
+R, or Refresh
+  Request a new assessment of the same reach.
+
+Collect / Verify work
+  Request a fresh server check and collect available uplift Marks. A complete
+  plan can also collect its one-time completion plaque.
+
+Rewards
+  Open the equipment shop and redeem the displayed number of Marks.
+
+Esc, or Close & work
+  Restore your normal camera and controls. An explicitly tracked task stays
+  visible so you can work on its marked sites.
+
+F1
+  Use Minecraft's normal hide-HUD control to hide field markers and the
+  tracked-task panel temporarily.
+
+The walking HUD shows the tracked task's name, progress, short instructions,
+nearest-target distance and X/Y/Z coordinates. The nearest loaded target
+has a white border and a short vertical marker. Reopening the table selects
+its tracked task when that task is still part of the plan.
+
+The camera does not pause the world. Your character remains at the table
+and can still be hurt. Damage, death, riding, being moved away, losing the
+table, changing worlds or disconnecting ends the camera view. Close it to
+walk and build; it does not teleport your body or provide remote building.
+
+The selected reach can extend farther than Minecraft currently renders.
+The camera uses actual loaded chunks and normal fog. Its useful height is
+capped according to render distance; pan and focus on individual patches
+when the whole reach cannot fit in view. Increasing render distance can
+show more where the server supplies those chunks. Choosing Huge does not
+promise that all 300 steps appear on screen at once.
+
+
+THE IMPROVEMENTS A PLAN CAN SELECT
+
+There are eleven kinds of goal. A plan chooses the useful local ones,
+then adds its final overall-quality target. Read the displayed quantities
+and markers for your plan; every river does not receive the same list.
+
+Give the river room
+  Selected where open water is scarce or built barriers enclose a patch.
+  Keep the requested number of local water columns open, with no more
+  than one built barrier edge beside each. Thin reeds obstructing the
+  channel and remove excessive marked walls or fences. Preserve bank
+  vegetation while opening the passage.
+
+Reconnect the planted margins
+  Selected where too little local water has nearby vegetation. Spread
+  planting along the marked margins until enough water columns benefit.
+  Plants within three blocks of water count. A single dense garden beside
+  the table does less for the reach than several planted stretches.
+
+Mix the bank planting
+  Selected where plant-group diversity is missing. The four groups are
+  reeds/rushes, flowers, aquatic plants and woody growth. Establish the
+  displayed number of groups, normally three, around the marked bank.
+  Many copies of one plant still count as one group.
+
+  Reed Beds, Rushes and sugar cane belong to the reed group. Marsh Iris
+  and flowers belong to the flower group. Seagrass, tall seagrass, lily
+  pads and kelp provide aquatic planting. Leaves, saplings, vines, logs,
+  mangrove roots and Brushwood Bundles can provide woody evidence near
+  the water. Follow each plant's normal placement requirements.
+
+Create a flowering bank
+  Selected where flowers are absent and suitable bank positions exist.
+  Establish flowers across the displayed number of separate bank columns.
+  Marsh Iris suits wet margins; ordinary flowers suit dry soil. Several
+  flowers stacked in one column do not create several flowering banks.
+
+Bring back aquatic planting
+  Selected where an open patch lacks aquatic plants. Plant seagrass on
+  the submerged bed or place lily pads until the displayed number of
+  water columns have nearby aquatic planting. Leave the main passage open.
+
+Restore patches of leafy shade
+  Selected where leafy cover and planted margins are sparse. Grow bank
+  saplings or add leaves beside or above the marked water, within eight
+  blocks above its surface. Keep the channel open underneath. Leafy shade
+  is assessed separately from the four biodiversity groups; a log pile
+  provides woody cover but does not replace an overhead canopy.
+
+Shape a shallow riffle
+  Selected where a predominantly deep patch lacks shallows. Create the
+  required local columns of exactly one-block-deep water over Riffle
+  Gravel or natural gravel. Markers identify bed positions to raise or
+  replace. Leave water above the new bed.
+
+  For example, with surface water at Y 63, place the riffle bed at Y 62.
+  The single water block at Y 63 becomes the shallow column. Putting
+  gravel at the surface would fill that water column instead.
+
+Make a cool refuge
+  Selected where a shallow patch lacks deeper water. Create the displayed
+  number of connected columns two or three blocks deep. Dig out the bed
+  and allow water to fill, or raise an excessively deep bottom with
+  Riffle Gravel. Keep the separate shallow features intact.
+
+Reconnect a side pool
+  Selected for suitable narrow, unsheltered reaches with a usable bank
+  excavation site. Fill the marked 3-by-3 footprint with one- or two-block
+  deep water and connect its near edge to the river at the same level.
+  The required count scales with the project; use the sidebar's number.
+  An isolated pond does not count until there is an actual water connection.
+
+  This also creates space for the new beaver ecosystem. A colony is not
+  required to complete the challenge; actual beaver-assisted habitat
+  improvements are measured by the same survey.
+
+Add woody shelter
+  Selected where local bank cover is missing. Provide the displayed number
+  of separate bank positions with Brushwood Bundles, natural logs or
+  mangrove roots. Existing cover counts. Keep connected pool mouths open.
+  Fully submerged bundles do not count as dry bank shelter.
+
+A living river reach
+  The final goal checks overall habitat quality: 70/100 for Small, 73 for
+  Medium, 76 for Large and 79 for Huge. Open water, distributed vegetation,
+  mixed plant groups, shallow/deeper water and woody cover help the score.
+  Excessive built barriers reduce it. The task suggests which part of the
+  habitat needs attention next.
+
+All selected goals measure current evidence. Complete them in any order
+and preserve the improvements as you work. Removing plants, cover or water
+can make a previously healthy goal incomplete again. The table and the
+Thriving / Normal / Sparse watershed report now share form-aware ecological
+scoring. Their footprints differ, so displayed scores can still differ.
+
+
+RESTORATION MARKS AND FUNCTIONAL REWARDS
+
+The sidebar shows the accepted baseline, current quality, absolute uplift,
+Mark balance and currently available credit. Collect requests a fresh server
+survey. Positive improvement can be collected before the entire plan is
+complete. Whole-plan completion also grants its plaque and advancements;
+that completion remains collectible after earlier incremental payments.
+
+One Mark represents fifty water-column quality points. For example, a
+previously unpaid 100-column patch improving from 25 to 80 can earn 110 Marks;
+the same area going from 85 to 92 can earn 14. These examples assume no other
+part of the selected measured reach has deteriorated. The full rules and
+spaced worked examples are in RESTORATION_REWARDS.md.
+
+The accepted baseline is fixed per player and spatial patch. New generated
+river chunks also retain a generated-quality reference; the higher of that
+and the first accepted live quality becomes the starting condition. Old
+chunks use the first accepted live survey. Survey BEFORE work you want
+credited. Historical improvements are not retroactively awarded.
+
+Measured original water coverage and paid high-water records persist across
+table replacement, resized plans and reloads. Enlarging a pond in an already
+registered patch does not inflate the original area multiplier. Degradation
+and repair do not repeatedly pay for the same improvement. Unknown terrain,
+capacity truncation or stale evidence prevent claims until resolved.
+
+Open Rewards to select and redeem:
+  Riverkeeper Hood — 40 Marks: longer underwater breathing.
+  Riverkeeper Coat — 65 Marks: crouch to resist water currents.
+  Riverkeeper Trousers — 55 Marks: protection from Reed Bed collision slowness.
+  Marsh Waders — 75 Marks: native Depth Strider III travel.
+  Riverbed Spade — 45 Marks: diamond-class shovel, faster grounded underwater mining.
+  Beaver Forage Bundle — 12 Marks: settlement lure for suitable water and natural trees.
+
+Wear all four clothing pieces and crouch for Quiet Approach around herons
+and beavers. Recently attacking suppresses it for five seconds. Clothing
+uses dyed vanilla leather rendering and leather repair; the spade repairs
+with diamonds. Normal durability, protection and enchantment rules apply.
+
+The first ten lifetime earned Marks also grant a Beaver Forage Bundle, with
+another at 80, 160, 240 and each further multiple of 80 earned Marks.
+Spending Marks does not reset those milestones. Place the bundle on a dry
+bank within six blocks of freshwater, near natural trees, and right-click
+to read its settlement status.
+
+Reed Planter and Watershed Staff area planting is disabled. Old inventory
+items exchange for Marks when you use a Survey Table. The ordinary
+craftable Survey Staff remains useful for habitat reports.
+
+BEAVER PLANS AND BUILDING WARNINGS
+
+While viewing a nearby colony, blue world-space outlines identify its planned
+pool edge; amber identifies dam/lodge sites. These annotations use the real
+terrain and belong to the current live camera session. The status message
+shows the current engineering phase and remaining work.
+
+Successful player block placement within 64 horizontal blocks of a beaver
+habitat triggers a warning that beavers may damage or destroy blocks there.
+This follows PLAYER placement, not beaver construction. Action-bar warnings
+have a ten-second cooldown per player and habitat at normal tick rate; your
+first warning for that habitat also appears in chat during the loaded
+world/server session. A remaining lodge or colony can keep the warning
+active after the dam is removed.
+
+Colonies plan pools up to two blocks higher within a 48-block radius. Where
+open terrain needs retaining banks, they shape broad irregular mud shoulders.
+Construction, water ownership, protection and recovery are described in
+BEAVER_GUIDE.md. Their real habitat changes can contribute to your accepted
+project's later improvement, subject to the same reward evidence rules.
+
+CRAFTING THE TABLE AND HABITAT BLOCKS
+
+River Survey Table: one table, using a crafting table.
+  Top row:    Reed Bed, Compass, Reed Bed.
+  Middle row: Oak Planks, Book, Oak Planks.
+  Bottom row: Stick, empty, Stick.
+
+The wooden field desk has reed bindings, a blue-green survey sheet and a
+compass detail. Find it in the Functional Blocks creative group.
+
+Riffle Gravel: four blocks, shapeless.
+  Combine three Gravel and one Cobblestone.
+
+This compacted substrate stays where you place it, including underwater.
+Use it to raise a channel bed, retain a shallow riffle or bring an overdeep
+pool back to a useful depth. It supports Reed Beds. Natural gravel also
+counts as the bed of a shallow riffle.
+
+Brushwood Bundles: three bundles, using a crafting table.
+  Top row:    Stick, Stick, Stick.
+  Middle row: Reed Bed, Reed Bed, Reed Bed.
+  Bottom row: Stick, Stick, Stick.
+
+A bundle is low, passable woody cover. It needs solid support, can be placed
+in source water and can be waterlogged. Harvesting a waterlogged bundle
+keeps its water. For a bank-shelter goal, place it on the marked dry bank.
+Find both habitat materials in the Natural Blocks creative group.
+
+
+WATER CONNECTIONS, SAVED PLANS AND LIMITS
+
+The starting search looks within 12 horizontal blocks and a bounded height
+range of the table. Place it close to water level on a dry bank. Ocean,
+Nether and End biomes are excluded. Rivers, wetlands, ponds and player-made
+freshwater channels in suitable biomes can be surveyed.
+
+The scanner follows side-to-side water connections. Bends use part of the
+selected step range, and connected branches can be included. Diagonal
+corner contact alone is insufficient. Small level changes can connect
+where water columns share a real wet face. Low solid bridges can be followed
+without treating the roofed water as open channel.
+
+If the original anchor is drained, restore water there. The table does not
+silently switch to an unrelated pond. Break and replace the table to choose
+a different starting reach; its dropped item does not carry the old plan.
+Changing only project size keeps that starting anchor.
+
+In addition to the chosen path range, each tier has an explicit water-column
+capacity: 8,192 for Small, 24,576 for Medium, 49,152 for Large and 98,304 for
+Huge. Bank observations have a separate bounded capacity, and depth is read
+down to eight blocks. Reaching the selected path boundary is normal.
+Reaching an explicit capacity makes the assessment incomplete; choose a
+smaller project or a narrower waterway before claiming.
+
+The scanner does not generate a square of distant terrain. During tracked
+fieldwork it combines newly loaded ground with earlier observations. It
+reports unknown columns and retained observations rather than treating
+unseen ground as confirmed healthy habitat.
+
+
+CLAIMS AND SHARED PLAY
+
+The measured reach must qualify for the selected tier. Collect requests a
+fresh scan before the server awards anything. Incremental uplift can earn
+Marks before every goal is complete; the plaque requires plan completion.
+Remain at the table while that check finishes. Unknown
+terrain or observations older than five game minutes at the accepted survey's
+start need further fieldwork; time spent running the scan is allowed.
+
+Each player has persistent baseline and paid-credit records for spatial
+river patches, plus completion history. Resizing or replacing the table
+does not reset already rewarded improvement. Different players can survey
+before collaborating and receive their own credit for subsequent uplift.
+
+If the inventory is full, an awarded item drops beside the player. The
+restoration advancements are granted with qualifying whole-plan completion.
+
+
+UPGRADING FROM EARLIER VERSIONS
+
+A 1.4 table keeps its original anchor and receives a new condition-based
+plan once its current habitat has been surveyed. Its former fixed seven
+objectives are replaced once. The physical planting, pools and other work
+you already built are assessed normally. A very small old pond may need
+an extended connected reach to meet the new Small size requirements.
+
+Existing plaque claims stay recorded. The first accepted 1.6 observation of
+an old chunk establishes its uplift baseline; historical work is not paid
+retroactively. Old area planters exchange for Marks at a Survey Table.
+Journal discoveries, survey history and existing wildlife remain intact.
+
+For pre-1.4 timed projects, the Field Journal retains the old location as a
+reference. Place a table there to use the current system. Elapsed time and
+old milestones do not automatically satisfy the new physical tasks.
+
+Ordinary Survey Staff use still provides a quick watershed report.
+Sneak-use and /riversandroots restoration start or restoration status open
+a nearby table. The abandon command clears the old timed-project reference;
+it does not delete a table, its plan, discoveries or completed rewards.
+Use Untrack or the configured clear-tracking key to stop current fieldwork.
+
+
+SERVER SETTINGS
+
+Edit config/riversandroots.json with the world/server stopped, then restart.
+Multiplayer behavior uses the server's settings.
+
+  restorationRange: 50 by default.
+    Default size for new tables. Use 50, 100, 175 or 300. Existing tables
+    retain their selected size; the in-game Size dropdown changes it.
+
+  restorationColumnsPerTick: 128 by default; allowed values 16 through 256.
+    Shared bounded scan work per world tick. Lower values spread surveys
+    over more ticks. At most 32 table scans are queued in one world.
+
+  restorationRescanTicks: 200 by default; allowed values 100 through 2400.
+    Minimum ordinary interval between table scan requests. Tracking keeps
+    requesting assessments while you work within the selected project area.
+
+The legacy restorationHoldTicks field remains readable for compatibility
+and imposes no timer on these physical challenges. The existing watershed,
+wildlife and fishing settings remain available. See VALIDATION.md for the
+completed verification and current playtesting limits.

@@ -1,0 +1,14 @@
+RIVERS AND ROOTS 1.1.0 — HERON ANIMATION UPDATE
+Minecraft Java 1.21.1 • Fabric • Java 21
+
+UPGRADE AN EXISTING INSTALLATION
+1. Close Minecraft. For multiplayer, stop the server as well.
+2. Remove rivers-and-roots-1.0.0.jar from the profile's mods folder.
+3. Put rivers-and-roots-1.1.0.jar into that same folder.
+4. Keep your existing compatible Fabric API installation.
+5. Start Minecraft and reopen your existing 1.21.1 world.
+
+Existing herons use the new behaviour and animations after reloading the world.
+Multiplayer players and the server should all use version 1.1.0.
+
+Read CHANGELOG.md for the animation and behaviour changes.

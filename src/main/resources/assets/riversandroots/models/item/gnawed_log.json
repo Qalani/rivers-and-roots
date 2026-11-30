@@ -1,0 +1,191 @@
+{
+  "parent": "riversandroots:block/gnawed_oak_1_0",
+  "overrides": [
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.03225806451612903
+      },
+      "model": "riversandroots:item/gnawed/oak_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.06451612903225806
+      },
+      "model": "riversandroots:item/gnawed/oak_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.0967741935483871
+      },
+      "model": "riversandroots:item/gnawed/oak_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.12903225806451613
+      },
+      "model": "riversandroots:item/gnawed/spruce_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.16129032258064516
+      },
+      "model": "riversandroots:item/gnawed/spruce_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.1935483870967742
+      },
+      "model": "riversandroots:item/gnawed/spruce_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.22580645161290322
+      },
+      "model": "riversandroots:item/gnawed/spruce_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.25806451612903225
+      },
+      "model": "riversandroots:item/gnawed/birch_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.2903225806451613
+      },
+      "model": "riversandroots:item/gnawed/birch_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.3225806451612903
+      },
+      "model": "riversandroots:item/gnawed/birch_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.3548387096774194
+      },
+      "model": "riversandroots:item/gnawed/birch_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.3870967741935484
+      },
+      "model": "riversandroots:item/gnawed/jungle_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.41935483870967744
+      },
+      "model": "riversandroots:item/gnawed/jungle_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.45161290322580644
+      },
+      "model": "riversandroots:item/gnawed/jungle_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.4838709677419355
+      },
+      "model": "riversandroots:item/gnawed/jungle_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.5161290322580645
+      },
+      "model": "riversandroots:item/gnawed/acacia_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.5483870967741935
+      },
+      "model": "riversandroots:item/gnawed/acacia_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.5806451612903226
+      },
+      "model": "riversandroots:item/gnawed/acacia_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.6129032258064516
+      },
+      "model": "riversandroots:item/gnawed/acacia_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.6451612903225806
+      },
+      "model": "riversandroots:item/gnawed/dark_oak_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.6774193548387096
+      },
+      "model": "riversandroots:item/gnawed/dark_oak_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.7096774193548387
+      },
+      "model": "riversandroots:item/gnawed/dark_oak_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.7419354838709677
+      },
+      "model": "riversandroots:item/gnawed/dark_oak_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.7741935483870968
+      },
+      "model": "riversandroots:item/gnawed/mangrove_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.8064516129032258
+      },
+      "model": "riversandroots:item/gnawed/mangrove_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.8387096774193549
+      },
+      "model": "riversandroots:item/gnawed/mangrove_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.8709677419354839
+      },
+      "model": "riversandroots:item/gnawed/mangrove_4"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.9032258064516129
+      },
+      "model": "riversandroots:item/gnawed/cherry_1"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.9354838709677419
+      },
+      "model": "riversandroots:item/gnawed/cherry_2"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 0.967741935483871
+      },
+      "model": "riversandroots:item/gnawed/cherry_3"
+    },
+    {
+      "predicate": {
+        "riversandroots:gnawed_variant": 1.0
+      },
+      "model": "riversandroots:item/gnawed/cherry_4"
+    }
+  ]
+}

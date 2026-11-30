@@ -1,0 +1,53 @@
+{
+  "release": "1.26.0",
+  "generator": "art/transport_network_assets.py",
+  "authoring": "Original named cuboid geometry with exposed-union face clipping",
+  "license": "MIT",
+  "new_raster_assets": [],
+  "vanilla_texture_pixels_embedded": false,
+  "materials": {
+    "wood": "minecraft:block/dark_oak_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "iron": "minecraft:block/iron_block",
+    "gold": "minecraft:block/gold_block",
+    "diamond": "minecraft:block/diamond_block",
+    "amethyst": "minecraft:block/amethyst_block",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "paper": "minecraft:block/white_wool",
+    "ink": "minecraft:block/black_terracotta",
+    "red": "minecraft:block/redstone_block",
+    "particle": "minecraft:block/dark_oak_planks"
+  },
+  "models": [
+    "src/main/resources/assets/riversandroots/models/block/transport_skiff.json",
+    "src/main/resources/assets/riversandroots/models/block/transport_paddlewheel.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_skiff.json",
+    "src/main/resources/assets/riversandroots/models/block/transport_hub.json",
+    "src/main/resources/assets/riversandroots/models/block/delivery_range_extender.json",
+    "src/main/resources/assets/riversandroots/models/block/delivery_cargo_store.json",
+    "src/main/resources/assets/riversandroots/models/block/delivery_loading_crane.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_1.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_2.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_3.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_4.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_1.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_2.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_3.json",
+    "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_4.json"
+  ],
+  "crew_scale_unchanged": 0.6,
+  "transport_body_scale": 0.75,
+  "transport_wheel_centres": [
+    -0.405,
+    0.405
+  ],
+  "transport_wheel_scale": 0.48,
+  "transport_rendered_max_width": 0.894,
+  "range_roof_clear_centre_underside_pixels": 14,
+  "range_roof_turret_top_pixels": 26.4
+}

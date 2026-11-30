@@ -1,0 +1,27 @@
+// Production test-addon packaging only. Official performance mods are runtime inputs.
+gradle.projectsEvaluated {
+    allprojects { project ->
+        def loomPlugin = project.plugins.findPlugin('fabric-loom')
+        if (loomPlugin != null) {
+            def devTestJar = project.tasks.register('compatGametestJar', org.gradle.jvm.tasks.Jar) {
+                dependsOn project.tasks.named('gametestClasses')
+                from(project.sourceSets.gametest.output) { exclude 'fabric.mod.json' }
+                from("/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-gametest-input") { include 'fabric.mod.json' }
+                archiveFileName.set('rivers-and-roots-1.29.0-testmod-dev.jar')
+                destinationDirectory.set(project.file("/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-gametest-jars"))
+            }
+            // Resolve the plugin task from its own classloader; no init-script dependency on a newer Loom.
+            def remapType = Class.forName('net.fabricmc.loom.task.RemapJarTask', true, loomPlugin.class.classLoader)
+            project.tasks.register('remapCompatGametestJar', remapType) {
+                dependsOn devTestJar
+                inputFile.set(devTestJar.flatMap { it.archiveFile })
+                sourceNamespace.set('named')
+                targetNamespace.set('intermediary')
+                classpath.from(project.sourceSets.gametest.compileClasspath)
+                addNestedDependencies.set(false)
+                archiveFileName.set('rivers-and-roots-1.29.0-testmod.jar')
+                destinationDirectory.set(project.file("/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-gametest-jars"))
+            }
+        }
+    }
+}

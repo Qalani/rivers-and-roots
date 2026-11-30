@@ -1,0 +1,89 @@
+{
+  "src/main/resources/assets/riversandroots/models/block/delivery_landing.json": {
+    "elements": 296,
+    "bounds": [
+      [
+        0,
+        0,
+        -0.2
+      ],
+      [
+        16,
+        23.2,
+        15.9
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "0f36b52a8e66891c76d047343a71e63c81d06996f63c865e95f1fb7cddacd05d",
+    "release": "1.28.0"
+  },
+  "src/main/resources/assets/riversandroots/models/block/river_cargo_crate.json": {
+    "elements": 78,
+    "bounds": [
+      [
+        -7,
+        0,
+        -6
+      ],
+      [
+        7,
+        8,
+        6
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true
+  },
+  "src/main/resources/assets/riversandroots/models/item/fishery_skiff.json": {
+    "elements": 206,
+    "bounds": [
+      [
+        -0.516667,
+        -1.616667,
+        1
+      ],
+      [
+        16.516667,
+        6,
+        14.1
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true
+  },
+  "src/main/resources/assets/riversandroots/models/item/river_crew.json": {
+    "elements": 100,
+    "bounds": [
+      [
+        3.95,
+        1,
+        4
+      ],
+      [
+        12.05,
+        14.1,
+        11
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true
+  },
+  "src/main/resources/assets/riversandroots/models/item/river_waybill.json": {
+    "elements": 120,
+    "bounds": [
+      [
+        3,
+        1.5,
+        7.25
+      ],
+      [
+        13,
+        14.5,
+        8.75
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true
+  }
+}

@@ -1,0 +1,46 @@
+RIVERS AND ROOTS 1.20.0
+For Minecraft Java Edition 1.21.1, Fabric, Java 21.
+
+INSTALL
+Keep a backup of your world from before this update. If you later revert to
+1.19.0, restore that backup: the older journal format does not retain the new
+task-payment receipts.
+
+Close Minecraft. Replace the previous Rivers and Roots JAR with
+rivers-and-roots-1.20.0.jar. Keep one Rivers and Roots version in mods/.
+Update the client and server together for multiplayer. Fabric API for 1.21.1
+is required; the complete release package includes the tested API build.
+
+After loading your existing world, reopen the survey table and let it verify
+the loaded bank. Existing completed tasks can then receive their first task
+payment. Click Track again for field HUD updates; active tracking is session-only,
+while the table's restoration plan and your earned Marks are saved.
+
+WHAT CHANGED
+- Heron rain shelter, blocked nest routes and interrupted fishery visits now
+  recover without indefinitely taking control of movement.
+- Sheltering birds have subtle, living poses instead of completely static bodies.
+- Verified local survey tasks award 5 Marks automatically; a verified Living
+  River goal awards 10. Quality uplift remains an additional claimable award.
+- Rewards cost substantially fewer Marks. Earned task awards and pending uplift
+  are shown separately. Existing completed tasks can receive their first award
+  after fresh verification. Reusing the same physical contributions cannot pay
+  again through a moved table, overlapping survey or reload.
+- Boat crews and the dockhand have varied paired social gestures and short
+  dockside exchanges. Conversations have finite durations and can be interrupted.
+- Each catch moves visibly from the boat's tray into the crew's hands, across to
+  the dockhand, then into the carrying pose. Real cargo changes ownership once,
+  at contact, and remains conserved through interruptions and reloads.
+
+SURVEY REWARDS
+Riverkeeper Hood: 10 Marks
+Riverkeeper Trousers: 12 Marks
+Riverkeeper Coat: 16 Marks
+Marsh Waders: 20 Marks
+Riverbed Spade: 12 Marks
+Beaver Forage Bundle: 4 Marks
+
+See docs/RESTORATION_REWARDS.md for the precise award and verification rules.
+See docs/NEXT_FEATURES.md for proposed future directions; those ideas are not
+included features in this release. See VALIDATION.md for exact final test results
+and the distinction between automated/model checks and interactive playtesting.

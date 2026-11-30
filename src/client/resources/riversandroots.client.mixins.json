@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.riversandroots.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["SurveyGameRendererMixin", "RiverWaterColorMixin"],
+  "injectors": {"defaultRequire": 1}
+}

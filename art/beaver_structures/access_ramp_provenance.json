@@ -1,0 +1,24 @@
+{
+  "logs": 3,
+  "quads": 39,
+  "bounds": {
+    "from": [
+      -8.160609631,
+      0.0,
+      -0.499367239
+    ],
+    "to": [
+      24.160609631,
+      16.0,
+      16.0
+    ]
+  },
+  "runtime_mesh": "models/block/beaver_access_ramp_mesh.json",
+  "blockbench": "beaver_access_ramp.bbmodel",
+  "release": "1.13.0",
+  "uphill_direction": "north",
+  "step_height_pixels": 4,
+  "collision": "four quarter-height steps, matching the mud treads",
+  "log_atlas_sha256": "7e414b3e48cc10b3cab45f1f8f1e3d734fc3a43aa6a0a856b078030bf17c5892",
+  "original_log_uvs": true
+}

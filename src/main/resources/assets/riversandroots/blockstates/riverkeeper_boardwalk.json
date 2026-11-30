@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/riverkeeper_boardwalk",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/riverkeeper_boardwalk",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/riverkeeper_boardwalk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/riverkeeper_boardwalk",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "riversandroots:riverkeeper_boardwalk_corner"
+    }
+  ],
+  "result": {
+    "id": "riversandroots:riverkeeper_boardwalk",
+    "count": 1
+  }
+}

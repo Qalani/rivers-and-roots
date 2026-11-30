@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "riversandroots:wicker_basket",
+    "riversandroots:river_steward_plaque",
+    "riversandroots:heron_nest",
+    "riversandroots:river_survey_table",
+    "riversandroots:brushwood_bundle",
+    "riversandroots:gnawed_log",
+    "riversandroots:beaver_dam",
+    "riversandroots:beaver_lodge",
+    "riversandroots:beaver_forage_cache",
+    "riversandroots:beaver_stockpile",
+    "riversandroots:beaver_dam_opening",
+    "riversandroots:sustainable_fishery",
+    "riversandroots:sustainable_fishery_2",
+    "riversandroots:sustainable_fishery_3",
+    "riversandroots:sustainable_fishery_4",
+    "riversandroots:fishery_dock",
+    "riversandroots:fishery_scanner",
+    "riversandroots:fishery_catch_store",
+    "riversandroots:fishery_landing",
+    "riversandroots:delivery_landing",
+    "riversandroots:transport_hub",
+    "riversandroots:delivery_range_extender",
+    "riversandroots:delivery_cargo_store",
+    "riversandroots:delivery_loading_crane"
+  ]
+}

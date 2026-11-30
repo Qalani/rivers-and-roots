@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/water_vole_burrow"
+    },
+    "facing=east": {
+      "model": "riversandroots:block/water_vole_burrow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/water_vole_burrow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/water_vole_burrow",
+      "y": 270
+    }
+  }
+}

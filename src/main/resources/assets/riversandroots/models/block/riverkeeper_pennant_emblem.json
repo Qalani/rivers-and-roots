@@ -1,0 +1,246 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "copper": "riversandroots:block/fishery_patinated_copper",
+    "rope": "riversandroots:block/fishery_rope",
+    "cloth": "minecraft:block/white_wool",
+    "stitch": "minecraft:block/sandstone_top",
+    "eye": "riversandroots:block/fishery_wet_timber",
+    "particle": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "name": "fish_body",
+      "from": [
+        -0.092,
+        1.2,
+        0.55
+      ],
+      "to": [
+        0.092,
+        1.9,
+        1.05
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_nose",
+      "from": [
+        -0.092,
+        1.4,
+        0.3
+      ],
+      "to": [
+        0.092,
+        1.7,
+        0.55
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5000000000000001,
+            0.6000000000000001
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5000000000000001,
+            0.6000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_fin",
+      "from": [
+        -0.092,
+        1.9,
+        0.7
+      ],
+      "to": [
+        0.092,
+        2.12,
+        0.95
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.4400000000000004
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.4400000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail_upper",
+      "from": [
+        -0.092,
+        1.72,
+        1.05
+      ],
+      "to": [
+        0.092,
+        2.0,
+        1.32
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.56
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.56
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail_lower",
+      "from": [
+        -0.092,
+        1.1,
+        1.05
+      ],
+      "to": [
+        0.092,
+        1.38,
+        1.32
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.5599999999999996
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.5599999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail_join",
+      "from": [
+        -0.092,
+        1.38,
+        1.05
+      ],
+      "to": [
+        0.092,
+        1.72,
+        1.16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.21999999999999975,
+            0.6800000000000002
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.21999999999999975,
+            0.6800000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_eye",
+      "from": [
+        -0.112,
+        1.57,
+        0.49
+      ],
+      "to": [
+        0.112,
+        1.74,
+        0.64
+      ],
+      "faces": {
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            0.30000000000000004,
+            0.33999999999999986
+          ]
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            0.30000000000000004,
+            0.33999999999999986
+          ]
+        }
+      }
+    }
+  ]
+}

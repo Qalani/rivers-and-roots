@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "R R",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "riversandroots:reed_bed"
+    }
+  },
+  "result": {
+    "id": "riversandroots:wicker_basket",
+    "count": 1
+  }
+}

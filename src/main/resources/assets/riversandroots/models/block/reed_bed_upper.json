@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "riversandroots:block/reed_bed_upper"
+  }
+}

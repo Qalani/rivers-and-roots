@@ -1,0 +1,60 @@
+RIVERS AND ROOTS 1.26.0 — TRANSPORT HUB AND CARGO FLEETS
+
+Minecraft Java 1.21.1 / Fabric / Java 21.
+Close Minecraft and replace the old mod with rivers-and-roots-1.26.0.jar.
+Keep only one Rivers and Roots JAR and keep Fabric API for 1.21.1 installed.
+Update clients and server together for multiplayer. Back up the world before updating.
+No new world, resource pack or separate sound download is required.
+
+PLAN ROUTES AT A TRANSPORT HUB
+Craft one Transport Hub, two Delivery Landings, one Transport Skiff and three River Crews.
+Place the landings at the same surface-water height, facing clear mooring water.
+Put the hub within 12 blocks of exposed freshwater near the intended route.
+Hire a worker at each landing. Launch the transport hull and add its operator.
+Open the hub: click a source marker, Shift-click a destination, then Link route.
+Linked empty landings can preview connected routes before workers, boats or cargo are supplied.
+Use Fleet to assign the empty crewed boat beside a free source berth.
+Use Routes to choose a hotbar sample as the cargo filter; the sample is not consumed.
+Stock the source landing or attached Cargo Store, using its inventory or hoppers.
+The hub supplies its own connected-water survey; a separate survey table is not required.
+Routes follow loaded water and do not force-load chunks or run offline.
+
+FISHING AND TRANSPORT HULLS
+Fishing Skiff keeps the earlier recipe and fishery_skiff item ID, with nine cargo slots.
+Transport Skiff has a separate recipe, a larger cargo hull, teal/copper details and a crane.
+Its little operator is the same size as the fishing crew.
+Craft River Crew separately for either hull and for landing/fishery workers.
+New fisheries adopt supplied Fishing Skiffs; the hub assigns Transport Skiffs to deliveries.
+
+TRANSPORT MODULES
+Open a Transport Skiff to see Speed and Capacity sockets on the inventory's right.
+Speed tiers I–IV give 1.2x, 1.4x, 1.6x and 1.8x cruise-speed multipliers.
+Capacity: base/I/II/III/IV = 18/27/36/45/54 cargo slots.
+Delivery parcel limits: base/I/II/III/IV = 16/24/32/48/64 items, within item stack limits.
+Empty rows that would become locked before removing or lowering a Capacity module.
+Installed modules persist, and safe hull recovery returns them separately.
+
+DELIVERY LANDING ATTACHMENTS
+The landing is the central berth. Add up to two Fishery Docks on either side at its height.
+This supports up to five supplied boats; incoming boats also need available receiving berths.
+Place the turret-style Delivery Range Tower directly above the landing: 160 -> 320 water steps.
+Place the Delivery Cargo Store directly behind it: 27 extra real storage slots.
+Place the Delivery Loading Crane above that store: faster pickup/deposit handling.
+Attachments must be connected in their stated positions to work.
+
+EXISTING SAVES
+Existing 1.25 delivery boats adopt transport appearance/dimensions/menu when loaded.
+Their identities, crews, cargo, pennants and saved handover receipts remain attached.
+Existing single-boat landings migrate to fleets while retaining route state.
+Their old local survey-table bindings remain available; use the hub for new planning.
+Ordinary old River Skiff items and established fishing boats remain Fishing Skiffs.
+The larger transport hull may need more clearance on an older narrow approach.
+Existing animals, colonies, restoration progress, upgrades and inventory contents remain saved.
+
+OLD WAYBILLS
+The recipe and Creative entry are retired. Waybills no longer configure routes.
+In Survival, sneak-use an old waybill on a Transport Hub to recover two paper and one string.
+The ink sac is not refunded. Existing routes are saved on the landing, not dependent on that item.
+
+See docs/RIVER_DELIVERIES.md for the full workflow, controls, exact recipes and placement.
+See CHANGELOG.md and VALIDATION.md for changes, executed checks and testing limits.

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "riversandroots:block/woven_reed_mat"
+  }
+}

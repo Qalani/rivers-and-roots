@@ -1,0 +1,42 @@
+RIVERS AND ROOTS 1.8.1 — LAYERED LOGS AND MUD
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Fully close Minecraft and stop a separate server before replacing the older
+Rivers and Roots JAR with rivers-and-roots-1.8.1.jar. Keep one version of this
+mod and one compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+Use your existing world. Previously built beaver dams and lodges receive
+the new models when the world loads; rebuilding the habitat is unnecessary.
+
+THE NEW STRUCTURES
+
+Dam blocks use staggered lengths of textured wood, crossing branches and
+mud packed into the spaces between them. Four layouts vary their silhouette
+across a completed dam. The waterlogged row uses low twigs and mud within
+its existing thin sill, leaving the swimming passage visibly open.
+
+Lodges have layered log walls, a stacked roof and recessed mud filling.
+Both lodge layouts preserve the hollow chamber and its entrance. The
+entrance turns with the saved facing direction.
+
+The supplied long-log.png atlas is used directly, with its bark strips and
+cut-end region mapped onto the individual logs. Varied lengths, positions,
+orientations and UV crops provide the visual variation. Minecraft's own
+mud texture supplies the infill.
+
+Existing colony construction, adaptive earthworks, timber gathering,
+water behavior, collisions and survey controls continue to work as in
+1.8.0. This release changes the structure artwork.
+
+BEAVER_STRUCTURE_ART.md explains the assets. VALIDATION.md records the
+release checks and distinguishes model renders from in-game playtesting.
+
+If you are also moving from a version before 1.8.0, the adaptive planning
+guide remains in ADAPTIVE_BEAVER_ENGINEERING.md. Refresh the table's beaver
+site assessment to use those options. An eligible colony that failed before
+construction can request a fresh plan by sneak-right-clicking its forage
+cache with both hands empty.

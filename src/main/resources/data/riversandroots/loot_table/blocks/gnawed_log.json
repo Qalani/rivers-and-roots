@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_oak_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "oak"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_spruce_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "spruce"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_birch_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "birch"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_jungle_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "jungle"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_acacia_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "acacia"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_dark_oak_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "dark_oak"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_mangrove_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "mangrove"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stripped_cherry_log",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riversandroots:gnawed_log",
+                  "properties": {
+                    "wood": "cherry"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

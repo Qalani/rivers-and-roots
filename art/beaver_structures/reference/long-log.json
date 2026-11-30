@@ -1,0 +1,25 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"1": "block/texture",
+		"particle": "oak-wood"
+	},
+	"elements": [
+		{
+			"from": [6, 0, -8],
+			"to": [10, 4, 24],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, -8]},
+			"faces": {
+				"north": {"uv": [2, 2, 3, 3], "texture": "#1"},
+				"east": {"uv": [0, 0, 8, 1], "texture": "#1"},
+				"south": {"uv": [2, 2, 3, 3], "texture": "#1"},
+				"west": {"uv": [0, 1, 8, 2], "texture": "#1"},
+				"up": {"uv": [0, 2, 1, 10], "texture": "#1"},
+				"down": {"uv": [1, 2, 2, 10], "texture": "#1"}
+			}
+		}
+	],
+	"display": {}
+}

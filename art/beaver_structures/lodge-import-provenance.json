@@ -1,0 +1,382 @@
+{
+  "source_attachments": {
+    "beaver-lodge.json": {
+      "sha256": "d167e439cc3d8446f17b1edbcb3ac4e3beb6c1285b801e42d95593561f828627",
+      "preserved_byte_exact": true
+    },
+    "beaver-lodge.bbmodel": {
+      "sha256": "a6a223039e559aac534544d193c7455ae8d124c2dff0a50cad33d8400604b11f",
+      "original_attachment_modified": false,
+      "packaged_copy": "reference/beaver-lodge-source.bbmodel",
+      "mud_image_removed_from_packaged_copy": true
+    }
+  },
+  "source_json_bb_geometry_parity": true,
+  "original_elements": 42,
+  "original_wood_elements": 19,
+  "original_mud_elements": 23,
+  "added_lining_elements": 845,
+  "added_mud_filling_elements": 0,
+  "total_elements": 887,
+  "total_quads": 1118,
+  "fit_transform": {
+    "scale": 0.875,
+    "yaw_degrees": 180,
+    "rotation_matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "translation": [
+      15.900614689852942,
+      7.066820081720807,
+      16.161409802510857
+    ],
+    "formula": "p_out = 0.875 * diag(-1,1,-1) * p_source + translation",
+    "source_euler_order": "ZYX",
+    "source_rotation_formula": "pivot + Rz * Ry * Rx * (vertex - pivot)"
+  },
+  "bounds": {
+    "from": [
+      -16.0,
+      0.0,
+      -16.0
+    ],
+    "to": [
+      32.0,
+      26.611383633,
+      32.0
+    ]
+  },
+  "interior_geometry": {
+    "kind": "source_fitted_multiblock_mud_shell",
+    "solid_core": false,
+    "physical_horizontal_bounds": [
+      -16,
+      32
+    ],
+    "floor_height": 1,
+    "roof_x": [
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      1.0,
+      4.0,
+      8.0,
+      12.0,
+      15.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0
+    ],
+    "roof_z": [
+      -16.0,
+      -12.0,
+      -8.0,
+      -4.0,
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      15.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0
+    ],
+    "roof_heights": [
+      [
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12
+      ],
+      [
+        1.12,
+        4.174399062,
+        3.413619589,
+        4.029470643,
+        2.137095011,
+        7.532621109,
+        15.593725153,
+        13.085205188,
+        12.74446595,
+        12.70974354,
+        14.318180404,
+        11.46771217,
+        8.636539595,
+        1.12
+      ],
+      [
+        1.12,
+        4.412542463,
+        2.909761042,
+        3.827896863,
+        4.984500232,
+        6.141103601,
+        9.723383406,
+        11.426509069,
+        12.703853316,
+        12.801345954,
+        16.713756183,
+        10.651336667,
+        7.225499187,
+        1.12
+      ],
+      [
+        1.12,
+        9.615454847,
+        7.863656832,
+        6.289463508,
+        7.992589171,
+        6.640613323,
+        5.677727246,
+        6.834330615,
+        7.701783142,
+        7.990933984,
+        9.894559766,
+        8.39314308,
+        8.013645168,
+        1.12
+      ],
+      [
+        1.12,
+        19.463569554,
+        6.261794937,
+        17.665960509,
+        16.778255784,
+        15.89055106,
+        15.002846335,
+        15.018819944,
+        14.685811903,
+        14.574809223,
+        5.944407313,
+        9.100118488,
+        9.230062224,
+        1.12
+      ],
+      [
+        19.121802923,
+        20.211509336,
+        16.678210875,
+        18.789627987,
+        17.901923263,
+        17.014218539,
+        16.126513814,
+        16.927003021,
+        14.857029377,
+        14.746026697,
+        6.996820082,
+        9.8818385,
+        9.216659917,
+        1.12
+      ],
+      [
+        21.417078096,
+        23.319821714,
+        20.109247661,
+        22.118645692,
+        21.587212982,
+        20.914421763,
+        17.858600876,
+        17.470374976,
+        17.17920555,
+        17.082149075,
+        6.996820082,
+        10.472947985,
+        9.738040157,
+        1.12
+      ],
+      [
+        20.818760499,
+        19.80863409,
+        20.455052541,
+        20.567978785,
+        20.876578272,
+        19.264249422,
+        17.031687444,
+        18.194870915,
+        17.90370149,
+        17.806645015,
+        6.996820082,
+        11.261093966,
+        9.875332917,
+        1.12
+      ],
+      [
+        18.621344945,
+        17.690899461,
+        16.590273916,
+        17.477713341,
+        16.955392927,
+        18.569386322,
+        17.520505513,
+        16.414614656,
+        17.681287301,
+        16.028194736,
+        6.996820082,
+        6.828831095,
+        8.828480184,
+        1.12
+      ],
+      [
+        15.82174001,
+        14.898109912,
+        13.942171922,
+        14.446697891,
+        15.434750287,
+        15.213168353,
+        19.813169853,
+        14.659232882,
+        15.621740186,
+        14.200142942,
+        6.996820082,
+        7.714803399,
+        8.816051512,
+        1.12
+      ],
+      [
+        1.12,
+        14.651142848,
+        13.059471257,
+        13.436359408,
+        14.316010964,
+        14.09442903,
+        19.776539442,
+        14.074105624,
+        14.935224481,
+        13.996548483,
+        6.996820082,
+        11.820670865,
+        9.009176147,
+        1.12
+      ],
+      [
+        1.12,
+        13.243049067,
+        12.274443336,
+        9.841111084,
+        9.841053672,
+        9.619471738,
+        9.397889805,
+        8.016095922,
+        8.604969874,
+        8.801261191,
+        10.510331769,
+        9.798371608,
+        9.63581297,
+        1.12
+      ],
+      [
+        1.12,
+        8.946420502,
+        8.05006285,
+        6.310308424,
+        4.21152098,
+        4.996686248,
+        5.781851517,
+        8.543343589,
+        7.482033357,
+        7.128263279,
+        7.680698152,
+        8.133849492,
+        8.395529238,
+        1.12
+      ],
+      [
+        1.12,
+        7.059476855,
+        6.963481265,
+        7.233819262,
+        4.886371107,
+        4.959914535,
+        7.267222025,
+        10.193612927,
+        13.338865971,
+        12.307718995,
+        5.530644878,
+        7.325505318,
+        7.595949217,
+        1.12
+      ],
+      [
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12,
+        1.12
+      ]
+    ],
+    "shell_thickness": 0.8,
+    "fit_method": "lowest vertical intersection with the preserved source timber and mud; bounded interpolation across seams",
+    "source_surface_inset": 0.07,
+    "collision_cell_size": 16,
+    "maximum_part_count": 18
+  },
+  "original_wood_geometry_uvs_preserved_under_common_transform": true,
+  "runtime_mesh": "assets/riversandroots/models/block/beaver_lodge_mesh.json",
+  "vanilla_wrappers": [
+    "block/beaver_lodge",
+    "block/beaver_lodge_alt1",
+    "item/beaver_lodge"
+  ],
+  "both_wrapper_variants_use_same_user_mesh": true,
+  "interior_material": "minecraft:block/mud",
+  "source_mud_image_redistributed": false,
+  "minecraft_texture_pixels_redistributed": false,
+  "rotation_evidence": [
+    {
+      "url": "https://github.com/JannisX11/blockbench/blob/master/js/io/format.ts",
+      "detail": "ModelFormat euler_order defaults to ZYX."
+    },
+    {
+      "url": "https://github.com/JannisX11/blockbench/blob/master/js/outliner/types/cube.js",
+      "detail": "Cube meshes use Format.euler_order."
+    },
+    {
+      "url": "https://github.com/JannisX11/blockbench/blob/master/js/formats/java/java_block.ts",
+      "detail": "The Java block codec preserves XYZ rotation components and has no Euler-order override."
+    }
+  ],
+  "legacy_fallback_mesh": "assets/riversandroots/models/block/beaver_lodge_legacy_mesh.json",
+  "source_quads_identical_to_legacy": true,
+  "central_vertical_liner_removed": true,
+  "lodge_block_id_preserved": true,
+  "blockstate_variants": 144
+}

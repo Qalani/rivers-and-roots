@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.sound.WildlifeAnimationAudioTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:37" hostname="474c3fd02591" time="0.033">
+  <properties/>
+  <testcase name="NativeWaterContactsAndPosePaddlingShareOneCooldown()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.001"/>
+  <testcase name="FlightAudioFollowsFastPowerStrokesAndStopsFlappingDuringTheVisibleGlide()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.001"/>
+  <testcase name="LongSleepAndShelterKeepBreathingWithoutBusySoundsOrPerFrameSpam()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.01"/>
+  <testcase name="MotionRejectsSpawnsTeleportsAndVerticalWaterBobbing()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.0"/>
+  <testcase name="everyRenderedWildlifeStateHasAnAudiblePlanIncludingHeldQuietPoses()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.017"/>
+  <testcase name="skippedAnimationTimeDoesNotReleaseAQueuedBurstOnReload()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.0"/>
+  <testcase name="MealsUseSpacedCrunchesAndStopImmediatelyWhenTheAnimalPicksUpItsFoodAgain()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.001"/>
+  <testcase name="repeatedTicksAndInterruptedActionsCannotReplayContactsFromTheOldAnimation()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.0"/>
+  <testcase name="RewindingAnEntityClockCannotLeaveAStaleLongAudioCooldown()" classname="dev.riversandroots.sound.WildlifeAnimationAudioTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

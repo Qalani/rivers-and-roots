@@ -1,0 +1,125 @@
+RIVERS AND ROOTS 1.4.0 — RIVER SURVEY
+Minecraft Java Edition 1.21.1 • Fabric • Java 21
+
+UPGRADE YOUR EXISTING INSTALLATION
+
+1. Close Minecraft and stop the server if you play multiplayer.
+2. Back up your existing Minecraft Java 1.21.1 world.
+3. Remove the older rivers-and-roots JAR from the profile's mods folder.
+4. Put rivers-and-roots-1.4.0.jar into that same folder.
+5. Keep one compatible Fabric API installation. The release includes the
+   tested fabric-api-0.116.3+1.21.1.jar if you need it.
+6. Use Fabric Loader 0.16.14 or newer and Java 21. The server and every
+   multiplayer client need Rivers and Roots 1.4.0 and Fabric API.
+7. Start the Minecraft 1.21.1 Fabric profile and reopen the world.
+
+Keep only one version of Rivers and Roots in the mods folder. Do not load
+a world from a newer Minecraft version in this 1.21.1 profile.
+
+Existing herons, nests, eggs, chicks, plants, reed crafts, journal notes,
+completed rewards and watershed records retain their identifiers. You do
+not need to start a new world. The new table and habitat materials can be
+crafted and used in terrain you have already explored.
+
+WHAT CHANGES
+
+Herons now crouch briefly before lifting, use faster repeated power strokes
+during takeoff, and tuck their legs as they rise. The takeoff blends into
+their existing cruising flight. The original model and texture are retained.
+
+Restoration now starts at a River Survey Table. Place it on a dry bank
+within 12 blocks of exposed freshwater and right-click it. Your actual
+camera rises above the connected waterway and looks straight down at the
+live world. A sidebar shows seven challenges and coloured markers identify
+the physical locations to improve.
+
+The table follows connected water up to 50 water steps from its anchor,
+including suitable branches and connected side pools. It saves a local
+plan, so targets remain in the same places between visits. Close the view
+to build, then reopen or refresh it to check your work. Your character
+stays beside the table while the camera is overhead; the world keeps
+running, and damage or losing access to the table returns normal control.
+
+The seven challenges cover channel access, mixed planting, a shallow
+riffle, deeper refuge water, a connected side pool, woody shelter and
+overall reach quality. Riffle Gravel provides a stable riverbed material;
+Brushwood Bundles provide low bank cover. The side pool prepares habitat
+for a future beaver update; beavers are not added in 1.4.0.
+
+MIGRATING OLD RESTORATION PROJECTS
+
+The old five-minute healthy-condition countdown is replaced by physical
+habitat goals. There is no waiting timer in the new table system. An old
+active project's location remains in the Field Journal as a reference:
+place a River Survey Table on that bank to create the new plan.
+
+Elapsed time and the old project milestones do not automatically complete
+the new tasks. Existing habitat is assessed normally, so improvements you
+have already built can satisfy their corresponding new challenges.
+Discoveries, survey history and completed site rewards remain saved.
+
+When all seven goals are healthy together, refresh the survey and select
+Claim reward for the River Steward Plaque. The server verifies a recent,
+fully loaded assessment. Each player still earns one plaque per saved
+site, identified by dimension and the river anchor's chunk; replacing the
+table does not reset that reward record.
+
+Ordinary use of the Survey Staff still opens a quick habitat report.
+Sneak-use now opens a nearby River Survey Table instead of starting an
+old timed project. The retained commands behave as follows:
+
+  /riversandroots restoration start     Open a nearby River Survey Table.
+  /riversandroots restoration status    Open a nearby River Survey Table.
+  /riversandroots restoration abandon   Clear the old project reference.
+
+Abandon does not remove the table or its saved plan, discoveries or earned
+rewards. Simply close a table's camera view when you are finished looking.
+
+CRAFT THE NEW MATERIALS
+
+River Survey Table — one table, shaped:
+  Top row:    Reed Bed, Compass, Reed Bed.
+  Middle row: Oak Planks, Book, Oak Planks.
+  Bottom row: Stick, empty, Stick.
+
+Riffle Gravel — four blocks, shapeless:
+  Three Gravel plus one Cobblestone.
+
+Brushwood Bundles — three bundles, shaped:
+  Top row:    Stick, Stick, Stick.
+  Middle row: Reed Bed, Reed Bed, Reed Bed.
+  Bottom row: Stick, Stick, Stick.
+
+CONFIGURATION
+
+Existing configuration files are preserved. Missing new settings use
+their defaults; add the keys if you want to change them:
+
+  restorationRange: 50              Range for newly created table plans.
+  restorationColumnsPerTick: 128    Shared scan work budget per world tick.
+  restorationRescanTicks: 200       Normal table refresh interval, ten seconds.
+
+The legacy restorationHoldTicks field remains readable but no longer
+imposes a restoration waiting timer. Saved table plans retain their chosen
+range and locations. Stop and restart the world/server when changing its
+configuration. See RIVER_SURVEY_GUIDE.txt for allowed values and limits.
+
+READ MORE
+
+QUICK_START.txt provides installation, a short first survey and controls.
+RIVER_SURVEY_GUIDE.txt explains all seven challenges, camera controls,
+recipes, connected-water selection, saved plans and rewards.
+LIVING_WETLANDS_GUIDE.txt covers the retained wildlife and wetland systems.
+README.md covers installation, fishing, the watershed and customization.
+VALIDATION.md records completed checks and remaining playtesting limits.
+
+CREDITS AND COMPATIBILITY
+
+The heron model and texture remain adapted from the supplied ***REMOVED***
+file, credited to ***REMOVED*** / ***REMOVED***. They retain their original
+All Rights Reserved status. Original code and original assets are
+MIT-licensed; the relevant notices are included in THIRD_PARTY_NOTICES.txt.
+Fabric API retains its own license and notices.
+
+***REMOVED*** is not a runtime dependency. The supplied Forge 1.20.1 JAR
+does not belong in this Fabric 1.21.1 installation.

@@ -1,0 +1,16 @@
+Rivers and Roots 1.21.0 — Riverkeeper building collection
+Minecraft Java 1.21.1 / Fabric / Java 21
+
+Close Minecraft. Replace the older Rivers and Roots JAR with rivers-and-roots-1.21.0.jar, leaving one copy in mods. Use Fabric API for 1.21.1 (the bundle includes tested 0.116.3+1.21.1). Update the server and all multiplayer clients together.
+
+Normal loader requirement: Fabric Loader 0.16.14 or newer. The optional C2ME 0.4.0-alpha.0.30+1.21.1 compatibility profile needs Loader 0.18.3 or newer.
+
+Existing worlds, animals, fishery upgrades, cargo, colonies and task receipts are retained. No new terrain is needed. New boats are not required: use a pennant on an existing fishery skiff.
+
+Find the collection in the Rivers and Roots Creative tab, the recipe book after obtaining its ingredients, or the survey table's Rewards tab (scroll below equipment). Collection bundles cost 1–8 Marks. See RIVERKEEPER_BUILDING_COLLECTION.md for recipes, placement footprints and controls.
+
+A bridge needs a clear 3-by-1-by-2 footprint; a hide needs a clear 3-by-3-by-4 footprint. Place from a loaded clear site. Blocking terrain is preserved and the item is not consumed on a failed placement. Break a part to recover the structure as one item in Survival. Source water is retained by waterlogged parts.
+
+Use a Boat Pennant on a skiff to attach it; craft it with dyes beforehand. Shears retrieve it, and a different pennant replaces and returns the old one. Normal empty-hand cargo interaction and sneak-plank repairs remain available.
+
+As for any content update, retain a backup before changing the mod version. Do not downgrade a world containing new blocks/items to an older mod JAR. This is a Minecraft 1.21.1 mod, not Minecraft 1.21 or 26.x.

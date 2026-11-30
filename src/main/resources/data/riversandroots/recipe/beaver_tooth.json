@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "riversandroots:beaver_tooth_fragment"
+    },
+    {
+      "item": "riversandroots:beaver_tooth_fragment"
+    },
+    {
+      "item": "riversandroots:beaver_tooth_fragment"
+    },
+    {
+      "item": "riversandroots:beaver_tooth_fragment"
+    }
+  ],
+  "result": {
+    "id": "riversandroots:beaver_tooth",
+    "count": 1
+  }
+}

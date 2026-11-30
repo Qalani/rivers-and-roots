@@ -1,0 +1,15 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.named('runGameTest') {
+        def target = project.findProperty('rrGameTestReport') ?: '/workspace/scratch/64a908727f09/tooling/final-gametest-results.xml'
+        jvmArgs '-Dfabric-api.gametest.report-file=' + target
+        doFirst {
+            // Test-server configuration only; Fabric starts its own headless test server.
+            def properties = new File(workingDir, 'server.properties')
+            if (!properties.exists()) {
+                workingDir.mkdirs()
+                properties.text = 'online-mode=false\nenable-status=false\nenable-query=false\nenable-rcon=false\nmax-tick-time=-1\n'
+            }
+        }
+    }
+}

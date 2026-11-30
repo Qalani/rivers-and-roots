@@ -1,0 +1,20 @@
+{
+  "gradle": {
+    "version": "8.12",
+    "sha256": "7a00d51fb93147819aab76024feece20b6b84e420694101f276be952e08bef03"
+  },
+  "jdk": {
+    "source": "https://api.github.com/repos/adoptium/temurin21-binaries/releases/tags/jdk-21.0.13.1%2B2",
+    "version": "jdk-21.0.13.1+2",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e"
+  },
+  "java_version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+  "host_adapter": {
+    "source": "LoomHostSockets.java",
+    "source_sha256": "1159999372525ba31b86d6a6d48753e94c58418cc04bb0f0c3190d838728e7c0",
+    "jar_sha256": "399de0b645965a09c5e14a7a741e54a126e5916170a1e3cce7cc6c098fab85e1",
+    "effect": "Report prohibited optional Unix-domain sockets unsupported so Loom uses its existing fallback; no forbidden socket is opened and no artifact metadata is modified",
+    "shipped_in_mod": false
+  }
+}

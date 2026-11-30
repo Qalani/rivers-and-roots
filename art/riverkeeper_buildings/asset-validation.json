@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "world_models": 46,
+  "opaque_faces": 2472,
+  "alpha_faces": 8,
+  "structural_surface_coverage": {
+    "riverkeeper_footbridge": {
+      "full_surface_area_pixels_squared": 6047.7,
+      "owned_surface_area_pixels_squared": 6047.7,
+      "parts": 6,
+      "relative_error": 1.203094997136669e-15
+    },
+    "riverkeeper_viewing_hide": {
+      "full_surface_area_pixels_squared": 27561.68,
+      "owned_surface_area_pixels_squared": 27561.68,
+      "parts": 32,
+      "relative_error": 3.9598226310134735e-16
+    }
+  },
+  "errors": [],
+  "scope": "Exported JSON geometry and source-to-cell surface coverage; native bake and gameplay checks run separately."
+}

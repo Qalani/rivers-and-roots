@@ -1,0 +1,79 @@
+RIVERS AND ROOTS 1.28.0 — CLEAR LANDINGS AND RELIABLE DELIVERIES
+
+Minecraft Java 1.21.1 / Fabric / Java 21.
+Close Minecraft and replace the old mod with rivers-and-roots-1.28.0.jar.
+Keep only one Rivers and Roots JAR and keep Fabric API for 1.21.1 installed.
+Update the server and clients together. Back up the world before updating.
+No new world or separate resource download is needed.
+
+THE ARROW POINTS TO THE BOAT
+Delivery Landings now have a large copper arrow on a teal deck inlay.
+The arrow, teal front edge and copper front caps mark the actual mooring-water side.
+The dark rear board marks the Cargo Store side. The original collision is unchanged.
+For a new landing, stand on the bank and look towards the river while placing it.
+Placement prefers your facing, then checks other clear adjacent water approaches.
+
+FIX AN EXISTING BACKWARDS LANDING
+Existing facings are never changed automatically; the new arrow shows the saved front.
+Open the landing menu and use Face water to turn the deck towards another clear side.
+This preserves the same inventory, name, landing identity and existing worker.
+If there are several clear sides, repeat the control to select the desired side.
+First return and release its own skiffs, and finish or return incoming deliveries.
+Temporarily remove connected docks and upgrades before turning the base deck.
+An assigned worker must be loaded, empty-handed and back at the centre without a
+reserved handover. No active boat, worker or carried parcel is teleported.
+Face water stays disabled until these guards pass; hover it for the requirements.
+Replace attachments relative to the corrected front/rear and relink/reassign as needed.
+Empty-handed sneak interaction still clears the landing's cargo filter.
+
+HUBS PLAN; DELIVERY LANDINGS ARE THE STOPS
+Build two Delivery Landings on the same connected surface-water level.
+Place a Transport Hub nearby and open it to plan between those landings.
+The hub itself is not a route endpoint. Its survey prefers a valid landing entrance,
+avoiding a closer isolated pond, and supports the full 320-step range upgrade.
+Without a valid landing entrance, its fallback search needs freshwater within 12 blocks.
+Let the bounded survey and possible-route searches finish. They update progressively.
+Open planners periodically resurvey, so newly connected or loaded water can appear.
+A partial large-basin survey can still prove a fully observed local water route.
+Harmless bank or plant changes no longer continually discard valid searches and lines.
+Real obstructions and unloaded chunks still make affected water unavailable.
+No route preview or delivery issues chunk-loading tickets.
+
+SELECT A VISIBLE ROUTE
+Possible routes appear before workers, cargo or boats are supplied.
+Outlined cyan lines are drawn over the river view using the same projection as clicking.
+Click a line, choose its named direction if necessary, then press Link route.
+One source has one outbound destination, up to five boats and one cargo filter.
+Routes allow 160 water steps normally, or 320 with a Range Tower on the sending landing.
+The desk's listing radius is not proof that two stops have a connected valid route.
+Both planners retain identical camera controls: T tilts, H/Home resets, WASD/arrows pan,
+Shift pans faster, Q/E rotates, right-drag rotates/tilts and wheel or +/- zooms.
+
+GET CARGO MOVING
+A first route needs three River Crews: one at each landing and one in the Transport Skiff.
+Launch an empty, crewed, unassigned Transport Skiff within four horizontal blocks of a
+free source berth's mooring water, at the same water height with a clear approach.
+Select the source and boat in the hub's Fleet tab and use Assign skiff.
+Put items in the sending landing or its connected rear Cargo Store.
+Use Sample then Use filter for a specific item and its components, or choose Any cargo.
+Resume the source if paused. The dockhand walks and physically hands the parcel aboard.
+Matching valid hub routes are reused when loading; a wider incomplete basin no longer
+blocks an otherwise fully observed local connection.
+The source can send a smaller parcel when receiving storage has less free room:
+room for four items permits four, with the remainder left in source storage.
+No compatible receiving space still pauses loading safely.
+Status messages distinguish a missing sending worker, missing receiving worker,
+occupied receiving berth, filter mismatch and a dockhand unable to reach the boat.
+A parked unassigned hull still occupies the arrival water. Move it or add a side dock.
+Clear the worker's walk, deck and handover space if contact is blocked.
+Cargo stays in the storage, worker or skiff that actually holds it throughout.
+
+EXISTING SAVES AND CRAFTING
+Existing 1.27 boats, workers, identities, routes, cargo, names, modules and upgrades stay saved.
+The landing model is the only changed model. All other models, raster textures,
+crafting recipes, tiered module effects and licensed audio retain their existing definitions.
+The earlier 1.25 delivery-boat and single-boat-landing migrations remain available.
+The River Waybill stays retired; the Transport Hub remains the planning block.
+
+See docs/RIVER_DELIVERIES.md for full setup, controls, placement and exact recipes.
+See CHANGELOG.md and VALIDATION.md for changes, executed checks and testing limits.

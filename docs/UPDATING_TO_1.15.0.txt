@@ -1,0 +1,23 @@
+RIVERS AND ROOTS 1.15.0 — MINECRAFT 1.21.1 / FABRIC
+
+1. Close Minecraft.
+2. Remove the previous Rivers and Roots JAR from mods and add rivers-and-roots-1.15.0.jar.
+3. Keep your Fabric API for Minecraft 1.21.1. The bundle includes the pinned tested version if needed; use one Fabric API copy.
+4. For multiplayer, update both the server and clients.
+
+Existing worlds
+- Fishery block IDs and inventories remain valid, including the old four tiers.
+- Earned fractional catch remains saved. Old unfinished shared-route trips safely restart.
+- Heron recovery runs automatically without replacing the birds.
+- Existing beaver colonies, construction timber, lodges and managed pools retain their data.
+
+Physical modules
+- Face the fishery's front (the launch cradle).
+- Place one or two Fishery Docks to its left and one or two to its right, all at the core's block height. An outer dock must touch the inner dock.
+- Place the Fishery Scanner Canopy directly on top of the core.
+- Place the Fishery Catch Store directly behind the core at the same height.
+- Placement auto-aligns a module when it finds a valid adjacent station. Right-click a module for connection/status feedback.
+- Missing, separated or wrongly positioned modules do not grant upgrades. Removing a dock cancels any unlanded work that needed it.
+- Legacy tiers keep their original skiffs; attached docks increase the fleet only above that legacy minimum. Maximum physical modular fleet: five skiffs (the core plus four docks). Catch multiplier stays capped at four for compatibility and sustainable balance.
+
+Read docs/FISHERY_AND_WILDLIFE_1.15.0.md for recipes and details.

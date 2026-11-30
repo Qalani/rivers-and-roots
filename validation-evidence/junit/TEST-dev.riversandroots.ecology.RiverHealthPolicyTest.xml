@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.ecology.RiverHealthPolicyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:36" hostname="474c3fd02591" time="0.007">
+  <properties/>
+  <testcase name="renderFieldsAreImmutableBoundedAndDoNotRetainMutableInputs()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.002"/>
+  <testcase name="healthyAndSiltyWaterRetainTheOriginalBiomeContribution()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.001"/>
+  <testcase name="everyQualityImprovementPreservesOrRaisesPopulationAndReplenishment()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.002"/>
+  <testcase name="interpolationCrossesChunkAndNegativeCoordinateBoundariesContinuously()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.0"/>
+  <testcase name="unknownRemoteAndVerticallyUnrelatedWaterKeepsItsOwnColor()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.0"/>
+  <testcase name="schoolsNeverOverfillTheLocalCapOrTurnADisabledSettingOn()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.001"/>
+  <testcase name="malformedScoresCannotCreateUnlimitedFishOrInvalidColors()" classname="dev.riversandroots.ecology.RiverHealthPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

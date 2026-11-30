@@ -1,0 +1,2905 @@
+{
+  "release": "1.29.0",
+  "passed": true,
+  "checks": {
+    "normal_exit": true,
+    "expected_test_count": true,
+    "all_tests_passed": true,
+    "fabric_test_server_started": true,
+    "correct_loader": true,
+    "mod_initializer_completed": true,
+    "lithium_loaded": true,
+    "c2me_loaded": true,
+    "production_bytes_unchanged": true,
+    "test_addon_bytes_unchanged": true,
+    "original_dependency_bytes": true,
+    "no_public_listener": true,
+    "no_manual_eula_acceptance": true,
+    "no_unexpected_runtime_error_log": true
+  },
+  "test_count": 211,
+  "test_counts": {
+    "tests": 211,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected": 211
+  },
+  "tests": [
+    {
+      "name": "deliverylandingorientationgametests.existingsavedfacingstillmeansthesamemooringandgeometryafterreload",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.creativebreakinganuppercompanionremovesthestructurewithoutfreeitems",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heroncontinuitygametests.addingacanopyduringarealraidreleasesmovementandpreservesthecatch",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.removingwetordrybasketsupportreturnsonebasketandpreservesthewater",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroundtripcontrolgametests.wireformatcarriesindependentfiltersandrejectsinventedactionsorslots",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryskiffgametests.boundcargocomponentshealthandclaimidentitysurvivesaving",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.removingacompanionwithanunloadedcoresavesonedeferreddismantleandretiresitonrecovery",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportskiffgametests.automaticinsertionrespectsunlockedrowsandmodulecargocomponentssurvivereload",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.bridgeandhidehavereallocalpartswalkableentrancesandopenviewingslitsinallfacings",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.returningduringasecondpickupkeepsloadedcargoandreturnstheworkersparceltoitsowndock",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryloadingrecoverygametests.acapacitylimitedtablesnapshotstillallowsacompletelocallyverifiedcargoroute",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingorientationgametests.blockedlookdirectionselectsclearsurfacewaterandneverclaimsthebankisusable",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.overlappingtablessharethesamerivercatchquota",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.survivalinstallationusesoneitemandnocargoslots",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportrouteplanninggametests.unlinkeduncrewedlandingsautomaticallyprevieweveryconnectedpairandreusetheirgeometry",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "wildlifeanimationsoundgametests.everywildlifeposepalettepreservesrealstateanddoesnotloadterrain",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.realitemplacementrejectsoccupiedcellswithoutconsumingandconsumesoneforthewholehide",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.destroyingaboatdropsattachmentandcargoexactlyonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.droppedfoodmovesoneitemintopawsthenisconsumed",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.afartherfractionalheronphysicallyapproachesandstealsatanoccupieddock",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryloadingrecoverygametests.loadingexplainsmissingworkersfiltersfullstorageandbothassignedandloosereceivinghullobstructions",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycommissioninggametests.fullcargopausesfishingthencaughtfishanditsreceiptsurvivereloadandcancellation",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherytrafficgametests.threedisplacedreturningboatscleareachothersberthswithoutrepeatingadockloop",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.capacityupgradeloadsthenextrowthroughthesamephysicalhandovers",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.mixedcatchstaysinboatuntilhandsmeetthenstayswithworkeruntilreleaseinallfacings",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.coatbracesactualwatercurrentonlywhilecrouching",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.hoodextendsrealunderwaterairandunequipscleanly",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.rewardedwadersincreaseactualwatertravelandunequipcleanly",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.riverbedspadeimprovesrealunderwaterminingonlyinmainhand",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.trousersprotectreedcontactandfullsetallowsquietapproach",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.asavedhealthyeightofeightpaysoncedespitezeroqualityuplift",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heroncontinuitygametests.anautonomouswadingstepleavestheupperbankandentersactualshallowwater",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.cosmeticgrassclippingscannotmintrecoverableplants",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverlifeintegrationgametests.meetingnewwildlifeandcrewaddspersistentfieldjournaldiscoveries",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.floodedburrowisnotdryshelterandsupportlossreturnswater",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.deepwaterrecoverydoesnotrepeatfoldedwinglaunchesatnight",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryloadingrecoverygametests.turninganexistingbarelandingpreservescargonameworkerandgenerationbutrejectsactiveattachmentsandboats",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroundtripcontrolgametests.legacyclientcapabilitycannotopenthenewsnapshotformat",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.frightenedvolephysicallyentershollowthroughentrance",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryloadingrecoverygametests.areceiverwithfourfreespacesgetsafouritemparcelwhiletheremainderstaysatsource",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherydockhandgametests.fullstoreretainscarriedcatchandreloadpreservesitsexactstack",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryskiffgametests.serverposemoveshitboxandanunownedloadedboatkeepscargo",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportskiffgametests.capacitymoduleremovalisguardedandhighertierexchangekeepseverycargostack",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.equipmentshopdebitsmarksandrejectsremoteorunaffordableclaims",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationrewardgametests.retiredplantersexchangeonceandcannotplaceplants",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroutecachegametests.cachedfailureswakewhenafrontieropensandunaffectedpositiveroutesstayvisible",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transporthubgametests.packetcodecspreserveroutesandmodulesandrejectoversizedorinvalidcommands",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryberthrecoverygametests.finalcurveinsidemooredneighbourrecoversphysicallyandkeepstheoriginalreturnclock",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryskiffgametests.destroyinghulldropsitsactualcargoonlyonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.asavedroutewithanunloadeddestinationpreservesitscargoandneverloadsthatchunk",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "beavercreativeinventorygametests.allthirtytwognawedvariantsplacetheirrealwoodandstagewithoutfreefragments",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverycargoledgergametests.landingandrearstorereloadretainrealstockandcopiedblockscannotmintreceiptsorcargo",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryinteractionsgametests.eachdockanchorsitsropetoarealpostineveryfacinganduntiesondeparture",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycrewpersonalitygametests.inspectingcrewdoesnottakecargoorreplacepennantsandnormalinteractionstillworks",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.accepteddamagestartsrealescapeflight",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.decoratedboatskeepcargoscreensrepairsandfishcollection",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroutecachegametests.directfirstrouteavoidstheoldwholebasinindexbarrierwithmeasuredwork",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.burrowshapehasrealentranceineveryorientation",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.damagebeforeandaftercontactpreservesthecurrentphysicalowner",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.arandomdocksideargumentcompletesonceandkeepsitsprogressacrossreload",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.multiplephysicalparcelsfillonefinitevoyageandkeepthesavedloadingsnapshot",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "beavercreativeinventorygametests.creativeandsearchcontaineverycustomblockandcurrentitemwithoutduplicates",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.alleightsocialtypeshavedifferentrolesboundedpausesandpersistedpartners",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeepercollectiongametests.quiethidechangestheheronsrealplayerthreatqueryonlywhileinside",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.savedrotatedwaterloggedpartsrecoverwithoutduplicateitemsorreassembly",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transporthubgametests.emptyuncrewedlandingsshowarealboundedroutebeforeanycargoissupplied",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingmanagementgametests.landingnamessavethroughtheactualmenupersistinnbtandappearinhublabelswithoutchangingcargo",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycommissioninggametests.itemplacesemptyhullcrewconsumesonceandrecoveredidentityandhealthsurvive",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.occupiedanimalbodiespreventplacementandanexistingneighborstructurecannotbeadopted",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.staledisplayinanexistingbirdrecoverswithoutrespawningit",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.independentskiffsstayonwatersurvivesaveandchoosefreshtrips",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverycargoledgergametests.duplicatedandmalformedsavedreceiptscannotoutgrowtheiractualinventoryslots",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportrouteplanninggametests.broadbasinpreviewalsodispatchesbeyondtheformersixteenthousandnodecutoff",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.remotemenubuttonsarerejectedandsignedcoordinatepropertiessurvivetheirwirewidth",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryinteractionsgametests.deliveryhullrecoversaroundamooredneighbourtoitsactualgenerationboundberth",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.remotependingincompleteandoldevidencecannotauthorizetaskawards",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryinteractionsgametests.returninghullclearsmooredneighboursanddockcornerswithoutteleporting",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingupgradegametests.savedsidedockassignmentsandincomingclaimssurvivearealunloadedchunkboundary",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.volesubmergedbelowseveralwaterblockssurfaceswithoutapath",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingmanagementgametests.boundedrenameandconfirmationpacketsroundtripandoversizedinputisrejected",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryanimationaudiogametests.everygestureandjobsoundkeepsactualcargoposeidentityandbehaviourrandomnessuntouched",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervoleburrowgenerationgametests.flowersanddoubleplantsarepreservedandrarechanceskipsotherwisegoodbanks",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.replacingadestinationcannotinheritoldcargoandcancelreturnsittoitssource",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.removingwithafullinventorydropsthesinglerecovereditem",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportskiffgametests.speedtiermovestherealhullfasterbutcannotcrossabankoranotherboat",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.anewbarrierstopstheloadedboatandremovingitresumesthesamevoyage",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.replacementandshearsreturntheexactpreviouscolourswithoutduplicates",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingmanagementgametests.realitemplacedcrewedtransportthreeblocksfromberthassignsandapproacheswithoutteleporting",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportrouteplanninggametests.retainedobservationsofunloadedwaterneverbecomeroutesorloadchunks",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.volenavigationusessharedquotaanddeferswithoutspinning",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.jumpingbreakseggsandangersonlytheirparentsevenwithmobgriefingoff",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.everybridgeandhidepartcanbebrokenandeachreturnsexactlyoneitemanditsoriginalwater",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycommissioninggametests.anoldreturningsaveconvertsitsunclaimedentitlementonboardexactlyonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingupgradegametests.legacysingleboatsavemigratestoonefleetmemberwithoutcopyingitscargo",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervoleburrowgenerationgametests.liveworldsandstructurereferencedchunksareneverexcavated",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.singlecoreandphysicalupgradeshaveactualrecipesandlegacyblocksdropthecore",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.selectinghugeonasmallrivercannotmultiplyoutput",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportskiffgametests.destroyedtransportdropsitscargoandinstalledmodulesexactlyonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "wildlifeanimationsoundgametests.nativeinjurydeathandmutedvoicehooksleavebothgameplayrandomstreamsuntouched",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.theserverstartsatexactlyeightybutneveratseventynine",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverlifeintegrationgametests.plantedrewardbasketsconnectlivehabitatandattractvolesintoexistingterrain",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.damageinterruptsseatednibblingandphysicallyflees",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.fullchunkrefusesspawneggandanotherclutch",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverycargoledgergametests.ordinaryinventoryandmenuwithdrawalsretirereceiptsbeforesameitemstockisreinserted",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportskiffgametests.legacydeliveryhullkeepsitsidentitypositionandcatchwhilefishinghullsstaysmall",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.oneskifftakesfishoutandstonehomewithindependentsaveddirectionchoices",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.footprintchecksplacementanddemolitiondonotloadtheadjacentchunk",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.anycargodoesnotbouncefreshdeliveriesbackonthisorthefollowingvisit",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.markersignsuserealvanillaeditabletextentitiesandsavebothsidesdyeglowandwax",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.baseskifffillsalleighteenrealslotsandleavesoverflowatsource",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.temporarilyblockeddamageescaperetriesbeforereturningtosleep",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverycargoledgergametests.asavedvisitallowancestaysfinitewhenmorecomponentmatchingstockarrivesduringloading",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.boardwalkstepsaregentlewaterloggedandbasketskeepplantsabovetheircollisionwhilelanternslightbothways",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.interruptedfishingcannotpermanentlyholdthemovementgoal",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.destinationfillingduringtravelkeepstheparcelaboarduntilspacereturns",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryinteractionsgametests.opposingrealhullsbumpapartwithdifferentcrewreactionsthencontinue",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transporthubgametests.actualhubsurveyreplacesthewaybillandseparatesurveytableforarealdelivery",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.anemptyoutwardlegcollectsreturnsuppliesandthenwaitswhenbothselectionsareempty",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.surveyedriverdeliveryhastwophysicalcontactsandanemptyreturnwithoutchangingcargoonreload",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingmanagementgametests.eachassignmentblockerhasprecisefeedbackandcannotbypasscargoorphysicalwaterguards",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryskiffgametests.mixedcargousestwodistinctvisibleslotsandupdateswithoutinventingfish",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riversoundsgametests.sounddispatchcannotmoveanimalschangetheiraiortransferrealcargo",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.realskifftripscatchfishwhileworkingandpoorqualitystopsthenexttrip",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.habitatandpathsdonotloadabsentchunks",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportrouteplanninggametests.changingrivergeometryinvalidatesroutesbutunrelatedchangeskeepthecompletedgraph",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportreliabilitygametests.actualtransportsurveycoversthelasttwentyblocksoftherangetower",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherytrafficgametests.aphysicallycleargapremainsnavigablewhileunmooredneighboursfinishtheircollisioncooldown",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.creativeoffhandplacementkeepsitemsanddoesnotwearshears",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervoleburrowgenerationgametests.newcoveredriverbanksgainoneusableburrowwithoutwritingorloadingtheirneighbours",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.partialloadingcontactreplayswithoutanotherinsertoranotherworkerdebit",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heroncontinuitygametests.exposedrainonadamcannotkeepthebirdmotionlessforthewholestorm",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportreliabilitygametests.capacitylimitedbasinstillallowsitsfullyobservedlocalroutes",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverycargoledgergametests.arealhopperretiresrearstoreprovenanceandwithdrawnsuppliescanberestocked",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeepercollectiongametests.everybuildingofferdeliversthedisplayedquantityandrejectsremoteuse",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeepercollectiongametests.onecompletedtaskbuysausefulbuildingbundle",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportreliabilitygametests.realopenhubchoosesitsdocksriverandrefreshesanewlyopenedconnection",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherytrafficgametests.fiveboatskeepindividualprogressandcompleterepeatedvoyages",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.naturalspawnsrequirecoverandrespectlocalcap",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.twolocaltasksfundahoodandearlyforagewithoutanyqualitybonus",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroutecachegametests.sideberthroutesusethedirectgraphandfailedqueriesareboundedwithoutloadingchunks",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroutecachegametests.cacheadmissionpreservesinprogressnetworksandevictionreleasesoldhubreferences",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.fullwalletdefersreceiptandboundedhistoryneverevictsoldclaims",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.craftingproducestwopennantsandvanilladyespreservenames",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heroncontinuitygametests.reachablecoverremainssafethenreleasesthebirdafterthestorm",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.scannerdispatchestoseparatedpatchesanditsbonusrequirestheroofwhilefishing",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transporthubgametests.oldwaybillssalvagethroughtherealsneakingiteminteractionwithoutcreatingroutes",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.connectedrestoredcoverisphysicalandupdatesimmediately",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportrouteplanninggametests.everyboundedrouteandassignmentfitsonepacketandroundtripswithoutdroppingpairs",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportskiffgametests.packinganemptytransportreturnsthecorrecthullcrewandbothexactmodulesonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeepercollectiongametests.onlyplantedbasketscontributehabitatandtheydonotinventplantdiversity",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryinteractionsgametests.firstreturningboatiscollectedwhiletheotherboatisstillfishing",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.realplayerwithdrawalscanceltheofferbeforecontactandtheheldpreviewaftercontact",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverdeliverygametests.breakingthesourcedropstheworkersrealparcelandreleasestheoriginalhull",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportreliabilitygametests.continuousharmlesschangesintheriverchunkcannotstarveoreraseroutepreviews",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherydockhandgametests.removeddockstopsthewalkandorphanretirementdropscarriedfishonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherytrafficgametests.adisplacedsavedhullwithoutaplansailshomebeforethefleetcanrestart",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transporthubgametests.commandsrejectforgedsessionsreplacedblocksandremotebodieswithoutchanginginventory",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riversoundsgametests.livingsilentdeadandindependentlymutedentitiesusetheactualserverdispatchgates",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingorientationgametests.placingfromeachbankfacestherealopenriverratherthantheplayer",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.amissingownercannotleaveavalidloadedboatwaitingforanuntickedhandoffforever",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.fullneighboringchunkscannotbecrossedtojustifyanotherspawn",
+      "classname": "riversandroots-test:large_habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.anearbyheronapproachesstrikesandstealsonerealstoredfish",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.surplusyoungbirdfollowstherivertoanunoccupiedchunk",
+      "classname": "riversandroots-test:large_habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingupgradegametests.threesuppliedskiffsuseseparatedocksandconcurrentsavedjourneyswithoneworker",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riversoundsgametests.distantaudiodispatchneverrequeststheunloadedterrainatitsposition",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycrewpersonalitygametests.malformedidentityfieldsfallbacktoboundedstablevalues",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.productionnavigationseatsmealattheburrowdoorstep",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryloadingrecoverygametests.ordinarybankplacementhubcommandsandcargomenuloadtherealboatthenrecoverfromablockedworker",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingupgradegametests.rangeallowancerequirestheroofandrejectsoverlongdestinationbeforesearching",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.savedfishandfractionalcatchsurvivebutcopiedorunverifiedprogresscannotproduce",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.swimmingvolereachescoveredbankandfinishesmeal",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "beavercreativeinventorygametests.poolbucketplacesboundedplayerwaterrespectspermissionsandsurvivescolonydrain",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "aiperformancegametests.workernotificationsarecoalescedbeforeserveraiusesanepoch",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.disabledmobgriefingpreservesdroppedandplantedfood",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heroncontinuitygametests.ablockedsavednestcannotrepeatedlycapturemovementwithoutausableroute",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroundtripcontrolgametests.separatedirectioncommandspreservesamplesandpublishsavedreturnchoice",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transporthubgametests.missingorwronggenerationhubsneverloadremotechunksandcopiedhubsrefreshsurvey",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisheryskiffgametests.rightclickopensrealcargoandplanksrepairactualdamage",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.movingawingwithoutchangingthefleetcountinvalidatesitsoldmooring",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.savereloadpreservescomponentsandlegacyboatsremainbare",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.cancellingafterforwardedcargoreachedthehullrefundstheoriginalmixedportions",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "aiperformancegametests.disableddiagnosticsdonosamplingandworldbudgetsareindependent",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperbuildingsgametests.onlyacrouchingplayerinsidearealcompletehidereceivesquietobservation",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverlifeintegrationgametests.shelterrecipeandbothnewitemsareavailablethroughrealregistries",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "aiperformancegametests.regionalepochsinvalidateonlocaleditsandstaysafewhenbounded",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "heronrecoverygametests.sleepingheronwakesonthedamagetickandphysicallyfliesaway",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliveryroundtripcapacitygametests.cancellingaforwardedpickuprestoresitsoriginalreceivedportionsafterreload",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycommissioninggametests.placementrayrefusesunknownchunksbeforevanillaraycastreadsthem",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riversoundsgametests.everydeclaredsoundhasitsownregisteredmodidentity",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingupgradegametests.fiveshareddockberthsdonotcreateboatsandbrokeninnerdocksreleaserealcargosafely",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportrouteplanninggametests.longriverroutesretainperdirectionrangeandagreewithactualdispatch",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherysocialgametests.savingbeforeandaftercontactpreservesthesamereceiptandneverwithdrawstwice",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherydockhandgametests.outerdockswalkpickupcarryandunloadinallfourfacings",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingmanagementgametests.invalidremoteclosedandreplacedmenurenamerequestscannoteditalanding",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroutecachegametests.realopeningpublishesbeforeecologyfinishesandreopeningoranotherhubreusesthesamesearch",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycrewpersonalitygametests.legacyworlddefaultsarestableperuuidandneverconsumetriprandomness",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.spatialreceiptsandwalletsurvivejournalroundtripandremainperplayer",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.movingtablesshrinkingrangesandshiftinggoalscannotreuseeightgravelcolumns",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycrewpersonalitygametests.everypersonalityfinishesitsarrivalexchangeandphysicallydeliversthesamefish",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riversoundsgametests.nativedeathvoiceskeeptheirtimingwithoutallowingdeadambientloops",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "transportroundtripcontrolgametests.returncontrolsrejectunlinkedreplacedforgedandremoteendpoints",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverylandingupgradegametests.onlyconnectedphysicalmodulesincreaserangestorageandhandlingspeed",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.oldfastplansrestartwhilerealinventoryandearnedfractionssurvive",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherytrafficgametests.finalapproachcontactplaysbothreactionsoncethenrecoverstoitsownberth",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycrewpersonalitygametests.bothkindsofcrewkeepnamestraitsclothesandcustomnamesacrossfullentityreloads",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "riverkeeperpennantgametests.decommissionedboatsandpennantspersistuntiltheplayerrecoversthem",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "deliverycargoledgergametests.receivedportionsstaybehindwhilefreshandotherorigincargocantravelwithcomponentsintact",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "sustainablefisherygametests.skiffsneverlaunchthroughadrybankorcontinuealongblockedwater",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "watervolegametests.foodcomponentsandcoatpersistanddeathreturnsfoodonce",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "restorationtaskrewardgametests.asharedplantsourcecannotrepayshiftedwaterbutnewplantingcan",
+      "classname": "fabric-gametest-api-v1:empty",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "fisherycommissioninggametests.newfisheriescreatenothingandonesuppliedboatworkswithfouravailableberths",
+      "classname": "riversandroots-test:habitat",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 47.863,
+  "minecraft": "1.21.1",
+  "loader": "0.20.1",
+  "fabric_api": "0.116.3+1.21.1",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+  "command": [
+    "/workspace/scratch/64a908727f09/tooling/jdk-21/bin/java",
+    "-Xms256m",
+    "-Xmx2G",
+    "-XX:ActiveProcessorCount=4",
+    "-Dfabric-api.gametest",
+    "-Dfabric-api.gametest.report-file=/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/gametest-results.xml",
+    "-cp",
+    "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/fabric-loader-0.20.1.jar:/workspace/scratch/64a908727f09/tooling/gradle-home/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/9ce486577f40c5ed70b243b4a513bdf5dcf2cc7f/intermediary-1.21.1-v2.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/versions/1.21.1/server-1.21.1.jar",
+    "net.fabricmc.loader.impl.launch.knot.KnotServer",
+    "--nogui"
+  ],
+  "working_directory": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime",
+  "scope": "Real production Fabric headless GameTestServer; original optional performance mods, production mod and remapped own test addon. No development classpath or public server listener.",
+  "mod_sha256": "58cc369d6c553613fe90dae3edca4d9a052739dfbb33dc4a3af81909dd9314d8",
+  "test_addon_sha256": "37a7ee7135ba9ffb63295dbcf0e998d60cec834a2d4f6ce92d56b0f7b77c5c90",
+  "original_mods": [
+    {
+      "filename": "rivers-and-roots-1.29.0.jar",
+      "sha256": "58cc369d6c553613fe90dae3edca4d9a052739dfbb33dc4a3af81909dd9314d8",
+      "local_source": "/workspace/scratch/64a908727f09/work/rivers-and-roots/build/libs/rivers-and-roots-1.29.0.jar",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "riversandroots",
+        "version": "1.29.0",
+        "name": "Rivers and Roots",
+        "description": "Living rivers with varied wildlife calls, expressive fishery crews and gentle skiff audio, water voles, beaver engineering, herons, Riverkeeper buildings and restoration surveys.",
+        "authors": [
+          "Ben"
+        ],
+        "license": "MIT for original code; CC0-1.0 and CC-BY-4.0 for audio; All Rights Reserved for ***REMOVED*** heron assets",
+        "custom": {
+          "riversandroots:credits": "Heron model and texture adapted from ***REMOVED*** by ***REMOVED*** / ***REMOVED***. See THIRD_PARTY_NOTICES.txt.",
+          "riversandroots:audio_credits": "Edited CC0 and CC BY 4.0 recordings. Grey heron calls by dobroide. Full authors, source links, licences and modifications in AUDIO_CREDITS.txt."
+        },
+        "icon": "assets/riversandroots/icon.png",
+        "environment": "*",
+        "entrypoints": {
+          "main": [
+            "dev.riversandroots.RiversAndRoots"
+          ],
+          "client": [
+            "dev.riversandroots.client.RiversAndRootsClient"
+          ]
+        },
+        "mixins": [
+          "riversandroots.mixins.json",
+          {
+            "config": "riversandroots.client.mixins.json",
+            "environment": "client"
+          }
+        ],
+        "depends": {
+          "fabricloader": ">=0.16.14",
+          "minecraft": "1.21.1",
+          "java": ">=21",
+          "fabric-api": ">=0.116.3+1.21.1"
+        }
+      }
+    },
+    {
+      "filename": "rivers-and-roots-1.29.0-testmod.jar",
+      "sha256": "37a7ee7135ba9ffb63295dbcf0e998d60cec834a2d4f6ce92d56b0f7b77c5c90",
+      "local_source": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-gametest-jars/rivers-and-roots-1.29.0-testmod.jar",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "riversandroots-test",
+        "version": "1.29.0",
+        "name": "Rivers and Roots Gameplay Tests",
+        "environment": "*",
+        "entrypoints": {
+          "fabric-gametest": [
+            "dev.riversandroots.riverkeeper.RiverkeeperBuildingsGameTests",
+            "dev.riversandroots.riverkeeper.RiverkeeperPennantGameTests",
+            "dev.riversandroots.test.RiverkeeperCollectionGameTests",
+            "dev.riversandroots.fishery.FisherySkiffGameTests",
+            "dev.riversandroots.fishery.FisheryDockhandGameTests",
+            "dev.riversandroots.fishery.FisheryInteractionsGameTests",
+            "dev.riversandroots.fishery.FisherySocialGameTests",
+            "dev.riversandroots.test.HeronContinuityGameTests",
+            "dev.riversandroots.test.HeronRecoveryGameTests",
+            "dev.riversandroots.test.RestorationRewardGameTests",
+            "dev.riversandroots.test.RestorationTaskRewardGameTests",
+            "dev.riversandroots.beaver.engineering.BeaverCreativeInventoryGameTests",
+            "dev.riversandroots.fishery.FisheryCrewPersonalityGameTests",
+            "dev.riversandroots.vole.WaterVoleGameTests",
+            "dev.riversandroots.worldgen.WaterVoleBurrowGenerationGameTests",
+            "dev.riversandroots.test.RiverLifeIntegrationGameTests",
+            "dev.riversandroots.performance.AiPerformanceGameTests",
+            "dev.riversandroots.sound.RiverSoundsGameTests",
+            "dev.riversandroots.fishery.SustainableFisheryGameTests",
+            "dev.riversandroots.fishery.FisheryBerthRecoveryGameTests",
+            "dev.riversandroots.fishery.FisheryAnimationAudioGameTests",
+            "dev.riversandroots.fishery.FisheryTrafficGameTests",
+            "dev.riversandroots.sound.WildlifeAnimationSoundGameTests",
+            "dev.riversandroots.fishery.FisheryCommissioningGameTests",
+            "dev.riversandroots.fishery.RiverDeliveryGameTests",
+            "dev.riversandroots.fishery.TransportHubGameTests",
+            "dev.riversandroots.fishery.TransportSkiffGameTests",
+            "dev.riversandroots.fishery.DeliveryLandingUpgradeGameTests",
+            "dev.riversandroots.fishery.TransportRoutePlanningGameTests",
+            "dev.riversandroots.fishery.DeliveryLandingManagementGameTests",
+            "dev.riversandroots.fishery.DeliveryLandingOrientationGameTests",
+            "dev.riversandroots.fishery.DeliveryLoadingRecoveryGameTests",
+            "dev.riversandroots.fishery.TransportReliabilityGameTests",
+            "dev.riversandroots.fishery.TransportRoundTripControlGameTests",
+            "dev.riversandroots.fishery.TransportRouteCacheGameTests",
+            "dev.riversandroots.fishery.DeliveryRoundTripCapacityGameTests",
+            "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests"
+          ]
+        },
+        "depends": {
+          "riversandroots": "*",
+          "fabric-gametest-api-v1": "*"
+        }
+      }
+    },
+    {
+      "filename": "fabric-api-0.116.3+1.21.1.jar",
+      "sha256": "429d84a3dc725a0338f67abed56d5e6ff760bb73b8ec979b45f2614b6588ea1b",
+      "local_source": "/workspace/scratch/64a908727f09/tooling/gradle-home/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.116.3+1.21.1/ed1fb2a7d9955e05d61e6a3357e38f74f9b7e500/fabric-api-0.116.3+1.21.1.jar",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "fabric-api",
+        "provides": [
+          "fabric"
+        ],
+        "name": "Fabric API",
+        "version": "0.116.3+1.21.1",
+        "environment": "*",
+        "license": "Apache-2.0",
+        "icon": "assets/fabric/icon.png",
+        "contact": {
+          "homepage": "https://fabricmc.net",
+          "irc": "irc://irc.esper.net:6667/fabric",
+          "issues": "https://github.com/FabricMC/fabric/issues",
+          "sources": "https://github.com/FabricMC/fabric"
+        },
+        "authors": [
+          "FabricMC"
+        ],
+        "depends": {
+          "fabricloader": ">=0.15.11",
+          "java": ">=21",
+          "minecraft": ">=1.21- <1.21.2-"
+        },
+        "description": "Core API module providing key hooks and intercompatibility features.",
+        "jars": [
+          {
+            "file": "META-INF/jars/fabric-api-base-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-api-lookup-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-biome-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-block-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-block-view-api-v2-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-blockrenderlayer-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-client-tags-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-command-api-v2-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-content-registries-v0-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-convention-tags-v2-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-crash-report-info-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-data-attachment-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-data-generation-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-dimensions-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-entity-events-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-events-interaction-v0-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-game-rule-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-item-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-item-group-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-key-binding-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-lifecycle-events-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-loot-api-v3-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-message-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-model-loading-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-networking-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-object-builder-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-particles-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-recipe-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-registry-sync-v0-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-renderer-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-renderer-indigo-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-rendering-fluids-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-rendering-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-resource-conditions-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-resource-loader-v0-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-screen-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-screen-handler-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-sound-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-transfer-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-transitive-access-wideners-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-command-api-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-commands-v0-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-convention-tags-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-keybindings-v0-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-loot-api-v2-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-renderer-registries-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-rendering-data-attachment-v1-0.116.3.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-rendering-v0-0.116.3.jar"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "fabric-gametest-api-v1-2.0.5+6fc22b9919.jar",
+      "sha256": "8d7efad10a5ed4c5eec43f134f9e441f0d09ca6c442ee67f16ee18b054a5f6b4",
+      "local_source": "/workspace/scratch/64a908727f09/tooling/gradle-home/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-gametest-api-v1/2.0.5+6fc22b9919/c57575f02e5270cac445d9949a60c8c916d258d8/fabric-gametest-api-v1-2.0.5+6fc22b9919.jar",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "fabric-gametest-api-v1",
+        "name": "Fabric Game Test API (v1)",
+        "version": "2.0.5+6fc22b9919",
+        "environment": "*",
+        "license": "Apache-2.0",
+        "icon": "assets/fabric-gametest-api-v1/icon.png",
+        "contact": {
+          "homepage": "https://fabricmc.net",
+          "irc": "irc://irc.esper.net:6667/fabric",
+          "issues": "https://github.com/FabricMC/fabric/issues",
+          "sources": "https://github.com/FabricMC/fabric"
+        },
+        "authors": [
+          "FabricMC"
+        ],
+        "entrypoints": {
+          "main": [
+            "net.fabricmc.fabric.impl.gametest.FabricGameTestModInitializer"
+          ]
+        },
+        "depends": {
+          "fabricloader": ">=0.15.11",
+          "fabric-resource-loader-v0": "*"
+        },
+        "description": "Allows registration of custom game tests.",
+        "mixins": [
+          "fabric-gametest-api-v1.mixins.json"
+        ],
+        "accessWidener": "fabric-gametest-api-v1.accesswidener",
+        "custom": {
+          "fabric-api:module-lifecycle": "stable"
+        }
+      }
+    },
+    {
+      "filename": "lithium-fabric-0.15.4+mc1.21.1.jar",
+      "sha256": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa",
+      "local_source": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "lithium",
+        "version": "0.15.4+mc1.21.1",
+        "name": "Lithium",
+        "description": "Lithium is a free and open-source optimization mod for Minecraft which makes a wide range of performance improvements to the game.",
+        "authors": [
+          "JellySquid",
+          "2No2Name"
+        ],
+        "contact": {
+          "homepage": "https://jellysquid.me/projects/",
+          "sources": "https://github.com/CaffeineMC/lithium-fabric",
+          "issues": "https://github.com/CaffeineMC/lithium-fabric/issues"
+        },
+        "license": "LGPL-3.0-only",
+        "icon": "assets/lithium/lithium-icon.png",
+        "environment": "*",
+        "entrypoints": {
+          "main": [
+            "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod"
+          ]
+        },
+        "mixins": [
+          "lithium.mixins.json",
+          "lithium-fabric.mixins.json"
+        ],
+        "accessWidener": "lithium.accesswidener",
+        "depends": {
+          "fabricloader": ">=0.15.1",
+          "minecraft": [
+            "1.21",
+            "1.21.1"
+          ]
+        },
+        "breaks": {
+          "optifabric": "*"
+        }
+      }
+    },
+    {
+      "filename": "c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+      "sha256": "f135f582a97249c23dc650190135c9b7851331cb321ee13ad268d8bd802d3911",
+      "local_source": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "c2me",
+        "version": "0.4.0-alpha.0.30+1.21.1",
+        "name": "Concurrent Chunk Management Engine",
+        "description": "A Fabric mod designed to improve the chunk performance of Minecraft.",
+        "authors": [
+          "RelativityMC",
+          "ishland"
+        ],
+        "contact": {
+          "sources": "https://github.com/RelativityMC/C2ME-fabric",
+          "issues": "https://github.com/RelativityMC/C2ME-fabric/issues",
+          "discord": "https://discord.gg/Kdy8NM5HW4",
+          "homepage": "https://modrinth.com/mod/c2me-fabric"
+        },
+        "license": "MIT",
+        "icon": "assets/c2me/icon.png",
+        "environment": "*",
+        "entrypoints": {
+          "main": [
+            "com.ishland.c2me.C2MEMod"
+          ],
+          "preLaunch": [
+            "com.ishland.c2me.PreLaunchHandler"
+          ]
+        },
+        "depends": {
+          "fabricloader": ">=0.18.3",
+          "java": ">=21",
+          "minecraft": [
+            "=1.21.1",
+            "=1.21"
+          ],
+          "c2me-base": "*"
+        },
+        "conflicts": {
+          "dynview": "*",
+          "betterchunkloading": "*"
+        },
+        "breaks": {
+          "tic_tacs": "*",
+          "optifabric": "*"
+        },
+        "jars": [
+          {
+            "file": "META-INF/jars/asyncutil-0.1.0.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-base-mc1.21.1-0.4.0-alpha.0.30-all.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-client-uncapvd-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-chunkio-threading-issues-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-general-threading-issues-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-worldgen-threading-issues-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-worldgen-vanilla-bugs-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-notickvd-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-allocs-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-chunkio-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-dfc-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-math-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-natives-math-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-scheduling-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-worldgen-general-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-worldgen-vanilla-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-rewrites-chunk-system-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-rewrites-chunkio-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-server-utils-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-threading-lighting-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/caffeine-3.2.1.jar"
+          },
+          {
+            "file": "META-INF/jars/core-3.6.5.jar"
+          },
+          {
+            "file": "META-INF/jars/exp4j-0.4.8.jar"
+          },
+          {
+            "file": "META-INF/jars/jctools-core-4.0.5.jar"
+          },
+          {
+            "file": "META-INF/jars/mixinsquared-fabric-0.3.7-beta.1.jar"
+          },
+          {
+            "file": "META-INF/jars/reactive-streams-1.0.4.jar"
+          },
+          {
+            "file": "META-INF/jars/rxjava-3.1.12.jar"
+          },
+          {
+            "file": "META-INF/jars/toml-3.6.5.jar"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "project": "lithium",
+      "version_id": "N08Z8wog",
+      "version": "mc1.21.1-0.15.4-fabric",
+      "filename": "lithium-fabric-0.15.4+mc1.21.1.jar",
+      "local_path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+      "size": 797454,
+      "sha256": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa",
+      "sha512": "182064b00e6315e2255b857eaab8eb759e6b042ebd4cc8b855ff0d93f875a5a7188fac49f878d7b29d4ef7e6b6341190ad7f6f6f39f4a6d2c62003468b08e4c6",
+      "source_url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+      "project_version_url": "https://modrinth.com/mod/lithium/version/N08Z8wog",
+      "fabric_mod": {
+        "id": "lithium",
+        "version": "0.15.4+mc1.21.1",
+        "environment": "*",
+        "depends": {
+          "fabricloader": ">=0.15.1",
+          "minecraft": [
+            "1.21",
+            "1.21.1"
+          ]
+        },
+        "recommends": null,
+        "suggests": null,
+        "breaks": {
+          "optifabric": "*"
+        },
+        "jars": null,
+        "mixins": [
+          "lithium.mixins.json",
+          "lithium-fabric.mixins.json"
+        ]
+      },
+      "nested_manifests": []
+    },
+    {
+      "project": "c2me",
+      "version_id": "KxcgERSN",
+      "version": "0.4.0-alpha.0.30+1.21.1",
+      "filename": "c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+      "local_path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+      "size": 3810456,
+      "sha256": "f135f582a97249c23dc650190135c9b7851331cb321ee13ad268d8bd802d3911",
+      "sha512": "6fa50f7d626c0d0f9b877c76a2b176d8d22db17bf0530aa07ddd2a7d2f65a6328eb5326376aa28ae474d6c08610842c975548db4efc253f8386fdaefc60e08db",
+      "source_url": "https://cdn.modrinth.com/data/VSNURh3q/versions/KxcgERSN/c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+      "project_version_url": "https://modrinth.com/mod/c2me-fabric/version/KxcgERSN",
+      "fabric_mod": {
+        "id": "c2me",
+        "version": "0.4.0-alpha.0.30+1.21.1",
+        "environment": "*",
+        "depends": {
+          "fabricloader": ">=0.18.3",
+          "java": ">=21",
+          "minecraft": [
+            "=1.21.1",
+            "=1.21"
+          ],
+          "c2me-base": "*"
+        },
+        "recommends": null,
+        "suggests": null,
+        "breaks": {
+          "tic_tacs": "*",
+          "optifabric": "*"
+        },
+        "jars": [
+          {
+            "file": "META-INF/jars/asyncutil-0.1.0.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-base-mc1.21.1-0.4.0-alpha.0.30-all.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-client-uncapvd-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-chunkio-threading-issues-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-general-threading-issues-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-worldgen-threading-issues-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-fixes-worldgen-vanilla-bugs-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-notickvd-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-allocs-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-chunkio-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-dfc-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-math-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-natives-math-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-scheduling-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-worldgen-general-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-opts-worldgen-vanilla-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-rewrites-chunk-system-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-rewrites-chunkio-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-server-utils-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/c2me-fabric-threading-lighting-mc1.21.1-0.4.0-alpha.0.30.jar"
+          },
+          {
+            "file": "META-INF/jars/caffeine-3.2.1.jar"
+          },
+          {
+            "file": "META-INF/jars/core-3.6.5.jar"
+          },
+          {
+            "file": "META-INF/jars/exp4j-0.4.8.jar"
+          },
+          {
+            "file": "META-INF/jars/jctools-core-4.0.5.jar"
+          },
+          {
+            "file": "META-INF/jars/mixinsquared-fabric-0.3.7-beta.1.jar"
+          },
+          {
+            "file": "META-INF/jars/reactive-streams-1.0.4.jar"
+          },
+          {
+            "file": "META-INF/jars/rxjava-3.1.12.jar"
+          },
+          {
+            "file": "META-INF/jars/toml-3.6.5.jar"
+          }
+        ],
+        "mixins": null
+      },
+      "nested_manifests": [
+        {
+          "id": "com_ibm_async_asyncutil",
+          "version": "0.1.0",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "c2me-base",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-client-uncapvd",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-fixes-chunkio-threading-issues",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-fixes-general-threading-issues",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-fixes-worldgen-threading-issues",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*",
+            "c2me-fixes-general-threading-issues": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-fixes-worldgen-vanilla-bugs",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-notickvd",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*",
+            "c2me-rewrites-chunk-system": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-allocs",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-chunkio",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-dfc",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-math",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-natives-math",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "java": ">=25",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-scheduling",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-worldgen-general",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-opts-worldgen-vanilla",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*",
+            "c2me-opts-worldgen-general": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-rewrites-chunk-system",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-rewrites-chunkio",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-server-utils",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "c2me-threading-lighting",
+          "version": "0.4.0-alpha.0.30+1.21.1",
+          "depends": {
+            "minecraft": "*",
+            "fabricloader": "*",
+            "c2me-base": "*",
+            "c2me-fixes-general-threading-issues": "*"
+          },
+          "breaks": null
+        },
+        {
+          "id": "com_github_ben-manes_caffeine_caffeine",
+          "version": "3.2.1",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "com_electronwill_night-config_core",
+          "version": "3.6.5",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "net_objecthunter_exp4j",
+          "version": "0.4.8",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "org_jctools_jctools-core",
+          "version": "4.0.5",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "mixinsquared",
+          "version": "0.3.7-beta.1",
+          "depends": {
+            "fabricloader": ">=0.14.11"
+          },
+          "breaks": null
+        },
+        {
+          "id": "org_reactivestreams_reactive-streams",
+          "version": "1.0.4",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "io_reactivex_rxjava3_rxjava",
+          "version": "3.1.12",
+          "depends": null,
+          "breaks": null
+        },
+        {
+          "id": "com_electronwill_night-config_toml",
+          "version": "3.6.5",
+          "depends": null,
+          "breaks": null
+        }
+      ]
+    }
+  ],
+  "unselected_optional_nested_modules": [
+    {
+      "id": "c2me-client-uncapvd",
+      "version": "0.4.0-alpha.0.30+1.21.1",
+      "loaded": false,
+      "declared_environment": "client",
+      "declared_dependencies": {
+        "minecraft": "*",
+        "fabricloader": "*",
+        "c2me-base": "*"
+      },
+      "reason": "Client-only environment on a headless server"
+    },
+    {
+      "id": "c2me-opts-natives-math",
+      "version": "0.4.0-alpha.0.30+1.21.1",
+      "loaded": false,
+      "declared_environment": "*",
+      "declared_dependencies": {
+        "minecraft": "*",
+        "fabricloader": "*",
+        "java": ">=25",
+        "c2me-base": "*"
+      },
+      "reason": "Declared Java requirement >=25 is unmet by Java 21"
+    }
+  ],
+  "selected_test_sources": [
+    {
+      "class": "dev.riversandroots.riverkeeper.RiverkeeperBuildingsGameTests",
+      "source_sha256": "d682d1a1d53e9a462d5b004e5b66f84518d8d1137a489e3822df06cb77b46f98",
+      "expected_tests": 12
+    },
+    {
+      "class": "dev.riversandroots.riverkeeper.RiverkeeperPennantGameTests",
+      "source_sha256": "929575a971fd08068a9c21cb392b62c75e924a68acccd79b1f491fa72ca32620",
+      "expected_tests": 9
+    },
+    {
+      "class": "dev.riversandroots.test.RiverkeeperCollectionGameTests",
+      "source_sha256": "3d60e99032da1db058dc2a133e2caa090261b28e4cefe00495ad40b07af05619",
+      "expected_tests": 4
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisherySkiffGameTests",
+      "source_sha256": "179e001bb0acdadcdae321170e1cef17923db9842f8fe1f56e95504cadbfba4a",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryDockhandGameTests",
+      "source_sha256": "c3ac2416e96c40db01c2a03751579d015ecbba78e67894bb15b02e0f8d45331d",
+      "expected_tests": 3
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryInteractionsGameTests",
+      "source_sha256": "dd659df0c9b7e697c0000e2d2d665213c48de47b664c2f4a1f06a46f8cceecf4",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisherySocialGameTests",
+      "source_sha256": "914c9748a68ebf5b26f44fc93b5e432ce1fdb3ef640d58f24a9053e493491494",
+      "expected_tests": 7
+    },
+    {
+      "class": "dev.riversandroots.test.HeronContinuityGameTests",
+      "source_sha256": "d5242322f4c24c73c2a7abba32f337952e773ec66e29f8ad015b926cda0bae8d",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.test.HeronRecoveryGameTests",
+      "source_sha256": "5b4d3f15fe99a290530b092b2cae4971b5eacd1ecca959aa36280cf9d58ee83f",
+      "expected_tests": 10
+    },
+    {
+      "class": "dev.riversandroots.test.RestorationRewardGameTests",
+      "source_sha256": "8b8078f8692e0c180b938f35882785c7cd365eaa8e4ec2fcd0e70fd2d7b47d82",
+      "expected_tests": 7
+    },
+    {
+      "class": "dev.riversandroots.test.RestorationTaskRewardGameTests",
+      "source_sha256": "4d1b5eab114f6206f400f636b36dda64bd985b0cf2e41b90418bc6d4b8dfa39c",
+      "expected_tests": 7
+    },
+    {
+      "class": "dev.riversandroots.beaver.engineering.BeaverCreativeInventoryGameTests",
+      "source_sha256": "fdd6c5847a82b53dca94de59525de3653be6956032657118beffdf85b03b43ff",
+      "expected_tests": 3
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryCrewPersonalityGameTests",
+      "source_sha256": "456c719f13fc4241a1cc2f9c1cfc249d6fe9c4fd95c22f2bbd08c38db3bfd525",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.vole.WaterVoleGameTests",
+      "source_sha256": "913f1fd5e80f336eee5f9256a21ad975e82cd2af3901f95af17a90d810ae7cc5",
+      "expected_tests": 15
+    },
+    {
+      "class": "dev.riversandroots.worldgen.WaterVoleBurrowGenerationGameTests",
+      "source_sha256": "79757d2a10b6ae645774db5c7985d3e63d96ecd288297870a66dbb5b5025e13a",
+      "expected_tests": 3
+    },
+    {
+      "class": "dev.riversandroots.test.RiverLifeIntegrationGameTests",
+      "source_sha256": "ad35c607ef71ebbd7449047e47cb868dd668a09e581d98228e18d9c2ba51717c",
+      "expected_tests": 3
+    },
+    {
+      "class": "dev.riversandroots.performance.AiPerformanceGameTests",
+      "source_sha256": "67271d379cb6f10619e5458ce65ca45b0603521078358887c2b04d3129d5a599",
+      "expected_tests": 3
+    },
+    {
+      "class": "dev.riversandroots.sound.RiverSoundsGameTests",
+      "source_sha256": "d663ac1e3abd38adfbbd342723fb59f4d2c6cb509ce0752ac3cf1a306fdeb8e1",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.SustainableFisheryGameTests",
+      "source_sha256": "311d7d4393c29e9a87b0c1bbb699b0deecb99a5de834989da77d23c14fcebc5b",
+      "expected_tests": 13
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryBerthRecoveryGameTests",
+      "source_sha256": "ffcafa8c18b15cba5173dabc646043d72a86a5c24c86a769b7fec78f8c22f500",
+      "expected_tests": 1
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryAnimationAudioGameTests",
+      "source_sha256": "512a633958173d8553d2eef6436c718f164ae85f0cd141c76e23ddc9808550c8",
+      "expected_tests": 1
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryTrafficGameTests",
+      "source_sha256": "85f00cb20a973eaf6c80fea5b7c6c50cc1e8d0e88a2482d16f6a3862686796a3",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.sound.WildlifeAnimationSoundGameTests",
+      "source_sha256": "8d3070b1b9af10b8129c73d7c801b0b46adc8ec47b1664fe355e1c5eb711dc9d",
+      "expected_tests": 2
+    },
+    {
+      "class": "dev.riversandroots.fishery.FisheryCommissioningGameTests",
+      "source_sha256": "e38c87454ad2cbfd7d42a0f7a2f52b2754aad63fe036cc1eae2470db88232d3f",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.RiverDeliveryGameTests",
+      "source_sha256": "fe9a324455ad1793e502bcdb13bd80fe0239738ca154aff81a24af810b863e1b",
+      "expected_tests": 8
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportHubGameTests",
+      "source_sha256": "4287fdd13b352ef602647c071b6abafb20c6dc2ad4f6b151aee96866037673dc",
+      "expected_tests": 6
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportSkiffGameTests",
+      "source_sha256": "c35894c33c16153b30de96609cbcf6adcf2ca9fa5ced62a82ec3b862d915c957",
+      "expected_tests": 6
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLandingUpgradeGameTests",
+      "source_sha256": "ef6c011dfd769944857b75523f6d861be9b1e826ca11af1341e3c517cd3b3c48",
+      "expected_tests": 6
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportRoutePlanningGameTests",
+      "source_sha256": "93301c8f088f07327dd9690f577a0e3448d51b3fb0829f72a1d767177ac24102",
+      "expected_tests": 6
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLandingManagementGameTests",
+      "source_sha256": "1e882e124422a83ef49b0d1ab723ee3bc16007f56608a7febd7508e126e43d08",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLandingOrientationGameTests",
+      "source_sha256": "667943aaf2cf831ad6f388ad45ebf8cb9d111ee0435fe1f697d535352946fa47",
+      "expected_tests": 3
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryLoadingRecoveryGameTests",
+      "source_sha256": "c6daa946d7ce7a9691e41834d35743e23f108285f8b1e8962a720663fcb9dbd9",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportReliabilityGameTests",
+      "source_sha256": "5af5fe42e83f06a412e439ce9b50d820ddbcd013b442e2c996c8f3c8b99b7224",
+      "expected_tests": 4
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportRoundTripControlGameTests",
+      "source_sha256": "2bab66b4b888981e22eb10ae04823b8e85f7b7fc2aed537af41ed3d890a66a5b",
+      "expected_tests": 4
+    },
+    {
+      "class": "dev.riversandroots.fishery.TransportRouteCacheGameTests",
+      "source_sha256": "6966d10bdb865f1deca96f9716d98d2aa8cbb2f83b02e89c111a42595f13ca03",
+      "expected_tests": 5
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryRoundTripCapacityGameTests",
+      "source_sha256": "de66fdbd1706270d8ee0d006d43dda1a15a50fb3d4ce7b6f7ea03471b651eb63",
+      "expected_tests": 9
+    },
+    {
+      "class": "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests",
+      "source_sha256": "a0be61b541dea312d79b9a1d3a1c1a28569d9f686727cef3b653333e8f7ec249",
+      "expected_tests": 6
+    }
+  ],
+  "runtime": {
+    "classpath": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/fabric-loader-0.20.1.jar:/workspace/scratch/64a908727f09/tooling/gradle-home/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/9ce486577f40c5ed70b243b4a513bdf5dcf2cc7f/intermediary-1.21.1-v2.jar:/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/versions/1.21.1/server-1.21.1.jar",
+    "main_class": "net.fabricmc.loader.impl.launch.knot.KnotServer",
+    "runtime_libraries": [
+      {
+        "coordinate": "com.github.oshi:oshi-core:6.4.10",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar",
+        "sha256": "fef001a7a13515c273f30915915580782afbc45273cc07aa15994e51563ef310",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.google.code.gson:gson:2.10.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+        "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.google.guava:failureaccess:1.0.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar",
+        "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.google.guava:guava:32.1.2-jre",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar",
+        "sha256": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.mojang:authlib:6.0.54",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar",
+        "sha256": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.mojang:brigadier:1.3.10",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar",
+        "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.mojang:datafixerupper:8.0.16",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar",
+        "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "com.mojang:logging:1.2.7",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar",
+        "sha256": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "commons-io:commons-io:2.15.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar",
+        "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-buffer:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar",
+        "sha256": "a4393f5b395486cc74d0325c9b41311abb9513ba0fd7ef8cf46e9345c3bffbea",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-codec:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar",
+        "sha256": "bcc96737a0f912fcf031cf8c45ebda352a90a40437db0832caad3d5a63618b38",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-common:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar",
+        "sha256": "a8aca0c8e9347acc75c885ecc749195d9775369aa520b9276f2d1128210a6c17",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-handler:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar",
+        "sha256": "bd4771d19149cbc9c7464ed2d58035d79cdfed7adb59d38718b0d8e7a3dcc2de",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-resolver:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar",
+        "sha256": "38a018c6d9fb2cb11b72881354782b45080bbd20b9a0ad6cde28b80d431ed0b1",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-transport:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar",
+        "sha256": "197fd2d6c6b4afe677d9e95bf2e36b49a0bcabdfce0583683fb73f29a3f5a407",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-transport-classes-epoll:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar",
+        "sha256": "ee65fa17fe65f18fd22269f92bddad85bfb3a263cf65eba01e116a2f30b86ff5",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-transport-native-epoll:4.1.97.Final:linux-x86_64",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar",
+        "sha256": "1e83fc9f82e5415cdbb688c6a5c6bbbd7d198e9fdd6fdf64b3dc5d54dd1acfd0",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-transport-native-epoll:4.1.97.Final:linux-aarch_64",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar",
+        "sha256": "93b5fe8f3829dcb5e033d8d40d59159366ff4cf8266c903bbd6a4aeed9e59bac",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "io.netty:netty-transport-native-unix-common:4.1.97.Final",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar",
+        "sha256": "412fe140257c2dda5a5e15bee911298bd61928d03ee6be4db588e82c196c5dc6",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "it.unimi.dsi:fastutil:8.5.12",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar",
+        "sha256": "b5543ee08d062d551cf0a5c9bc0fb70588b0382079029ba48941fa9c9be8a5d4",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "net.java.dev.jna:jna:5.14.0",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar",
+        "sha256": "34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "net.java.dev.jna:jna-platform:5.14.0",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar",
+        "sha256": "ae4caceb3840730c2537f9b7fb55a01baba580286b4122951488bcee558c2449",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "net.sf.jopt-simple:jopt-simple:5.0.4",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+        "sha256": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.apache.commons:commons-lang3:3.14.0",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar",
+        "sha256": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.apache.logging.log4j:log4j-api:2.22.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar",
+        "sha256": "5d7beae7ff15d8516d6517121d7f12a79a6ac180df64b5fcec55d5be21056e53",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.apache.logging.log4j:log4j-core:2.22.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar",
+        "sha256": "46dccecac556623d8e2ce8648496824a82951d139062a4e61148aff1a25ed18d",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar",
+        "sha256": "1920cd69d8682c7ef249bb407a3d0685723aa1785867cf4c53258da6bf14da97",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.joml:joml:1.10.5",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar",
+        "sha256": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.lz4:lz4-java:1.8.0",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar",
+        "sha256": "d74a3334fb35195009b338a951f918203d6bbca3d1d359033dc33edd1cadc9ef",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.slf4j:slf4j-api:2.0.9",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/runtime/libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar",
+        "sha256": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c",
+        "source": "official Minecraft server bundler"
+      },
+      {
+        "coordinate": "org.ow2.asm:asm:9.10.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+        "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+        "source": "official Fabric Loader installer manifest"
+      },
+      {
+        "coordinate": "org.ow2.asm:asm-analysis:9.10.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+        "sha256": "dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc",
+        "source": "official Fabric Loader installer manifest"
+      },
+      {
+        "coordinate": "org.ow2.asm:asm-commons:9.10.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+        "sha256": "6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895",
+        "source": "official Fabric Loader installer manifest"
+      },
+      {
+        "coordinate": "org.ow2.asm:asm-tree:9.10.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+        "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b",
+        "source": "official Fabric Loader installer manifest"
+      },
+      {
+        "coordinate": "org.ow2.asm:asm-util:9.10.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+        "sha256": "1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c",
+        "source": "official Fabric Loader installer manifest"
+      },
+      {
+        "coordinate": "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+        "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d",
+        "source": "official Fabric Loader installer manifest"
+      },
+      {
+        "coordinate": "net.fabricmc:fabric-loader:0.20.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/compat-mods/loader-0.20.1/fabric-loader-0.20.1.jar",
+        "sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+        "source": "official artifact"
+      },
+      {
+        "coordinate": "net.fabricmc:intermediary:1.21.1",
+        "path": "/workspace/scratch/64a908727f09/tooling/gradle-home/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/9ce486577f40c5ed70b243b4a513bdf5dcf2cc7f/intermediary-1.21.1-v2.jar",
+        "sha256": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+        "source": "official artifact"
+      }
+    ],
+    "minecraft_server_sha256": "c301de10f575027d13eac18c7f34409d60648cf56a35d566aa1f530ff617840a",
+    "official_server_bundle_sha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader_sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad"
+  },
+  "log": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compatibility.log",
+  "log_sha256": "a838d12aa911329a6f1b7a6e1af82ef0ddace6bcf1a71664fec812eb5d3f83f8",
+  "junit_xml": "/workspace/scratch/64a908727f09/tooling/compatibility-1290/production-compat-runtime/gametest-results.xml",
+  "junit_xml_sha256": "4acbdac7920a1f659335b716018a1272fe19e7ce234e3d0c6c8349fa888c295f",
+  "log_observations": {
+    "known_environment_limitations": [
+      {
+        "log_line": "[09:07:59] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key",
+        "cause": "UnknownHostException: api.minecraftservices.com",
+        "scope": "The offline headless test host could not resolve the optional Mojang public-key service. Authentication is not tested; gameplay and byte-integrity checks remain required."
+      }
+    ],
+    "unexpected_runtime_errors": [],
+    "raw_log_has_error_records": true
+  },
+  "development_harness_limitation": "The official C2ME artifact declares Loom1.17.21, which the stable source Loom1.10.5 correctly refuses to remap. Production validation loads original artifacts; no third-party metadata guard is bypassed."
+}

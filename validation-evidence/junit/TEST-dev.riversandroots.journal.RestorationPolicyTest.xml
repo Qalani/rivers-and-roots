@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.journal.RestorationPolicyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:36" hostname="474c3fd02591" time="0.004">
+  <properties/>
+  <testcase name="theFirstHealthyAssessmentStartsAClockWithoutBackdatingIt()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.001"/>
+  <testcase name="worldTimeRollbackNeverSubtractsOrAwardsTime()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.0"/>
+  <testcase name="restorationRequiresPlantsAndAnOpenUnenclosedChannel()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.001"/>
+  <testcase name="aFreshDeteriorationResetsTheHoldButRetainsCompletedMilestones()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.0"/>
+  <testcase name="staleOrFutureAssessmentsPauseWithoutInventingProgress()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.0"/>
+  <testcase name="leavingTheAreaOrLoggingOutDoesNotAddOfflineTime()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.0"/>
+  <testcase name="aShortObservedPauseCannotBeCreditedOnReturn()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.0"/>
+  <testcase name="onlyObservedHealthyTimeCompletesTheHold()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.001"/>
+  <testcase name="drainingTheRiverCannotCompleteAProject()" classname="dev.riversandroots.journal.RestorationPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
