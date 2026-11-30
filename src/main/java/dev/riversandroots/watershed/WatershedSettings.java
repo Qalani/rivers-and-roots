@@ -2,11 +2,7 @@ package dev.riversandroots.watershed;
 
 /** All limits are per loaded server dimension; no scan creates chunk tickets. */
 public record WatershedSettings(
-        int columnsPerTick,
-        int rescanIntervalTicks,
-        int playerChunkRadius,
-        int maxQueuedChunks,
-        int maxSavedChunks) {
+        int columnsPerTick, int rescanIntervalTicks, int playerChunkRadius, int maxQueuedChunks, int maxSavedChunks) {
 
     public static final WatershedSettings DEFAULTS = new WatershedSettings(12, 1200, 1, 512, 8192);
 

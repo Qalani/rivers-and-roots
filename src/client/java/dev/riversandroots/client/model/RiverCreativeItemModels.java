@@ -7,9 +7,12 @@ import net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredica
 
 /** Creative state variants use the same wood/cut textures that their placed blocks use. */
 public final class RiverCreativeItemModels {
-    private RiverCreativeItemModels() { }
+    private RiverCreativeItemModels() {}
+
     public static void register() {
-        FabricModelPredicateProviderRegistry.register(BeaverContent.GNAWED_LOG_ITEM, RiversAndRoots.id("gnawed_variant"),
+        FabricModelPredicateProviderRegistry.register(
+                BeaverContent.GNAWED_LOG_ITEM,
+                RiversAndRoots.id("gnawed_variant"),
                 (stack, world, entity, seed) -> GnawedLogItem.modelVariant(stack));
     }
 }

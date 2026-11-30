@@ -12,7 +12,11 @@ import net.minecraft.util.math.Vec3d;
 
 /** Reproduces a curved final target caught behind an already moored neighbouring hull. */
 public final class FisheryBerthRecoveryGameTests implements FabricGameTest {
-    @GameTest(templateName="riversandroots-test:habitat", batchId="fishery_blocked_final_berth", skyAccess=true, tickLimit=100)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "fishery_blocked_final_berth",
+            skyAccess = true,
+            tickLimit = 100)
     public void finalCurveInsideMooredNeighbourRecoversPhysicallyAndKeepsTheOriginalReturnClock(TestContext test) {
         var fixture = SustainableFisheryGameTests.river(test, 4);
         var world = test.getWorld();
@@ -27,17 +31,22 @@ public final class FisheryBerthRecoveryGameTests implements FabricGameTest {
         for (var boat : boats) {
             Vec3d home = Vec3d.of(boat.berthPos().south()).add(.5, .91, .5);
             boat.drivePose(new FisheryAnimation.Pose(home, 180, 0, 18, false, false, 0, 1), true);
-            NbtCompound saved = new NbtCompound(); boat.writeCustomDataToNbt(saved);
-            NbtCompound quiet = new NbtCompound(); quiet.putInt("Cooldown", 2400); saved.put("FisherySocial", quiet);
+            NbtCompound saved = new NbtCompound();
+            boat.writeCustomDataToNbt(saved);
+            NbtCompound quiet = new NbtCompound();
+            quiet.putInt("Cooldown", 2400);
+            saved.put("FisherySocial", quiet);
             if (boat.berthPos().getX() == station.getPos().getX()) {
                 returning = boat;
-                saved.putBoolean("SkiffDocked", false); saved.putBoolean("Moored", false);
+                saved.putBoolean("SkiffDocked", false);
+                saved.putBoolean("Moored", false);
                 saved.putDouble("RouteOffsetX", .04140976174839283);
                 saved.putDouble("RouteOffsetZ", -.18855057715128576);
                 boat.setPosition(core.add(2.228249317035079, -.08659459337644648, 2.3019209913909435));
             } else if (boat.berthPos().getX() == station.getPos().getX() + 2) {
                 // The other returning hull leaves the same narrow, physically clear gap as the failure trace.
-                saved.putBoolean("SkiffDocked", false); saved.putBoolean("Moored", false);
+                saved.putBoolean("SkiffDocked", false);
+                saved.putBoolean("Moored", false);
                 boat.setPosition(core.add(3.0299417078495026, -.10199576204247052, 2.5005186884664));
             }
             boat.readCustomDataFromNbt(saved);
@@ -55,32 +64,46 @@ public final class FisheryBerthRecoveryGameTests implements FabricGameTest {
             var pose = new FisheryAnimation.Pose(planned, 180, -20, 18, false, true, 0, .96F);
             boolean advanced = boat.drivePose(pose, progress >= returnEnd);
             if (advanced && progress < returnEnd) progress++;
-            test.assertTrue(boat.getPos().distanceTo(before) <= .066,
+            test.assertTrue(
+                    boat.getPos().distanceTo(before) <= .066,
                     "Every detour step is physical cruising motion, never a teleport to the berth");
-            for (var other : boats) if (other != boat)
-                test.assertFalse(boat.getBoundingBox().intersects(other.getBoundingBox()),
-                        "Recovery preserves hull separation, including the narrow gap between the two neighbours");
+            for (var other : boats)
+                if (other != boat)
+                    test.assertFalse(
+                            boat.getBoundingBox().intersects(other.getBoundingBox()),
+                            "Recovery preserves hull separation, including the narrow gap between the two neighbours");
             if (boat.getPos().squaredDistanceTo(home) < .001 && progress < returnEnd) {
                 reachedBeforeDeadline = true;
                 test.assertFalse(boat.docked(), "An early physical arrival waits for the existing return clock");
             }
-            test.assertTrue(boat.carriedFish().getCount() == 3 && !boat.hasClaimedCatch(),
+            test.assertTrue(
+                    boat.carriedFish().getCount() == 3 && !boat.hasClaimedCatch(),
                     "A clearance manoeuvre cannot alter cargo or create an earned-catch receipt");
-            if (!savedDuringRecovery && frame > 12 && boat.getPos().distanceTo(core.add(2.228249317035079, -.08659459337644648, 2.3019209913909435)) > .25) {
-                NbtCompound saved = new NbtCompound(); boat.writeCustomDataToNbt(saved);
+            if (!savedDuringRecovery
+                    && frame > 12
+                    && boat.getPos().distanceTo(core.add(2.228249317035079, -.08659459337644648, 2.3019209913909435))
+                            > .25) {
+                NbtCompound saved = new NbtCompound();
+                boat.writeCustomDataToNbt(saved);
                 if (saved.getBoolean("RecoveringBerth")) {
-                    boat.readCustomDataFromNbt(saved); savedDuringRecovery = true;
+                    boat.readCustomDataFromNbt(saved);
+                    savedDuringRecovery = true;
                 }
             }
             if (boat.docked() && boat.getPos().squaredDistanceTo(home) < .001) {
-                test.assertTrue(progress == returnEnd && savedDuringRecovery && reachedBeforeDeadline,
+                test.assertTrue(
+                        progress == returnEnd && savedDuringRecovery && reachedBeforeDeadline,
                         "The recovered hull waits through its original timing, resumes across reload and then moors at its own berth");
-                boats.forEach(FisherySkiffEntity::discard); test.complete(); return;
+                boats.forEach(FisherySkiffEntity::discard);
+                test.complete();
+                return;
             }
             boat.tick();
         }
         boats.forEach(FisherySkiffEntity::discard);
-        test.assertTrue(false, "A blocked final curve must recover around the tied neighbour; relative=" + boat.getPos().subtract(core)
-                + ", progress=" + progress + "/" + returnEnd);
+        test.assertTrue(
+                false,
+                "A blocked final curve must recover around the tied neighbour; relative="
+                        + boat.getPos().subtract(core) + ", progress=" + progress + "/" + returnEnd);
     }
 }

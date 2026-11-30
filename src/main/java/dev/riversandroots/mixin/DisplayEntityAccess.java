@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface DisplayEntityAccess {
     @Invoker("setTransformation")
     void riversandroots$setTreeTransformation(AffineTransformation transformation);
+
     @Invoker("setStartInterpolation")
     void riversandroots$startTreeInterpolation(int ticks);
 }

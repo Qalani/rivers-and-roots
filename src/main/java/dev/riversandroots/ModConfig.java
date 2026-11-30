@@ -2,10 +2,10 @@ package dev.riversandroots;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import net.fabricmc.loader.api.FabricLoader;
 
 /** Server-authoritative tuning. Restart the world/server after editing. */
 public final class ModConfig {
@@ -25,9 +25,11 @@ public final class ModConfig {
     public int maxNearbyHerons = 2;
     /** Covered banks can attract water voles in both newly generated and existing waterways. */
     public boolean waterVolesEnabled = true;
+
     public int waterVoleLocalPopulationCap = 6;
     /** Custom audio multipliers: 0 mutes this group, 1 is the gentle default, 2 is the maximum. */
     public double wildlifeSoundVolume = 1;
+
     public double fisheryCrewSoundVolume = 1;
     public double fisherySkiffSoundVolume = 1;
     public boolean heronFlightEnabled = true;
@@ -39,11 +41,13 @@ public final class ModConfig {
     public boolean habitatParticlesEnabled = true;
     /** Legacy 1.3 setting retained for old configuration files; table challenges use no hold timer. */
     public int restorationHoldTicks = 6000;
+
     public int restorationRange = 50;
     public int restorationColumnsPerTick = 128;
     public int restorationRescanTicks = 200;
     /** Local connected-river quality is the principal beaver settlement requirement. */
     public int beaverMinimumRiverQuality = 60;
+
     public int beaverQualityRange = 48;
     public int beaverConditionColumnsPerTick = 128;
     public int beaverLocalPopulationCap = 12;
@@ -62,7 +66,8 @@ public final class ModConfig {
                 ModConfig parsed = gson.fromJson(reader, ModConfig.class);
                 if (parsed != null) config = parsed;
             } catch (IOException | RuntimeException ex) {
-                RiversAndRoots.LOGGER.warn("Could not read {}; using safe defaults. The existing file is preserved.", path, ex);
+                RiversAndRoots.LOGGER.warn(
+                        "Could not read {}; using safe defaults. The existing file is preserved.", path, ex);
             }
         }
         config.validate();

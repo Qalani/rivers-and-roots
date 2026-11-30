@@ -12,7 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ServerPlayerInteractionManager.class)
 public abstract class BeaverPlayerBreakMixin {
-    @Shadow protected ServerWorld world;
-    @Inject(method="tryBreakBlock",at=@At("RETURN"))
-    private void forgetRemovedPlacement(BlockPos pos,CallbackInfoReturnable<Boolean> cir){if(cir.getReturnValue())BeaverEngineering.recordPlayerBreak(world,pos);}
+    @Shadow
+    protected ServerWorld world;
+
+    @Inject(method = "tryBreakBlock", at = @At("RETURN"))
+    private void forgetRemovedPlacement(BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValue()) BeaverEngineering.recordPlayerBreak(world, pos);
+    }
 }

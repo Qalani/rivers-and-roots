@@ -8,5 +8,6 @@ final class SurveyStyle {
     static final int PANEL = 0xEE142D27;
     static final int BORDER = 0xFF557A62;
     static final int HEALTHY = 0xFF92CA82;
-    private SurveyStyle() { }
+
+    private SurveyStyle() {}
 }

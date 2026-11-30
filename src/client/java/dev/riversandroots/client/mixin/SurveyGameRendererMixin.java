@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GameRenderer.class)
 public abstract class SurveyGameRendererMixin {
     @Inject(method = "renderHand", at = @At("HEAD"), cancellable = true)
-    private void riversandroots$surveyHasNoPlayerHand(Camera camera, float tickDelta, Matrix4f matrix, CallbackInfo info) {
+    private void riversandroots$surveyHasNoPlayerHand(
+            Camera camera, float tickDelta, Matrix4f matrix, CallbackInfo info) {
         if (SurveyCameraController.isActive() || TransportCameraController.isActive()) info.cancel();
     }
 

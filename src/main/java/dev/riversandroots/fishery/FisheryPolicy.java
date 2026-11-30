@@ -6,13 +6,16 @@ public final class FisheryPolicy {
     public static final int TRIP_TICKS = 600;
     public static final long UNIT = 1_000_000L;
     public static final long MAX_TRIP_UNITS = 30 * UNIT;
+
     private FisheryPolicy() {}
 
     /** At 80 the quality multiplier is one half; it reaches one at 100. */
     public static long catchUnits(int quality, int measuredZoneScale, int berths, int sharingStations) {
         if (quality < MIN_QUALITY || measuredZoneScale < 1 || berths < 1 || sharingStations < 1) return 0;
         long qualityUnits = UNIT / 2 + (long) (Math.min(100, quality) - MIN_QUALITY) * UNIT / 40;
-        return qualityUnits * Math.clamp(measuredZoneScale, 1, 4) * Math.clamp(berths, 1, 5)
+        return qualityUnits
+                * Math.clamp(measuredZoneScale, 1, 4)
+                * Math.clamp(berths, 1, 5)
                 / Math.clamp(sharingStations, 1, 512);
     }
 

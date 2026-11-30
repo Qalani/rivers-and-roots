@@ -10,6 +10,10 @@ public final class FisheryDockhandModels {
     public static final Identifier HEAD = RiversAndRoots.id("block/fishery_dockhand_head");
     public static final Identifier ARM = RiversAndRoots.id("block/fishery_dockhand_arm");
     public static final Identifier LEG = RiversAndRoots.id("block/fishery_dockhand_leg");
-    private FisheryDockhandModels() { }
-    public static void register() { ModelLoadingPlugin.register(context -> context.addModels(BODY, HEAD, ARM, LEG)); }
+
+    private FisheryDockhandModels() {}
+
+    public static void register() {
+        ModelLoadingPlugin.register(context -> context.addModels(BODY, HEAD, ARM, LEG));
+    }
 }

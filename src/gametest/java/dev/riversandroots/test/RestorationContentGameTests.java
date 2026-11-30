@@ -4,7 +4,6 @@ import dev.riversandroots.block.ModBlocks;
 import dev.riversandroots.content.BrushwoodBundleBlock;
 import dev.riversandroots.content.RestorationContent;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.registry.tag.FluidTags;
@@ -21,9 +20,11 @@ public final class RestorationContentGameTests implements FabricGameTest {
         context.setBlockState(p.up(), Blocks.WATER);
         context.waitAndRun(4, () -> {
             context.expectBlock(RestorationContent.RIFFLE_GRAVEL, p);
-            context.assertTrue(ModBlocks.REED_BED.getDefaultState()
-                    .with(dev.riversandroots.block.ReedBedBlock.WATERLOGGED, true)
-                    .canPlaceAt(context.getWorld(), context.getAbsolutePos(p.up())),
+            context.assertTrue(
+                    ModBlocks.REED_BED
+                            .getDefaultState()
+                            .with(dev.riversandroots.block.ReedBedBlock.WATERLOGGED, true)
+                            .canPlaceAt(context.getWorld(), context.getAbsolutePos(p.up())),
                     "The stable riffle bed must be a valid wetland planting substrate");
             context.complete();
         });
@@ -35,11 +36,14 @@ public final class RestorationContentGameTests implements FabricGameTest {
         context.setBlockState(p.down(), Blocks.DIRT);
         var state = RestorationContent.BRUSHWOOD_BUNDLE.getDefaultState().with(BrushwoodBundleBlock.WATERLOGGED, true);
         context.setBlockState(p, state);
-        context.assertTrue(state.getCollisionShape(context.getWorld(), absolute, ShapeContext.absent()).isEmpty(),
+        context.assertTrue(
+                state.getCollisionShape(context.getWorld(), absolute, ShapeContext.absent())
+                        .isEmpty(),
                 "Brushwood cover must remain passable, including for waterway wildlife");
         context.assertTrue(state.getFluidState().isIn(FluidTags.WATER), "Brushwood must retain its source water");
         context.getWorld().breakBlock(absolute, true);
-        context.assertTrue(context.getWorld().getFluidState(absolute).isIn(FluidTags.WATER),
+        context.assertTrue(
+                context.getWorld().getFluidState(absolute).isIn(FluidTags.WATER),
                 "Harvesting waterlogged brushwood must leave the original water behind");
         context.complete();
     }

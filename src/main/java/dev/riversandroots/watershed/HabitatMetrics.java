@@ -18,8 +18,29 @@ public record HabitatMetrics(
         int riverSamples,
         int reedSamples,
         double measuredEcologyScore) {
-    public HabitatMetrics(int totalColumns,int loadedColumns,int waterSamples,int coreWaterSamples,int openWaterSamples,int vegetationSamples,int barrierEdges,int freshwaterSamples,int riverSamples,int reedSamples){
-        this(totalColumns,loadedColumns,waterSamples,coreWaterSamples,openWaterSamples,vegetationSamples,barrierEdges,freshwaterSamples,riverSamples,reedSamples,-1);
+    public HabitatMetrics(
+            int totalColumns,
+            int loadedColumns,
+            int waterSamples,
+            int coreWaterSamples,
+            int openWaterSamples,
+            int vegetationSamples,
+            int barrierEdges,
+            int freshwaterSamples,
+            int riverSamples,
+            int reedSamples) {
+        this(
+                totalColumns,
+                loadedColumns,
+                waterSamples,
+                coreWaterSamples,
+                openWaterSamples,
+                vegetationSamples,
+                barrierEdges,
+                freshwaterSamples,
+                riverSamples,
+                reedSamples,
+                -1);
     }
 
     public double coverage() {
@@ -39,8 +60,11 @@ public record HabitatMetrics(
     }
 
     public boolean applicable() {
-        return totalColumns > 0 && loadedColumns >= 0 && coverage() >= 0.5
-                && waterSamples >= 8 && coreWaterSamples >= 4
+        return totalColumns > 0
+                && loadedColumns >= 0
+                && coverage() >= 0.5
+                && waterSamples >= 8
+                && coreWaterSamples >= 4
                 && freshwaterSamples >= waterSamples * 0.6
                 && (riverSamples > 0 || reedSamples > 0 || waterSamples >= 12);
     }

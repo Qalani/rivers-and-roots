@@ -7,27 +7,26 @@ final class BeaverDamShape {
     private BeaverDamShape() {}
 
     private static double phase(BlockPos anchor) {
-        long mixed = (long)anchor.getX() * 73428767L ^ (long)anchor.getZ() * 912931L;
+        long mixed = (long) anchor.getX() * 73428767L ^ (long) anchor.getZ() * 912931L;
         return Math.floorMod(mixed, 4096) * (Math.PI * 2 / 4096.0);
     }
 
     /** A gentle one-column meander follows the river rather than making a rectangular margin. */
     static int contourOffset(BlockPos anchor, int along, int across) {
         double p = phase(anchor);
-        return (int)Math.round(.72 * Math.sin(along * .27 + p)
-                + .24 * Math.sin(across * .39 - p * .6));
+        return (int) Math.round(.72 * Math.sin(along * .27 + p) + .24 * Math.sin(across * .39 - p * .6));
     }
 
     /** A two-column maximum toe gives the dam different widths along its length. */
     static int toeReach(BlockPos anchor, int across, boolean upstream) {
         double p = phase(anchor) + (upstream ? 1.3 : 0);
-        return Math.clamp((int)Math.round(1 + .9 * Math.sin(across * .57 + p)), 0, 2);
+        return Math.clamp((int) Math.round(1 + .9 * Math.sin(across * .57 + p)), 0, 2);
     }
 
     /** Banks curve gently upstream while the complete opening and its abutments remain straight. */
     static int coreShift(BeaverDamLayout.Aperture aperture, int across) {
-        int outside=Math.max(aperture.left()-1-across,across-(aperture.left()+aperture.width()));
-        return outside<=0?0:Math.min(2,1+(outside-1)/4);
+        int outside = Math.max(aperture.left() - 1 - across, across - (aperture.left() + aperture.width()));
+        return outside <= 0 ? 0 : Math.min(2, 1 + (outside - 1) / 4);
     }
 
     /** Raised knots break up the skyline. These are additions above, never notches below, the seal. */

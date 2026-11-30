@@ -21,29 +21,64 @@ import org.jetbrains.annotations.Nullable;
 public final class RiverkeeperHabitatBasketBlock extends Block implements Waterloggable {
     public static final MapCodec<RiverkeeperHabitatBasketBlock> CODEC = createCodec(RiverkeeperHabitatBasketBlock::new);
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
-    private static final VoxelShape BASKET = createCuboidShape(2,0,2,14,10,14);
-    private static final VoxelShape OUTLINE = createCuboidShape(2,0,2,14,16,14);
+    private static final VoxelShape BASKET = createCuboidShape(2, 0, 2, 14, 10, 14);
+    private static final VoxelShape OUTLINE = createCuboidShape(2, 0, 2, 14, 16, 14);
+
     public RiverkeeperHabitatBasketBlock(Settings settings) {
-        super(settings); setDefaultState(stateManager.getDefaultState().with(WATERLOGGED,false));
+        super(settings);
+        setDefaultState(stateManager.getDefaultState().with(WATERLOGGED, false));
     }
-    @Override public MapCodec<RiverkeeperHabitatBasketBlock> getCodec() { return CODEC; }
-    @Override protected void appendProperties(StateManager.Builder<Block,BlockState> builder) { builder.add(WATERLOGGED); }
-    @Override public @Nullable BlockState getPlacementState(ItemPlacementContext context) {
+
+    @Override
+    public MapCodec<RiverkeeperHabitatBasketBlock> getCodec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+        builder.add(WATERLOGGED);
+    }
+
+    @Override
+    public @Nullable BlockState getPlacementState(ItemPlacementContext context) {
         FluidState fluid = context.getWorld().getFluidState(context.getBlockPos());
         if (!fluid.isEmpty() && !(fluid.isIn(FluidTags.WATER) && fluid.isStill())) return null;
-        return getDefaultState().with(WATERLOGGED,fluid.isIn(FluidTags.WATER));
+        return getDefaultState().with(WATERLOGGED, fluid.isIn(FluidTags.WATER));
     }
-    @Override protected boolean canPlaceAt(BlockState state,WorldView world,BlockPos pos) {
-        return world.isChunkLoaded(pos.down()) && world.getBlockState(pos.down()).isSideSolidFullSquare(world,pos.down(),Direction.UP);
+
+    @Override
+    protected boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
+        return world.isChunkLoaded(pos.down())
+                && world.getBlockState(pos.down()).isSideSolidFullSquare(world, pos.down(), Direction.UP);
     }
-    @Override protected VoxelShape getOutlineShape(BlockState state,BlockView world,BlockPos pos,ShapeContext context) { return OUTLINE; }
-    @Override protected VoxelShape getCollisionShape(BlockState state,BlockView world,BlockPos pos,ShapeContext context) { return BASKET; }
-    @Override protected FluidState getFluidState(BlockState state) { return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state); }
-    @Override protected BlockState getStateForNeighborUpdate(BlockState state,Direction direction,BlockState neighbor,WorldAccess world,BlockPos pos,BlockPos neighborPos) {
-        if (state.get(WATERLOGGED)) world.scheduleFluidTick(pos,Fluids.WATER,Fluids.WATER.getTickRate(world));
+
+    @Override
+    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        return OUTLINE;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        return BASKET;
+    }
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
+        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+    }
+
+    @Override
+    protected BlockState getStateForNeighborUpdate(
+            BlockState state,
+            Direction direction,
+            BlockState neighbor,
+            WorldAccess world,
+            BlockPos pos,
+            BlockPos neighborPos) {
+        if (state.get(WATERLOGGED)) world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         // Returning air asks vanilla to break (and drop) the supported block;
         // World.breakBlock restores its original water. Returning WATER directly
         // would silently replace a purchased basket without yielding an item.
-        return direction == Direction.DOWN && !state.canPlaceAt(world,pos) ? Blocks.AIR.getDefaultState() : state;
+        return direction == Direction.DOWN && !state.canPlaceAt(world, pos) ? Blocks.AIR.getDefaultState() : state;
     }
 }

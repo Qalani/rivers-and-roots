@@ -3,6 +3,12 @@ package dev.riversandroots.watershed;
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
 import dev.riversandroots.restoration.survey.RiverSection;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
@@ -24,13 +30,6 @@ import net.minecraft.world.Heightmap;
 import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.chunk.WorldChunk;
 
-import java.util.IdentityHashMap;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-
 /**
  * Server-thread-only habitat service. Cached queries are O(1). Scans inspect a
  * 32 x 32 square centred on the chunk, using a staggered checkerboard. A fixed
@@ -45,10 +44,10 @@ public final class WatershedManager {
     private static final int TOTAL_COLUMNS = SAMPLE_COLUMNS_PER_ROW * SAMPLE_ROWS;
     private static final int MAX_SURFACE_SEARCH = 32;
     private static final Identifier REED_ID = Identifier.of("riversandroots", "reed_bed");
-    private static final TagKey<Block> VEGETATION = TagKey.of(RegistryKeys.BLOCK,
-            Identifier.of("riversandroots", "watershed_vegetation"));
-    private static final TagKey<Block> BARRIERS = TagKey.of(RegistryKeys.BLOCK,
-            Identifier.of("riversandroots", "watershed_barriers"));
+    private static final TagKey<Block> VEGETATION =
+            TagKey.of(RegistryKeys.BLOCK, Identifier.of("riversandroots", "watershed_vegetation"));
+    private static final TagKey<Block> BARRIERS =
+            TagKey.of(RegistryKeys.BLOCK, Identifier.of("riversandroots", "watershed_barriers"));
     private static final int[][] DIRECTIONS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private static final Map<ServerWorld, RuntimeState> WORLDS = new IdentityHashMap<>();
     private static WatershedSettings settings = WatershedSettings.DEFAULTS;
@@ -116,8 +115,10 @@ public final class WatershedManager {
     }
 
     private static RuntimeState runtime(ServerWorld world) {
-        return WORLDS.computeIfAbsent(world, ignored -> new RuntimeState(
-                world.getPersistentStateManager().getOrCreate(WatershedPersistentState.TYPE, SAVE_KEY)));
+        return WORLDS.computeIfAbsent(
+                world,
+                ignored -> new RuntimeState(
+                        world.getPersistentStateManager().getOrCreate(WatershedPersistentState.TYPE, SAVE_KEY)));
     }
 
     private static boolean enqueue(ServerWorld world, RuntimeState runtime, long key, boolean force) {
@@ -158,8 +159,7 @@ public final class WatershedManager {
             budget--;
             if (task.cursor == TOTAL_COLUMNS) {
                 HabitatSnapshot previous = runtime.saved.get(task.key);
-                runtime.saved.put(task.key, task.finish(previous.state(), world.getTime()),
-                        settings.maxSavedChunks());
+                runtime.saved.put(task.key, task.finish(previous.state(), world.getTime()), settings.maxSavedChunks());
                 runtime.active = null;
             }
         }
@@ -227,8 +227,8 @@ public final class WatershedManager {
         int reeds;
         long representativeWater = Long.MIN_VALUE;
         boolean representativeIsOpen;
-        final List<RiverSection.WaterCell> ecologicalCells=new ArrayList<>();
-        final Map<Long,RiverForm> forms=new java.util.HashMap<>();
+        final List<RiverSection.WaterCell> ecologicalCells = new ArrayList<>();
+        final Map<Long, RiverForm> forms = new java.util.HashMap<>();
 
         ScanTask(long key) {
             this.key = key;
@@ -248,7 +248,8 @@ public final class WatershedManager {
             if (chunk == null) return;
             loadedColumns++;
 
-            int top = chunk.getHeightmap(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES).get(x & 15, z & 15);
+            int top =
+                    chunk.getHeightmap(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES).get(x & 15, z & 15);
             int bottom = Math.max(world.getBottomY(), top - MAX_SURFACE_SEARCH);
             boolean coveredByStructure = false;
             for (int y = Math.min(top, world.getBottomY() + world.getHeight() - 1); y >= bottom; y--) {
@@ -261,7 +262,7 @@ public final class WatershedManager {
                     coveredByStructure = true;
                     continue;
                 }
-                if(state.isOf(Blocks.ICE)||state.isOf(Blocks.SNOW))continue;
+                if (state.isOf(Blocks.ICE) || state.isOf(Blocks.SNOW)) continue;
                 if (!state.isAir() && !isVegetation(state) && !state.isIn(BlockTags.LEAVES)) {
                     // Stop at the first natural solid surface: underground lakes
                     // and distant cave plants do not represent this watershed.
@@ -270,63 +271,120 @@ public final class WatershedManager {
             }
         }
 
-        private void sampleWater(ServerWorld world, WorldChunk chunk, int x, int y, int z,
-                                 BlockState state, boolean covered) {
+        private void sampleWater(
+                ServerWorld world, WorldChunk chunk, int x, int y, int z, BlockState state, boolean covered) {
             water++;
             boolean core = (x >> 4) == chunkX && (z >> 4) == chunkZ;
             if (core) coreWater++;
             var biome = chunk.getBiomeForNoiseGen(x >> 2, y >> 2, z >> 2);
-            if (!biome.isIn(BiomeTags.IS_OCEAN)
-                    && !biome.isIn(BiomeTags.IS_NETHER) && !biome.isIn(BiomeTags.IS_END)) freshwater++;
-            if (biome.isIn(BiomeTags.IS_RIVER) || biome.matchesKey(BiomeKeys.SWAMP)
+            if (!biome.isIn(BiomeTags.IS_OCEAN) && !biome.isIn(BiomeTags.IS_NETHER) && !biome.isIn(BiomeTags.IS_END))
+                freshwater++;
+            if (biome.isIn(BiomeTags.IS_RIVER)
+                    || biome.matchesKey(BiomeKeys.SWAMP)
                     || biome.matchesKey(BiomeKeys.MANGROVE_SWAMP)) river++;
 
             BlockState above = loadedBlock(world, x, y + 1, z);
-            boolean open = above!=null&&RiverEcology.openWater(state,above,covered);
+            boolean open = above != null && RiverEcology.openWater(state, above, covered);
             if (open) openWater++;
             if (core && (representativeWater == Long.MIN_VALUE || open && !representativeIsOpen)) {
                 representativeWater = BlockPos.asLong(x, y, z);
                 representativeIsOpen = open;
             }
-            boolean green = isVegetation(state) || isVegetation(above)
+            boolean green = isVegetation(state)
+                    || isVegetation(above)
                     || isVegetation(loadedBlock(world, x, y - 1, z))
                     || isVegetation(loadedBlock(world, x, y - 2, z));
             boolean hasReed = isReed(state) || isReed(above);
-            int plantMask=RiverEcology.plantMask(state)|(above==null?0:RiverEcology.plantMask(above));
-            int depth=0,localBarriers=0;boolean wood=false;
-            for(int d=0;d<8;d++){BlockState wet=loadedBlock(world,x,y-d,z);if(wet==null||!wet.getFluidState().isIn(FluidTags.WATER))break;depth++;plantMask|=RiverEcology.plantMask(wet);}
-            for(int up=2;up<=8;up++){BlockState canopy=loadedBlock(world,x,y+up,z);if(canopy!=null)plantMask|=RiverEcology.plantMask(canopy);}
-            int intrinsicMask=plantMask;
+            int plantMask = RiverEcology.plantMask(state) | (above == null ? 0 : RiverEcology.plantMask(above));
+            int depth = 0, localBarriers = 0;
+            boolean wood = false;
+            for (int d = 0; d < 8; d++) {
+                BlockState wet = loadedBlock(world, x, y - d, z);
+                if (wet == null || !wet.getFluidState().isIn(FluidTags.WATER)) break;
+                depth++;
+                plantMask |= RiverEcology.plantMask(wet);
+            }
+            for (int up = 2; up <= 8; up++) {
+                BlockState canopy = loadedBlock(world, x, y + up, z);
+                if (canopy != null) plantMask |= RiverEcology.plantMask(canopy);
+            }
+            int intrinsicMask = plantMask;
 
             for (int[] direction : DIRECTIONS) {
                 boolean edgeBlocked = false;
                 for (int distance = 1; distance <= 3; distance++) {
                     for (int dy = -1; dy <= 2; dy++) {
-                        BlockState bank = loadedBlock(world, x + direction[0] * distance,
-                                y + dy, z + direction[1] * distance);
+                        BlockState bank =
+                                loadedBlock(world, x + direction[0] * distance, y + dy, z + direction[1] * distance);
                         green |= isVegetation(bank);
                         hasReed |= isReed(bank);
-                        if(bank!=null){plantMask|=RiverEcology.plantMask(bank);wood|=RiverEcology.woody(bank);}
-                        if (distance <= 2 && dy >= 0 && dy <= 1
-                                && bank != null && bank.isIn(BARRIERS)) edgeBlocked = true;
+                        if (bank != null) {
+                            plantMask |= RiverEcology.plantMask(bank);
+                            wood |= RiverEcology.woody(bank);
+                        }
+                        if (distance <= 2 && dy >= 0 && dy <= 1 && bank != null && bank.isIn(BARRIERS))
+                            edgeBlocked = true;
                     }
                 }
-                if (edgeBlocked){barriers++;localBarriers++;}
+                if (edgeBlocked) {
+                    barriers++;
+                    localBarriers++;
+                }
             }
             if (green) vegetation++;
             if (hasReed) reeds++;
-            BlockPos p=new BlockPos(x,y,z);BlockState bed=loadedBlock(world,x,y-Math.max(1,depth),z);
-            RiverForm form=forms.computeIfAbsent(RiverEcology.formKey(p),ignored->RiverEcology.form(world,p));
-            ecologicalCells.add(new RiverSection.WaterCell(p,0,Math.max(1,depth),open,plantMask,wood,localBarriers,bed!=null&&bed.isOf(Blocks.GRAVEL),world.getTime(),form,intrinsicMask,-1,0));
+            BlockPos p = new BlockPos(x, y, z);
+            BlockState bed = loadedBlock(world, x, y - Math.max(1, depth), z);
+            RiverForm form = forms.computeIfAbsent(RiverEcology.formKey(p), ignored -> RiverEcology.form(world, p));
+            ecologicalCells.add(new RiverSection.WaterCell(
+                    p,
+                    0,
+                    Math.max(1, depth),
+                    open,
+                    plantMask,
+                    wood,
+                    localBarriers,
+                    bed != null && bed.isOf(Blocks.GRAVEL),
+                    world.getTime(),
+                    form,
+                    intrinsicMask,
+                    -1,
+                    0));
         }
 
         HabitatSnapshot finish(WatershedState previous, long time) {
-            HabitatMetrics metrics = new HabitatMetrics(TOTAL_COLUMNS, loadedColumns, water,
-                    coreWater, openWater, vegetation, barriers, freshwater, river, reeds,
-                    RiverEcology.quality(new RiverSection(new BlockPos(chunkX<<4,0,chunkZ<<4),ecologicalCells,List.of(),false,false,time))/100.0);
+            HabitatMetrics metrics = new HabitatMetrics(
+                    TOTAL_COLUMNS,
+                    loadedColumns,
+                    water,
+                    coreWater,
+                    openWater,
+                    vegetation,
+                    barriers,
+                    freshwater,
+                    river,
+                    reeds,
+                    RiverEcology.quality(new RiverSection(
+                                    new BlockPos(chunkX << 4, 0, chunkZ << 4),
+                                    ecologicalCells,
+                                    List.of(),
+                                    false,
+                                    false,
+                                    time))
+                            / 100.0);
             HabitatScoring.Outcome outcome = HabitatScoring.evaluate(metrics, previous);
-            return new HabitatSnapshot(outcome.state(), true, outcome.applicable(), outcome.score(),
-                    loadedColumns, water, openWater, vegetation, barriers, metrics.coverage(), time,
+            return new HabitatSnapshot(
+                    outcome.state(),
+                    true,
+                    outcome.applicable(),
+                    outcome.score(),
+                    loadedColumns,
+                    water,
+                    openWater,
+                    vegetation,
+                    barriers,
+                    metrics.coverage(),
+                    time,
                     representativeWater);
         }
     }

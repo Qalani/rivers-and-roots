@@ -1,16 +1,16 @@
 package dev.riversandroots;
 
-import dev.riversandroots.block.ModBlocks;
 import dev.riversandroots.beaver.BeaverContent;
-import dev.riversandroots.entity.ModEntities;
-import dev.riversandroots.content.WetlandContent;
+import dev.riversandroots.block.ModBlocks;
 import dev.riversandroots.content.RestorationContent;
 import dev.riversandroots.content.RiverCreativeInventory;
-import dev.riversandroots.restoration.RestorationManager;
-import dev.riversandroots.nesting.Nesting;
+import dev.riversandroots.content.WetlandContent;
+import dev.riversandroots.entity.ModEntities;
 import dev.riversandroots.journal.JournalItems;
 import dev.riversandroots.journal.RiverJournal;
+import dev.riversandroots.nesting.Nesting;
 import dev.riversandroots.network.RiverNetworking;
+import dev.riversandroots.restoration.RestorationManager;
 import dev.riversandroots.watershed.WatershedManager;
 import dev.riversandroots.watershed.WatershedSettings;
 import dev.riversandroots.worldgen.ModWorldGeneration;
@@ -55,14 +55,18 @@ public final class RiversAndRoots implements ModInitializer {
         RestorationManager.register();
         ModWorldGeneration.register();
         WatershedManager.configure(new WatershedSettings(
-                CONFIG.watershedColumnsPerTick, CONFIG.watershedRescanIntervalTicks,
-                CONFIG.watershedPlayerChunkRadius, CONFIG.watershedMaxQueuedChunks,
+                CONFIG.watershedColumnsPerTick,
+                CONFIG.watershedRescanIntervalTicks,
+                CONFIG.watershedPlayerChunkRadius,
+                CONFIG.watershedMaxQueuedChunks,
                 CONFIG.watershedMaxSavedChunks));
         WatershedManager.register();
         RiverWildlife.register();
         RiverJournal.register();
         RiverCommands.register();
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(ModEntities.HERON_SPAWN_EGG));
-        LOGGER.info("Rivers and Roots 1.29.0: cached river routes, full cargo holds and independent return deliveries.");
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS)
+                .register(entries -> entries.add(ModEntities.HERON_SPAWN_EGG));
+        LOGGER.info(
+                "Rivers and Roots 1.29.0: cached river routes, full cargo holds and independent return deliveries.");
     }
 }

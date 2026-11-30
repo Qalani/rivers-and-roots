@@ -37,6 +37,11 @@ final class PathRequestBudget {
         return false;
     }
 
-    int used() { return used; }
-    int waitingCount() { return waiting.size(); }
+    int used() {
+        return used;
+    }
+
+    int waitingCount() {
+        return waiting.size();
+    }
 }

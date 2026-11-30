@@ -14,11 +14,12 @@ public final class RiverkeeperPennantModels {
     public static final Identifier TIP = RiversAndRoots.id("block/riverkeeper_pennant_tip");
     public static final Identifier EMBLEM = RiversAndRoots.id("block/riverkeeper_pennant_emblem");
 
-    private RiverkeeperPennantModels() { }
+    private RiverkeeperPennantModels() {}
 
     public static void register() {
         ModelLoadingPlugin.register(context -> context.addModels(MAST, ROOT, MIDDLE, TIP, EMBLEM));
-        ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0
-                ? 0xFF000000 | RiverkeeperPennants.color(stack) : -1, RiverkeeperPennants.BOAT_PENNANT);
+        ColorProviderRegistry.ITEM.register(
+                (stack, tint) -> tint == 0 ? 0xFF000000 | RiverkeeperPennants.color(stack) : -1,
+                RiverkeeperPennants.BOAT_PENNANT);
     }
 }

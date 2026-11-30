@@ -1,13 +1,12 @@
 package dev.riversandroots.watershed;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.world.PersistentState;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /** Dimension-local, bounded cache. Eviction is harmless: revisiting a chunk reassesses it. */
 final class WatershedPersistentState extends PersistentState {
@@ -31,8 +30,7 @@ final class WatershedPersistentState extends PersistentState {
         markDirty();
     }
 
-    private static WatershedPersistentState readNbt(NbtCompound nbt,
-                                                   RegistryWrapper.WrapperLookup registries) {
+    private static WatershedPersistentState readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         WatershedPersistentState data = new WatershedPersistentState();
         if (nbt.getInt("Schema") != SCHEMA_VERSION) return data;
         NbtList records = nbt.getList("Chunks", NbtElement.COMPOUND_TYPE);
@@ -45,14 +43,17 @@ final class WatershedPersistentState extends PersistentState {
             double coverage = record.getDouble("Coverage");
             if (!Double.isFinite(score) || !Double.isFinite(coverage)) continue;
             HabitatSnapshot snapshot = new HabitatSnapshot(
-                    WatershedState.values()[ordinal], true, record.getBoolean("Applicable"),
+                    WatershedState.values()[ordinal],
+                    true,
+                    record.getBoolean("Applicable"),
                     Math.clamp(score, 0.0, 1.0),
                     Math.max(0, record.getInt("Columns")),
                     Math.max(0, record.getInt("Water")),
                     Math.max(0, record.getInt("Open")),
                     Math.max(0, record.getInt("Vegetation")),
                     Math.max(0, record.getInt("Barriers")),
-                    Math.clamp(coverage, 0.0, 1.0), record.getLong("AssessedAt"),
+                    Math.clamp(coverage, 0.0, 1.0),
+                    record.getLong("AssessedAt"),
                     record.contains("Representative") ? record.getLong("Representative") : Long.MIN_VALUE);
             data.chunks.put(record.getLong("Chunk"), snapshot);
         }

@@ -20,15 +20,24 @@ public final class HeronFishFeatureRenderer extends FeatureRenderer<HeronEntity,
     private static final ItemStack FISH = new ItemStack(Items.SALMON);
     private final ItemRenderer itemRenderer;
 
-    public HeronFishFeatureRenderer(FeatureRendererContext<HeronEntity, HeronEntityModel> context, ItemRenderer itemRenderer) {
+    public HeronFishFeatureRenderer(
+            FeatureRendererContext<HeronEntity, HeronEntityModel> context, ItemRenderer itemRenderer) {
         super(context);
         this.itemRenderer = itemRenderer;
     }
 
     @Override
-    public void render(MatrixStack matrices, VertexConsumerProvider consumers, int light, HeronEntity entity,
-                       float limbAngle, float limbDistance, float tickDelta, float animationProgress,
-                       float headYaw, float headPitch) {
+    public void render(
+            MatrixStack matrices,
+            VertexConsumerProvider consumers,
+            int light,
+            HeronEntity entity,
+            float limbAngle,
+            float limbDistance,
+            float tickDelta,
+            float animationProgress,
+            float headYaw,
+            float headPitch) {
         if (!entity.isHoldingFish() || entity.isInvisible()) return;
         matrices.push();
         getContextModel().applyBeakTransform(matrices);
@@ -56,8 +65,17 @@ public final class HeronFishFeatureRenderer extends FeatureRenderer<HeronEntity,
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(90));
         matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(90));
         matrices.scale(scale, scale, scale);
-        itemRenderer.renderItem(entity, FISH, ModelTransformationMode.FIXED, false, matrices, consumers,
-                entity.getWorld(), light, OverlayTexture.DEFAULT_UV, entity.getId());
+        itemRenderer.renderItem(
+                entity,
+                FISH,
+                ModelTransformationMode.FIXED,
+                false,
+                matrices,
+                consumers,
+                entity.getWorld(),
+                light,
+                OverlayTexture.DEFAULT_UV,
+                entity.getId());
         matrices.pop();
     }
 }

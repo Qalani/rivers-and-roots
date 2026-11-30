@@ -11,8 +11,10 @@ public final class SoundCadence {
 
     public boolean due(long tick, UUID identity, int minimum, int variation) {
         if (minimum < 1 || variation < 0) throw new IllegalArgumentException("Invalid audio interval");
-        if (random == null) random = new Random(identity.getMostSignificantBits()
-                ^ Long.rotateLeft(identity.getLeastSignificantBits(), 17) ^ 0x415544494fL);
+        if (random == null)
+            random = new Random(identity.getMostSignificantBits()
+                    ^ Long.rotateLeft(identity.getLeastSignificantBits(), 17)
+                    ^ 0x415544494fL);
         // An entity recreated from NBT starts a fresh quiet interval; no offline catch-up burst.
         if (next == Long.MIN_VALUE || tick < lastTick) {
             next = tick + minimum + random.nextInt(variation + 1);
@@ -31,8 +33,10 @@ public final class SoundCadence {
 
     /** A packet seed selects a recorded take without advancing the world's ecology/trip RNG. */
     public static long sampleSeed(UUID identity, long tick, int eventIdHash) {
-        long value = identity.getMostSignificantBits() ^ Long.rotateLeft(identity.getLeastSignificantBits(), 23)
-                ^ tick * 0x9E3779B97F4A7C15L ^ eventIdHash;
+        long value = identity.getMostSignificantBits()
+                ^ Long.rotateLeft(identity.getLeastSignificantBits(), 23)
+                ^ tick * 0x9E3779B97F4A7C15L
+                ^ eventIdHash;
         value = (value ^ value >>> 30) * 0xBF58476D1CE4E5B9L;
         value = (value ^ value >>> 27) * 0x94D049BB133111EBL;
         return value ^ value >>> 31;

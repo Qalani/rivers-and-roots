@@ -11,29 +11,47 @@ import net.minecraft.registry.Registry;
 
 /** Real, persistent members of a fishery; they never participate in natural spawning. */
 public final class FisheryEntities {
-    public static final EntityType<FisherySkiffEntity> SKIFF = Registry.register(Registries.ENTITY_TYPE,
-            RiversAndRoots.id("fishery_skiff"), FabricEntityTypeBuilder.<FisherySkiffEntity>createMob()
-                    .spawnGroup(SpawnGroup.MISC).entityFactory(FisherySkiffEntity::new)
+    public static final EntityType<FisherySkiffEntity> SKIFF = Registry.register(
+            Registries.ENTITY_TYPE,
+            RiversAndRoots.id("fishery_skiff"),
+            FabricEntityTypeBuilder.<FisherySkiffEntity>createMob()
+                    .spawnGroup(SpawnGroup.MISC)
+                    .entityFactory(FisherySkiffEntity::new)
                     .dimensions(EntityDimensions.fixed(.70F, .56F).withEyeHeight(.45F))
-                    .trackRangeBlocks(256).trackedUpdateRate(2)
-                    .defaultAttributes(FisherySkiffEntity::createAttributes).build());
-    public static final EntityType<FisherySkiffEntity> TRANSPORT_SKIFF = Registry.register(Registries.ENTITY_TYPE,
-            RiversAndRoots.id("transport_skiff"), FabricEntityTypeBuilder.<FisherySkiffEntity>createMob()
-                    .spawnGroup(SpawnGroup.MISC).entityFactory(FisherySkiffEntity::new)
+                    .trackRangeBlocks(256)
+                    .trackedUpdateRate(2)
+                    .defaultAttributes(FisherySkiffEntity::createAttributes)
+                    .build());
+    public static final EntityType<FisherySkiffEntity> TRANSPORT_SKIFF = Registry.register(
+            Registries.ENTITY_TYPE,
+            RiversAndRoots.id("transport_skiff"),
+            FabricEntityTypeBuilder.<FisherySkiffEntity>createMob()
+                    .spawnGroup(SpawnGroup.MISC)
+                    .entityFactory(FisherySkiffEntity::new)
                     .dimensions(EntityDimensions.fixed(.90F, .66F).withEyeHeight(.45F))
-                    .trackRangeBlocks(256).trackedUpdateRate(2)
-                    .defaultAttributes(FisherySkiffEntity::createAttributes).build());
-    public static final EntityType<FisheryDockhandEntity> DOCKHAND = Registry.register(Registries.ENTITY_TYPE,
-            RiversAndRoots.id("fishery_dockhand"), FabricEntityTypeBuilder.<FisheryDockhandEntity>createMob()
-                    .spawnGroup(SpawnGroup.MISC).entityFactory(FisheryDockhandEntity::new)
+                    .trackRangeBlocks(256)
+                    .trackedUpdateRate(2)
+                    .defaultAttributes(FisherySkiffEntity::createAttributes)
+                    .build());
+    public static final EntityType<FisheryDockhandEntity> DOCKHAND = Registry.register(
+            Registries.ENTITY_TYPE,
+            RiversAndRoots.id("fishery_dockhand"),
+            FabricEntityTypeBuilder.<FisheryDockhandEntity>createMob()
+                    .spawnGroup(SpawnGroup.MISC)
+                    .entityFactory(FisheryDockhandEntity::new)
                     .dimensions(EntityDimensions.fixed(.30F, .58F).withEyeHeight(.50F))
-                    .trackRangeBlocks(128).trackedUpdateRate(2)
-                    .defaultAttributes(FisheryDockhandEntity::createAttributes).build());
+                    .trackRangeBlocks(128)
+                    .trackedUpdateRate(2)
+                    .defaultAttributes(FisheryDockhandEntity::createAttributes)
+                    .build());
+
     private FisheryEntities() {}
+
     public static void register() {
         ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             if ((entity instanceof FisherySkiffEntity || entity instanceof FisheryDockhandEntity)
-                    && entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy())
+                    && entity.getRemovalReason() != null
+                    && entity.getRemovalReason().shouldDestroy())
                 FisheryCrewState.get(world).destroyed(entity.getUuid(), world.getTime());
         });
     }

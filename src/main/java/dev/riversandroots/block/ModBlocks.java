@@ -15,8 +15,14 @@ import net.minecraft.sound.BlockSoundGroup;
 
 public final class ModBlocks {
     public static final ReedBedBlock REED_BED = new ReedBedBlock(AbstractBlock.Settings.create()
-            .mapColor(MapColor.DARK_GREEN).nonOpaque().dynamicBounds().ticksRandomly().strength(0.2F)
-            .sounds(BlockSoundGroup.WET_GRASS).burnable().pistonBehavior(PistonBehavior.DESTROY));
+            .mapColor(MapColor.DARK_GREEN)
+            .nonOpaque()
+            .dynamicBounds()
+            .ticksRandomly()
+            .strength(0.2F)
+            .sounds(BlockSoundGroup.WET_GRASS)
+            .burnable()
+            .pistonBehavior(PistonBehavior.DESTROY));
     public static final Item REED_BED_ITEM = new BlockItem(REED_BED, new Item.Settings());
 
     private ModBlocks() {}

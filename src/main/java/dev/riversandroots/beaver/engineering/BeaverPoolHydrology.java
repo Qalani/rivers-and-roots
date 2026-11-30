@@ -1,15 +1,14 @@
 package dev.riversandroots.beaver.engineering;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
-
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
 
 /** Incremental containment checks and bottom-up, ownership-preserving pool filling. */
 final class BeaverPoolHydrology {
@@ -27,8 +26,10 @@ final class BeaverPoolHydrology {
             var unique = new LinkedHashSet<Long>(c.dam);
             unique.addAll(c.boundary);
             supports = new ArrayList<>(unique);
-            damCount = c.dam.size(); boundaryCount = c.boundary.size();
-            workCount = c.work.size(); fillCount = c.fill.size();
+            damCount = c.dam.size();
+            boundaryCount = c.boundary.size();
+            workCount = c.work.size();
+            fillCount = c.fill.size();
             var terrain = new LinkedHashSet<Long>();
             terrain.add(ChunkPos.toLong(c.anchor.getX() >> 4, c.anchor.getZ() >> 4));
             for (long key : supports) {
@@ -39,12 +40,16 @@ final class BeaverPoolHydrology {
         }
 
         boolean matches(BeaverEngineeringState.Colony c) {
-            return damCount == c.dam.size() && boundaryCount == c.boundary.size()
-                    && workCount == c.work.size() && fillCount == c.fill.size();
+            return damCount == c.dam.size()
+                    && boundaryCount == c.boundary.size()
+                    && workCount == c.work.size()
+                    && fillCount == c.fill.size();
         }
     }
 
-    static void invalidate(BeaverEngineeringState.Colony c) { c.poolHydrology = null; }
+    static void invalidate(BeaverEngineeringState.Colony c) {
+        c.poolHydrology = null;
+    }
 
     private static Verification verification(BeaverEngineeringState.Colony c) {
         if (c.poolHydrology == null || !c.poolHydrology.matches(c)) c.poolHydrology = new Verification(c);
@@ -71,12 +76,13 @@ final class BeaverPoolHydrology {
 
     static boolean retains(ServerWorld world, BeaverEngineeringState.Colony c, BlockPos p) {
         BlockState state = world.getBlockState(p);
-        return c.dam.contains(p.asLong()) ? BeaverDamLayout.structural(state)
+        return c.dam.contains(p.asLong())
+                ? BeaverDamLayout.structural(state)
                 : state.isSolidBlock(world, p) || BeaverDamLayout.retainsWater(state);
     }
 
-    private static boolean supportIntact(ServerWorld world, BeaverEngineeringState data,
-                                         BeaverEngineeringState.Colony c, long key) {
+    private static boolean supportIntact(
+            ServerWorld world, BeaverEngineeringState data, BeaverEngineeringState.Colony c, long key) {
         BlockPos p = BlockPos.fromLong(key);
         if (!world.isInBuildLimit(p) || !world.getWorldBorder().contains(p) || !retains(world, c, p)) {
             BeaverEngineering.beginDrain(data, c, "The retaining structure was opened; withdrawing its added water");
@@ -85,8 +91,7 @@ final class BeaverPoolHydrology {
         return true;
     }
 
-    static int monitor(ServerWorld world, BeaverEngineeringState data,
-                       BeaverEngineeringState.Colony c, int budget) {
+    static int monitor(ServerWorld world, BeaverEngineeringState data, BeaverEngineeringState.Colony c, int budget) {
         if (budget <= 0) return 0;
         if (c.dam.isEmpty()) {
             BeaverEngineering.beginDrain(data, c, "The dam is missing; withdrawing its added water");
@@ -96,7 +101,10 @@ final class BeaverPoolHydrology {
         if (!terrainReady(world, c, check)) return 0;
         int used = 0;
         while (!check.complete && used < budget) {
-            if (check.cursor >= check.supports.size()) { check.complete = true; break; }
+            if (check.cursor >= check.supports.size()) {
+                check.complete = true;
+                break;
+            }
             used++;
             if (!supportIntact(world, data, c, check.supports.get(check.cursor++))) return used;
         }
@@ -109,8 +117,12 @@ final class BeaverPoolHydrology {
         return used;
     }
 
-    static int fill(ServerWorld world, BeaverEngineeringState data,
-                    BeaverEngineeringState.Colony c, int budget, int waterBudget) {
+    static int fill(
+            ServerWorld world,
+            BeaverEngineeringState data,
+            BeaverEngineeringState.Colony c,
+            int budget,
+            int waterBudget) {
         if (budget <= 0 || c.phase != BeaverEngineeringState.Phase.FILLING) return 0;
         if (c.workIndex < c.work.size()) {
             c.notice = "Finishing the retaining structures before raising the pool";
@@ -126,17 +138,27 @@ final class BeaverPoolHydrology {
         }
         var check = verification(c);
         if (!terrainReady(world, c, check)) return 0;
-        int layer = c.fillIndex < c.fill.size() ? BlockPos.fromLong(c.fill.get(c.fillIndex)).getY() : c.surfaceY;
-        if (check.layer != layer) { check.layer = layer; check.cursor = 0; check.complete = false; }
+        int layer = c.fillIndex < c.fill.size()
+                ? BlockPos.fromLong(c.fill.get(c.fillIndex)).getY()
+                : c.surfaceY;
+        if (check.layer != layer) {
+            check.layer = layer;
+            check.cursor = 0;
+            check.complete = false;
+        }
         int used = 0, placed = 0;
         while (!check.complete && used < budget) {
-            if (check.cursor >= check.supports.size()) { check.complete = true; break; }
+            if (check.cursor >= check.supports.size()) {
+                check.complete = true;
+                break;
+            }
             used++;
             if (!supportIntact(world, data, c, check.supports.get(check.cursor++))) return used;
         }
         if (check.cursor >= check.supports.size()) check.complete = true;
         if (!check.complete) {
-            c.notice = "Checking the retaining banks before the next water layer: " + check.cursor + "/" + check.supports.size();
+            c.notice = "Checking the retaining banks before the next water layer: " + check.cursor + "/"
+                    + check.supports.size();
             return used;
         }
         // Continue observing changed natural banks between complete layer checks.
@@ -163,7 +185,8 @@ final class BeaverPoolHydrology {
             BlockState old = world.getBlockState(p);
             if (old.getFluidState().isIn(FluidTags.WATER) && old.getFluidState().isStill()) {
                 // Natural water, player sources and another pool remain unowned.
-                c.fillIndex++; data.markDirty();
+                c.fillIndex++;
+                data.markDirty();
                 continue;
             }
             if (!BeaverEngineering.permitted(world, p, c.id) || BeaverEngineering.knownPlayerBuild(world, p)) {
@@ -174,8 +197,10 @@ final class BeaverPoolHydrology {
                 c.notice = "A changed block occupies the next water layer; clear it before filling continues";
                 break;
             }
-            BlockPos below = p.down(); BlockState support = world.getBlockState(below);
-            if (!support.getFluidState().isIn(FluidTags.WATER) && !support.isSolidBlock(world, below)
+            BlockPos below = p.down();
+            BlockState support = world.getBlockState(below);
+            if (!support.getFluidState().isIn(FluidTags.WATER)
+                    && !support.isSolidBlock(world, below)
                     && !BeaverDamLayout.retainsWater(support)) {
                 c.notice = "The lower water layer needs a continuous bed or water before this layer can rise";
                 break;
@@ -187,8 +212,12 @@ final class BeaverPoolHydrology {
             // Ownership is committed only after the real placement succeeds.
             c.addedWater.put(p.asLong(), old);
             BeaverEngineering.clearSupersededRestorationRecord(data, p);
-            c.engineeringStarted = true; c.fillIndex++; placed++; data.markDirty();
-            c.notice = "Raising the pool by " + (c.surfaceY - c.anchor.getY()) + " block(s): " + c.fillIndex + "/" + c.fill.size();
+            c.engineeringStarted = true;
+            c.fillIndex++;
+            placed++;
+            data.markDirty();
+            c.notice = "Raising the pool by " + (c.surfaceY - c.anchor.getY()) + " block(s): " + c.fillIndex + "/"
+                    + c.fill.size();
         }
         if (c.fillIndex >= c.fill.size()) {
             c.phase = BeaverEngineeringState.Phase.ESTABLISHED;

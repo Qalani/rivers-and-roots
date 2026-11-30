@@ -66,8 +66,12 @@ public final class RiverSounds {
     public static final SoundEvent SKIFF_UNMOOR = register("entity.fishery_skiff.unmoor");
     public static final SoundEvent SKIFF_PENNANT = register("entity.fishery_skiff.pennant");
 
-    private RiverSounds() { }
-    public static void register() { /* Loading this class registers all events before registry freeze. */ }
+    private RiverSounds() {}
+
+    public static void register() {
+        /* Loading this class registers all events before registry freeze. */
+    }
+
     private static SoundEvent register(String name) {
         var id = RiversAndRoots.id(name);
         return Registry.register(Registries.SOUND_EVENT, id, SoundEvent.of(id));
@@ -76,39 +80,65 @@ public final class RiverSounds {
     public static float wildlifeVolume() {
         return multiplier(RiversAndRoots.CONFIG == null ? 1 : RiversAndRoots.CONFIG.wildlifeSoundVolume);
     }
+
     public static float crewVolume() {
         return multiplier(RiversAndRoots.CONFIG == null ? 1 : RiversAndRoots.CONFIG.fisheryCrewSoundVolume);
     }
+
     public static float skiffVolume() {
         return multiplier(RiversAndRoots.CONFIG == null ? 1 : RiversAndRoots.CONFIG.fisherySkiffSoundVolume);
     }
-    private static float multiplier(double value) { return Double.isFinite(value) ? (float)Math.clamp(value, 0, 2) : 0; }
+
+    private static float multiplier(double value) {
+        return Double.isFinite(value) ? (float) Math.clamp(value, 0, 2) : 0;
+    }
 
     public static boolean playWildlife(Entity entity, SoundEvent sound, float volume, float pitch) {
         return play(entity, sound, volume * wildlifeVolume(), pitch);
     }
+
     public static boolean playCrew(Entity entity, SoundEvent sound, float volume, float pitch) {
         return play(entity, sound, volume * crewVolume(), pitch);
     }
+
     public static boolean playSkiff(Entity entity, SoundEvent sound, float volume, float pitch) {
         return play(entity, sound, volume * skiffVolume(), pitch);
     }
     /** Called only for our voices from Minecraft's normal hurt/death hook; volume is already scaled. */
     public static boolean playNativeVoice(Entity entity, SoundEvent sound, float scaledVolume, float pitch) {
-        if (sound != HERON_HURT && sound != HERON_DEATH && sound != BEAVER_HURT && sound != BEAVER_DEATH
-                && sound != VOLE_HURT && sound != VOLE_DEATH && sound != CREW_HURT) return false;
+        if (sound != HERON_HURT
+                && sound != HERON_DEATH
+                && sound != BEAVER_HURT
+                && sound != BEAVER_DEATH
+                && sound != VOLE_HURT
+                && sound != VOLE_DEATH
+                && sound != CREW_HURT) return false;
         return dispatch(entity, sound, scaledVolume, pitch, true);
     }
+
     private static boolean play(Entity entity, SoundEvent sound, float volume, float pitch) {
         return dispatch(entity, sound, volume, pitch, false);
     }
+
     private static boolean dispatch(Entity entity, SoundEvent sound, float volume, float pitch, boolean deathVoice) {
-        if (!(entity.getWorld() instanceof ServerWorld world) || entity.isSilent() || entity.isRemoved()
+        if (!(entity.getWorld() instanceof ServerWorld world)
+                || entity.isSilent()
+                || entity.isRemoved()
                 || !deathVoice && !entity.isAlive()
-                || !Float.isFinite(volume) || volume <= 0 || !Float.isFinite(pitch)) return false;
-        world.playSound(null, entity.getX(), entity.getY(), entity.getZ(), sound, SoundCategory.NEUTRAL,
-                Math.min(volume, 1), Math.clamp(pitch, .5F, 2F),
-                SoundCadence.sampleSeed(entity.getUuid(), world.getTime(), sound.getId().hashCode()));
+                || !Float.isFinite(volume)
+                || volume <= 0
+                || !Float.isFinite(pitch)) return false;
+        world.playSound(
+                null,
+                entity.getX(),
+                entity.getY(),
+                entity.getZ(),
+                sound,
+                SoundCategory.NEUTRAL,
+                Math.min(volume, 1),
+                Math.clamp(pitch, .5F, 2F),
+                SoundCadence.sampleSeed(
+                        entity.getUuid(), world.getTime(), sound.getId().hashCode()));
         return true;
     }
 }
