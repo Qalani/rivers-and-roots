@@ -176,11 +176,16 @@ public final class BeaverEngineering {
                         new net.minecraft.util.math.Box(water).expand(80, 32, 80),
                         b -> b.isAlive() && id.equals(b.colonyId()))
                 .isEmpty()) return;
+        discardColony(world, id);
+    }
+
+    /** Forgets a colony entirely, releasing its planner and planning chunk tickets. */
+    static void discardColony(ServerWorld world, UUID id) {
         var planners = PLANNERS.get(world);
         if (planners != null) planners.remove(id);
         BeaverPlanningChunks.release(world, id);
-        data.colonies.remove(id);
-        data.markDirty();
+        var data = state(world);
+        if (data.colonies.remove(id) != null) data.markDirty();
     }
 
     record RiverSite(BlockPos pos, Direction upstream) {}
