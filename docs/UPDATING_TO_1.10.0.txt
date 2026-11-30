@@ -1,0 +1,54 @@
+RIVERS AND ROOTS 1.10.0 — BEAVER TIMBER JOURNEYS
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Close Minecraft and stop a separate server, then replace the previous
+Rivers and Roots JAR with rivers-and-roots-1.10.0.jar. Keep one Rivers and
+Roots JAR and one compatible Fabric API JAR in mods. The bundle includes
+the tested fabric-api-0.116.3+1.21.1.jar. Tested Fabric Loader: 0.16.14.
+Update clients and the server together. Back up an existing save before
+upgrading. A new world is not required.
+
+NEW BEAVER BEHAVIOUR
+
+After a successful five-second gnaw, the beaver visibly collects one of
+the supplied dam/lodge timbers. Usually it is scaled down to fit the mouth.
+One in six adult pickups is the full two-block log, dragged behind at an
+angle and carried more slowly. The beaver returns to its dam or lodge site
+and spends one second depositing it before gaining building material.
+Damage, swimming and save/reload retain the pending load.
+
+Each eligible tree log now has four saved gnaw stages. The fourth has a
+deeper notch. On the fifth completed gnaw the connected tree topples over
+in a short animation and drops its ordinary wood. Cutting the second log
+leaves a stump. Existing stage-3 gnawed logs advance to stage 4 on their
+next gnaw, then fall on the following one; they are not reset.
+
+Neighbouring rooted trees, recorded building logs and individually placed
+decorative leaves are preserved. Exceptionally large or protected trees
+remain standing. Existing tooth collection still allows one uncollected
+fragment per gnawed block; four collected fragments craft a Beaver Tooth.
+
+TABLES AND STRONG BLOCKS
+
+Survey tables no longer enter the player-construction ledger or make
+nearby soil and natural trees look like player buildings. This includes
+tables placed in older versions. They no longer issue a habitat damage
+warning, and beavers cannot remove, replace or flood the workstation.
+
+Cobblestone, obsidian and all other blocks with blast resistance of 6 or
+higher are immune to beaver changes. Block entities and redstone sources
+are also protected. Pure water remains available to pond engineering.
+
+EXISTING COLONIES
+
+The 60/100 local river condition requirement, adaptable site planner,
+colony identities, work queues and pool ownership remain in place. Refresh
+the table's Beavers / Sites results. For an eligible colony that failed
+before building, sneak-right-click its forage cache with both hands empty
+to request the existing deliberate retry. Established habitats are retained.
+
+The supplied dam/lodge models, timber atlas and vanilla mud references are
+unchanged. Read BEAVER_TIMBER_GUIDE.md and BEAVER_GUIDE.md for full details.
+VALIDATION.md states the checks performed for this release.

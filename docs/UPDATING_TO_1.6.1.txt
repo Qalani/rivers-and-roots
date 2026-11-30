@@ -1,0 +1,55 @@
+RIVERS AND ROOTS 1.6.1 — WILDLIFE AND SIMULATION HOTFIX
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+UPDATE YOUR EXISTING INSTALLATION
+
+1. Fully close Minecraft. For multiplayer, stop the server as well.
+2. Remove the older Rivers and Roots JAR from the profile's mods folder.
+3. Add rivers-and-roots-1.6.1.jar. Keep one matching Fabric API JAR.
+   The complete bundle includes fabric-api-0.116.3+1.21.1.jar.
+4. Launch the existing Minecraft 1.21.1 Fabric profile with Java 21.
+   Fabric Loader 0.16.14 is tested; 0.16.14 or later is required.
+5. Reopen your world. No new world, chunk deletion or mod-data reset is
+   required. Every multiplayer client and the server should use 1.6.1.
+
+Only install JARs from the bundle's mods folder. The source project,
+editable models and preview files are for development and reference.
+
+WHAT THIS FIXES
+
+A beaver spawn check could ask the live server for a finished chunk while
+Minecraft was still generating that same chunk. The circular wait could
+stop the simulation: animals froze, spawn eggs produced nothing and the
+Survey Table, Field Journal and River Survey Staff stopped responding.
+The client could still display movement and apparent block edits.
+
+Generation checks now use the terrain already supplied to them and avoid
+the live server's chunk futures. Heron generation also avoids the live
+watershed cache. Normal spawning uses completed loaded chunks only.
+
+Herons and beavers now pass vanilla's final spawn validation in valid water
+cells. Heron generation selects the shallow riverbed height; deep water,
+solid collisions, overlapping entities and lava remain unsuitable.
+
+STAFF NAMES
+
+River Survey Staff: the active, craftable tool for surveying habitat and
+opening field information. It should work alongside the Field Journal.
+
+Watershed Staff: the retired area-planting reward from before 1.6.0. Carry
+it to a Survey Table to exchange it for Restoration Marks. Reed Planters
+use the same migration. Neither item is the active River Survey Staff.
+
+EXISTING WORLDS
+
+This hotfix preserves registered content, colonies, restoration records,
+equipment and journal discoveries. Newly shaped rivers still appear only
+in newly generated terrain. Existing chunks are not regenerated.
+
+If a fresh launch with 1.6.1 still freezes or shows missing textures,
+retain that run's logs/latest.log and a screenshot of any visual issue.
+The log identifies the mod version and records when client registration
+completes, making a remaining issue easier to locate.
+
+See VALIDATION.md for the checks actually run and their limits. This
+release has not been interactively playtested in a graphical client.

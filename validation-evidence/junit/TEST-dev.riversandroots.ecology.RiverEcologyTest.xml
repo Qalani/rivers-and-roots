@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.ecology.RiverEcologyTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:35" hostname="474c3fd02591" time="0.513">
+  <properties/>
+  <testcase name="oneTokenOfEachPlantGroupDoesNotCountAsAWholeReachOfBiodiversity()" classname="dev.riversandroots.ecology.RiverEcologyTest" time="0.504"/>
+  <testcase name="generatingALowConditionDoesNotCreateAnUnchangeableQualityPenalty()" classname="dev.riversandroots.ecology.RiverEcologyTest" time="0.002"/>
+  <testcase name="retainedFieldworkPreservesOriginalGenerationEvidence()" classname="dev.riversandroots.ecology.RiverEcologyTest" time="0.0"/>
+  <testcase name="naturallySparseGravelHasItsOwnAchievableHabitatExpectation()" classname="dev.riversandroots.ecology.RiverEcologyTest" time="0.002"/>
+  <testcase name="overlapAccountingUsesOnlyEvidenceInsideItsStableChunk()" classname="dev.riversandroots.ecology.RiverEcologyTest" time="0.001"/>
+  <testcase name="fourDeepBlocksCannotSatisfyDepthDiversityForAThousandBlockReach()" classname="dev.riversandroots.ecology.RiverEcologyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

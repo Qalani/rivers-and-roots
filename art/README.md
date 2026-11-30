@@ -1,0 +1,271 @@
+# Heron model and animation source
+
+This 1.6.0 release retains the heron model and great blue heron texture from
+**Exotic Birds by Pavocado**, supplied in `exoticbirds-1.20.1-1.0.1.jar`.
+Those source assets retain their original **All Rights Reserved** status. See
+`../THIRD_PARTY_NOTICES.txt` for provenance and licence scope.
+
+## What is preserved
+
+`exotic-heron-original.json` records the 21 source cuboids and their hierarchy,
+pivots, rotations, dimensions, UV coordinates, original renderer transforms,
+and SHA-256 provenance. `exotic-heron-original.png` is the original 64×64 texture,
+retained byte for byte. The runtime texture and `heron.png` are identical copies.
+
+The adapted adult model preserves every original cuboid and its neutral world
+transform. Ten empty controls let the torso, neck, head, beaks, wings, legs and
+tail move together. Two thin eyelids sample an existing pale texture pixel;
+no source texture pixels were repainted. The result has **23 cuboids and 33
+bones**. The original adult scale of 0.8 and vertical rendering offset remain.
+The neck control inherits the torso transform so the extended flight poses
+remain connected. The neutral geometry is unchanged by that hierarchy change.
+
+## Editing and regeneration
+
+Open `heron.bbmodel` in Blockbench to inspect the model, embedded source texture,
+and **18 animation reference clips**. The original mesh is visible in the default
+pose; play a clip to apply the adult rendering scale and the animation controls.
+
+`generate_heron.py` defines the rig and normalized animation keyframes. It reads
+the attributed source JSON and PNG. With Python 3, Pillow and NumPy installed,
+run this command from the project root:
+
+```sh
+python3 art/generate_heron.py
+```
+
+It regenerates the Blockbench project, texture copies, model previews, runtime
+mesh and pure Java pose calculator. `heron_model.java.in` and
+`heron_animation.java.in` provide the Java templates. Reflect edits in those
+source definitions before regeneration; generated files will be overwritten.
+Use `python3 art/generate_heron.py --previews-only` to refresh the artwork without
+rewriting Java, texture copies or the Blockbench project.
+
+The clips are:
+
+- `calm_idle`, `slow_wade`, `preen`, `wing_stretch`, `feather_shake`
+- `scan`, `strike`, `recover_from_strike`, `recover_from_scan`, `fishing_sequence`
+- `takeoff`, `flight_and_glide`, `landing`
+- `one_leg_rest`, `sleep`, `storm_shelter`
+- `feed_chick`, `build_nest`
+
+Reference clips are sampled at 20 Hz. The runtime evaluates the smooth curves
+at render time and blends in each bird's attention, blinking and movement.
+The original phase IDs 0–6 and fishing timings remain compatible with 1.1.0
+and 1.2.0. New phases 7–14 cover flight, rest, weather and nesting.
+
+Flight retracts the neck, spreads the existing wings, alternates broad wing
+strokes with a stable glide, and trails the legs. Takeoff and landing meet the
+flight pose continuously. Takeoff uses a phase-locked six-tick power stroke, delivering three clear downstrokes in its first second even when the independent cruise clock is gliding. A three-tick planted crouch precedes real ascent; the legs tuck after push-off, then the wings blend into cruise over the last four ticks. Rest folds one existing ankle joint while the other
+foot stays planted. Sleep closes both eyelids and turns the head down; the client
+blends waking poses over eight ticks. That last transition uses each rendered
+bird's prior pose, so it is a client blend rather than a standalone clip.
+
+The 1.6 walking cycle articulates the existing thigh and hock joints, advances
+each raised foot with a clear swing, and counter-rotates the foot/talon during
+the planted stance. Ground contact follows the full thigh/ankle/foot/talon chain.
+Two head hold-and-advance cycles accompany each stride: the lower neck moves
+fore/aft while the upper neck and head compensate to keep the bill level. The
+cycle follows actual limb movement and blends back to idle when the bird stops.
+
+The beak opens during the head toss, parent feeding and nest work. A separate
+`HeronFishFeatureRenderer` renders Minecraft's vanilla raw salmon item in the
+actual animated beak frame, including all ancestor and juvenile transforms.
+The item is visual: it is never dropped or placed in an inventory. Ordinary
+catches toss and shrink toward the throat before the server clears them;
+parent catches remain visible during travel and pass out of the beak during
+the feeding phase. This preserves the imported texture unchanged.
+
+Chicks use the entity's gradual 0.55-to-1.0 growth scale exactly once. The model
+adds a subtly broader torso, shorter neck and larger head, fading smoothly to
+the original adult proportions. It does not apply another baby half-scale.
+
+## Previews and checks
+
+`heron-animation-showcase.gif` demonstrates the behaviour poses in a fixed
+camera across 487 sampled poses (repeated held poses may be combined by GIF encoding). `heron-model-preview.png` shows nine representative
+adult poses. `heron-growth-preview.png` compares newly hatched, half-grown and
+adult proportions at the same camera scale. `heron-wading-preview.gif` isolates
+the slow gait. `heron-walk-side-preview.gif` exposes the joint articulation and
+head cycle from the side; `heron-walk-contact-sheet.png` shows eight stride
+positions. Both are reproduced by the generator's `walking_preview()` helper.
+`heron-takeoff-preview.gif` isolates the faster one-second launch at 20 fps; `heron-takeoff-preview.png` shows six actual points on that curve. Neither adds fabricated world movement to the model render.
+
+These are textured software renders of the actual model and shared pose curves,
+**not Minecraft screenshots**. The renderer in `render_heron.py` uses the original
+texture, vanilla box UVs, alpha cutout and a depth buffer. GIF playback timing
+is approximate. The software previews show the heron model; the separate vanilla
+salmon item feature, habitat particles, world movement, nest block and journal
+screen are not included in those model previews.
+
+Sixteen pose regression tests cover fishing and flight boundaries, return to idle,
+large per-bird seeds, visible motion, stable gliding, eyelid closure, the bent
+thigh/ankle/foot/talon contact chain, continuous ankle folding without ground
+penetration, readable nest/feeding gestures, and long-running rest poses. The new checks also require three pronounced takeoff downstrokes, a planted anticipation pose and delayed leg tuck.
+Independent checks compared all **168 corners of the 21 source cuboids**, all
+source UVs and original texture pixels. The 1.6 validation compared **2,492 poses /
+740,124 channels** across all 15 phases, including dense walking and takeoff
+samples, and verified that Java runtime and Python poses agree within 0.0005
+model units/radians/scale units. The largest observed difference was below
+0.000041. Every saved Blockbench frame was also compared with the shared curves:
+**18 clips / 1,358 frames** matched. A further **6,408 foot samples** at four
+movement strengths had zero ground penetration; the representative swing-foot
+clearance was 1.835506 model units.
+
+## Restoration workstation and materials
+
+`restoration_assets.py` creates original 16×16 textures, block models, loot and
+recipes for the River Survey Table, Riffle Gravel and Brushwood Bundle. The table
+is a wooden/reed field desk with a blue-green survey sheet and compass motif.
+The gravel is a stable, plantable bed material; tied brushwood is passable cover
+that can retain source water. Shared localization/tag entries are emitted to a
+merge fragment rather than replacing other content.
+
+`restoration_preview.py` renders `restoration-content-preview.png` from those
+actual block models and textures. It does not mock the live in-game survey camera.
+The camera view itself is implemented by the client and renders the actual world.
+
+
+## Riverkeeper equipment icons
+
+`riverkeeper_equipment_assets.py` draws three original 16×16 transparent inventory
+icons and their item models: Riverkeeper Hood, Riverkeeper Coat and Riverkeeper
+Trousers. Their green clothing, tan bindings and small gold details match the
+existing Marsh Waders and Riverbed Spade icons. Run it from the project root:
+
+```sh
+python3 art/riverkeeper_equipment_assets.py
+```
+
+The models and PNG files are written under
+`src/main/resources/assets/riversandroots/models/item/` and
+`src/main/resources/assets/riversandroots/textures/item/`. Worn clothing uses
+Minecraft's leather armor renderer with the set's green dye. Shop Waders retain
+the native Depth Strider III enchantment. The complete four-piece worn set
+provides Quiet Approach while crouching.
+
+`riverkeeper-equipment-preview.png` and `restoration-rewards-preview.png` show the
+actual five equipment icons at nearest-neighbor scale, with their current
+functions. They are asset contact sheets, not in-game screenshots. The live
+survey camera and tracked world markers render Minecraft's real world.
+
+The older `restoration_reward_assets.py` retains the original spade, wader and
+legacy tool icon sources for old-save compatibility. Reed Planter and Watershed
+Staff are now inert retired items exchanged for Marks at the table. They are not
+new functional rewards. If rebuilding those historical icons, run the current
+Riverkeeper generator afterward to restore the active preview and merge data.
+
+These reward assets are original code-native pixel art under the project's MIT
+license. They do not reuse or modify the imported Exotic Birds texture. Exact
+functions, prices and migration rules are in `../docs/RESTORATION_REWARDS.md`;
+release verification is recorded separately in `../VALIDATION.md`.
+
+## Riverkeeper building collection
+
+`riverkeeper_building_assets.py` creates the 1.21.0 building collection from
+named native Minecraft cuboids. Its materials reuse the project's original
+weathered and wet fishery timber, rope, aged copper, patinated copper, woven
+reeds, thatch, wicker and rushes. The lamp's warm core and the basket soil refer
+to vanilla texture resources; no vanilla pixels are embedded in the mod.
+
+```sh
+python3 art/riverkeeper_building_assets.py
+python3 art/validate_riverkeeper_buildings.py
+```
+
+The generator writes the straight boardwalk, L-joined corner and four-tread
+steps, the complete three-block footbridge, the 3 × 3 viewing hide, the planted
+habitat basket, standing/hanging lanterns and marker sign resources. It also
+writes their crafting recipes, recipe-book unlocks, loot and English item
+names/tooltips. `riverkeeper_buildings/` holds the named editable assembly
+sources, palette/provenance, exact physical part offsets and validation receipt.
+Those native JSON meshes can be opened in Blockbench. Use the generator for
+edits so regeneration preserves the runtime/source agreement.
+
+Every opaque axis-aligned face is clipped against the complete solid union
+before export. This removes internal faces and overlapping coplanar surfaces.
+The footbridge is then split into its six actual owner cells: three decks and
+three upper rail cells. The hide is split into 32 real cells: nine floor pieces,
+seven pieces on each wall level and nine roof pieces. No world mesh extends
+outside its owning block. Its doorway and centre interior remain actual air
+on both wall levels. The roof follows the same 24-course stepped profile as the
+production collision geometry, keeping two blocks of headroom over the deck.
+Bridge and hide inventory models show scaled complete assemblies.
+
+The marker sign uses Minecraft's real standing/wall sign model, editable sign
+text and vanilla sign block entity. Its 64 × 32 entity atlas is an original UV
+arrangement of the existing fishery timber, rope and patina pixels. It is not a
+painted imitation of a sign interface. The static item mesh is intentionally a
+separate, small board-and-post inventory model.
+
+`validate_riverkeeper_buildings.py` checks exported owner-cell bounds, UV
+ranges, declared texture files and overlapping coplanar faces. It compares the
+entire exposed bridge/hide surface area with the sum of their exported real
+parts, catching faces that would be lost or repeated at part boundaries.
+Native Minecraft baking, four-facing collision passages, sign rendering-path
+selection and gameplay placement/destruction are verified separately in the
+release validation evidence.
+
+`riverkeeper_pennant_assets.py` owns the dyeable boat pennant's five independently
+posed pieces and full inventory model. It uses existing project materials and
+vanilla white wool/sandstone references. Only the cloth carries tint index 0;
+the embroidered fish, timber mast and patinated finial retain their colours.
+The client renderer controls flutter without adding a world simulation tick.
+
+The release's native collection previews project captured Minecraft-baked
+vertices and exact resource pixels using a depth-buffered software renderer.
+The marker board/post capture comes from the actual vanilla `SignModel`; the
+footbridge and hide use their production part offsets. These images are asset
+and assembly reviews, not graphical game screenshots or shader tests.
+
+## 1.26 transport network models
+
+`transport_network_assets.py` defines the Transport Skiff, its paddle wheels,
+the chart-top Transport Hub, three physical landing attachments and eight
+tiered module icons. These are native Minecraft JSON models built from named
+cuboids. The exposed-union clipping helpers remove internal and overlapping
+coplanar faces before export. The generator also writes their recipes,
+recipe-book unlocks, blockstates, item parents, loot, axe tags and language
+entries. It retires the old waybill recipe/unlock while retaining its saved-item
+model. If regenerating the older base delivery assets too, run
+`river_delivery_assets.py` before `transport_network_assets.py`.
+
+The transport palette references installed Minecraft dark oak, warped planks,
+cut copper, barrel materials and tier metals, together with the existing mod
+rope texture. It creates no raster textures and does not embed vanilla texture
+pixels. The fishing hull retains its existing reed/weathered timber palette.
+Transport body scale is 0.75, compared with the fishing body's 0.60; both use
+the original 0.60 worker scale and original animated handover coordinates.
+The wider transport wheels and hull span approximately 0.894 world blocks,
+inside its 0.90-block physical width. Its separate stern cleat and relocated
+pennant clear the storage and jib crane.
+
+The Range Tower has four small copper/teal turrets and a roof underside at
+14 model pixels in its upper block, leaving the centre/front worker bay clear.
+The Cargo Store mounts immediately behind the landing, and the Loading Crane
+mounts above that store with its hanging hook above the walking bay. The
+Transport Hub has a broad flat chart surface, river markings and a compass.
+Speed icons use a propeller motif; Capacity icons use a strapped crate. Tier
+metals and one through four raised pips distinguish I–IV in both families.
+
+Run from the project root with Python 3; the preview additionally needs Pillow:
+
+```sh
+python3 art/transport_network_assets.py
+python3 art/transport_network_preview.py
+```
+
+The asset audit requires cached Minecraft 1.21.1 client resources. In this
+development workspace it locates them under the sibling `tooling/gradle-home`
+directory; another checkout must provide that cache or adjust the lookup.
+`transport_network/resource-audit.json` records the 15 exported models' bounds,
+UV validity, resolved materials and file hashes. `provenance.json` records
+material references and renderer dimensions. Named pre-clipping geometry is
+also saved as `*-editable.json`; the Python generator is the maintained source.
+
+`transport_network/model-geometry-preview.png` is an orthographic geometry
+inspection with deliberately simplified material colours. The two boats are
+shown at the same world scale with the same-sized operator. This preview is
+**not an in-game screenshot**, native render capture, shader check or animation
+test. See `../VALIDATION.md` for the separate checks actually executed for the
+release.

@@ -1,0 +1,991 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "copper": "riversandroots:block/fishery_patinated_copper",
+    "rope": "riversandroots:block/fishery_rope",
+    "cloth": "minecraft:block/white_wool",
+    "stitch": "minecraft:block/sandstone_top",
+    "eye": "riversandroots:block/fishery_wet_timber",
+    "particle": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "name": "mast_foot",
+      "from": [
+        7.65,
+        3.1,
+        5.2
+      ],
+      "to": [
+        8.35,
+        3.65,
+        5.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "timber_mast",
+      "from": [
+        7.82,
+        3.65,
+        5.37
+      ],
+      "to": [
+        8.18,
+        12.45,
+        5.73
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_finial",
+      "from": [
+        7.72,
+        12.45,
+        5.27
+      ],
+      "to": [
+        8.28,
+        12.9,
+        5.83
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            1.12
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower_lashing",
+      "from": [
+        7.76,
+        9.1,
+        5.31
+      ],
+      "to": [
+        8.24,
+        9.45,
+        5.79
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        },
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        }
+      }
+    },
+    {
+      "name": "upper_lashing",
+      "from": [
+        7.76,
+        12.05,
+        5.31
+      ],
+      "to": [
+        8.24,
+        12.4,
+        5.79
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        },
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        }
+      }
+    },
+    {
+      "name": "dyed_cloth_root",
+      "from": [
+        7.935,
+        9.2,
+        5.79
+      ],
+      "to": [
+        8.065,
+        12.4,
+        7.34
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            6.4
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            3.1,
+            6.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            3.1,
+            6.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            3.1
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            3.1
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "fish_body",
+      "from": [
+        7.908,
+        10.4,
+        6.34
+      ],
+      "to": [
+        8.092,
+        11.1,
+        6.84
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_nose",
+      "from": [
+        7.908,
+        10.6,
+        6.09
+      ],
+      "to": [
+        8.092,
+        10.9,
+        6.34
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5000000000000001,
+            0.6000000000000001
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5000000000000001,
+            0.6000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_fin",
+      "from": [
+        7.908,
+        11.1,
+        6.49
+      ],
+      "to": [
+        8.092,
+        11.32,
+        6.74
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.4400000000000004
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.4400000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail_upper",
+      "from": [
+        7.908,
+        10.92,
+        6.84
+      ],
+      "to": [
+        8.092,
+        11.2,
+        7.11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.56
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.56
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail_lower",
+      "from": [
+        7.908,
+        10.3,
+        6.84
+      ],
+      "to": [
+        8.092,
+        10.58,
+        7.11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.5599999999999996
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.54,
+            0.5599999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_tail_join",
+      "from": [
+        7.908,
+        10.58,
+        6.84
+      ],
+      "to": [
+        8.092,
+        10.92,
+        6.95
+      ],
+      "faces": {
+        "east": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.21999999999999975,
+            0.6800000000000002
+          ]
+        },
+        "west": {
+          "texture": "#stitch",
+          "uv": [
+            0,
+            0,
+            0.21999999999999975,
+            0.6800000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "fish_eye",
+      "from": [
+        7.888,
+        10.77,
+        6.28
+      ],
+      "to": [
+        8.112,
+        10.94,
+        6.43
+      ],
+      "faces": {
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            0.30000000000000004,
+            0.33999999999999986
+          ]
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            0.30000000000000004,
+            0.33999999999999986
+          ]
+        }
+      }
+    },
+    {
+      "name": "cloth_middle_upper_taper",
+      "from": [
+        7.935,
+        9.45,
+        7.34
+      ],
+      "to": [
+        8.065,
+        12.15,
+        8.115
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            5.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            5.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "cloth_middle_lower_taper",
+      "from": [
+        7.935,
+        9.7,
+        8.115
+      ],
+      "to": [
+        8.065,
+        11.9,
+        8.89
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            4.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            4.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "cloth_tip_outer",
+      "from": [
+        7.935,
+        9.95,
+        8.89
+      ],
+      "to": [
+        8.065,
+        11.65,
+        9.41
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.04,
+            3.4000000000000004
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.04,
+            3.4000000000000004
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.04
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.04
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "cloth_tip_middle",
+      "from": [
+        7.935,
+        10.2,
+        9.41
+      ],
+      "to": [
+        8.065,
+        11.4,
+        9.93
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.04,
+            2.4000000000000004
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.04,
+            2.4000000000000004
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.04
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.04
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "cloth_tip_point",
+      "from": [
+        7.935,
+        10.45,
+        9.93
+      ],
+      "to": [
+        8.065,
+        11.15,
+        10.44
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.02,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.02,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.02
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.02
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        58,
+        0
+      ],
+      "translation": [
+        -0.8,
+        0,
+        0
+      ],
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        110,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  }
+}

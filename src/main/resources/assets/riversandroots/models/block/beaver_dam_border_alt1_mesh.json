@@ -1,0 +1,6906 @@
+{
+  "format_version": 1,
+  "textures": {
+    "log": "riversandroots:block/beaver_long_log",
+    "mud": "minecraft:block/mud"
+  },
+  "particle": "mud",
+  "source_reference": "art/beaver_structures/reference/long-log.json",
+  "model_name": "beaver_dam_border_alt1",
+  "source_log_dimensions": [
+    4,
+    4,
+    32
+  ],
+  "log_scale": 1,
+  "bounds": {
+    "from": [
+      0.0,
+      -0.517683717,
+      -10.039893679
+    ],
+    "to": [
+      16.0,
+      16.523224583,
+      25.897489367
+    ]
+  },
+  "cuboids": [
+    {
+      "name": "packed_abutment",
+      "from": [
+        0.2,
+        0.2,
+        0.0
+      ],
+      "to": [
+        15.8,
+        15.8,
+        16.0
+      ],
+      "origin": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "mud",
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            15.6,
+            15.6
+          ],
+          "material": "mud",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            15.6,
+            15.6
+          ],
+          "material": "mud",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ],
+          "material": "mud",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ],
+          "material": "mud",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            15.6,
+            16
+          ],
+          "material": "mud",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            15.6,
+            16
+          ],
+          "material": "mud",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_0_0",
+      "from": [
+        0.261001021,
+        0.0,
+        -9.009199389
+      ],
+      "to": [
+        4.261001021,
+        4.0,
+        22.990800611
+      ],
+      "origin": [
+        2.261001021,
+        2.0,
+        6.990800611
+      ],
+      "rotation": [
+        0.740740865,
+        0.827896707,
+        0.79541041
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_0_1",
+      "from": [
+        4.0,
+        0.0,
+        -6.634742179
+      ],
+      "to": [
+        8.0,
+        4.0,
+        25.365257821
+      ],
+      "origin": [
+        6.0,
+        2.0,
+        9.365257821
+      ],
+      "rotation": [
+        -0.98955713,
+        0.80647324,
+        0.495127047
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_0_2",
+      "from": [
+        8.0,
+        0.0,
+        -7.018939615
+      ],
+      "to": [
+        12.0,
+        4.0,
+        24.981060385
+      ],
+      "origin": [
+        10.0,
+        2.0,
+        8.981060385
+      ],
+      "rotation": [
+        1.740494025,
+        0.854755597,
+        1.075723724
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_0_3",
+      "from": [
+        11.606429001,
+        0.0,
+        -7.877841881
+      ],
+      "to": [
+        15.606429001,
+        4.0,
+        24.122158119
+      ],
+      "origin": [
+        13.606429001,
+        2.0,
+        8.122158119
+      ],
+      "rotation": [
+        -0.957679798,
+        1.31398823,
+        0.885173001
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_1_0",
+      "from": [
+        0.264464481,
+        4.0,
+        -9.96057079
+      ],
+      "to": [
+        4.264464481,
+        8.0,
+        22.03942921
+      ],
+      "origin": [
+        2.264464481,
+        6.0,
+        6.03942921
+      ],
+      "rotation": [
+        1.660345386,
+        -0.856128911,
+        0.93865051
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_1_1",
+      "from": [
+        4.0,
+        4.0,
+        -9.8213935
+      ],
+      "to": [
+        8.0,
+        8.0,
+        22.1786065
+      ],
+      "origin": [
+        6.0,
+        6.0,
+        6.1786065
+      ],
+      "rotation": [
+        -1.61617525,
+        -1.531931832,
+        1.251103477
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_1_2",
+      "from": [
+        8.0,
+        4.0,
+        -7.656980174
+      ],
+      "to": [
+        12.0,
+        8.0,
+        24.343019826
+      ],
+      "origin": [
+        10.0,
+        6.0,
+        8.343019826
+      ],
+      "rotation": [
+        1.353851618,
+        -0.982767876,
+        0.507732534
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_1_3",
+      "from": [
+        11.601759845,
+        4.0,
+        -6.169897756
+      ],
+      "to": [
+        15.601759845,
+        8.0,
+        25.830102244
+      ],
+      "origin": [
+        13.601759845,
+        6.0,
+        9.830102244
+      ],
+      "rotation": [
+        -0.766820423,
+        -1.328222982,
+        0.74416943
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_2_0",
+      "from": [
+        0.495201398,
+        8.0,
+        -8.058113135
+      ],
+      "to": [
+        4.495201398,
+        12.0,
+        23.941886865
+      ],
+      "origin": [
+        2.495201398,
+        10.0,
+        7.941886865
+      ],
+      "rotation": [
+        0.751206884,
+        1.63471186,
+        1.057634116
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_2_1",
+      "from": [
+        4.0,
+        8.0,
+        -9.162579887
+      ],
+      "to": [
+        8.0,
+        12.0,
+        22.837420113
+      ],
+      "origin": [
+        6.0,
+        10.0,
+        6.837420113
+      ],
+      "rotation": [
+        -1.03639324,
+        0.837558949,
+        0.657605909
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_2_2",
+      "from": [
+        8.0,
+        8.0,
+        -7.434624222
+      ],
+      "to": [
+        12.0,
+        12.0,
+        24.565375778
+      ],
+      "origin": [
+        10.0,
+        10.0,
+        8.565375778
+      ],
+      "rotation": [
+        1.23797595,
+        0.892004481,
+        0.436657213
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_2_3",
+      "from": [
+        11.49213532,
+        8.0,
+        -9.141157102
+      ],
+      "to": [
+        15.49213532,
+        12.0,
+        22.858842898
+      ],
+      "origin": [
+        13.49213532,
+        10.0,
+        6.858842898
+      ],
+      "rotation": [
+        -1.194463218,
+        1.686301478,
+        1.286057222
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_3_0",
+      "from": [
+        0.438097822,
+        12.0,
+        -8.203771151
+      ],
+      "to": [
+        4.438097822,
+        16.0,
+        23.796228849
+      ],
+      "origin": [
+        2.438097822,
+        14.0,
+        7.796228849
+      ],
+      "rotation": [
+        1.773355699,
+        -1.501866121,
+        0.692959696
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_3_1",
+      "from": [
+        4.0,
+        12.0,
+        -7.086951049
+      ],
+      "to": [
+        8.0,
+        16.0,
+        24.913048951
+      ],
+      "origin": [
+        6.0,
+        14.0,
+        8.913048951
+      ],
+      "rotation": [
+        -0.983128222,
+        -1.549775449,
+        1.054062291
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_3_2",
+      "from": [
+        8.0,
+        12.0,
+        -8.952817103
+      ],
+      "to": [
+        12.0,
+        16.0,
+        23.047182897
+      ],
+      "origin": [
+        10.0,
+        14.0,
+        7.047182897
+      ],
+      "rotation": [
+        1.390648807,
+        -1.447407325,
+        1.285713395
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "parallel_flow_log_3_3",
+      "from": [
+        11.519557747,
+        12.0,
+        -9.193599177
+      ],
+      "to": [
+        15.519557747,
+        16.0,
+        22.806400823
+      ],
+      "origin": [
+        13.519557747,
+        14.0,
+        6.806400823
+      ],
+      "rotation": [
+        -1.17512445,
+        -1.540970754,
+        1.297633411
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    }
+  ],
+  "quads": [
+    {
+      "vertices": [
+        [
+          15.8,
+          15.8,
+          0.0
+        ],
+        [
+          15.8,
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          15.8,
+          0.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.6
+        ],
+        [
+          15.6,
+          15.6
+        ],
+        [
+          15.6,
+          0.0
+        ]
+      ],
+      "material": "mud",
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "shade": true,
+      "role": "mud",
+      "element_name": "packed_abutment",
+      "source_element": 0,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          15.8,
+          15.8,
+          16.0
+        ],
+        [
+          15.8,
+          0.2,
+          16.0
+        ],
+        [
+          15.8,
+          0.2,
+          0.0
+        ],
+        [
+          15.8,
+          15.8,
+          0.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.6
+        ],
+        [
+          16.0,
+          15.6
+        ],
+        [
+          16.0,
+          0.0
+        ]
+      ],
+      "material": "mud",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "mud",
+      "element_name": "packed_abutment",
+      "source_element": 0,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          0.2,
+          15.8,
+          16.0
+        ],
+        [
+          0.2,
+          0.2,
+          16.0
+        ],
+        [
+          15.8,
+          0.2,
+          16.0
+        ],
+        [
+          15.8,
+          15.8,
+          16.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.6
+        ],
+        [
+          15.6,
+          15.6
+        ],
+        [
+          15.6,
+          0.0
+        ]
+      ],
+      "material": "mud",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shade": true,
+      "role": "mud",
+      "element_name": "packed_abutment",
+      "source_element": 0,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          0.2,
+          15.8,
+          0.0
+        ],
+        [
+          0.2,
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          0.2,
+          16.0
+        ],
+        [
+          0.2,
+          15.8,
+          16.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.6
+        ],
+        [
+          16.0,
+          15.6
+        ],
+        [
+          16.0,
+          0.0
+        ]
+      ],
+      "material": "mud",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "mud",
+      "element_name": "packed_abutment",
+      "source_element": 0,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          0.2,
+          15.8,
+          0.0
+        ],
+        [
+          0.2,
+          15.8,
+          16.0
+        ],
+        [
+          15.8,
+          15.8,
+          16.0
+        ],
+        [
+          15.8,
+          15.8,
+          0.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          16.0
+        ],
+        [
+          15.6,
+          16.0
+        ],
+        [
+          15.6,
+          0.0
+        ]
+      ],
+      "material": "mud",
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "mud",
+      "element_name": "packed_abutment",
+      "source_element": 0,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          0.2,
+          0.2,
+          16.0
+        ],
+        [
+          0.2,
+          0.2,
+          0.0
+        ],
+        [
+          15.8,
+          0.2,
+          0.0
+        ],
+        [
+          15.8,
+          0.2,
+          16.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          16.0
+        ],
+        [
+          15.6,
+          16.0
+        ],
+        [
+          15.6,
+          0.0
+        ]
+      ],
+      "material": "mud",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "mud",
+      "element_name": "packed_abutment",
+      "source_element": 0,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          3.999197027,
+          4.231025737,
+          -9.009236852
+        ],
+        [
+          4.053973609,
+          0.231735056,
+          -9.060943481
+        ],
+        [
+          0.054776582,
+          0.176212514,
+          -9.003147399
+        ],
+        [
+          0.0,
+          4.175503195,
+          -8.95144077
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.014625889,
+        0.012726195,
+        -0.999812046
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_0",
+      "source_element": 1,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          4.467225461,
+          3.823787486,
+          22.98474862
+        ],
+        [
+          4.522002043,
+          -0.175503195,
+          22.933041991
+        ],
+        [
+          4.053973609,
+          0.231735056,
+          -9.060943481
+        ],
+        [
+          3.999197027,
+          4.231025737,
+          -9.009236852
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999799257,
+        0.013880635,
+        -0.014449021
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_0",
+      "source_element": 1,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          0.468028434,
+          3.768264944,
+          23.042544702
+        ],
+        [
+          0.522805016,
+          -0.231025737,
+          22.990838073
+        ],
+        [
+          4.522002043,
+          -0.175503195,
+          22.933041991
+        ],
+        [
+          4.467225461,
+          3.823787486,
+          22.98474862
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.014625889,
+        -0.012726195,
+        0.999812046
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_0",
+      "source_element": 1,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          0.0,
+          4.175503195,
+          -8.95144077
+        ],
+        [
+          0.054776582,
+          0.176212514,
+          -9.003147399
+        ],
+        [
+          0.522805016,
+          -0.231025737,
+          22.990838073
+        ],
+        [
+          0.468028434,
+          3.768264944,
+          23.042544702
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999799257,
+        -0.013880635,
+        0.014449021
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_0",
+      "source_element": 1,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          0.0,
+          4.175503195,
+          -8.95144077
+        ],
+        [
+          0.468028434,
+          3.768264944,
+          23.042544702
+        ],
+        [
+          4.467225461,
+          3.823787486,
+          22.98474862
+        ],
+        [
+          3.999197027,
+          4.231025737,
+          -9.009236852
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.013694145,
+        0.99982267,
+        0.012926657
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_0",
+      "source_element": 1,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          0.522805016,
+          -0.231025737,
+          22.990838073
+        ],
+        [
+          0.054776582,
+          0.176212514,
+          -9.003147399
+        ],
+        [
+          4.053973609,
+          0.231735056,
+          -9.060943481
+        ],
+        [
+          4.522002043,
+          -0.175503195,
+          22.933041991
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.013694145,
+        -0.99982267,
+        -0.012926657
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_0",
+      "source_element": 1,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          7.759188124,
+          3.7386459,
+          -6.693458428
+        ],
+        [
+          7.794721212,
+          -0.260599805,
+          -6.624384585
+        ],
+        [
+          3.79526679,
+          -0.295162339,
+          -6.568083991
+        ],
+        [
+          3.759733702,
+          3.704083365,
+          -6.637157834
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.013923284,
+        -0.017391139,
+        -0.999751814
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_1",
+      "source_element": 2,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          8.20473321,
+          4.295162339,
+          25.298599634
+        ],
+        [
+          8.240266298,
+          0.295916635,
+          25.367673476
+        ],
+        [
+          7.794721212,
+          -0.260599805,
+          -6.624384585
+        ],
+        [
+          7.759188124,
+          3.7386459,
+          -6.693458428
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999863606,
+        0.008640634,
+        -0.014075149
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_1",
+      "source_element": 2,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          4.205278788,
+          4.260599805,
+          25.354900228
+        ],
+        [
+          4.240811876,
+          0.2613541,
+          25.423974071
+        ],
+        [
+          8.240266298,
+          0.295916635,
+          25.367673476
+        ],
+        [
+          8.20473321,
+          4.295162339,
+          25.298599634
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.013923284,
+        0.017391139,
+        0.999751814
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_1",
+      "source_element": 2,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          3.759733702,
+          3.704083365,
+          -6.637157834
+        ],
+        [
+          3.79526679,
+          -0.295162339,
+          -6.568083991
+        ],
+        [
+          4.240811876,
+          0.2613541,
+          25.423974071
+        ],
+        [
+          4.205278788,
+          4.260599805,
+          25.354900228
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999863606,
+        -0.008640634,
+        0.014075149
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_1",
+      "source_element": 2,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          3.759733702,
+          3.704083365,
+          -6.637157834
+        ],
+        [
+          4.205278788,
+          4.260599805,
+          25.354900228
+        ],
+        [
+          8.20473321,
+          4.295162339,
+          25.298599634
+        ],
+        [
+          7.759188124,
+          3.7386459,
+          -6.693458428
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.008883272,
+        0.999811426,
+        -0.017268461
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_1",
+      "source_element": 2,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          4.240811876,
+          0.2613541,
+          25.423974071
+        ],
+        [
+          3.79526679,
+          -0.295162339,
+          -6.568083991
+        ],
+        [
+          7.794721212,
+          -0.260599805,
+          -6.624384585
+        ],
+        [
+          8.240266298,
+          0.295916635,
+          25.367673476
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.008883272,
+        -0.999811426,
+        0.017268461
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_1",
+      "source_element": 2,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          11.715145561,
+          4.517683717,
+          -6.978875216
+        ],
+        [
+          11.788394138,
+          0.520199767,
+          -7.100352416
+        ],
+        [
+          7.789544138,
+          0.445112852,
+          -7.040681431
+        ],
+        [
+          7.71629556,
+          4.442596802,
+          -6.919204232
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.015478447,
+        0.030087393,
+        -0.999427419
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_2",
+      "source_element": 3,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          12.210455862,
+          3.554887148,
+          25.002802202
+        ],
+        [
+          12.28370444,
+          -0.442596802,
+          24.881325002
+        ],
+        [
+          11.788394138,
+          0.520199767,
+          -7.100352416
+        ],
+        [
+          11.715145561,
+          4.517683717,
+          -6.978875216
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.9997125,
+        0.018771729,
+        -0.014917746
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_2",
+      "source_element": 3,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          8.211605862,
+          3.479800233,
+          25.062473186
+        ],
+        [
+          8.284854439,
+          -0.517683717,
+          24.940995987
+        ],
+        [
+          12.28370444,
+          -0.442596802,
+          24.881325002
+        ],
+        [
+          12.210455862,
+          3.554887148,
+          25.002802202
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.015478447,
+        -0.030087393,
+        0.999427419
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_2",
+      "source_element": 3,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          7.71629556,
+          4.442596802,
+          -6.919204232
+        ],
+        [
+          7.789544138,
+          0.445112852,
+          -7.040681431
+        ],
+        [
+          8.284854439,
+          -0.517683717,
+          24.940995987
+        ],
+        [
+          8.211605862,
+          3.479800233,
+          25.062473186
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.9997125,
+        -0.018771729,
+        0.014917746
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_2",
+      "source_element": 3,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          7.71629556,
+          4.442596802,
+          -6.919204232
+        ],
+        [
+          8.211605862,
+          3.479800233,
+          25.062473186
+        ],
+        [
+          12.210455862,
+          3.554887148,
+          25.002802202
+        ],
+        [
+          11.715145561,
+          4.517683717,
+          -6.978875216
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.018312144,
+        0.999370988,
+        0.0303693
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_2",
+      "source_element": 3,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          8.284854439,
+          -0.517683717,
+          24.940995987
+        ],
+        [
+          7.789544138,
+          0.445112852,
+          -7.040681431
+        ],
+        [
+          11.788394138,
+          0.520199767,
+          -7.100352416
+        ],
+        [
+          12.28370444,
+          -0.442596802,
+          24.881325002
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.018312144,
+        -0.999370988,
+        -0.0303693
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_2",
+      "source_element": 3,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          15.211328945,
+          3.757301546,
+          -7.950681936
+        ],
+        [
+          15.274647497,
+          -0.241638745,
+          -7.883843967
+        ],
+        [
+          11.276176554,
+          -0.303416771,
+          -7.792118324
+        ],
+        [
+          11.212858002,
+          3.69552352,
+          -7.858956293
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.022667266,
+        -0.017066101,
+        -0.999597391
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_3",
+      "source_element": 4,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          15.936681448,
+          4.303416771,
+          24.036434562
+        ],
+        [
+          16.0,
+          0.30447648,
+          24.103272532
+        ],
+        [
+          15.274647497,
+          -0.241638745,
+          -7.883843967
+        ],
+        [
+          15.211328945,
+          3.757301546,
+          -7.950681936
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999617736,
+        0.015444506,
+        -0.022931411
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_3",
+      "source_element": 4,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          11.938210505,
+          4.241638745,
+          24.128160205
+        ],
+        [
+          12.001529057,
+          0.242698454,
+          24.194998175
+        ],
+        [
+          16.0,
+          0.30447648,
+          24.103272532
+        ],
+        [
+          15.936681448,
+          4.303416771,
+          24.036434562
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.022667266,
+        0.017066101,
+        0.999597391
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_3",
+      "source_element": 4,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          11.212858002,
+          3.69552352,
+          -7.858956293
+        ],
+        [
+          11.276176554,
+          -0.303416771,
+          -7.792118324
+        ],
+        [
+          12.001529057,
+          0.242698454,
+          24.194998175
+        ],
+        [
+          11.938210505,
+          4.241638745,
+          24.128160205
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999617736,
+        -0.015444506,
+        0.022931411
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_3",
+      "source_element": 4,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          11.212858002,
+          3.69552352,
+          -7.858956293
+        ],
+        [
+          11.938210505,
+          4.241638745,
+          24.128160205
+        ],
+        [
+          15.936681448,
+          4.303416771,
+          24.036434562
+        ],
+        [
+          15.211328945,
+          3.757301546,
+          -7.950681936
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.015829638,
+        0.999735073,
+        -0.016709492
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_3",
+      "source_element": 4,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          12.001529057,
+          0.242698454,
+          24.194998175
+        ],
+        [
+          11.276176554,
+          -0.303416771,
+          -7.792118324
+        ],
+        [
+          15.274647497,
+          -0.241638745,
+          -7.883843967
+        ],
+        [
+          16.0,
+          0.30447648,
+          24.103272532
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.015829638,
+        -0.999735073,
+        0.016709492
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_0_3",
+      "source_element": 4,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          4.461697759,
+          8.499081325,
+          -9.864242016
+        ],
+        [
+          4.528928962,
+          4.50132562,
+          -9.98012683
+        ],
+        [
+          0.5299122,
+          4.435805699,
+          -10.039893679
+        ],
+        [
+          0.462680997,
+          8.433561403,
+          -9.924008865
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.014458781,
+        0.029215219,
+        -0.999468566
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_0",
+      "source_element": 5,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          3.999016762,
+          7.564194301,
+          22.118752099
+        ],
+        [
+          4.066247966,
+          3.566438597,
+          22.002867285
+        ],
+        [
+          4.528928962,
+          4.50132562,
+          -9.98012683
+        ],
+        [
+          4.461697759,
+          8.499081325,
+          -9.864242016
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999754191,
+        0.01637998,
+        0.014941712
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_0",
+      "source_element": 5,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          0.0,
+          7.49867438,
+          22.05898525
+        ],
+        [
+          0.067231204,
+          3.500918675,
+          21.943100436
+        ],
+        [
+          4.066247966,
+          3.566438597,
+          22.002867285
+        ],
+        [
+          3.999016762,
+          7.564194301,
+          22.118752099
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.014458781,
+        -0.029215219,
+        0.999468566
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_0",
+      "source_element": 5,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          0.462680997,
+          8.433561403,
+          -9.924008865
+        ],
+        [
+          0.5299122,
+          4.435805699,
+          -10.039893679
+        ],
+        [
+          0.067231204,
+          3.500918675,
+          21.943100436
+        ],
+        [
+          0.0,
+          7.49867438,
+          22.05898525
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999754191,
+        -0.01637998,
+        -0.014941712
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_0",
+      "source_element": 5,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          0.462680997,
+          8.433561403,
+          -9.924008865
+        ],
+        [
+          0.0,
+          7.49867438,
+          22.05898525
+        ],
+        [
+          3.999016762,
+          7.564194301,
+          22.118752099
+        ],
+        [
+          4.461697759,
+          8.499081325,
+          -9.864242016
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.016807801,
+        0.999438926,
+        0.028971204
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_0",
+      "source_element": 5,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          0.067231204,
+          3.500918675,
+          21.943100436
+        ],
+        [
+          0.5299122,
+          4.435805699,
+          -10.039893679
+        ],
+        [
+          4.528928962,
+          4.50132562,
+          -9.98012683
+        ],
+        [
+          4.066247966,
+          3.566438597,
+          22.002867285
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.016807801,
+        -0.999438926,
+        -0.028971204
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_0",
+      "source_element": 5,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          8.3939912,
+          7.600595272,
+          -9.81223153
+        ],
+        [
+          8.478277722,
+          3.603073843,
+          -9.699456497
+        ],
+        [
+          4.48066063,
+          3.5157685,
+          -9.806392772
+        ],
+        [
+          4.396374109,
+          7.513289929,
+          -9.919167805
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.02733287,
+        -0.027613632,
+        -0.999244916
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_1",
+      "source_element": 6,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          7.51933937,
+          8.4842315,
+          22.163605773
+        ],
+        [
+          7.603625891,
+          4.486710071,
+          22.276380806
+        ],
+        [
+          8.478277722,
+          3.603073843,
+          -9.699456497
+        ],
+        [
+          8.3939912,
+          7.600595272,
+          -9.81223153
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999404273,
+        0.021826336,
+        0.026734069
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_1",
+      "source_element": 6,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          3.521722278,
+          8.396926157,
+          22.056669497
+        ],
+        [
+          3.6060088,
+          4.399404728,
+          22.16944453
+        ],
+        [
+          7.603625891,
+          4.486710071,
+          22.276380806
+        ],
+        [
+          7.51933937,
+          8.4842315,
+          22.163605773
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.02733287,
+        0.027613632,
+        0.999244916
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_1",
+      "source_element": 6,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          4.396374109,
+          7.513289929,
+          -9.919167805
+        ],
+        [
+          4.48066063,
+          3.5157685,
+          -9.806392772
+        ],
+        [
+          3.6060088,
+          4.399404728,
+          22.16944453
+        ],
+        [
+          3.521722278,
+          8.396926157,
+          22.056669497
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999404273,
+        -0.021826336,
+        -0.026734069
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_1",
+      "source_element": 6,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          4.396374109,
+          7.513289929,
+          -9.919167805
+        ],
+        [
+          3.521722278,
+          8.396926157,
+          22.056669497
+        ],
+        [
+          7.51933937,
+          8.4842315,
+          22.163605773
+        ],
+        [
+          8.3939912,
+          7.600595272,
+          -9.81223153
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.02107163,
+        0.999380357,
+        -0.028193758
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_1",
+      "source_element": 6,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          3.6060088,
+          4.399404728,
+          22.16944453
+        ],
+        [
+          4.48066063,
+          3.5157685,
+          -9.806392772
+        ],
+        [
+          8.478277722,
+          3.603073843,
+          -9.699456497
+        ],
+        [
+          7.603625891,
+          4.486710071,
+          22.276380806
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.02107163,
+        -0.999380357,
+        0.028193758
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_1",
+      "source_element": 6,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          12.252088604,
+          8.397524194,
+          -7.568610344
+        ],
+        [
+          12.289145569,
+          4.398812193,
+          -7.66310432
+        ],
+        [
+          8.289891006,
+          4.363371453,
+          -7.731711097
+        ],
+        [
+          8.25283404,
+          8.362083454,
+          -7.637217121
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.016936863,
+        0.023777989,
+        -0.999573784
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_2",
+      "source_element": 7,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          11.710108994,
+          7.636628547,
+          24.417750748
+        ],
+        [
+          11.74716596,
+          3.637916546,
+          24.323256772
+        ],
+        [
+          12.289145569,
+          4.398812193,
+          -7.66310432
+        ],
+        [
+          12.252088604,
+          8.397524194,
+          -7.568610344
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999813641,
+        0.008860185,
+        0.017151694
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_2",
+      "source_element": 7,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          7.710854431,
+          7.601187807,
+          24.349143971
+        ],
+        [
+          7.747911396,
+          3.602475806,
+          24.254649995
+        ],
+        [
+          11.74716596,
+          3.637916546,
+          24.323256772
+        ],
+        [
+          11.710108994,
+          7.636628547,
+          24.417750748
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.016936863,
+        -0.023777989,
+        0.999573784
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_2",
+      "source_element": 7,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          8.25283404,
+          8.362083454,
+          -7.637217121
+        ],
+        [
+          8.289891006,
+          4.363371453,
+          -7.731711097
+        ],
+        [
+          7.747911396,
+          3.602475806,
+          24.254649995
+        ],
+        [
+          7.710854431,
+          7.601187807,
+          24.349143971
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999813641,
+        -0.008860185,
+        -0.017151694
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_2",
+      "source_element": 7,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          8.25283404,
+          8.362083454,
+          -7.637217121
+        ],
+        [
+          7.710854431,
+          7.601187807,
+          24.349143971
+        ],
+        [
+          11.710108994,
+          7.636628547,
+          24.417750748
+        ],
+        [
+          12.252088604,
+          8.397524194,
+          -7.568610344
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.009264241,
+        0.999678,
+        0.023623494
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_2",
+      "source_element": 7,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          7.747911396,
+          3.602475806,
+          24.254649995
+        ],
+        [
+          8.289891006,
+          4.363371453,
+          -7.731711097
+        ],
+        [
+          12.289145569,
+          4.398812193,
+          -7.66310432
+        ],
+        [
+          11.74716596,
+          3.637916546,
+          24.323256772
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.009264241,
+        -0.999678,
+        -0.023623494
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_2",
+      "source_element": 7,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          15.949294055,
+          7.81633322,
+          -6.144565726
+        ],
+        [
+          16.0,
+          3.817012688,
+          -6.091047543
+        ],
+        [
+          12.001412041,
+          3.765075281,
+          -6.183766695
+        ],
+        [
+          11.950706096,
+          7.764395812,
+          -6.237284878
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.023349575,
+        -0.013080984,
+        -0.999641778
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_3",
+      "source_element": 8,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          15.202107648,
+          8.234924719,
+          25.843971184
+        ],
+        [
+          15.252813593,
+          4.235604188,
+          25.897489367
+        ],
+        [
+          16.0,
+          3.817012688,
+          -6.091047543
+        ],
+        [
+          15.949294055,
+          7.81633322,
+          -6.144565726
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.99964699,
+        0.012984352,
+        0.023179788
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_3",
+      "source_element": 8,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          11.20351969,
+          8.182987312,
+          25.751252032
+        ],
+        [
+          11.254225634,
+          4.18366678,
+          25.804770215
+        ],
+        [
+          15.252813593,
+          4.235604188,
+          25.897489367
+        ],
+        [
+          15.202107648,
+          8.234924719,
+          25.843971184
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.023349575,
+        0.013080984,
+        0.999641778
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_3",
+      "source_element": 8,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          11.950706096,
+          7.764395812,
+          -6.237284878
+        ],
+        [
+          12.001412041,
+          3.765075281,
+          -6.183766695
+        ],
+        [
+          11.254225634,
+          4.18366678,
+          25.804770215
+        ],
+        [
+          11.20351969,
+          8.182987312,
+          25.751252032
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.99964699,
+        -0.012984352,
+        -0.023179788
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_3",
+      "source_element": 8,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          11.950706096,
+          7.764395812,
+          -6.237284878
+        ],
+        [
+          11.20351969,
+          8.182987312,
+          25.751252032
+        ],
+        [
+          15.202107648,
+          8.234924719,
+          25.843971184
+        ],
+        [
+          15.949294055,
+          7.81633322,
+          -6.144565726
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.012676486,
+        0.999830133,
+        -0.013379546
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_3",
+      "source_element": 8,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          11.254225634,
+          4.18366678,
+          25.804770215
+        ],
+        [
+          12.001412041,
+          3.765075281,
+          -6.183766695
+        ],
+        [
+          16.0,
+          3.817012688,
+          -6.091047543
+        ],
+        [
+          15.252813593,
+          4.235604188,
+          25.897489367
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.012676486,
+        -0.999830133,
+        0.013379546
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_1_3",
+      "source_element": 8,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          3.997690875,
+          12.237713035,
+          -8.081070594
+        ],
+        [
+          4.070021339,
+          8.23871062,
+          -8.133491882
+        ],
+        [
+          0.072330463,
+          8.164908072,
+          -8.019382948
+        ],
+        [
+          0.0,
+          12.163910486,
+          -7.96696166
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.028761921,
+        0.01258191,
+        -0.999507102
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_0",
+      "source_element": 9,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          4.918072333,
+          11.835091928,
+          23.903156678
+        ],
+        [
+          4.990402796,
+          7.836089514,
+          23.85073539
+        ],
+        [
+          4.070021339,
+          8.23871062,
+          -8.133491882
+        ],
+        [
+          3.997690875,
+          12.237713035,
+          -8.081070594
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999422719,
+        0.018450637,
+        -0.028527234
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_0",
+      "source_element": 9,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          0.920381458,
+          11.76128938,
+          24.017265613
+        ],
+        [
+          0.992711921,
+          7.762286965,
+          23.964844325
+        ],
+        [
+          4.990402796,
+          7.836089514,
+          23.85073539
+        ],
+        [
+          4.918072333,
+          11.835091928,
+          23.903156678
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.028761921,
+        -0.01258191,
+        0.999507102
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_0",
+      "source_element": 9,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          0.0,
+          12.163910486,
+          -7.96696166
+        ],
+        [
+          0.072330463,
+          8.164908072,
+          -8.019382948
+        ],
+        [
+          0.992711921,
+          7.762286965,
+          23.964844325
+        ],
+        [
+          0.920381458,
+          11.76128938,
+          24.017265613
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999422719,
+        -0.018450637,
+        0.028527234
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_0",
+      "source_element": 9,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          0.0,
+          12.163910486,
+          -7.96696166
+        ],
+        [
+          0.920381458,
+          11.76128938,
+          24.017265613
+        ],
+        [
+          4.918072333,
+          11.835091928,
+          23.903156678
+        ],
+        [
+          3.997690875,
+          12.237713035,
+          -8.081070594
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.018082616,
+        0.999750604,
+        0.013105322
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_0",
+      "source_element": 9,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          0.992711921,
+          7.762286965,
+          23.964844325
+        ],
+        [
+          0.072330463,
+          8.164908072,
+          -8.019382948
+        ],
+        [
+          4.070021339,
+          8.23871062,
+          -8.133491882
+        ],
+        [
+          4.990402796,
+          7.836089514,
+          23.85073539
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.018082616,
+        -0.999750604,
+        -0.013105322
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_0",
+      "source_element": 9,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          7.745668216,
+          11.730422254,
+          -9.223659593
+        ],
+        [
+          7.792626766,
+          7.731352175,
+          -9.151317371
+        ],
+        [
+          3.79331757,
+          7.685448534,
+          -9.092846808
+        ],
+        [
+          3.746359019,
+          11.684518613,
+          -9.16518903
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.014406694,
+        -0.018254038,
+        -0.999729582
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_1",
+      "source_element": 10,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          8.20668243,
+          12.314551466,
+          22.767687034
+        ],
+        [
+          8.253640981,
+          8.315481387,
+          22.840029255
+        ],
+        [
+          7.792626766,
+          7.731352175,
+          -9.151317371
+        ],
+        [
+          7.745668216,
+          11.730422254,
+          -9.223659593
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999827299,
+        0.01147591,
+        -0.014617641
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_1",
+      "source_element": 10,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          4.207373234,
+          12.268647825,
+          22.826157597
+        ],
+        [
+          4.254331784,
+          8.269577746,
+          22.898499818
+        ],
+        [
+          8.253640981,
+          8.315481387,
+          22.840029255
+        ],
+        [
+          8.20668243,
+          12.314551466,
+          22.767687034
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.014406694,
+        0.018254038,
+        0.999729582
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_1",
+      "source_element": 10,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          3.746359019,
+          11.684518613,
+          -9.16518903
+        ],
+        [
+          3.79331757,
+          7.685448534,
+          -9.092846808
+        ],
+        [
+          4.254331784,
+          8.269577746,
+          22.898499818
+        ],
+        [
+          4.207373234,
+          12.268647825,
+          22.826157597
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999827299,
+        -0.01147591,
+        0.014617641
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_1",
+      "source_element": 10,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          3.746359019,
+          11.684518613,
+          -9.16518903
+        ],
+        [
+          4.207373234,
+          12.268647825,
+          22.826157597
+        ],
+        [
+          8.20668243,
+          12.314551466,
+          22.767687034
+        ],
+        [
+          7.745668216,
+          11.730422254,
+          -9.223659593
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.011739638,
+        0.99976752,
+        -0.018085555
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_1",
+      "source_element": 10,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          4.254331784,
+          8.269577746,
+          22.898499818
+        ],
+        [
+          3.79331757,
+          7.685448534,
+          -9.092846808
+        ],
+        [
+          7.792626766,
+          7.731352175,
+          -9.151317371
+        ],
+        [
+          8.253640981,
+          8.315481387,
+          22.840029255
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.011739638,
+        -0.99976752,
+        0.018085555
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_1",
+      "source_element": 10,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          11.73348006,
+          12.358493769,
+          -7.416881698
+        ],
+        [
+          11.76261174,
+          8.359533318,
+          -7.503291526
+        ],
+        [
+          7.763212629,
+          8.329052884,
+          -7.441020381
+        ],
+        [
+          7.734080949,
+          12.328013334,
+          -7.354610553
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.015728353,
+        0.021485833,
+        -0.999645426
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_2",
+      "source_element": 11,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          12.236787371,
+          11.670947116,
+          24.571771937
+        ],
+        [
+          12.265919051,
+          7.671986666,
+          24.485362109
+        ],
+        [
+          11.76261174,
+          8.359533318,
+          -7.503291526
+        ],
+        [
+          11.73348006,
+          12.358493769,
+          -7.416881698
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999849778,
+        0.007620109,
+        -0.015567786
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_2",
+      "source_element": 11,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          8.23738826,
+          11.640466682,
+          24.634043082
+        ],
+        [
+          8.26651994,
+          7.641506231,
+          24.547633254
+        ],
+        [
+          12.265919051,
+          7.671986666,
+          24.485362109
+        ],
+        [
+          12.236787371,
+          11.670947116,
+          24.571771937
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.015728353,
+        -0.021485833,
+        0.999645426
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_2",
+      "source_element": 11,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          7.734080949,
+          12.328013334,
+          -7.354610553
+        ],
+        [
+          7.763212629,
+          8.329052884,
+          -7.441020381
+        ],
+        [
+          8.26651994,
+          7.641506231,
+          24.547633254
+        ],
+        [
+          8.23738826,
+          11.640466682,
+          24.634043082
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999849778,
+        -0.007620109,
+        0.015567786
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_2",
+      "source_element": 11,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          7.734080949,
+          12.328013334,
+          -7.354610553
+        ],
+        [
+          8.23738826,
+          11.640466682,
+          24.634043082
+        ],
+        [
+          12.236787371,
+          11.670947116,
+          24.571771937
+        ],
+        [
+          11.73348006,
+          12.358493769,
+          -7.416881698
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.00728292,
+        0.999740113,
+        0.021602457
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_2",
+      "source_element": 11,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          8.26651994,
+          7.641506231,
+          24.547633254
+        ],
+        [
+          7.763212629,
+          8.329052884,
+          -7.441020381
+        ],
+        [
+          11.76261174,
+          8.359533318,
+          -7.503291526
+        ],
+        [
+          12.265919051,
+          7.671986666,
+          24.485362109
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.00728292,
+        -0.999740113,
+        -0.021602457
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_2",
+      "source_element": 11,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          14.981531175,
+          11.699888784,
+          -9.231280722
+        ],
+        [
+          15.073740982,
+          7.701820424,
+          -9.147933609
+        ],
+        [
+          11.076480446,
+          7.612083111,
+          -9.030224553
+        ],
+        [
+          10.984270639,
+          11.610151471,
+          -9.113571665
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.028945594,
+        -0.021500878,
+        -0.999349721
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_3",
+      "source_element": 12,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          15.907790193,
+          12.387916889,
+          22.747910349
+        ],
+        [
+          16.0,
+          8.389848529,
+          22.831257462
+        ],
+        [
+          15.073740982,
+          7.701820424,
+          -9.147933609
+        ],
+        [
+          14.981531175,
+          11.699888784,
+          -9.231280722
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999315134,
+        0.022434328,
+        -0.029427264
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_3",
+      "source_element": 12,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          11.910529657,
+          12.298179576,
+          22.865619406
+        ],
+        [
+          12.002739464,
+          8.300111216,
+          22.948966518
+        ],
+        [
+          16.0,
+          8.389848529,
+          22.831257462
+        ],
+        [
+          15.907790193,
+          12.387916889,
+          22.747910349
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.028945594,
+        0.021500878,
+        0.999349721
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_3",
+      "source_element": 12,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          10.984270639,
+          11.610151471,
+          -9.113571665
+        ],
+        [
+          11.076480446,
+          7.612083111,
+          -9.030224553
+        ],
+        [
+          12.002739464,
+          8.300111216,
+          22.948966518
+        ],
+        [
+          11.910529657,
+          12.298179576,
+          22.865619406
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999315134,
+        -0.022434328,
+        0.029427264
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_3",
+      "source_element": 12,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          10.984270639,
+          11.610151471,
+          -9.113571665
+        ],
+        [
+          11.910529657,
+          12.298179576,
+          22.865619406
+        ],
+        [
+          15.907790193,
+          12.387916889,
+          22.747910349
+        ],
+        [
+          14.981531175,
+          11.699888784,
+          -9.231280722
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.023052452,
+        0.99951709,
+        -0.020836778
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_3",
+      "source_element": 12,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          12.002739464,
+          8.300111216,
+          22.948966518
+        ],
+        [
+          11.076480446,
+          7.612083111,
+          -9.030224553
+        ],
+        [
+          15.073740982,
+          7.701820424,
+          -9.147933609
+        ],
+        [
+          16.0,
+          8.389848529,
+          22.831257462
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.023052452,
+        -0.99951709,
+        0.020836778
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_2_3",
+      "source_element": 12,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          4.824598204,
+          16.523224583,
+          -8.07632462
+        ],
+        [
+          4.876195643,
+          12.52547199,
+          -8.200065914
+        ],
+        [
+          0.877862202,
+          12.477112075,
+          -8.304903943
+        ],
+        [
+          0.826264763,
+          16.474864668,
+          -8.181162648
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.025820774,
+        0.031260521,
+        -0.999177696
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_0",
+      "source_element": 13,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          3.998333441,
+          15.522887925,
+          23.897361641
+        ],
+        [
+          4.049930881,
+          11.525135332,
+          23.773620347
+        ],
+        [
+          4.876195643,
+          12.52547199,
+          -8.200065914
+        ],
+        [
+          4.824598204,
+          16.523224583,
+          -8.07632462
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.99958336,
+        0.012089979,
+        0.026209507
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_0",
+      "source_element": 13,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          0.0,
+          15.47452801,
+          23.792523613
+        ],
+        [
+          0.05159744,
+          11.476775417,
+          23.668782318
+        ],
+        [
+          4.049930881,
+          11.525135332,
+          23.773620347
+        ],
+        [
+          3.998333441,
+          15.522887925,
+          23.897361641
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.025820774,
+        -0.031260521,
+        0.999177696
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_0",
+      "source_element": 13,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          0.826264763,
+          16.474864668,
+          -8.181162648
+        ],
+        [
+          0.877862202,
+          12.477112075,
+          -8.304903943
+        ],
+        [
+          0.05159744,
+          11.476775417,
+          23.668782318
+        ],
+        [
+          0.0,
+          15.47452801,
+          23.792523613
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.99958336,
+        -0.012089979,
+        -0.026209507
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_0",
+      "source_element": 13,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          0.826264763,
+          16.474864668,
+          -8.181162648
+        ],
+        [
+          0.0,
+          15.47452801,
+          23.792523613
+        ],
+        [
+          3.998333441,
+          15.522887925,
+          23.897361641
+        ],
+        [
+          4.824598204,
+          16.523224583,
+          -8.07632462
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.01289936,
+        0.999438148,
+        0.030935324
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_0",
+      "source_element": 13,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          0.05159744,
+          11.476775417,
+          23.668782318
+        ],
+        [
+          0.877862202,
+          12.477112075,
+          -8.304903943
+        ],
+        [
+          4.876195643,
+          12.52547199,
+          -8.200065914
+        ],
+        [
+          4.049930881,
+          11.525135332,
+          23.773620347
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.01289936,
+        -0.999438148,
+        -0.030935324
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_0",
+      "source_element": 13,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          8.400711235,
+          15.769640368,
+          -7.058956512
+        ],
+        [
+          8.472427819,
+          11.770871828,
+          -6.990349688
+        ],
+        [
+          4.474567615,
+          11.697315465,
+          -7.098531232
+        ],
+        [
+          4.40285103,
+          15.696084005,
+          -7.167138057
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.027352464,
+        -0.01665763,
+        -0.999487051
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_1",
+      "source_element": 14,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          7.525432385,
+          16.302684535,
+          24.924629135
+        ],
+        [
+          7.59714897,
+          12.303915995,
+          24.99323596
+        ],
+        [
+          8.472427819,
+          11.770871828,
+          -6.990349688
+        ],
+        [
+          8.400711235,
+          15.769640368,
+          -7.058956512
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999465051,
+        0.018389091,
+        0.027045386
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_1",
+      "source_element": 14,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          3.527572181,
+          16.229128172,
+          24.816447591
+        ],
+        [
+          3.599288765,
+          12.230359632,
+          24.885054415
+        ],
+        [
+          7.59714897,
+          12.303915995,
+          24.99323596
+        ],
+        [
+          7.525432385,
+          16.302684535,
+          24.924629135
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.027352464,
+        0.01665763,
+        0.999487051
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_1",
+      "source_element": 14,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          4.40285103,
+          15.696084005,
+          -7.167138057
+        ],
+        [
+          4.474567615,
+          11.697315465,
+          -7.098531232
+        ],
+        [
+          3.599288765,
+          12.230359632,
+          24.885054415
+        ],
+        [
+          3.527572181,
+          16.229128172,
+          24.816447591
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999465051,
+        -0.018389091,
+        -0.027045386
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_1",
+      "source_element": 14,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          4.40285103,
+          15.696084005,
+          -7.167138057
+        ],
+        [
+          3.527572181,
+          16.229128172,
+          24.816447591
+        ],
+        [
+          7.525432385,
+          16.302684535,
+          24.924629135
+        ],
+        [
+          8.400711235,
+          15.769640368,
+          -7.058956512
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.017929146,
+        0.999692135,
+        -0.017151706
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_1",
+      "source_element": 14,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          3.599288765,
+          12.230359632,
+          24.885054415
+        ],
+        [
+          4.474567615,
+          11.697315465,
+          -7.098531232
+        ],
+        [
+          8.472427819,
+          11.770871828,
+          -6.990349688
+        ],
+        [
+          7.59714897,
+          12.303915995,
+          24.99323596
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.017929146,
+        -0.999692135,
+        0.017151706
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_1",
+      "source_element": 14,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          12.347985724,
+          16.441013986,
+          -8.843959723
+        ],
+        [
+          12.440162944,
+          12.443253912,
+          -8.941004818
+        ],
+        [
+          8.442445953,
+          12.353530354,
+          -9.042042165
+        ],
+        [
+          8.350268733,
+          16.351290428,
+          -8.944997069
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.02470099,
+        0.024829511,
+        -0.99938649
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_2",
+      "source_element": 15,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          11.557554047,
+          15.646469646,
+          23.136407959
+        ],
+        [
+          11.649731267,
+          11.648709572,
+          23.039362863
+        ],
+        [
+          12.440162944,
+          12.443253912,
+          -8.941004818
+        ],
+        [
+          12.347985724,
+          16.441013986,
+          -8.843959723
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999429248,
+        0.022430889,
+        0.025259337
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_2",
+      "source_element": 15,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          7.559837056,
+          15.556746088,
+          23.035370613
+        ],
+        [
+          7.652014276,
+          11.558986014,
+          22.938325517
+        ],
+        [
+          11.649731267,
+          11.648709572,
+          23.039362863
+        ],
+        [
+          11.557554047,
+          15.646469646,
+          23.136407959
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.02470099,
+        -0.024829511,
+        0.99938649
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_2",
+      "source_element": 15,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          8.350268733,
+          16.351290428,
+          -8.944997069
+        ],
+        [
+          8.442445953,
+          12.353530354,
+          -9.042042165
+        ],
+        [
+          7.652014276,
+          11.558986014,
+          22.938325517
+        ],
+        [
+          7.559837056,
+          15.556746088,
+          23.035370613
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999429248,
+        -0.022430889,
+        -0.025259337
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_2",
+      "source_element": 15,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          8.350268733,
+          16.351290428,
+          -8.944997069
+        ],
+        [
+          7.559837056,
+          15.556746088,
+          23.035370613
+        ],
+        [
+          11.557554047,
+          15.646469646,
+          23.136407959
+        ],
+        [
+          12.347985724,
+          16.441013986,
+          -8.843959723
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.023044305,
+        0.999440019,
+        0.024261274
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_2",
+      "source_element": 15,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          7.652014276,
+          11.558986014,
+          22.938325517
+        ],
+        [
+          8.442445953,
+          12.353530354,
+          -9.042042165
+        ],
+        [
+          12.440162944,
+          12.443253912,
+          -8.941004818
+        ],
+        [
+          11.649731267,
+          11.648709572,
+          23.039362863
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.023044305,
+        -0.999440019,
+        -0.024261274
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_2",
+      "source_element": 15,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          15.911640352,
+          15.72605957,
+          -9.171667244
+        ],
+        [
+          16.0,
+          11.727876487,
+          -9.0896635
+        ],
+        [
+          12.002472043,
+          11.637325089,
+          -9.197230584
+        ],
+        [
+          11.914112395,
+          15.635508172,
+          -9.279234329
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.027343653,
+        -0.019894229,
+        -0.999428109
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_3",
+      "source_element": 16,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          15.036643451,
+          16.362674911,
+          22.810032231
+        ],
+        [
+          15.125003099,
+          12.364491828,
+          22.892035975
+        ],
+        [
+          16.0,
+          11.727876487,
+          -9.0896635
+        ],
+        [
+          15.911640352,
+          15.72605957,
+          -9.171667244
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.999381989,
+        0.022637849,
+        0.026891771
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_3",
+      "source_element": 16,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          11.039115494,
+          16.272123513,
+          22.702465147
+        ],
+        [
+          11.127475142,
+          12.27394043,
+          22.784468891
+        ],
+        [
+          15.125003099,
+          12.364491828,
+          22.892035975
+        ],
+        [
+          15.036643451,
+          16.362674911,
+          22.810032231
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.027343653,
+        0.019894229,
+        0.999428109
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_3",
+      "source_element": 16,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          11.914112395,
+          15.635508172,
+          -9.279234329
+        ],
+        [
+          12.002472043,
+          11.637325089,
+          -9.197230584
+        ],
+        [
+          11.127475142,
+          12.27394043,
+          22.784468891
+        ],
+        [
+          11.039115494,
+          16.272123513,
+          22.702465147
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.999381989,
+        -0.022637849,
+        -0.026891771
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_3",
+      "source_element": 16,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          11.914112395,
+          15.635508172,
+          -9.279234329
+        ],
+        [
+          11.039115494,
+          16.272123513,
+          22.702465147
+        ],
+        [
+          15.036643451,
+          16.362674911,
+          22.810032231
+        ],
+        [
+          15.911640352,
+          15.72605957,
+          -9.171667244
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.022089912,
+        0.999545771,
+        -0.020500936
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_3",
+      "source_element": 16,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          11.127475142,
+          12.27394043,
+          22.784468891
+        ],
+        [
+          12.002472043,
+          11.637325089,
+          -9.197230584
+        ],
+        [
+          16.0,
+          11.727876487,
+          -9.0896635
+        ],
+        [
+          15.125003099,
+          12.364491828,
+          22.892035975
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.022089912,
+        -0.999545771,
+        0.020500936
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "parallel_flow_log_3_3",
+      "source_element": 16,
+      "source_face": "down"
+    }
+  ],
+  "variant": 1,
+  "flow": "north",
+  "width_bounds": [
+    0,
+    16
+  ]
+}

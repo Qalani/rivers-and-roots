@@ -1,0 +1,24 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+// Select only this project's own GameTest entrypoints for an investigative run.
+// The checked-in manifest stays unchanged and the generated copy is restored.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def requested = project.findProperty('rrFocusedGameTests')
+    if (!requested) return
+    def manifest = project.layout.buildDirectory.file('resources/gametest/fabric.mod.json').get().asFile
+    byte[] original
+    def restore = project.tasks.register('restoreFocusedGameTestManifest') {
+        doLast { if (original != null) manifest.bytes = original }
+    }
+    project.tasks.named('runGameTest') {
+        doFirst {
+            original = manifest.bytes
+            def metadata = new JsonSlurper().parse(manifest)
+            metadata.entrypoints['fabric-gametest'] = requested.toString().split(',') as List
+            manifest.text = JsonOutput.prettyPrint(JsonOutput.toJson(metadata)) + '\n'
+        }
+        finalizedBy restore
+    }
+}

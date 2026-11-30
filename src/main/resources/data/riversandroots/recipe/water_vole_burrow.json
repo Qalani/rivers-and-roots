@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RR",
+    "SS",
+    "DD"
+  ],
+  "key": {
+    "R": {
+      "item": "riversandroots:reed_bed"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "id": "riversandroots:water_vole_burrow",
+    "count": 1
+  }
+}

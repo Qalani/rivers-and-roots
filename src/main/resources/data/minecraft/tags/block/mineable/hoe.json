@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "riversandroots:thatch",
+    "riversandroots:thatch_stairs",
+    "riversandroots:thatch_slab",
+    "riversandroots:woven_reed_mat"
+  ]
+}

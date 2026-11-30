@@ -1,0 +1,215 @@
+{
+  "release": "1.16.0",
+  "pass": true,
+  "models": [
+    {
+      "model": "sustainable_fishery",
+      "sha256": "7c5df4d13a82aca92a7a6bf7d7271c1479b3ebab0343268285d0bc5f4c3c9ef9",
+      "elements": 210,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "sustainable_fishery_2",
+      "sha256": "7c5df4d13a82aca92a7a6bf7d7271c1479b3ebab0343268285d0bc5f4c3c9ef9",
+      "elements": 210,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "sustainable_fishery_3",
+      "sha256": "7c5df4d13a82aca92a7a6bf7d7271c1479b3ebab0343268285d0bc5f4c3c9ef9",
+      "elements": 210,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "sustainable_fishery_4",
+      "sha256": "7c5df4d13a82aca92a7a6bf7d7271c1479b3ebab0343268285d0bc5f4c3c9ef9",
+      "elements": 210,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_landing",
+      "sha256": "1474a7e9a2d2af65dbc0b55596654389d636e88e751613e5106c2b5ebb5b35da",
+      "elements": 194,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_dock",
+      "sha256": "aebe8ee1e81f4c89ba8231cc6b55857dd8270391d9f7ef549853d0167233c3e0",
+      "elements": 178,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_scanner",
+      "sha256": "ffee1d9055b188bfaaae86c54700027916b73cd16350afe1e9fcb9cba0baf90d",
+      "elements": 118,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_catch_store",
+      "sha256": "ad317b0470881395da9a254700849add3bbb6e2320aaa7c9d9fe90d61a5d6880",
+      "elements": 135,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_paddlewheel",
+      "sha256": "9ec7296d5531fe2ea5fc1753091c1f45feaefaddf006a3e9cad1c76761f410d9",
+      "elements": 70,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_skiff",
+      "sha256": "0e83803cc9fc2c66c19954a71f1bac8984eaa0789400b71105b6c646bd432e37",
+      "elements": 91,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_rod",
+      "sha256": "8e8417d323fa5276ab8da990d5a024978524e491088a6ff6d02f5239c2439f2c",
+      "elements": 22,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    },
+    {
+      "model": "fishery_bobber",
+      "sha256": "3a9642ab9adb8aeb70765de92bbc957716baa3e1ff771167be84d1879956c39c",
+      "elements": 14,
+      "invalid": [],
+      "coplanar_conflicts": [],
+      "internal_opposed_faces": []
+    }
+  ],
+  "identical_legacy_core_geometry": true,
+  "assemblies": [
+    {
+      "facing": "north",
+      "exposed_coplanar_conflicts": [],
+      "unexpected_opposed_faces": [],
+      "sealed_attachment_contacts": 23,
+      "positive_volume_intersections": []
+    },
+    {
+      "facing": "east",
+      "exposed_coplanar_conflicts": [],
+      "unexpected_opposed_faces": [],
+      "sealed_attachment_contacts": 23,
+      "positive_volume_intersections": []
+    },
+    {
+      "facing": "south",
+      "exposed_coplanar_conflicts": [],
+      "unexpected_opposed_faces": [],
+      "sealed_attachment_contacts": 23,
+      "positive_volume_intersections": []
+    },
+    {
+      "facing": "west",
+      "exposed_coplanar_conflicts": [],
+      "unexpected_opposed_faces": [],
+      "sealed_attachment_contacts": 23,
+      "positive_volume_intersections": []
+    }
+  ],
+  "full_rendered_assembly": {
+    "parts": 29,
+    "coplanar_conflicts": [],
+    "unexpected_opposed_faces": []
+  },
+  "wheel_rotation": {
+    "angles": 72,
+    "degrees_per_sample": 5,
+    "station_solid_intersections": [],
+    "station_coplanar_conflicts": [],
+    "boat_hull_intersections": []
+  },
+  "mooring_full_yaw_sweep": {
+    "enclosing_radius_pixels": 5.853256,
+    "minimum_dock_front_gap_pixels": 2.146744,
+    "minimum_neighbour_boat_gap_pixels": 4.293488,
+    "rod_angle_degrees": 18,
+    "all_yaw_angles_covered": true
+  },
+  "water_alignment": {
+    "dock_water_surface_pixels": 14.222222222222221,
+    "deck_top_pixels": {
+      "fishery_landing": [
+        18
+      ],
+      "fishery_dock": [
+        18
+      ]
+    },
+    "deck_freeboard_pixels": 3.7777777777777786,
+    "landing_step_core_relative_top": 3,
+    "core_deck_top": 3,
+    "deck_above_water": true
+  },
+  "textures": [
+    {
+      "file": "fishery_aged_copper.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "sha256": "9d769f902917173d320a09f6fe2fff1bc8ae7acc7e89e323d433d8da4af0f38b"
+    },
+    {
+      "file": "fishery_patinated_copper.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "sha256": "5e56edb1cf2d9549fde015f7f4b8b472700c384e5f8df15c4d8cad319c39445e"
+    },
+    {
+      "file": "fishery_rope.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "sha256": "bb3d288b6e8e60a850435ea4036b940f75338a332e15ab534cdade35fc604e3a"
+    },
+    {
+      "file": "fishery_weathered_timber.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "sha256": "712f38aef407fa317ca54bb58569a36f0e83c0e697622727828c82ea76992fba"
+    },
+    {
+      "file": "fishery_wet_timber.png",
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "sha256": "243f71fb4e29c3775324a238b617b5eeb84f31a201f306d7e76dbdffd528c6bb"
+    }
+  ],
+  "limitation": "Native geometry and exact renderer transforms only. Transparent water, graphics drivers and in-game shader appearance still require live client inspection. The fishing rod intentionally seats inside its hull mount."
+}

@@ -1,0 +1,19 @@
+{
+  "release": "1.17.0",
+  "passed": true,
+  "checks": {
+    "normal_exit": true,
+    "release_bytes_unchanged": true,
+    "correct_loader": true,
+    "mod_initializer_completed": true,
+    "settings_initialized": true,
+    "exactly_two_mod_jars": true,
+    "no_world_created": true,
+    "eula_not_accepted": true,
+    "no_server_listener_start": true,
+    "no_error_log": true
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 10.036,
+  "mod_sha256": "490f62feca66682931d7155e7c8776b8fe1dc374c6ba08b2959071284630cee0"
+}

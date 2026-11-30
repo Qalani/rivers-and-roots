@@ -1,0 +1,31 @@
+RIVERS AND ROOTS 1.25.0 — WORKING RIVER DELIVERIES
+
+Minecraft Java 1.21.1 / Fabric / Java 21.
+Replace the old mod with rivers-and-roots-1.25.0.jar; keep only one Rivers and Roots JAR.
+Keep Fabric API installed. Update clients and server together for multiplayer.
+Existing worlds, inventory stacks, boats, workers and saved personalities are retained.
+No new world, resource pack or sound download is required.
+
+NEW CRAFTING AND COMMISSIONING
+Craft River Skiffs and River Crews separately. Place a hull on water, then use a crew on it.
+Use another River Crew on a fishery core to hire its dockhand.
+Place supplied crewed skiffs beside connected fishery berths for adoption.
+New fisheries no longer create free boats or workers; destroyed boats are not replaced for free.
+Existing saved fleets are retained, so an established fishery does not need to be rebuilt.
+
+DELIVERIES
+Craft two Delivery Landings, one River Skiff, three River Crews and one River Waybill.
+Set up both landings in surface water, hire their workers and survey their connected river.
+Use the waybill on source, destination, then the crewed empty skiff beside the source.
+Sneak-use a sample item on the source to select cargo, then add supplies to its inventory.
+Routes use up to 160 connected water steps at one water level and require loaded terrain.
+Landings have 27-slot inventories and hopper support. Each source runs one boat.
+See docs/RIVER_DELIVERIES.md for recipes, controls, physical transfers and recovery.
+
+FISHING INVENTORIES
+Fish enter skiff inventories while the boats are fishing, rather than being created at docking.
+Dockhands unload those real stacks. Full storage preserves cargo and pauses further catch progress.
+An old 1.24 returning boat's unsettled earned catch is migrated once without duplication.
+
+Existing wildlife, animation sounds and the crew/skiff volume controls remain available.
+See CHANGELOG.md and VALIDATION.md for changes, executed checks and testing limits.

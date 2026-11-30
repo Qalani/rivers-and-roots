@@ -1,0 +1,72 @@
+RIVERS AND ROOTS 1.6.0 — RIVER ENGINEERS
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+UPDATE AN EXISTING INSTALLATION
+
+1. Close Minecraft and retain a backup of the world before changing mods.
+2. Remove the older Rivers and Roots JAR from this profile's mods folder.
+3. Add rivers-and-roots-1.6.0.jar. Keep one matching Fabric API JAR.
+   The bundle includes the tested fabric-api-0.116.3+1.21.1.jar.
+4. Launch the Minecraft 1.21.1 Fabric profile using Java 21.
+   Fabric Loader 0.16.14 is the tested loader; 0.16.14 or later is required.
+5. Update the server and every client to the same release for multiplayer.
+
+Do not install the source ZIP or the Exotic Birds Forge archive as a mod.
+The full bundle includes the installable JAR, dependency, source and models.
+
+WHAT CHANGES IN YOUR EXISTING WORLD
+
+New river terrain appears only in newly generated Overworld chunks.
+Explored terrain is not reshaped by loading it. Beavers, restoration,
+equipment and the updated heron gait work in existing terrain.
+
+Use a River Survey Table before starting work you want credited. Old chunks
+have no trustworthy pre-mod habitat baseline, so their first accepted live
+survey establishes it. New generated chunks also retain an original-quality
+reference. Existing improvements are not retroactively paid.
+
+Collect verified improvement as Restoration Marks and spend them in the
+table's Rewards tab. Project size affects the real area you can restore;
+selecting Huge by itself does not grant a larger reward. Completion plaques
+remain separate and existing plaque/discovery records are retained.
+
+Reed Planter and Watershed Staff area planting is retired. Bring existing
+ones in your inventory to a Survey Table to exchange them for Marks.
+Riverbed Spades, Marsh Waders and the craftable Survey Staff remain useful.
+
+BEAVERS AND PLAYER BUILDING
+
+The first ten earned Marks grant a Beaver Forage Bundle; more are available
+through progression or the reward shop. Place it on a dry bank near fresh
+water and natural trees, and right-click for settlement status.
+
+After you successfully place a block within 64 horizontal blocks of a beaver
+habitat, a warning explains that beavers may damage or destroy blocks there.
+Its action-bar cooldown is ten seconds per player and habitat at normal
+tick rate; your first warning for that habitat also appears in chat during
+the loaded world/server session. A remaining lodge or colony can keep the
+warning active after the dam is removed. Beaver construction does not
+trigger the player-placement warning.
+
+Beavers prefer detours and natural resources. A narrow essential-path
+exception can clear at most two eligible log/fence obstructions after
+repeated path failures, subject to protection checks. Buildings, containers,
+machinery and normal player construction are protected from ordinary work.
+Autonomous terrain edits require mobGriefing to be enabled.
+
+Pools rise by at most two blocks within a 48-block radius. Where the ground
+does not retain the water, broad graded mud shoulders follow an irregular
+outline. The colony builds containment before adding water. The live survey
+can show the planned pool edge and dam/lodge sites.
+
+READ NEXT
+
+QUICK_START.txt             Installation and the normal play loop.
+RIVER_SURVEY_GUIDE.txt      Live camera, tracking and field challenges.
+BEAVER_GUIDE.md             Colonies, warnings, dams, logs and water rules.
+RESTORATION_REWARDS.md      Exact equipment, prices and uplift accounting.
+WORLD_GENERATION.md         New terrain, habitat conditions and baselines.
+VALIDATION.md              Completed checks and remaining playtest scope.
+
+This release has server gameplay and headless client linkage verification;
+it has not been interactively playtested in a graphical Minecraft client.

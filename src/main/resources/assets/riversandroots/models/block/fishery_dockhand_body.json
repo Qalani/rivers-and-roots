@@ -1,0 +1,427 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "log": "riversandroots:block/beaver_long_log",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "dark": "riversandroots:block/fishery_wet_timber",
+    "particle": "riversandroots:block/fishery_weathered_timber"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.6,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.24,
+        0.24,
+        0.24
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "patinated_coat_west_0",
+      "from": [
+        -2.5,
+        4,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_east_0",
+      "from": [
+        -2.5,
+        4,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_down_0",
+      "from": [
+        -2.5,
+        4,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_up_0",
+      "from": [
+        -2.5,
+        4,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_north_0",
+      "from": [
+        -2.5,
+        4,
+        -2.5
+      ],
+      "to": [
+        -2,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_north_1",
+      "from": [
+        2,
+        4,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patina",
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_north_2",
+      "from": [
+        -2,
+        4,
+        -2.5
+      ],
+      "to": [
+        2,
+        4.1,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patina",
+          "uv": [
+            0.5,
+            0.0,
+            4.5,
+            0.10062893081760971
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_north_3",
+      "from": [
+        -2,
+        6.7,
+        -2.5
+      ],
+      "to": [
+        2,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patina",
+          "uv": [
+            0.5,
+            2.716981132075472,
+            4.5,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "patinated_coat_south_0",
+      "from": [
+        -2.5,
+        4,
+        -2.5
+      ],
+      "to": [
+        2.5,
+        7.975,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "woven_apron_west_0",
+      "from": [
+        -2,
+        4.1,
+        -2.7
+      ],
+      "to": [
+        2,
+        6.7,
+        -2.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.20000000000000018,
+            2.6000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "woven_apron_east_0",
+      "from": [
+        -2,
+        4.1,
+        -2.7
+      ],
+      "to": [
+        2,
+        6.7,
+        -2.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.20000000000000018,
+            2.6000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "woven_apron_down_0",
+      "from": [
+        -2,
+        4.1,
+        -2.7
+      ],
+      "to": [
+        2,
+        6.7,
+        -2.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            0.20000000000000018
+          ]
+        }
+      }
+    },
+    {
+      "name": "woven_apron_up_0",
+      "from": [
+        -2,
+        4.1,
+        -2.7
+      ],
+      "to": [
+        2,
+        6.7,
+        -2.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            0.20000000000000018
+          ]
+        }
+      }
+    },
+    {
+      "name": "woven_apron_north_0",
+      "from": [
+        -2,
+        4.1,
+        -2.7
+      ],
+      "to": [
+        2,
+        6.7,
+        -2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.6000000000000005
+          ]
+        }
+      }
+    }
+  ]
+}

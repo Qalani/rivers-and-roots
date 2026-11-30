@@ -1,0 +1,45 @@
+RIVERS AND ROOTS 1.8.0 — BEAVERS RESHAPE THEIR BANKS
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Fully close Minecraft and stop a separate server before replacing the older
+Rivers and Roots JAR with rivers-and-roots-1.8.0.jar. Keep one version of this
+mod and one compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+Use your existing world and Survey Tables. Existing colonies, rewards and
+completed construction are kept. A new world is not required.
+
+FIND A WORKABLE SITE
+
+Open the table's Beavers tab (Sites on compact screens) and choose Refresh
+sites. The search now considers up to 24 alternative banks across the
+selected connected reach, prioritises loaded terrain, and shows the best
+eight results. It can stop after finding four suitable alternatives.
+
+Beavers can make modest physical improvements: supported lodge platforms,
+short stepped approaches, and small cuts in soft soil. The preview includes
+those jobs. A green Suitable after earthworks card lists what they will do;
+brown markers show the affected work cells alongside the pond and structures.
+
+Amber still needs usable natural trees. Red still explains a real restriction,
+such as protection, inadequate support or uncontained water. Grey needs the
+surrounding terrain loaded; use a table closer to that bank and refresh.
+Not every river or every bank supports a colony.
+
+EXISTING FAILED COLONIES
+
+For a colony that failed before construction, sneak-right-click its forage
+cache with both hands empty to request a fresh plan with the same workers.
+Ordinary right-click only shows status. Previously completed or dismantled
+habitats are not rebuilt automatically. Work already underway is retained.
+
+The preview does not spend items, create colonies or change terrain. Place
+your Beaver Forage Bundle at a suitable marked position to start the normal
+arrival and construction process. Refresh after editing habitat or settling
+a neighbouring colony.
+
+ADAPTIVE_BEAVER_ENGINEERING.md and BEAVER_SITE_SURVEY.md explain the changes.
+VALIDATION.md records the release checks and their limits.

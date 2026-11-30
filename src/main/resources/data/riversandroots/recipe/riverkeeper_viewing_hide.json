@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT",
+    "P P",
+    "BBB"
+  ],
+  "key": {
+    "T": {
+      "item": "riversandroots:thatch"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "riversandroots:riverkeeper_boardwalk"
+    }
+  },
+  "result": {
+    "id": "riversandroots:riverkeeper_viewing_hide",
+    "count": 1
+  }
+}

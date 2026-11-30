@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tooth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riversandroots:beaver_tooth"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tooth"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riversandroots:sustainable_fishery"
+    ]
+  }
+}

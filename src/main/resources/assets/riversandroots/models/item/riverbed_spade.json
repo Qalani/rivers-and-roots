@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "riversandroots:item/riverbed_spade"
+  }
+}

@@ -1,0 +1,16 @@
+RIVERS AND ROOTS 1.24.0 — ANIMATION SOUNDS AND SKIFF RECOVERY
+
+Minecraft Java 1.21.1 / Fabric / Java 21.
+Replace the old mod with rivers-and-roots-1.24.0.jar and keep only one Rivers and Roots JAR.
+Keep Fabric API installed. Update both client and server for multiplayer.
+Existing worlds, mobs, crew identities and inventories remain compatible.
+No new world, resource pack or sound download is required.
+
+All named wildlife, crew and working-skiff animation families now have sound cues.
+Uses 64 existing custom clips, 53 sound events and references to vanilla sounds,
+including pitched villager reactions. Detailed coverage: docs/WILDLIFE_ANIMATION_AUDIO.md
+and docs/FISHERY_ANIMATION_AUDIO.md.
+
+The Friendly Creatures slider and existing wildlifeSoundVolume,
+fisheryCrewSoundVolume and fisherySkiffSoundVolume controls still apply.
+See docs/RIVER_AUDIO.md, CHANGELOG.md and VALIDATION.md for details.

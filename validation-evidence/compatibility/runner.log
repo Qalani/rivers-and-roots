@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "checks": {
+    "normal_exit": true,
+    "expected_test_count": true,
+    "all_tests_passed": true,
+    "fabric_test_server_started": true,
+    "correct_loader": true,
+    "mod_initializer_completed": true,
+    "lithium_loaded": true,
+    "c2me_loaded": true,
+    "production_bytes_unchanged": true,
+    "test_addon_bytes_unchanged": true,
+    "original_dependency_bytes": true,
+    "no_public_listener": true,
+    "no_manual_eula_acceptance": true,
+    "no_unexpected_runtime_error_log": true
+  },
+  "test_counts": {
+    "tests": 211,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected": 211
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 47.863,
+  "mod_sha256": "58cc369d6c553613fe90dae3edca4d9a052739dfbb33dc4a3af81909dd9314d8",
+  "test_addon_sha256": "37a7ee7135ba9ffb63295dbcf0e998d60cec834a2d4f6ce92d56b0f7b77c5c90",
+  "unselected_optional_nested_modules": [
+    {
+      "id": "c2me-client-uncapvd",
+      "version": "0.4.0-alpha.0.30+1.21.1",
+      "loaded": false,
+      "declared_environment": "client",
+      "declared_dependencies": {
+        "minecraft": "*",
+        "fabricloader": "*",
+        "c2me-base": "*"
+      },
+      "reason": "Client-only environment on a headless server"
+    },
+    {
+      "id": "c2me-opts-natives-math",
+      "version": "0.4.0-alpha.0.30+1.21.1",
+      "loaded": false,
+      "declared_environment": "*",
+      "declared_dependencies": {
+        "minecraft": "*",
+        "fabricloader": "*",
+        "java": ">=25",
+        "c2me-base": "*"
+      },
+      "reason": "Declared Java requirement >=25 is unmet by Java 21"
+    }
+  ]
+}

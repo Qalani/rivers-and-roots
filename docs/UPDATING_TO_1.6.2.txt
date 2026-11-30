@@ -1,0 +1,52 @@
+RIVERS AND ROOTS 1.6.2 — BEAVER SETTLEMENT HOTFIX
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+1. Fully close Minecraft and stop the server if using multiplayer.
+2. Replace the older Rivers and Roots JAR with rivers-and-roots-1.6.2.jar.
+3. Keep one compatible Fabric API JAR. The bundle includes the tested
+   fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+4. Launch the existing 1.21.1 Fabric profile using Java 21 and reopen the
+   existing world. No new world, chunk deletion or colony-data reset is needed.
+5. Multiplayer clients and the server must use the same mod release.
+
+RECOVER A COLONY THAT NEVER STARTED BUILDING
+
+Right-click its original forage cache. An eligible abandoned colony starts
+a fresh, incremental assessment using the improved lodge-site search.
+Keep the surrounding area loaded and read the cache again for its status.
+
+If the original cache was removed, a replacement cache can reconnect to an
+eligible nearby failed colony that still has living workers. Right-click
+to request recovery. The existing colony keeps its owner, anchor and beavers;
+the retry does not create additional workers or replenish a forage reward.
+
+Retries have a cooldown and respect ownership, protection and neighbouring
+active projects. A colony that already built structures or added water is
+not eligible. Opening or dismantling a dam will not cause it to rebuild
+through this retry feature.
+
+WHAT CHANGED
+
+Earlier versions checked only two preset lodge positions, both at the same
+height. Raised or vegetated banks could make both fail even when suitable
+shoreline was available nearby. The new search follows the planned pool's
+shore and local terrain, checks support and access, and distinguishes lodge
+failures from dam-site obstructions.
+
+Lodge foundations also stay outside the dam footprint. This prevents a
+completed plan from replacing its own dam cells and immediately draining.
+Beavers can also step from the slightly lowered mud surface over the lodge
+floor without getting stuck at its entrance.
+
+Some sites remain unsuitable: protected builds, inaccessible terrain,
+uncontained basins or unavailable loaded terrain can still prevent work.
+Read the actual status rather than repeatedly placing more forage bundles.
+
+The 1.6.1 fixes for frozen simulation and wildlife spawning are included.
+Existing restoration progress, equipment, wildlife and completed colonies
+remain saved. New river shaping still affects newly generated chunks only.
+
+VALIDATION.md describes the checks completed for this release and their
+limits. No interactive graphical Minecraft playtest is claimed.

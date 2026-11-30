@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "RRR",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "R": {
+      "item": "riversandroots:reed_bed"
+    }
+  },
+  "result": {
+    "id": "riversandroots:brushwood_bundle",
+    "count": 3
+  }
+}

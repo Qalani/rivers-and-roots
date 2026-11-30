@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riversandroots:riverkeeper_viewing_hide"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "riversandroots:riverkeeper_viewing_hide",
+          "properties": {
+            "part": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

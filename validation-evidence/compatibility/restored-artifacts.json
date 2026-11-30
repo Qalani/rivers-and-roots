@@ -1,0 +1,17 @@
+[
+  {
+    "filename": "lithium-fabric-0.15.4+mc1.21.1.jar",
+    "bytes": 797454,
+    "sha256": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa"
+  },
+  {
+    "filename": "c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+    "bytes": 3810456,
+    "sha256": "f135f582a97249c23dc650190135c9b7851331cb321ee13ad268d8bd802d3911"
+  },
+  {
+    "filename": "loader-0.20.1/fabric-loader-0.20.1.jar",
+    "bytes": 1988880,
+    "sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad"
+  }
+]

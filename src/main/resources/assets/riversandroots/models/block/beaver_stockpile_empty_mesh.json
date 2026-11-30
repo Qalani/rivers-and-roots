@@ -1,0 +1,844 @@
+{
+  "format_version": 1,
+  "textures": {
+    "log": "riversandroots:block/beaver_long_log",
+    "mud": "minecraft:block/mud"
+  },
+  "particle": "log",
+  "source_reference": "art/beaver_structures/reference/long-log.json",
+  "model_name": "beaver_stockpile_empty",
+  "source_log_dimensions": [
+    4,
+    4,
+    32
+  ],
+  "log_scale": 1,
+  "bounds": {
+    "from": [
+      -2.0,
+      0.0,
+      -8.0
+    ],
+    "to": [
+      18.0,
+      4.0,
+      24.0
+    ]
+  },
+  "cuboids": [
+    {
+      "name": "permanent_cradle_left",
+      "from": [
+        -2.0,
+        0.0,
+        -8.0
+      ],
+      "to": [
+        2.0,
+        4.0,
+        24.0
+      ],
+      "origin": [
+        0.0,
+        2.0,
+        8.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "permanent_cradle_right",
+      "from": [
+        14.0,
+        0.0,
+        -8.0
+      ],
+      "to": [
+        18.0,
+        4.0,
+        24.0
+      ],
+      "origin": [
+        16.0,
+        2.0,
+        8.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    }
+  ],
+  "quads": [
+    {
+      "vertices": [
+        [
+          2.0,
+          4.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          2.0,
+          4.0,
+          24.0
+        ],
+        [
+          2.0,
+          0.0,
+          24.0
+        ],
+        [
+          2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          4.0,
+          24.0
+        ],
+        [
+          -2.0,
+          0.0,
+          24.0
+        ],
+        [
+          2.0,
+          0.0,
+          24.0
+        ],
+        [
+          2.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          4.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          0.0,
+          24.0
+        ],
+        [
+          -2.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          4.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          4.0,
+          24.0
+        ],
+        [
+          2.0,
+          4.0,
+          24.0
+        ],
+        [
+          2.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          0.0,
+          24.0
+        ],
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          18.0,
+          4.0,
+          -8.0
+        ],
+        [
+          18.0,
+          0.0,
+          -8.0
+        ],
+        [
+          14.0,
+          0.0,
+          -8.0
+        ],
+        [
+          14.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          18.0,
+          4.0,
+          24.0
+        ],
+        [
+          18.0,
+          0.0,
+          24.0
+        ],
+        [
+          18.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          4.0,
+          24.0
+        ],
+        [
+          14.0,
+          0.0,
+          24.0
+        ],
+        [
+          18.0,
+          0.0,
+          24.0
+        ],
+        [
+          18.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          4.0,
+          -8.0
+        ],
+        [
+          14.0,
+          0.0,
+          -8.0
+        ],
+        [
+          14.0,
+          0.0,
+          24.0
+        ],
+        [
+          14.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          4.0,
+          -8.0
+        ],
+        [
+          14.0,
+          4.0,
+          24.0
+        ],
+        [
+          18.0,
+          4.0,
+          24.0
+        ],
+        [
+          18.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          0.0,
+          24.0
+        ],
+        [
+          14.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          0.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "down"
+    }
+  ],
+  "level": 0,
+  "tier": "empty",
+  "permanent_cradle_logs": 2,
+  "collision_height": 4
+}

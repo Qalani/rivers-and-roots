@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.fishery.FisheryAudioTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:36" hostname="474c3fd02591" time="0.037">
+  <properties/>
+  <testcase name="interruptedAndReloadedHandoffsNeverInventOrReplayAReceivedFish()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.0"/>
+  <testcase name="footstepAndPennantSoundsUseTheRenderedAnimationClocks()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.01"/>
+  <testcase name="paddleSamplesRequireRealWaterTravelAndIgnoreMooringFishingCollisionsAndTeleports()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.0"/>
+  <testcase name="stableIdentityMakesVariedVoicesWithoutAnySavedRandomStream()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.008"/>
+  <testcase name="voiceCooldownSuppressesRepeatedClicksWithoutBlockingAnotherWorker()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.001"/>
+  <testcase name="fishingPoseEdgesPlayOneCastOneWaterEntryAndOneRetrievalDespitePausedFrames()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.001"/>
+  <testcase name="conversationTurnsStayBriefAndPartnersDoNotSpeakAtTheSameMoment()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.012"/>
+  <testcase name="handoverSoundsTrackContactOnlyOnceAndCoverBothActorsInEveryVariant()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.0"/>
+  <testcase name="everyCollisionVariantSoundsSurpriseRecoveryAndAnnoyanceWithoutSelfOverlap()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.001"/>
+  <testcase name="allGesturesHaveMaterialCuesAndHandoffsReserveAcknowledgementForPhysicalContact()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.001"/>
+  <testcase name="restoredPosesAndCollisionInterruptionsDoNotReplayFishingOrRopeEvents()" classname="dev.riversandroots.fishery.FisheryAudioTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+RIVERS AND ROOTS 1.23.0 — RIVER SOUNDS
+
+Minecraft Java 1.21.1, Fabric Loader 0.16.14 or newer, Java 21.
+Keep Fabric API 0.116.3+1.21.1 or a compatible newer 1.21.1 build installed.
+
+Replace the old Rivers and Roots JAR with rivers-and-roots-1.23.0.jar.
+Keep only one Rivers and Roots JAR in mods. Update clients and server together.
+Existing worlds, entities, inventories and crew identities remain compatible.
+
+Adds 64 short varied audio clips, 27 registered events and subtitles for herons,
+beavers, water voles, fishery workers and skiffs. No separate sound/resource pack.
+
+Friendly Creatures volume controls the new audio. Optional configuration:
+wildlifeSoundVolume, fisheryCrewSoundVolume, fisherySkiffSoundVolume.
+Each defaults to 1; 0 mutes, 2 is the maximum. Merge fields into the existing
+config/riversandroots.json and restart the world/server after changing them.
+
+See docs/RIVER_AUDIO.md, AUDIO_CREDITS.txt and VALIDATION.md for details.

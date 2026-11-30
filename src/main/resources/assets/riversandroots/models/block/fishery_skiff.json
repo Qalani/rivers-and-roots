@@ -1,0 +1,1675 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "log": "riversandroots:block/beaver_long_log",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "dark": "riversandroots:block/fishery_wet_timber",
+    "particle": "riversandroots:block/fishery_weathered_timber"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.6,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.24,
+        0.24,
+        0.24
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "port_log_float_west_0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.0,
+            1.0,
+            8.0,
+            2.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_east_0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        3
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            0.6666666666666666,
+            1.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_east_1",
+      "from": [
+        2,
+        0,
+        13
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.333333333333333,
+            0.0,
+            8.0,
+            1.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_east_2",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        4,
+        1.5,
+        13
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.6666666666666666,
+            0.0,
+            7.333333333333333,
+            0.75
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_down_0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            2.0,
+            2.0,
+            10.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_up_0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        3,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            2.0,
+            0.5,
+            10.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_up_1",
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            2.0,
+            1.0,
+            2.6666666666666665
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_up_2",
+      "from": [
+        3,
+        0,
+        13
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            9.333333333333332,
+            1.0,
+            10.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_north_0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "port_log_float_south_0",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        14
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_west_0",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        3
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.0,
+            1.0,
+            0.6666666666666666,
+            2.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_west_1",
+      "from": [
+        12,
+        0,
+        13
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.333333333333333,
+            1.0,
+            8.0,
+            2.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_west_2",
+      "from": [
+        12,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        1.5,
+        13
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.6666666666666666,
+            1.0,
+            7.333333333333333,
+            1.75
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_east_0",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            1.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_down_0",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            2.0,
+            2.0,
+            10.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_up_0",
+      "from": [
+        13,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            2.0,
+            1.0,
+            10.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_up_1",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        2,
+        3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            2.0,
+            0.5,
+            2.6666666666666665
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_up_2",
+      "from": [
+        12,
+        0,
+        13
+      ],
+      "to": [
+        13,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            9.333333333333332,
+            0.5,
+            10.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_north_0",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "starboard_log_float_south_0",
+      "from": [
+        12,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_west_0",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        3.5,
+        13
+      ],
+      "faces": {
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.5,
+            10.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_east_0",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        3.5,
+        13
+      ],
+      "faces": {
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.5,
+            10.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_down_0",
+      "from": [
+        4,
+        1.5,
+        3
+      ],
+      "to": [
+        12,
+        3.5,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            1.0,
+            0.0,
+            9.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_up_0",
+      "from": [
+        3,
+        1.5,
+        3
+      ],
+      "to": [
+        3.7,
+        3.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            0.7000000000000002,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_up_1",
+      "from": [
+        12.3,
+        1.5,
+        3
+      ],
+      "to": [
+        13,
+        3.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            9.3,
+            0.0,
+            10.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_up_2",
+      "from": [
+        3.7,
+        1.5,
+        6
+      ],
+      "to": [
+        12.3,
+        3.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0.7000000000000002,
+            3.0,
+            9.3,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_north_0",
+      "from": [
+        4,
+        1.5,
+        3
+      ],
+      "to": [
+        5,
+        3.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            1.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_north_1",
+      "from": [
+        11,
+        1.5,
+        3
+      ],
+      "to": [
+        12,
+        3.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_north_2",
+      "from": [
+        5,
+        1.5,
+        3
+      ],
+      "to": [
+        11,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            0.0,
+            8.0,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_north_3",
+      "from": [
+        12,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        3.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            9.0,
+            0.5,
+            10.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_north_4",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        4,
+        3.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_south_0",
+      "from": [
+        4,
+        1.5,
+        3
+      ],
+      "to": [
+        12,
+        2.8,
+        13
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            1.0,
+            0.0,
+            9.0,
+            1.2999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_south_1",
+      "from": [
+        12,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        3.5,
+        13
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            9.0,
+            0.5,
+            10.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wooden_skiff_deck_south_2",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        4,
+        3.5,
+        13
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bow_tip_west_0",
+      "from": [
+        5,
+        2,
+        1
+      ],
+      "to": [
+        11,
+        3.5,
+        3
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "bow_tip_east_0",
+      "from": [
+        5,
+        2,
+        1
+      ],
+      "to": [
+        11,
+        3.5,
+        3
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "bow_tip_down_0",
+      "from": [
+        5,
+        2,
+        1
+      ],
+      "to": [
+        11,
+        3.5,
+        3
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bow_tip_up_0",
+      "from": [
+        5,
+        2,
+        1
+      ],
+      "to": [
+        11,
+        3.5,
+        2.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "bow_tip_north_0",
+      "from": [
+        5,
+        2,
+        1
+      ],
+      "to": [
+        11,
+        3.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_west_0",
+      "from": [
+        3.7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        12.3,
+        4.2,
+        6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            3.5,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_east_0",
+      "from": [
+        3.7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        12.3,
+        4.2,
+        6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            3.5,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_down_0",
+      "from": [
+        3.7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        5,
+        4.2,
+        3
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.9069767441860463,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_down_1",
+      "from": [
+        11,
+        3.5,
+        2.5
+      ],
+      "to": [
+        12.3,
+        4.2,
+        3
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            5.093023255813953,
+            0.0,
+            6.0,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_up_0",
+      "from": [
+        3.7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        7,
+        4.2,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.3023255813953485,
+            3.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_up_1",
+      "from": [
+        9,
+        3.5,
+        2.5
+      ],
+      "to": [
+        12.3,
+        4.2,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            3.6976744186046506,
+            0.0,
+            6.0,
+            3.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_up_2",
+      "from": [
+        7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        9,
+        4.2,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            2.3023255813953485,
+            0.0,
+            3.6976744186046506,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_north_0",
+      "from": [
+        3.7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        12.3,
+        4.2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "catch_tray_south_0",
+      "from": [
+        3.7,
+        3.5,
+        2.5
+      ],
+      "to": [
+        12.3,
+        4.2,
+        6
+      ],
+      "faces": {
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "rod_mount_west_0",
+      "from": [
+        7,
+        4.2,
+        4
+      ],
+      "to": [
+        9,
+        6,
+        6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.20000000000000018,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rod_mount_east_0",
+      "from": [
+        7,
+        4.2,
+        4
+      ],
+      "to": [
+        9,
+        6,
+        6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.20000000000000018,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rod_mount_up_0",
+      "from": [
+        7,
+        4,
+        4
+      ],
+      "to": [
+        9,
+        6,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rod_mount_north_0",
+      "from": [
+        7,
+        4.2,
+        4
+      ],
+      "to": [
+        9,
+        6,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.20000000000000018,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rod_mount_south_0",
+      "from": [
+        7,
+        4.2,
+        4
+      ],
+      "to": [
+        9,
+        6,
+        6
+      ],
+      "faces": {
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.20000000000000018,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_west_0",
+      "from": [
+        4,
+        2.8,
+        13
+      ],
+      "to": [
+        12,
+        3.5,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0.3000000000000007,
+            0.0,
+            1.3000000000000007,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_east_0",
+      "from": [
+        4,
+        2.8,
+        13
+      ],
+      "to": [
+        12,
+        3.5,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0.3000000000000007,
+            0.0,
+            1.3000000000000007,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_down_0",
+      "from": [
+        4,
+        2.8,
+        13
+      ],
+      "to": [
+        12,
+        3.5,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.3000000000000007,
+            8.0,
+            1.3000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_up_0",
+      "from": [
+        4,
+        2.8,
+        13
+      ],
+      "to": [
+        7.2,
+        3.5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.3000000000000007,
+            3.2,
+            1.3000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_up_1",
+      "from": [
+        8.8,
+        2.8,
+        13
+      ],
+      "to": [
+        12,
+        3.5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            4.800000000000001,
+            0.3000000000000007,
+            8.0,
+            1.3000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_up_2",
+      "from": [
+        7.2,
+        2.8,
+        13
+      ],
+      "to": [
+        8.8,
+        3.5,
+        13.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            3.2,
+            0.3000000000000007,
+            4.800000000000001,
+            0.4000000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_crossbeam_south_0",
+      "from": [
+        4,
+        2.8,
+        12.7
+      ],
+      "to": [
+        12,
+        3.5,
+        14
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            0.7000000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_mooring_cleat_west_0",
+      "from": [
+        7.2,
+        3.5,
+        13.1
+      ],
+      "to": [
+        8.8,
+        4.3,
+        14.1
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_mooring_cleat_east_0",
+      "from": [
+        7.2,
+        3.5,
+        13.1
+      ],
+      "to": [
+        8.8,
+        4.3,
+        14.1
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_mooring_cleat_down_0",
+      "from": [
+        7.2,
+        3.5,
+        14
+      ],
+      "to": [
+        8.8,
+        4.3,
+        14.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.9000000000000004,
+            1.6000000000000005,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_mooring_cleat_up_0",
+      "from": [
+        7.2,
+        3.5,
+        13.1
+      ],
+      "to": [
+        8.8,
+        4.3,
+        14.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.6000000000000005,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_mooring_cleat_north_0",
+      "from": [
+        7.2,
+        3.5,
+        13.1
+      ],
+      "to": [
+        8.8,
+        4.3,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.6000000000000005,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "stern_mooring_cleat_south_0",
+      "from": [
+        7.2,
+        3.5,
+        13.1
+      ],
+      "to": [
+        8.8,
+        4.3,
+        14.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.6000000000000005,
+            0.7999999999999998
+          ]
+        }
+      }
+    }
+  ]
+}

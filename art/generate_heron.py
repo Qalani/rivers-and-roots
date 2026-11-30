@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+"""Rebuild the matching Blockbench project, pixel texture, Java mesh, and previews.
+
+Run with Python 3, Pillow, and NumPy. Source geometry is retained in the attributed JSON. This generator
+uses Blockbench's Modded Entity axis convention (X/Y flipped; Z unchanged).
+"""
+import base64
+import io
+import json
+import math
+import random
+import shutil
+import uuid
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "art"
+NS = uuid.UUID("85f1ea1d-0b7d-498f-914b-e3eeef1aff78")
+
+def uid(name):
+    return str(uuid.uuid5(NS, name))
+
+# Original mesh/texture: Exotic Birds by Pavocado, supplied by the user.
+# Source assets remain All Rights Reserved; see THIRD_PARTY_NOTICES.txt.
+# Empty controls retarget our animations without altering any source cuboid/UV.
+SOURCE = json.loads((ART / "exotic-heron-original.json").read_text())
+SOURCE_TEXTURE = ART / "exotic-heron-original.png"
+TEXTURE_SIZE = tuple(SOURCE['texture']['size'])
+ADULT_SCALE = .8
+ADULT_OFFSET_Y = 4.48
+
+# name, parent, Java pivot, rotation (radians), cubes (name, offset, size, UV, colour)
+def make_bones():
+    bones = [
+        ('modelRoot', None, (0, ADULT_OFFSET_Y, 0), (0,0,0), []),
+        ('body', 'modelRoot', (0,2,-2), (0,0,0), []),
+        ('tail', 'body', (0,0,0), (0,0,0), []),
+        ('leftWing', 'body', (3,0,-2), (0,0,0), []),
+        ('rightWing', 'body', (-3,0,-2), (0,0,0), []),
+        ('lowerNeck', 'body', (0,-1.2,-1.5), (0,0,0), []),
+        ('upperNeck', 'lowerNeck', (0,-4.8,-.5), (0,0,0), []),
+        ('head', 'upperNeck', (0,0,0), (0,0,0), []),
+        ('leftLeg', 'modelRoot', (1,7,.6), (0,0,0), []),
+        ('rightLeg', 'modelRoot', (-1,7,.6), (0,0,0), []),
+    ]
+    absolute_controls = {'body':(0,2,-2), 'tail':(0,2,-2),
+                         'leftWing':(3,2,-4), 'rightWing':(-3,2,-4),
+                         'lowerNeck':(0,.8,-3.5), 'head':(0,-4,-4),
+                         'leftLeg':(1,7,.6), 'rightLeg':(-1,7,.6)}
+    controller = {'breast':'body','back':'body','body':'body','feathers':'body',
+                  'tailLeft':'tail','tailRight':'tail','leftWing':'leftWing','rightWing':'rightWing',
+                  'neck':'lowerNeck','head':'head','headQuiff':'head','upperBeak':'head','lowerBeak':'head',
+                  'leftThigh':'leftLeg','rightThigh':'rightLeg'}
+    for bone in SOURCE['bones']:
+        name='mesh_'+bone['name']
+        if bone['parent']:
+            parent='mesh_'+bone['parent'];pivot=bone['pivot']
+        else:
+            parent=controller[bone['name']]
+            pivot=tuple(x-y for x,y in zip(bone['pivot'],absolute_controls[parent]))
+        cubes=[(c['name'],tuple(c['offset']),tuple(c['size']),tuple(c['uv']),(180,190,196)) for c in bone['cubes']]
+        bones.append((name,parent,tuple(pivot),tuple(bone['rotation']),cubes))
+    # Tiny lids sample one existing pale pixel. Their local Z scale covers the
+    # eye strip without repainting any of Pavocado's original texture pixels.
+    for name,x in [('leftEyelid',1.515),('rightEyelid',-1.555)]:
+        bones.append((name,'mesh_head',(0,-2.025,-2.35),(0,0,0),[
+            (name,(x,0,0),(.04,.08,.08),(1,30),(227,229,230))]))
+    return bones
+
+BONES = make_bones()
+
+def contact_points():
+    # All foot/talon corners expressed in the empty leg controller's frame.
+    # This retains the donor's bent thigh/ankle/toe joints exactly.
+    by_name={b['name']:b for b in SOURCE['bones']}
+    result=set()
+    for name in ('leftFoot','leftTalon'):
+        cube=by_name[name]['cubes'][0]
+        for dy in (0,1):
+            for dz in (0,1):
+                y=cube['offset'][1]+dy*cube['size'][1]
+                z=cube['offset'][2]+dz*cube['size'][2]
+                current=name
+                while current:
+                    b=by_name[current];a=b['rotation'][0]
+                    y,z=y*math.cos(a)-z*math.sin(a),y*math.sin(a)+z*math.cos(a)
+                    if current != 'leftThigh':y+=b['pivot'][1];z+=b['pivot'][2]
+                    current=b['parent']
+                result.add((y,z))
+    return sorted(result)
+
+FOOT_CONTACT_POINTS=contact_points()
+FOOT_REST_Y=max(y for y,z in FOOT_CONTACT_POINTS)
+FOOT_GROUND_Y=ADULT_OFFSET_Y+ADULT_SCALE*(7+FOOT_REST_Y)
+
+FOOT_LOCAL_POINTS = [(kind,dy,cube['offset'][2]+dz*cube['size'][2])
+    for kind,name in enumerate(('leftFoot','leftTalon'))
+    for cube in [next(b for b in SOURCE['bones'] if b['name']==name)['cubes'][0]]
+    for dy in (0,1) for dz in (0,1)]
+
+def contact_y(out,leg):
+    side='left' if leg=='leftLeg' else 'right'
+    highest=-1e9
+    for kind,y,z in FOOT_LOCAL_POINTS:
+        foot='mesh_'+side+('Foot' if kind==0 else 'Talon')
+        for part in (foot,'mesh_'+side+'Ankle','mesh_'+side+'Thigh',leg):
+            bone=BONES[INDEX[part]];angle=bone[3][0]+out[INDEX[part]][0]
+            y,z=y*math.cos(angle)-z*math.sin(angle),y*math.sin(angle)+z*math.cos(angle)
+            if part!=leg:
+                y+=bone[2][1]+out[INDEX[part]][4]
+                z+=bone[2][2]+out[INDEX[part]][5]
+        highest=max(highest,y)
+    return highest
+
+# Pose deltas below are shared by the runtime Java calculator and every preview.
+# Channels: pitch, yaw, roll (radians), x/y/z (model units), scale x/y/z (offsets from 1).
+CHANNELS = ['pitch', 'yaw', 'roll', 'x', 'y', 'z', 'sx', 'sy', 'sz']
+INDEX = {b[0]: i for i, b in enumerate(BONES)}
+PHASES = {'IDLE': 0, 'SCANNING': 1, 'STRIKING': 2, 'RECOVERING': 3,
+          'PREENING': 4, 'STRETCHING': 5, 'SHAKING': 6,
+          'TAKEOFF': 7, 'FLYING': 8, 'LANDING': 9, 'RESTING': 10,
+          'SLEEPING': 11, 'SHELTERING': 12, 'FEEDING': 13, 'BUILDING': 14,
+          'WATCHING': 15, 'BILL_WIPING': 16}
+DURATIONS = {'SCAN_TICKS': 56, 'STRIKE_TICKS': 14, 'RECOVERY_TICKS': 24,
+             'PREEN_TICKS': 64, 'STRETCH_TICKS': 56, 'SHAKE_TICKS': 24,
+             'TAKEOFF_TICKS': 20, 'FLIGHT_CYCLE_TICKS': 24, 'LANDING_TICKS': 20,
+             'REST_CYCLE_TICKS': 160, 'FEED_TICKS': 40, 'BUILD_TICKS': 60,
+             'WATCH_TICKS': 60, 'BILL_WIPE_TICKS': 44}
+
+def keys(*values): return list(values)
+def track(bone, channel, *points, sided=False):
+    return (bone, channel, sided, list(points))
+
+IDLE = [
+    track('body', 'y', (0,0), (.25,-.17), (.5,0), (.75,-.17), (1,0)),
+    track('body', 'x', (0,0), (.20,.22), (.48,0), (.73,-.22), (1,0)),
+    track('body', 'roll', (0,0), (.20,-.018), (.48,0), (.73,.018), (1,0)),
+    track('lowerNeck', 'pitch', (0,0), (.21,-.055), (.45,.035), (.70,-.045), (1,0)),
+    track('lowerNeck', 'yaw', (0,0), (.18,.09), (.36,.09), (.58,-.10), (.78,-.10), (1,0)),
+    track('head', 'yaw', (0,0), (.18,.22), (.36,.22), (.58,-.24), (.78,-.24), (1,0)),
+    track('head', 'pitch', (0,0), (.18,-.06), (.36,.045), (.58,-.04), (.78,.065), (1,0)),
+    track('head', 'roll', (0,0), (.23,.045), (.40,0), (.65,-.04), (.83,0), (1,0)),
+    track('leftWing', 'roll', (0,0), (.25,-.022), (.5,0), (.75,-.022), (1,0)),
+    track('rightWing', 'roll', (0,0), (.25,.022), (.5,0), (.75,.022), (1,0)),
+    track('tail', 'pitch', (0,0), (.25,-.025), (.5,0), (.75,-.025), (1,0)),
+    # A small occasional toe/foot adjustment, with no root translation or jump.
+    track('leftLeg', 'pitch', (0,0), (.29,0), (.33,-.10), (.38,-.10), (.43,0), (1,0)),
+    track('leftLeg', 'y', (0,0), (.29,0), (.33,-.75), (.38,-.75), (.43,0), (1,0)),
+    track('rightLeg', 'pitch', (0,0), (.76,0), (.80,-.10), (.85,-.10), (.90,0), (1,0)),
+    track('rightLeg', 'y', (0,0), (.76,0), (.80,-.75), (.85,-.75), (.90,0), (1,0)),
+]
+BLINK = [(0,0), (.20,0), (.215,1), (.235,0), (.67,0), (.685,1), (.705,0), (1,0)]
+GAIT_PITCH = [(0,-.34),(.25,0),(.50,.34),(.68,.10),(.84,-.36),(1,-.34)]
+GAIT_LIFT = [(0,0),(.50,0),(.65,.9),(.80,1.7),(.94,.25),(1,0)]
+GAIT_THIGH = [(0,0),(.50,0),(.68,-.40),(.82,-.27),(.95,-.04),(1,0)]
+GAIT_ANKLE = [(0,0),(.50,0),(.68,1.12),(.82,.78),(.95,.09),(1,0)]
+GAIT_SWING = [(0,0),(.50,0),(.60,1),(.90,1),(1,0)]
+GAIT_TOE = [(0,0),(.50,0),(.68,-.30),(.82,-.15),(1,0)]
+# Two head hold/advance cycles per stride. Neck articulation keeps the bill level.
+HEAD_STEP = [(0,.20),(.10,.14),(.32,-.13),(.36,-.13),(.47,.20),(.50,.20),
+             (.60,.14),(.82,-.13),(.86,-.13),(.97,.20),(1,.20)]
+GAIT_BODY = [
+    track('body','y',(0,0),(.25,-.16),(.5,0),(.75,-.16),(1,0)),
+    track('body','x',(0,0),(.25,-.18),(.5,0),(.75,.18),(1,0)),
+    track('body','roll',(0,0),(.25,.025),(.5,0),(.75,-.025),(1,0)),
+    track('lowerNeck','pitch',*HEAD_STEP),
+    track('upperNeck','pitch',*((t,-v*.65) for t,v in HEAD_STEP)),
+    track('head','pitch',*((t,-v*.35) for t,v in HEAD_STEP)),
+    track('lowerNeck','z',*((t,-v*1.4) for t,v in HEAD_STEP)),
+    track('tail','pitch',(0,0),(.25,.035),(.5,0),(.75,.035),(1,0)),
+]
+SCAN = [
+    track('lowerNeck','pitch',(0,0),(.28,.28),(1,.28)),
+    track('upperNeck','pitch',(0,0),(.28,-.20),(1,-.20)),
+    track('head','pitch',(0,0),(.28,.30),(1,.30)),
+    track('head','yaw',(0,0),(.24,-.16),(.60,.16),(.88,0),(1,0)),
+    track('body','pitch',(0,0),(.28,.025),(1,.025)),
+]
+STRIKE = [
+    track('lowerNeck','pitch',(0,.28),(.38,1.05),(.60,1.05),(1,.74)),
+    track('upperNeck','pitch',(0,-.20),(.38,.32),(.60,.32),(1,.18)),
+    track('head','pitch',(0,.30),(.38,.50),(.60,.50),(1,.42)),
+    track('body','pitch',(0,.025),(.38,.13),(.60,.13),(1,.08)),
+    track('body','y',(0,0),(.38,.75),(.60,.75),(1,.45)),
+    track('lowerNeck','z',(0,0),(.38,-2.0),(.60,-2.0),(1,-1.2)),
+]
+RECOVER_STRIKE = [
+    track('lowerNeck','pitch',(0,.74),(.45,.36),(.78,.05),(1,0)),
+    track('upperNeck','pitch',(0,.18),(.45,-.10),(.78,-.025),(1,0)),
+    track('head','pitch',(0,.42),(.26,.08),(.52,-.48),(.72,-.10),(.88,.08),(1,0)),
+    track('mesh_lowerBeak','pitch',(0,0),(.38,.10),(.68,.12),(.85,0),(1,0)),
+    track('body','pitch',(0,.08),(.45,.035),(1,0)),
+    track('body','y',(0,.45),(.45,.18),(1,0)),
+    track('lowerNeck','z',(0,-1.2),(.45,-.45),(1,0)),
+]
+RECOVER_SCAN = [track(b,c,(0,points[-1][1]),(1,0),sided=side)
+                for b,c,side,points in SCAN if points[-1][1] != 0]
+PREEN = [
+    track('body','x',(0,0),(.20,-.30),(.78,-.30),(1,0),sided=True),
+    track('body','roll',(0,0),(.20,-.035),(.78,-.035),(1,0),sided=True),
+    # Turn back over the selected shoulder. At a grooming stroke's peak the
+    # beak tip meets that wing, rather than floating in front of the neck.
+    track('lowerNeck','yaw',(0,0),(.28,-2.3307439),(.80,-2.3307439),(1,0),sided=True),
+    track('lowerNeck','pitch',(0,0),(.28,.3325729),(.80,.3325729),(1,0)),
+    track('upperNeck','pitch',(0,0),(.28,0),(.80,0),(1,0)),
+    track('head','pitch',(0,0),(.28,.58),(.38,.6716038),(.47,.56),(.56,.6716038),(.65,.58),(.74,.6716038),(.82,.58),(1,0)),
+    track('leftWing','roll',(0,0),(.25,-.32),(.80,-.32),(1,0)),
+    track('rightWing','roll',(0,0),(.25,.12),(.80,.12),(1,0)),
+    track('tail','yaw',(0,0),(.25,-.08),(.80,-.08),(1,0),sided=True),
+]
+STRETCH = [
+    track('leftWing','roll',(0,0),(.28,-1.15),(.68,-1.15),(1,0)),
+    track('rightWing','roll',(0,0),(.32,1.15),(.72,1.15),(1,0)),
+    track('leftWing','yaw',(0,0),(.32,.19),(.70,.19),(1,0)),
+    track('rightWing','yaw',(0,0),(.32,-.19),(.70,-.19),(1,0)),
+    track('leftWing','pitch',(0,0),(.32,-.13),(.70,-.13),(1,0)),
+    track('rightWing','pitch',(0,0),(.32,-.13),(.70,-.13),(1,0)),
+    track('lowerNeck','pitch',(0,0),(.32,-.18),(.70,-.18),(1,0)),
+    track('upperNeck','pitch',(0,0),(.32,.22),(.70,.22),(1,0)),
+    track('head','pitch',(0,0),(.32,-.04),(.70,-.04),(1,0)),
+    track('tail','pitch',(0,0),(.32,.20),(.70,.20),(1,0)),
+    track('tail','y',(0,0),(.32,-.12),(.70,-.12),(1,0)),
+    track('body','pitch',(0,0),(.32,-.03),(.70,-.03),(1,0)),
+]
+SHAKE = [
+    track('body','roll',(0,0),(.18,.09),(.34,-.09),(.50,.075),(.66,-.06),(.80,.03),(1,0)),
+    track('lowerNeck','roll',(0,0),(.18,-.10),(.34,.10),(.50,-.08),(.66,.06),(.80,-.03),(1,0)),
+    track('head','yaw',(0,0),(.18,.20),(.34,-.20),(.50,.17),(.66,-.12),(.80,.06),(1,0)),
+    track('leftWing','roll',(0,0),(.18,-.38),(.34,-.12),(.50,-.32),(.66,-.10),(.80,-.18),(1,0)),
+    track('rightWing','roll',(0,0),(.18,.12),(.34,.38),(.50,.10),(.66,.32),(.80,.10),(1,0)),
+    track('tail','yaw',(0,0),(.18,-.22),(.34,.22),(.50,-.18),(.66,.12),(.80,-.06),(1,0)),
+    track('tail','pitch',(0,0),(.18,.12),(.34,-.10),(.50,.08),(.66,-.06),(.80,.03),(1,0)),
+]
+
+# The original cuboids stay intact. These are deltas on the empty animation rig.
+FLIGHT_STANCE = [
+    track('body','pitch',(0,.70),(1,.70)),
+    track('lowerNeck','pitch',(0,-1.0),(1,-1.0)),
+    track('upperNeck','pitch',(0,.45),(1,.45)),
+    track('head','pitch',(0,-.15),(1,-.15)),
+    track('tail','pitch',(0,.45),(1,.45)),
+    track('leftLeg','pitch',(0,1.45),(1,1.45)),
+    track('rightLeg','pitch',(0,1.45),(1,1.45)),
+    track('leftLeg','y',(0,-2.85),(1,-2.85)),
+    track('leftLeg','z',(0,2.6),(1,2.6)),
+    track('rightLeg','y',(0,-2.85),(1,-2.85)),
+    track('rightLeg','z',(0,2.6),(1,2.6)),
+]
+FLAP = [(0,-1.45),(.20,-2.20),(.48,-.55),(.72,-1.42),(1,-1.45)]
+# A phase-locked power stroke: brisk downstroke, recovery and another stroke.
+# Six ticks per beat keeps takeoff energetic even if the shared cruise clock
+# happens to be in its long glide interval when this bird leaves the bank.
+TAKEOFF_FLAP = [(0,-2.35),(.17,-2.60),(.50,-.24),(.66,-.42),(1,-2.35)]
+TAKEOFF_CROUCH = [(0,0),(.10,.9),(.23,0),(1,0)]
+FEED = [
+    track('body','pitch',(0,0),(.28,.08),(.72,.08),(1,0)),
+    track('lowerNeck','pitch',(0,0),(.28,.65),(.45,.55),(.62,.68),(.80,.35),(1,0)),
+    track('upperNeck','pitch',(0,0),(.28,.10),(.72,.10),(1,0)),
+    track('head','pitch',(0,0),(.28,.56),(.45,.68),(.62,.52),(.80,.20),(1,0)),
+    track('mesh_lowerBeak','pitch',(0,0),(.24,.12),(.64,.12),(.82,0),(1,0)),
+]
+BUILD = [
+    track('body','pitch',(0,0),(.18,.06),(.82,.06),(1,0)),
+    track('lowerNeck','pitch',(0,0),(.22,.62),(.36,.28),(.52,.66),(.66,.28),(.80,.62),(1,0)),
+    track('head','pitch',(0,0),(.22,.40),(.36,.12),(.52,.42),(.66,.12),(.80,.40),(1,0)),
+    track('mesh_lowerBeak','pitch',(0,0),(.20,.10),(.30,0),(.48,.10),(.58,0),(.76,.10),(1,0)),
+]
+WATCH = [
+    track('lowerNeck','pitch',(0,0),(.22,-.14),(.72,-.14),(1,0)),
+    track('lowerNeck','y',(0,0),(.22,-.35),(.72,-.35),(1,0)),
+    track('upperNeck','pitch',(0,0),(.22,-.04),(.72,-.04),(1,0)),
+    track('head','pitch',(0,0),(.22,.18),(.72,.18),(1,0)),
+    track('lowerNeck','yaw',(0,0),(.25,.16),(.42,.16),(.63,-.13),(.78,-.13),(1,0),sided=True),
+    track('head','yaw',(0,0),(.25,.55),(.42,.55),(.63,-.48),(.78,-.48),(1,0),sided=True),
+    track('head','roll',(0,0),(.28,.16),(.42,.16),(.65,-.12),(.78,-.12),(1,0),sided=True),
+    track('tail','pitch',(0,0),(.35,.06),(.65,-.03),(1,0)),
+]
+BILL_WIPE = [
+    track('body','pitch',(0,0),(.20,.035),(.80,.035),(1,0)),
+    track('lowerNeck','pitch',(0,0),(.24,.48),(.78,.48),(1,0)),
+    track('lowerNeck','yaw',(0,0),(.24,.64),(.36,.36),(.48,.68),(.60,.36),(.74,.62),(1,0),sided=True),
+    track('head','pitch',(0,0),(.24,.38),(.78,.38),(1,0)),
+    track('head','roll',(0,0),(.24,.22),(.78,.22),(1,0),sided=True),
+    track('head','yaw',(0,0),(.24,.16),(.36,-.1),(.48,.16),(.60,-.1),(.74,.12),(1,0),sided=True),
+]
+
+CLIPS = {'IDLE_POSE': IDLE, 'GAIT_BODY': GAIT_BODY, 'SCAN': SCAN, 'STRIKE': STRIKE,
+         'RECOVER_STRIKE': RECOVER_STRIKE, 'RECOVER_SCAN': RECOVER_SCAN,
+         'PREEN': PREEN, 'STRETCH': STRETCH, 'SHAKE': SHAKE,
+         'FLIGHT_STANCE': FLIGHT_STANCE, 'FEED': FEED, 'BUILD': BUILD,
+         'WATCH': WATCH, 'BILL_WIPE': BILL_WIPE}
+
+
+def add(a,b): return tuple(x+y for x,y in zip(a,b))
+def f(x):
+    s=f'{float(x):.7f}'.rstrip('0').rstrip('.')
+    return s+('.0F' if '.' not in s else 'F')
+def const(name):
+    import re
+    return re.sub(r'(?<!^)(?=[A-Z])','_',name).upper()
+def clamp(x,a=0,b=1): return max(a,min(b,x))
+def smooth(x):
+    x=clamp(x);return x*x*(3-2*x)
+def sample(progress, points):
+    progress=clamp(progress)
+    for (ta,va),(tb,vb) in zip(points,points[1:]):
+        if progress<=tb:
+            q=smooth((progress-ta)/(tb-ta));return va+(vb-va)*q
+    return points[-1][1]
+def apply(out,tracks,progress,weight=1,side=1):
+    for bone,channel,sided,points in tracks:
+        out[INDEX[bone]][CHANNELS.index(channel)]+=sample(progress,points)*weight*(side if sided else 1)
+def action_weight(phase,p):
+    if phase==1:return smooth(p/.28)
+    if phase==2:return 1
+    if phase==3:return 1-smooth(p)
+    if phase in (4,5,6,13,14,15,16):return smooth(p/.20)*(1-smooth((p-.80)/.20))
+    if phase==7:return smooth(p/.25)
+    if phase==8:return 1
+    if phase==9:return 1-smooth((p-.60)/.40)
+    if phase in (10,11,12):return smooth(p/.125)
+    return 0
+
+def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
+         limb_distance=0, head_yaw=0, head_pitch=0, struck=True, base=True):
+    out=[[0.0]*6+[1.0]*3 for _ in BONES]
+    out[INDEX['modelRoot']][6:9]=[ADULT_SCALE]*3
+    for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][8]=30.0
+    duration={1:56,2:14,3:24,4:64,5:56,6:24,7:20,8:24,9:20,10:160,11:160,12:160,13:40,14:60,15:60,16:44}.get(phase,1)
+    p=clamp(phase_ticks/duration)
+    action=action_weight(phase,p)
+    moving=clamp(limb_distance*5)
+    idle=(time_ticks+(seed%997))%160/160
+    side=1 if seed%2==0 else -1
+    if base:
+        apply(out,IDLE,idle,1-action)
+        attention=1-.70*action if phase in (10,12) else 1-action
+        out[INDEX['head']][1]+=clamp(head_yaw,-.65,.65)*attention
+        out[INDEX['head']][0]+=clamp(head_pitch,-.18,.22)*attention
+    blink=sample(idle,BLINK) if base else 0
+    if phase==11:blink=max(blink,action)
+    for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][7]+=12.125*blink
+    phase_clip={1:'SCAN',2:'STRIKE',3:'RECOVER_STRIKE' if struck else 'RECOVER_SCAN',
+                4:'PREEN',5:'STRETCH',6:'SHAKE',13:'FEED',14:'BUILD',15:'WATCH',16:'BILL_WIPE'}.get(phase)
+    if phase_clip:apply(out,CLIPS[phase_clip],p,side=side)
+    if phase==4 and side<0:
+        # Mirror the wing being groomed, not the bird's anatomy.
+        l=out[INDEX['leftWing']][2];r=out[INDEX['rightWing']][2]
+        out[INDEX['leftWing']][2]=-r;out[INDEX['rightWing']][2]=-l
+    air=action if phase in (7,8,9) else 0
+    leg_air=air
+    if air>0:
+        if phase==7:
+            stance=smooth((p-.10)/.55)
+            leg_air=smooth((p-.18)/.65)
+            for b,c,sided,ks in FLIGHT_STANCE:
+                weight=leg_air if b in ('leftLeg','rightLeg') else air if b in ('leftWing','rightWing') else stance
+                out[INDEX[b]][CHANNELS.index(c)]+=sample(0,ks)*weight
+        else:apply(out,FLIGHT_STANCE,0,air)
+        cycle=(time_ticks+(seed%997))%160/160
+        glide=smooth((cycle-.45)/.10)*(1-smooth((cycle-.86)/.14))
+        flap=sample((time_ticks+(seed%997))%24/24,FLAP)
+        level=-math.pi/2
+        roll=level+(flap-level)*(1-glide)
+        if phase==7:
+            power=sample(max(0,phase_ticks-2)%6/6,TAKEOFF_FLAP)
+            handoff=smooth((p-.80)/.20)
+            roll=power+(roll-power)*handoff
+        if phase==9:
+            brake=level+.72*math.sin(phase_ticks*math.pi/3)
+            roll+=(brake-roll)*smooth(p/.15)
+        for control,mesh,spread,rest_roll in [('leftWing','mesh_leftWing',roll*air,.0349066),('rightWing','mesh_rightWing',-roll*air,-.0349066)]:
+            body=out[INDEX['body']][0];c=math.cos(body);ss=math.sin(body);cr=math.cos(spread);sr=math.sin(spread)
+            out[INDEX[control]][0]=math.atan2(-ss*cr,c)
+            out[INDEX[control]][1]=math.asin(max(-1,min(1,ss*sr)))
+            out[INDEX[control]][2]=math.atan2(c*sr,cr)
+            out[INDEX[mesh]][0]-=.9075712*air
+            out[INDEX[mesh]][2]-=rest_roll*air
+        if phase==7:
+            crouch=sample(p,TAKEOFF_CROUCH)
+            out[INDEX['body']][4]+=crouch
+            out[INDEX['leftLeg']][0]-=.14*crouch
+            out[INDEX['rightLeg']][0]-=.14*crouch
+    if phase in (10,11):
+        leg='leftLeg' if side>0 else 'rightLeg'
+        out[INDEX[leg]][0]-=.60*action
+        out[INDEX[leg]][4]-=2.2*action
+        out[INDEX['mesh_leftAnkle' if side>0 else 'mesh_rightAnkle']][0]+=2.3*action
+        out[INDEX['body']][3]-=.4*side*action
+        out[INDEX['body']][2]-=.025*side*action
+        out[INDEX['body']][4]-=.06*math.sin(time_ticks*math.pi/40)*action
+        if phase==11:
+            out[INDEX['lowerNeck']][1]-=1.65*side*action
+            out[INDEX['lowerNeck']][0]+=.30*action
+            out[INDEX['head']][0]+=.60*action
+    if phase==12:
+        clock=idle*math.pi*2;breathing=math.sin(clock*2)
+        out[INDEX['body']][4]+=(.6+.08*breathing)*action
+        out[INDEX['lowerNeck']][0]+=(.45+.025*breathing)*action
+        out[INDEX['head']][0]+=(.25-.025*breathing)*action
+        out[INDEX['head']][1]+=.13*math.sin(clock)*action
+        out[INDEX['head']][2]+=.025*math.cos(clock)*action
+        feathers=(.14+.012*breathing)*action
+        out[INDEX['leftWing']][2]-=feathers
+        out[INDEX['rightWing']][2]+=feathers
+    gait=(limb_angle*.22)%1
+    moving*=1-.85*action
+    if phase>=7:moving*=1-action
+    if moving>0:
+        # Remove idle toe adjustments as actual walking takes over.
+        if base:
+            for b,c,_,ks in IDLE:
+                if b in ('leftLeg','rightLeg','body') or b in ('lowerNeck','head') and c=='pitch':
+                    out[INDEX[b]][CHANNELS.index(c)]-=sample(idle,ks)*(1-action)*moving
+        for b,cycle in [('leftLeg',gait),('rightLeg',(gait+.5)%1)]:
+            out[INDEX[b]][0]+=sample(cycle,GAIT_PITCH)*moving
+            out[INDEX[b]][4]-=sample(cycle,GAIT_LIFT)*moving
+            side_name='left' if b=='leftLeg' else 'right'
+            thigh=sample(cycle,GAIT_THIGH)*moving;ankle=sample(cycle,GAIT_ANKLE)*moving
+            out[INDEX['mesh_'+side_name+'Thigh']][0]+=thigh
+            out[INDEX['mesh_'+side_name+'Ankle']][0]+=ankle
+            toe=-(out[INDEX[b]][0]+thigh+ankle)*(1-sample(cycle,GAIT_SWING))*moving+sample(cycle,GAIT_TOE)*moving
+            out[INDEX['mesh_'+side_name+'Foot']][0]+=toe
+            out[INDEX['mesh_'+side_name+'Talon']][0]+=toe
+        apply(out,GAIT_BODY,gait,moving)
+    # The neck control inherits torso movement through its parent rig.
+    # Keep the low corner of a planted foot on the ground as a leg rotates.
+    for b in ('leftLeg','rightLeg'):
+        cycle=gait if b=='leftLeg' else (gait+.5)%1
+        stance=1-sample(cycle,GAIT_SWING)*moving
+        rest=action if phase in (10,11) and b==('leftLeg' if side>0 else 'rightLeg') else 0
+        out[INDEX[b]][4]+=(FOOT_REST_Y-contact_y(out,b))*(1-leg_air)*(1-rest)*stance
+    return out
+
+
+def texture():
+    return Image.open(SOURCE_TEXTURE).convert('RGBA')
+
+
+def java_animation():
+    constants='\n'.join(f'    public static final int {k} = {v};' for k,v in (PHASES|DURATIONS).items())
+    constants+='\n'+'\n'.join(f'    public static final int {const(b[0])} = {i};' for i,b in enumerate(BONES))
+    constants+='\n    public static final int PART_COUNT = '+str(len(BONES))+';'
+    arrays=['    private static final float FOOT_REST_Y = '+f(FOOT_REST_Y)+';\n    private static final float[][] FOOT_CONTACT_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_CONTACT_POINTS)+'\n    };']
+    arrays.append('    private static final float[][] FOOT_LOCAL_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_LOCAL_POINTS)+'\n    };')
+    for name,tracks in CLIPS.items():
+        rows=[]
+        for bone,channel,sided,points in tracks:
+            values=[INDEX[bone],CHANNELS.index(channel),1 if sided else 0]+[v for pair in points for v in pair]
+            rows.append('        {'+', '.join(f(v) for v in values)+'}')
+        arrays.append('    private static final float[][] '+name+' = {\n'+',\n'.join(rows)+'\n    };')
+    for name,points in [('BLINK',BLINK),('GAIT_PITCH',GAIT_PITCH),('GAIT_LIFT',GAIT_LIFT),('GAIT_THIGH',GAIT_THIGH),('GAIT_ANKLE',GAIT_ANKLE),('GAIT_SWING',GAIT_SWING),('GAIT_TOE',GAIT_TOE),('FLAP',FLAP),('TAKEOFF_FLAP',TAKEOFF_FLAP),('TAKEOFF_CROUCH',TAKEOFF_CROUCH)]:
+        arrays.append('    private static final float[] '+name+' = {'+', '.join(f(v) for p in points for v in p)+'};')
+    template=(ART/'heron_animation.java.in').read_text()
+    java=template.replace('/* CONSTANTS */',constants).replace('/* KEYFRAMES */','\n'.join(arrays))
+    path=ROOT/'src/main/java/dev/riversandroots/animation/HeronAnimation.java'
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(java)
+
+
+def java_model():
+    lines=[]
+    for name,parent,pivot,rot,cubes in BONES:
+        builder='ModelPartBuilder.create()'
+        for _,offset,size,uv,_ in cubes:
+            builder+=f'\n                .uv({uv[0]}, {uv[1]}).cuboid({", ".join(f(x) for x in offset+size)})'
+        lines.append(f'        ModelPartData {name} = {parent or "root"}.addChild("{name}", {builder},\n'
+                     f'                ModelTransform.of({", ".join(f(x) for x in pivot+rot)}));')
+    paths={}
+    for name,parent,*_ in BONES:paths[name]=(paths[parent] if parent else 'root')+f'.getChild("{name}")'
+    template=(ART/'heron_model.java.in').read_text()
+    java=template.replace('/* GEOMETRY */','\n'.join(lines)).replace('/* PARTS */',',\n                '.join(paths[b[0]] for b in BONES))
+    path=ROOT/'src/client/java/dev/riversandroots/client/model/HeronEntityModel.java'
+    path.write_text(java)
+
+
+def blockbench(tex):
+    elements=[];groups={};absolute={}
+    for name,parent,pivot,rotation,cubes in BONES:
+        p=add(absolute[parent],pivot) if parent else pivot;absolute[name]=p
+        bb_pivot=[-p[0],24-p[1],p[2]]
+        group={'name':name,'origin':bb_pivot,'rotation':[-math.degrees(rotation[0]),-math.degrees(rotation[1]),math.degrees(rotation[2])],
+               'uuid':uid(name),'export':True,'isOpen':True,'children':[]};groups[name]=group
+        if parent:groups[parent]['children'].append(group)
+        for cname,offset,size,uv,_ in cubes:
+            pmin=add(p,offset);pmax=add(pmin,size)
+            cube={'name':cname,'type':'cube','box_uv':True,'from':[-pmax[0],24-pmax[1],pmin[2]],
+                  'to':[-pmin[0],24-pmin[1],pmax[2]],'origin':bb_pivot,'rotation':[0,0,0],
+                  'uv_offset':list(uv),'inflate':0,'shade':True,'color':0,'visibility':True,'export':True,
+                  'uuid':uid(cname+'-cube'),'faces':{d:{'uv':[0,0,1,1],'texture':0} for d in ['north','east','south','west','up','down']}}
+            elements.append(cube);group['children'].append(cube['uuid'])
+    texture_bytes=SOURCE_TEXTURE.read_bytes()
+    bb={'meta':{'format_version':'4.10','model_format':'modded_entity','box_uv':True},
+        'name':'Rivers and Roots Heron — Exotic Birds model adaptation','model_identifier':'HeronEntityModel','geometry_name':'HeronEntityModel',
+        'visible_box':[3,3,1],'modded_entity_version':'1.17_yarn','modded_entity_flip_y':True,
+        'resolution':{'width':64,'height':64},'elements':elements,
+        'outliner':[groups[n] for n,parent,*_ in BONES if parent is None],
+        'textures':[{'path':'heron.png','name':'heron.png','folder':'entity','namespace':'riversandroots','id':'0','uuid':uid('texture'),
+                     'width':64,'height':64,'uv_width':64,'uv_height':64,'mode':'bitmap','render_mode':'default','visible':True,'saved':True,
+                     'source':'data:image/png;base64,'+base64.b64encode(texture_bytes).decode()}],
+        'animations':[]}
+    clips=[('calm_idle',160,True,lambda t:pose(time_ticks=t)),
+           ('slow_wade',44,True,lambda t:pose(time_ticks=0,limb_angle=t/44/.22,limb_distance=.2,base=False)),
+           ('preen',64,False,lambda t:pose(4,t,base=False)),
+           ('wing_stretch',56,False,lambda t:pose(5,t,base=False)),
+           ('feather_shake',24,False,lambda t:pose(6,t,base=False)),
+           ('scan',56,False,lambda t:pose(1,t,base=False)),
+           ('strike',14,False,lambda t:pose(2,t,base=False)),
+           ('recover_from_strike',24,False,lambda t:pose(3,t,base=False)),
+           ('recover_from_scan',24,False,lambda t:pose(3,t,struck=False,base=False)),
+           ('fishing_sequence',94,False,lambda t:pose(1,t,base=False) if t<=56 else pose(2,t-56,base=False) if t<=70 else pose(3,t-70,base=False)),
+           ('takeoff',20,False,lambda t:pose(7,t,time_ticks=t,base=False)),
+           ('flight_and_glide',480,True,lambda t:pose(8,40,time_ticks=t,base=False)),
+           ('landing',20,False,lambda t:pose(9,t,time_ticks=t,base=False)),
+           ('one_leg_rest',160,True,lambda t:pose(10,160,time_ticks=t,base=False)),
+           ('sleep',160,True,lambda t:pose(11,160,time_ticks=t,base=False)),
+           ('storm_shelter',160,True,lambda t:pose(12,160,time_ticks=t,base=False)),
+           ('feed_chick',40,False,lambda t:pose(13,t,base=False)),
+           ('build_nest',60,False,lambda t:pose(14,t,base=False)),
+           ('curious_watch',60,False,lambda t:pose(15,t,base=False)),
+           ('bill_wipe',44,False,lambda t:pose(16,t,base=False))]
+    for name,ticks,loop,calculate in clips:
+        poses=[calculate(t) for t in range(ticks+1)];animators={}
+        for index,(bone,*_) in enumerate(BONES):
+            kfs=[]
+            for channel,indices,scale in [('rotation',(0,1,2),(-180/math.pi,-180/math.pi,180/math.pi)),
+                                          ('position',(3,4,5),(-1,-1,1)),('scale',(6,7,8),(1,1,1))]:
+                values=[tuple(p[index][j]*s for j,s in zip(indices,scale)) for p in poses]
+                neutral=(1,1,1) if channel=='scale' else (0,0,0)
+                if all(all(abs(x-y)<1e-7 for x,y in zip(v,neutral)) for v in values):continue
+                for t,v in enumerate(values):
+                    kfs.append({'channel':channel,'data_points':[dict(zip(('x','y','z'),v))],
+                                'uuid':uid(f'{name}-{bone}-{channel}-{t}'),'time':t/20,'color':-1,'interpolation':'linear'})
+            if kfs:animators[uid(bone)]={'name':bone,'type':'bone','keyframes':kfs}
+        bb['animations'].append({'uuid':uid(name+'-animation'),'name':name,'loop':'loop' if loop else 'once',
+                                 'override':False,'length':ticks/20,'snapping':20,'animators':animators})
+    (ART/'heron.bbmodel').write_text(json.dumps(bb,indent=2));shutil.copyfile(SOURCE_TEXTURE,ART/'heron.png')
+    return bb
+
+
+def matmul(a,b):return [[sum(a[i][k]*b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+def transform(pivot,rotation,scale=(1,1,1)):
+    x,y,z=rotation;c,s=math.cos,math.sin
+    rx=[[1,0,0,0],[0,c(x),-s(x),0],[0,s(x),c(x),0],[0,0,0,1]]
+    ry=[[c(y),0,s(y),0],[0,1,0,0],[-s(y),0,c(y),0],[0,0,0,1]]
+    rz=[[c(z),-s(z),0,0],[s(z),c(z),0,0],[0,0,1,0],[0,0,0,1]]
+    m=matmul(rz,matmul(ry,rx))
+    for i in range(3):
+        for j in range(3):m[i][j]*=scale[j]
+        m[i][3]=pivot[i]
+    return m
+
+def font(size,bold=False):
+    try:return ImageFont.truetype('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf',size)
+    except OSError:return ImageFont.load_default()
+
+
+def preview(pose_data,width=640,height=540,label=None,subtitle=None):
+    from render_heron import render_preview
+    return render_preview(BONES,pose_data,texture(),width,height,label,subtitle)
+
+
+def growth_preview():
+    """Preview the renderer's juvenile proportions and entity scale once each."""
+    sheet=Image.new('RGB',(1200,600),(239,243,234));d=ImageDraw.Draw(sheet)
+    d.text((34,22),'RIVERS AND ROOTS · GROWING UP',font=font(28,True),fill=(28,64,60))
+    d.text((34,62),'The same imported model, with gradual growth and juvenile proportions',font=font(16),fill=(84,115,104))
+    for i,(label,progress) in enumerate([('NEWLY HATCHED',0.0),('YOUNG HERON',.5),('ADULT',1.0)]):
+        data=pose(time_ticks=0)
+        juvenile=1-progress
+        data[INDEX['body']][6]*=1+.10*juvenile
+        data[INDEX['body']][8]*=1+.05*juvenile
+        data[INDEX['lowerNeck']][7]*=1-.10*juvenile
+        data[INDEX['head']][6]*=1+.14*juvenile
+        data[INDEX['head']][7]*=1+.10*juvenile
+        data[INDEX['head']][8]*=1+.10*juvenile
+        entity_scale=.55+.45*progress
+        # LivingEntityRenderer scales before its -1.501-block model translation.
+        # Apply that same scale about y=24.016 in this model-coordinate preview.
+        data[INDEX['modelRoot']][4]+=(24.016-ADULT_OFFSET_Y)*(1-entity_scale)
+        data[INDEX['modelRoot']][6:9]=[ADULT_SCALE*entity_scale]*3
+        sheet.paste(preview(data,400,440,label),(i*400,105))
+    d.text((34,570),'Original model and texture: Pavocado / Exotic Birds · Textured model preview, not a game capture',font=font(13),fill=(92,116,109))
+    sheet.save(ART/'heron-growth-preview.png')
+
+
+def walking_preview():
+    """Side view exposes foot planting, thigh/hock flexion and the neck hold cycle."""
+    def walking_pose(progress):
+        data=pose(limb_angle=progress/.22,limb_distance=.2,base=False)
+        data[INDEX['modelRoot']][1]=-.75
+        return data
+    sheet=Image.new('RGB',(1440,800),(239,243,234))
+    for i in range(8):
+        sheet.paste(preview(walking_pose(i/8),360,400,f'STRIDE {i+1}/8'),((i%4)*360,(i//4)*400))
+    sheet.save(ART/'heron-walk-contact-sheet.png')
+    frames=[preview(walking_pose(i/48),640,540,'HERON · SLOW WADING',
+                    'RIVERS AND ROOTS 1.6 · Model animation preview') for i in range(48)]
+    frames[0].save(ART/'heron-walk-side-preview.gif',save_all=True,append_images=frames[1:],
+                   duration=46,loop=0,optimize=True)
+
+
+def validate():
+    eps=1e-7
+    # Phase boundaries use precisely equal poses; fish density is not sampled by animation.
+    for a,ta,b,tb,struck in [(1,56,2,0,True),(2,14,3,0,True),(1,56,3,0,False)]:
+        pa=pose(a,ta,base=False);pb=pose(b,tb,struck=struck,base=False)
+        assert max(abs(x-y) for ra,rb in zip(pa,pb) for x,y in zip(ra,rb))<eps,(a,b)
+    for phase,ticks in [(4,64),(5,56),(6,24),(3,24),(9,20),(13,40),(14,60),(15,60),(16,44)]:
+        assert pose(phase,ticks,base=False)==pose(base=False),phase
+    for clip,tracks in CLIPS.items():
+        for _,_,_,points in tracks:
+            assert points[0][0]==0 and points[-1][0]==1
+            assert all(a[0]<b[0] for a,b in zip(points,points[1:])),clip
+    for seed in [0,1,97,2147483647]:
+        for phase,ticks in [(0,160),(1,56),(2,14),(3,24),(4,64),(5,56),(6,24),(7,20),(8,160),(9,20),(10,160),(11,160),(12,160),(13,40),(14,60),(15,60),(16,44)]:
+            for t in range(ticks+1):
+                p=pose(phase,t,time_ticks=t,seed=seed)
+                assert all(math.isfinite(v) for r in p for v in r)
+    for phase,ticks in [(7,20),(8,0),(9,0)]:
+        assert all(math.isfinite(v) for row in pose(phase,ticks,time_ticks=72) for v in row)
+    print('Animation curves: finite; all fishing boundaries continuous; gestures return to neutral.')
+
+
+def main(previews_only=False):
+    ART.mkdir(exist_ok=True);validate()
+    tex=texture()
+    if previews_only:bb=json.loads((ART/'heron.bbmodel').read_text())
+    else:
+        java_animation();java_model();bb=blockbench(tex)
+        shutil.copyfile(SOURCE_TEXTURE,ROOT/'src/main/resources/assets/riversandroots/textures/entity/heron.png')
+    sheet=Image.new('RGB',(1200,1420),(239,243,234));d=ImageDraw.Draw(sheet)
+    d.text((34,22),'RIVERS AND ROOTS · LIVING WETLANDS',font=font(28,True),fill=(28,64,60))
+    d.text((34,62),'Heron life · Model by Pavocado / Exotic Birds · Rivers and Roots animations',font=font(16),fill=(84,115,104))
+    snapshots=[('CURIOUS IDLE',pose(time_ticks=40)),('FLIGHT',pose(8,40,time_ticks=110)),
+               ('LANDING',pose(9,10,time_ticks=10)),('ONE LEG REST',pose(10,40)),
+               ('SLEEPING',pose(11,60)),('NEST BUILDING',pose(14,30)),
+               ('FEEDING',pose(13,16)),('PREENING',pose(4,33,seed=1)),
+               ('SLOW WADING',pose(limb_angle=.8/.22,limb_distance=.2))]
+    for i,(label,data) in enumerate(snapshots):
+        x=(i%3)*400;y=108+(i//3)*430
+        sheet.paste(preview(data,400,415,label),(x,y))
+    d.text((34,1395),'Original model and texture: Pavocado / Exotic Birds · Animated model preview, not a game capture',font=font(13),fill=(92,116,109))
+    sheet.save(ART/'heron-model-preview.png')
+    growth_preview()
+    walking_preview()
+    fps=15;frames=[]
+    segments=[('CURIOUS IDLE',0,32),('TAKEOFF',7,20),('FLIGHT AND GLIDE',8,100),('LANDING',9,20),
+              ('ONE LEG REST',10,40),('IDLE',0,12),('SLEEPING',11,48),('IDLE',0,12),
+              ('STORM SHELTER',12,32),('IDLE',0,12),('NEST BUILDING',14,60),
+              ('FEEDING A CHICK',13,40),('SLOW WADING',99,44),('WATCHING FISH',1,56),
+              ('BEAK STRIKE',2,14),('HEAD TOSS',3,24),('PREENING',4,64),('IDLE',0,20)]
+    elapsed=0;last_phase=0;last_pose=None
+    for label,phase,ticks in segments:
+        wake_from=last_pose if last_phase in (10,11,12) and last_phase!=phase else None
+        for frame in range(max(1,round(ticks/20*fps))):
+            t=frame/fps*20
+            data=pose(phase if phase!=99 else 0,t,time_ticks=elapsed+t,seed=1,
+                      limb_angle=t/44/.22 if phase==99 else 0,limb_distance=.2 if phase==99 else 0)
+            if wake_from is not None and t<8:
+                blend=smooth(t/8)
+                data=[[a+(b-a)*blend for a,b in zip(ra,rb)] for ra,rb in zip(wake_from,data)]
+            frames.append(preview(data,label=label,subtitle='RIVERS AND ROOTS 1.6 · Heron model animation preview'))
+            last_pose=data
+        elapsed+=ticks;last_phase=phase
+    frames[0].save(ART/'heron-animation-showcase.gif',save_all=True,append_images=frames[1:],duration=round(1000/fps),loop=0,optimize=True)
+    walk=[preview(pose(limb_angle=i/32/.22,limb_distance=.2,base=False),360,360) for i in range(32)]
+    walk[0].save(ART/'heron-wading-preview.gif',save_all=True,append_images=walk[1:],duration=69,loop=0,optimize=True)
+    print(f'Generated {len(bb["elements"])} cuboids; {len(BONES)} bones; {len(bb["animations"])} editable clips; {len(frames)} showcase frames.')
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--previews-only',action='store_true')
+    main(parser.parse_args().previews_only)

@@ -1,0 +1,234 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "cloth": "riversandroots:block/crew_linen",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "reed": "riversandroots:block/thatch",
+    "leather": "riversandroots:block/crew_leather",
+    "feather": "riversandroots:block/crew_feather",
+    "thread": "riversandroots:block/crew_thread",
+    "particle": "riversandroots:block/crew_linen"
+  },
+  "elements": [
+    {
+      "name": "bow_left",
+      "from": [
+        -1.6,
+        2.95,
+        -2.26
+      ],
+      "to": [
+        -0.35,
+        3.66,
+        -2.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "bow_right",
+      "from": [
+        0.35,
+        2.95,
+        -2.26
+      ],
+      "to": [
+        1.6,
+        3.66,
+        -2.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "bow_knot",
+      "from": [
+        -0.38,
+        3.07,
+        -2.36
+      ],
+      "to": [
+        0.38,
+        3.55,
+        -2.16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

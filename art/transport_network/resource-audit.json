@@ -1,0 +1,272 @@
+{
+  "src/main/resources/assets/riversandroots/models/block/transport_skiff.json": {
+    "elements": 289,
+    "bounds": [
+      [
+        -0.1,
+        -0.6,
+        -1
+      ],
+      [
+        16.1,
+        12.8,
+        17.25
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "30232354e8899d7b3ee1d8d8e378fa2d97acef53a67b131c93036b4316740a48"
+  },
+  "src/main/resources/assets/riversandroots/models/block/transport_paddlewheel.json": {
+    "elements": 70,
+    "bounds": [
+      [
+        -1.4,
+        -5,
+        -5
+      ],
+      [
+        1.4,
+        5,
+        5
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "de58b8cdc131128a1c113a413db1269ff6a09d832c28db421404c17b0f06a0fc"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_skiff.json": {
+    "elements": 334,
+    "bounds": [
+      [
+        -1.536,
+        -1.28,
+        -1
+      ],
+      [
+        17.536,
+        12.8,
+        17.25
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "01d1a192d3ff812129b1120e4cbb43a26fc45eed735fbaf88b8b2d13ac5f2ec7"
+  },
+  "src/main/resources/assets/riversandroots/models/block/transport_hub.json": {
+    "elements": 240,
+    "bounds": [
+      [
+        0,
+        0,
+        -0.4
+      ],
+      [
+        16,
+        17.2,
+        16
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "d3b09a26f846fe84e443b24d21d0062a09588f8f55168353a8f4c296d1f24e3e"
+  },
+  "src/main/resources/assets/riversandroots/models/block/delivery_range_extender.json": {
+    "elements": 312,
+    "bounds": [
+      [
+        0,
+        0,
+        -0.1
+      ],
+      [
+        16,
+        26.4,
+        16.1
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "0ee54f02e10dcdbd2f8e1467cc82483d7dee365bde24b417a0a4c8b845f43a13"
+  },
+  "src/main/resources/assets/riversandroots/models/block/delivery_cargo_store.json": {
+    "elements": 140,
+    "bounds": [
+      [
+        0.5,
+        0,
+        0.35
+      ],
+      [
+        15.5,
+        15.7,
+        15.5
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "0394316088254954c422af6cc2ba5978df3bdc7eddaaa1e4747c0657afcf0880"
+  },
+  "src/main/resources/assets/riversandroots/models/block/delivery_loading_crane.json": {
+    "elements": 101,
+    "bounds": [
+      [
+        1,
+        0,
+        -10.4
+      ],
+      [
+        15,
+        28.5,
+        16
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "fe8b1a5d56aec1767dd53b57f227dc3b4ad9f0c755319fd6aa05aa3765081b4f"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_1.json": {
+    "elements": 60,
+    "bounds": [
+      [
+        3,
+        2,
+        3.5
+      ],
+      [
+        13,
+        15,
+        11
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "3f49b18d036c69a3c3fc0a4c6a3cefa0aeeee806e5d3425899ceb26a322f0a2a"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_2.json": {
+    "elements": 66,
+    "bounds": [
+      [
+        3,
+        2,
+        3.5
+      ],
+      [
+        13,
+        15,
+        11
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "e90ee341068a9be518abf32d03f8d0c38772c7815cf74b13dd6fa31763049042"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_3.json": {
+    "elements": 72,
+    "bounds": [
+      [
+        3,
+        2,
+        3.5
+      ],
+      [
+        13,
+        15,
+        11
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "02fda9648cff2408d3d2e880aea64b51b8533c78d8db85002475635168d05b57"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_speed_upgrade_4.json": {
+    "elements": 78,
+    "bounds": [
+      [
+        3,
+        2,
+        3.5
+      ],
+      [
+        13,
+        15,
+        11
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "fed7e3b0ce9cc062321f355c369fb8fbf6d1379ef429f1e64b05ef3b7d646c6b"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_1.json": {
+    "elements": 84,
+    "bounds": [
+      [
+        2.2,
+        2,
+        3.4
+      ],
+      [
+        13.8,
+        15,
+        12.3
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "73009eb06de4ad77a31e1de0f561e8f0aea943dbb49330d9c4dee3e5c10e7a34"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_2.json": {
+    "elements": 90,
+    "bounds": [
+      [
+        2.2,
+        2,
+        3.4
+      ],
+      [
+        13.8,
+        15,
+        12.3
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "0a321411348040fbbd0b8fe4b66bc8176042f2b822e21beebcd17c37b6432199"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_3.json": {
+    "elements": 96,
+    "bounds": [
+      [
+        2.2,
+        2,
+        3.4
+      ],
+      [
+        13.8,
+        15,
+        12.3
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "b2ef0bb7607349cafb8be3400287aa4adaca901b8cd7b1dd1d39bfe2101a33dc"
+  },
+  "src/main/resources/assets/riversandroots/models/item/transport_capacity_upgrade_4.json": {
+    "elements": 102,
+    "bounds": [
+      [
+        2.2,
+        2,
+        3.4
+      ],
+      [
+        13.8,
+        15,
+        12.3
+      ]
+    ],
+    "explicit_uvs_valid": true,
+    "materials_resolve": true,
+    "sha256": "56eba5916151b45ea5a765b52e49161a0764509c61841b1484f82b5022298b43"
+  }
+}

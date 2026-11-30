@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MUM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:gold_ingot"
+    },
+    "U": {
+      "item": "riversandroots:transport_capacity_upgrade_2"
+    }
+  },
+  "result": {
+    "id": "riversandroots:transport_capacity_upgrade_3",
+    "count": 1
+  }
+}

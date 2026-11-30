@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RGR",
+    "RMR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "riversandroots:reed_bed"
+    },
+    "G": {
+      "item": "riversandroots:rushes"
+    },
+    "M": {
+      "item": "minecraft:mud"
+    }
+  },
+  "result": {
+    "id": "riversandroots:riverkeeper_habitat_basket",
+    "count": 1
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "variants": {
+    "axis=y,fragment=false,gnaw=1,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=oak": {
+      "model": "riversandroots:block/gnawed_oak_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=spruce": {
+      "model": "riversandroots:block/gnawed_spruce_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=birch": {
+      "model": "riversandroots:block/gnawed_birch_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=jungle": {
+      "model": "riversandroots:block/gnawed_jungle_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=acacia": {
+      "model": "riversandroots:block/gnawed_acacia_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=dark_oak": {
+      "model": "riversandroots:block/gnawed_dark_oak_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=mangrove": {
+      "model": "riversandroots:block/gnawed_mangrove_4_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=1,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_1_0"
+    },
+    "axis=x,fragment=false,gnaw=1,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_1_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=1,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_1_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=1,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_1_1"
+    },
+    "axis=x,fragment=true,gnaw=1,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_1_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=1,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_1_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=2,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_2_0"
+    },
+    "axis=x,fragment=false,gnaw=2,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_2_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=2,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_2_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=2,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_2_1"
+    },
+    "axis=x,fragment=true,gnaw=2,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_2_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=2,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_2_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=3,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_3_0"
+    },
+    "axis=x,fragment=false,gnaw=3,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_3_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=3,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_3_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=3,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_3_1"
+    },
+    "axis=x,fragment=true,gnaw=3,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_3_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=3,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_3_1",
+      "x": 90
+    },
+    "axis=y,fragment=false,gnaw=4,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_4_0"
+    },
+    "axis=x,fragment=false,gnaw=4,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_4_0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=false,gnaw=4,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_4_0",
+      "x": 90
+    },
+    "axis=y,fragment=true,gnaw=4,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_4_1"
+    },
+    "axis=x,fragment=true,gnaw=4,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_4_1",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,fragment=true,gnaw=4,wood=cherry": {
+      "model": "riversandroots:block/gnawed_cherry_4_1",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "DUD",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "U": {
+      "item": "riversandroots:transport_capacity_upgrade_3"
+    }
+  },
+  "result": {
+    "id": "riversandroots:transport_capacity_upgrade_4",
+    "count": 1
+  }
+}

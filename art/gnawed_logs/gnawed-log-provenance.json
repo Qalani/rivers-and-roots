@@ -1,0 +1,334 @@
+{
+  "models": 64,
+  "item_models": 32,
+  "wood_stage_variants": 32,
+  "block_states": 192,
+  "vanilla_log_parents": [
+    "minecraft:block/oak_log",
+    "minecraft:block/spruce_log",
+    "minecraft:block/birch_log",
+    "minecraft:block/jungle_log",
+    "minecraft:block/acacia_log",
+    "minecraft:block/dark_oak_log",
+    "minecraft:block/mangrove_log",
+    "minecraft:block/cherry_log"
+  ],
+  "profiles_model_pixels": [
+    [
+      [
+        0,
+        5,
+        0
+      ],
+      [
+        5,
+        6,
+        0.5
+      ],
+      [
+        6,
+        7,
+        1
+      ],
+      [
+        7,
+        9,
+        1.5
+      ],
+      [
+        9,
+        10,
+        1
+      ],
+      [
+        10,
+        11,
+        0.5
+      ],
+      [
+        11,
+        16,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        4,
+        5,
+        0.75
+      ],
+      [
+        5,
+        6,
+        1.5
+      ],
+      [
+        6,
+        7,
+        2.25
+      ],
+      [
+        7,
+        9,
+        3
+      ],
+      [
+        9,
+        10,
+        2.25
+      ],
+      [
+        10,
+        11,
+        1.5
+      ],
+      [
+        11,
+        12,
+        0.75
+      ],
+      [
+        12,
+        16,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        4,
+        5,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        6,
+        7,
+        4
+      ],
+      [
+        7,
+        9,
+        4.5
+      ],
+      [
+        9,
+        10,
+        4
+      ],
+      [
+        10,
+        11,
+        3
+      ],
+      [
+        11,
+        12,
+        2
+      ],
+      [
+        12,
+        13,
+        1
+      ],
+      [
+        13,
+        16,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        5,
+        6,
+        4
+      ],
+      [
+        6,
+        7,
+        5
+      ],
+      [
+        7,
+        9,
+        6
+      ],
+      [
+        9,
+        10,
+        5
+      ],
+      [
+        10,
+        11,
+        4
+      ],
+      [
+        11,
+        12,
+        3
+      ],
+      [
+        12,
+        13,
+        2
+      ],
+      [
+        13,
+        14,
+        1
+      ],
+      [
+        14,
+        16,
+        0
+      ]
+    ]
+  ],
+  "cut_depth_pixels": [
+    1.5,
+    3,
+    4.5,
+    6
+  ],
+  "bitmap_edits": false,
+  "intact_end_faces": "Exact vanilla log end sprite and full 16x16 UV",
+  "side_uv": "Vanilla coordinate-derived cropped UV; no per-section stretching",
+  "model_sha256": {
+    "src/main/resources/assets/riversandroots/models/item/gnawed/oak_1.json": "5753ca8710e45a43ab428b06bfe27fb4dd4851199ec2e9d8004a680ee8f94127",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_1_0.json": "0233bbec79b2deb38e3c0cbb5fcb68e70582a1bd6cbbd0a3dccf206ef4c2fd53",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_1_1.json": "e0a295eac8db12e9ebc87fcd715f93b1322dd77920cb1df17652145e1cef86df",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/oak_2.json": "5cfc4aad88a5218999657411de3187a3cbd2cb90279be4f14e5f2726295473b1",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_2_0.json": "77e81ea865bb89ee3b722353e068a600ecb07f86c3ad33d79578866cc01f0674",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_2_1.json": "0343b69b9416b0783b078395df644a77f08fac9b5f2f71f114291eb127013445",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/oak_3.json": "7949632c370e90565cd437af7f15c717aeb0d85536089f3e2b71929abf1937fa",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_3_0.json": "5526e9816c1ee4ff7e6c9c86c312624d49e609e3939eb482a363315ff8bb7c93",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_3_1.json": "c40895f5ee74ea4005764900a02698d92b3ecfc45a9249740f8222b784f27765",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/oak_4.json": "eade4d261f38a8426f7d4af120e1f9baeae8e5cc07a07f2b2434de4281b8172d",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_4_0.json": "3fcf8cef1f04e791d50a6e7853802f8254513ccbc5de00dd5e2aa8fdafb03e27",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_oak_4_1.json": "6b055002eb524d954fc8ba093c7a31c3c201b2784d862181b5f5a916ab382531",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/spruce_1.json": "00c4d9bcc194d6097f5266feb93da87bc8f55b38f66f3abf44fbac40b6b28c3a",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_1_0.json": "e5df4a1f80376b7718b38b26bea685897752c83b12b0d04649865162572a9078",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_1_1.json": "01dd4596e9363a623030a8f8d9b91d11e64a01df605e6d78f8e31e3f7a3a012a",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/spruce_2.json": "51770ab6534a9844d38fa27c3c23fafcfb0e8aec6e776e967b6d8a2cb5b83ba0",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_2_0.json": "66dddab11a463ffe38e3a88974f11ff37d26900310fe8af5acd354935cffd584",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_2_1.json": "e32e367503772c663097093b108ffdd20dad5c5230d75cf502af6bebd5f057e1",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/spruce_3.json": "cf28962114a57f47160a1e87565d0ff6e8c34f7581b427b69c432df65524d89b",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_3_0.json": "ba21446dc1cb429eb0bbf3ca5cdbc9c7c7a2813d075d3a47be96776488f7769a",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_3_1.json": "85d7dd7cd09b874af7d21f34fc54a5881530f47189046f49e436868ca4ba5d1e",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/spruce_4.json": "938a5d86e6e9bff202366c437e39ab647705f3d69aafb3e154b80d0df7c9ecfb",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_4_0.json": "ef5d6086570e93bd1acbc3d5dcc179315cbfedfbbf180f86b433979332516e2d",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_spruce_4_1.json": "f329d551f21a1df472d978f53c20308898248e3e9c6fc4e5da3bb5549c8c53dd",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/birch_1.json": "28fff2ac083278cf6f04fa049cf52e206b0c6106e914470e043010dfd8d355fb",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_1_0.json": "dca91a8312c25459cf3ab68c0b11d7a95d827c312f2fb47dc0c89b9969b00397",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_1_1.json": "a203265ddd9123b7fa675d19b36b49acf7e9aef630910d1bbd8db4f1ba4606ec",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/birch_2.json": "af4076dbe38ec19efcac54515a6e9a73ad8b3cb01552b682191c6d938ce76518",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_2_0.json": "6280f47a503ee293233745fbcfc7b3a3573433df6840accecbddb428091478d3",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_2_1.json": "518fc2ec2ececfa9aeb8a7c5cfde1353a3a73a131dc1a5197212106e8e49c943",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/birch_3.json": "2853ef1eadc04f487a9d079f0cd09348dd9f20f42081d3ea3a8ab4b0659e3cb5",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_3_0.json": "fdbb0cadabc6dd3b62eab6de5542dec40f1e6b46e009413027bd56ed70150ea2",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_3_1.json": "9b2514d5f4958dc974b90a99b6ab5db77611659d652bf4320e8b5d928f2104b7",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/birch_4.json": "a5df203dca74d5671cbc34c47a8d67f087d4c219e4c01b9f792fa7ebfc955b55",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_4_0.json": "0d42b803ceeb5bfe51b278f049912288bcfe2efc6f2cbec0c3059a185b812107",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_birch_4_1.json": "95e851979694af1ae1483a221e1737633fa6720ec963cea5ed6a5225e0092e4b",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/jungle_1.json": "3ab7679737952dd20d47153f344d109d83300df00c451b12c5d19919cdbf5c9e",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_1_0.json": "c14bdc495c2fd84d97ebcd50bd3f85c02ba1a156cfa6bb15f920c64b684b7594",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_1_1.json": "5542e5c9eac369a1ae7314e58ddec216d0d1c6572f37b96b1abb795dcd2149c5",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/jungle_2.json": "a52bc30b2ea7cc3049549966a8004f950d35c90da4876f7a8f2841f3e3324fe9",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_2_0.json": "6960c32e45eab8e9cbc6ad051735955e71835f32654681cb30ec34c3cfaf4f78",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_2_1.json": "d8ea3f2deb35550ebf103e1b6baeb73c217c0b76785c1f92f8c47fbbe1ab1ee0",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/jungle_3.json": "fb31d061f71569b7ce6034d401cb9fc2c0a1c0c5c78a2dea8c9fafdf8f7a0177",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_3_0.json": "71b0d9c269a04091e69bd64ce7f82f232e4f49762827c1652f77f2f1e31133eb",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_3_1.json": "073cc217e775103f83e8a49f31f00d0701314d786706dc6577e1a2208238b644",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/jungle_4.json": "db4216ed4f584871ce9060dffa1edd80cf45522707de9e6fdd3f7c35e2246deb",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_4_0.json": "b5d9c7b4736ce8e2c795a08b427ff0a7f7c6b597bea5df1923275d9b3cc853c0",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_jungle_4_1.json": "bb0e171b1390ccf08463fc50d6856f2675bd219ab628745ca1cf300ced8988d3",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/acacia_1.json": "1d2738ec6cceafb501d0149bd9e47e06b4fe047d5591dd2c0fd0d81e5b3a4ab5",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_1_0.json": "5523726ed910e3934b4bacdc07f15afc70ddfefb3d70feb1d25cdceea2752d0e",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_1_1.json": "4d3c239269c9a353269eadf0705ca9ba3a31966b3a91307971fe090160be7e1c",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/acacia_2.json": "d6ad2179ed320f0da29f996dbf4057dd2bd2565b01b86d2cfd36ea0601de8723",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_2_0.json": "08c75e9529acfe62fa1981e1bee14b202a9af44f8d8364ff7fe5f95c15f19904",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_2_1.json": "001e27ac3697409c8b131360b8ff4b20ab48457c547f46fe5f541b638041f74a",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/acacia_3.json": "5bf88b8ef3d76d4a045dfa8265c3fb377333c1824cacbdf08e438026afbaa781",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_3_0.json": "91abff42f3831933839d817b0088105ce4a4ee2076b74a33a54cf69b000a71fc",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_3_1.json": "1c724d4c8dc789c47f38db3092fe4583d74ebc995b2dbb8ce1d800df91913d54",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/acacia_4.json": "e0e26715405166e5026d0e8a7fcde5bc93c226629c12f5180dffe0026891e845",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_4_0.json": "ebca1891d46e6e2c2449612a2770ef5a6e764d8ffab2d65ca2b79b412aee5898",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_acacia_4_1.json": "57b8bc5149c8a4da3a2a0a64d1cdca6d97ab7d413b9532eff8e7130ff2ed355f",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/dark_oak_1.json": "0a0d0c4b885abcd23c3f8a0cc11688f82f828781c26d992006263d774f7cf650",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_1_0.json": "e7c95f9c13f3049c6b54b2023f64136c24f6058d34ef6c9e8b4435655d438cdd",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_1_1.json": "444251f70d32744d2d58a5fc41cb56b9c6ddac467eeb2f11557549648e5284b2",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/dark_oak_2.json": "edb442d181662a24e52dedf5e57ea78340a1f3ecc0c974873639cea9b3dc8741",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_2_0.json": "019a9fbdc3f15eecacbe2b3475f2d94b2552c6df24951358a5fd227e8676bf51",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_2_1.json": "8868788a75c7dcf5a3ea60db6e162087bde732d83916362afff5afcdd6fd58d1",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/dark_oak_3.json": "3dfc9b726fbe6b83708a8778baa0d755dea6e455fae3fdd977591b9842f66de5",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_3_0.json": "cc65f3d4c56f1582fb558a28341f462c6a5050cda88023de2d2c9bee7d1356d2",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_3_1.json": "715cfa4091491255e8b3812a777b5f369327a40dd32210b96017440d289d0d8e",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/dark_oak_4.json": "6b56e88ecd22d17efdb43693c467ed31332e9e936054572b10f93474691a762c",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_4_0.json": "e2cdc3d7ce133ab4be86b3c4051c142d0ad7351e4a538a9daea77710976611b6",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_dark_oak_4_1.json": "2dbfaf563cbec4b5bf01c339aa801a00628aa08971bd2fa0a03c6c66a6a45aa3",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/mangrove_1.json": "1347b2b49dedfbd984aa217ae67cdb0e6b10aa57fc96cddf091c1f04e16353cd",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_1_0.json": "1471dbbe6aef7f4bbfec00f526fdf63879b14c9df34232947844b669dc5c2081",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_1_1.json": "d934c2905bd4dc288bc4a5db1c80d1b55821f1a5c39a7c70a671a770daafc42f",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/mangrove_2.json": "9e8e9879c520fe82b7f9dbd216c4eedc7a9727b463f70f8cc95e577f513eb285",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_2_0.json": "e1856344bc82e2af45bcb617d11dbbf47aaaf1c4d9715c7f07382327bcdece8b",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_2_1.json": "b1149fc12b255b0627d03f27b0d5b556da462fb1c33462d7442ba986eb2b3686",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/mangrove_3.json": "096e6fae68ef70a17980a158bef0760d1df837ad5bd8c315dca8808d4c9e5c64",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_3_0.json": "ddb67c123958e42d8cfce0e06d42510bd6fff00cde9b829afbfdf72a941a8c64",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_3_1.json": "a4cf88a716c7186bd20d73d9eb52cd3630f443f0473a650fe92444d1c1ebb1d3",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/mangrove_4.json": "d05c69de0c460f5727531fd26270f1daef9a32cdcb87b39a3e2ca60b715a1fe7",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_4_0.json": "e91932fab0e970a7b659fb9a146f567311073d8360e34e420b43b997433e0f90",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_mangrove_4_1.json": "1c3d5959bd4e8d7f8bd6129b3c9b50ab6476f5b59925160d99febb164ab697e4",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/cherry_1.json": "404f9a90ed26a78fb13f6a122d1f7d26cbb06bf617365dde8d4187c47f7d36f2",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_1_0.json": "6ef5dc910c33898fc0faa0f9169059fa8ccc842cd9f02e75cafc7268b0572143",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_1_1.json": "012eaecbe420d080a6836de25a2482db80d08fd237b7897a368b6624239ce1b7",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/cherry_2.json": "14bfbb184e4018ecca2537273d78d129f5ec213461edb998ac741223cbe3e609",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_2_0.json": "a82632089ed60fca64ad957796c1eccfbcbae1674df51292009e5143cf02b11f",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_2_1.json": "ac80548c5ea6590cc28e2e44fd45f93e48142de743d66553112ac831788e1b3b",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/cherry_3.json": "93728fcd16335a9e53a552e6bf12db47a2352de1b0ff81ac4851de72c09e7539",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_3_0.json": "7ba675123c2ab836a175e3707f267a0e5e4f644524df0a20329cfbd2ce069686",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_3_1.json": "2a9f79c3d8272705f8a87e3874ed0e7239e91a04bf593ae05315967d594f3614",
+    "src/main/resources/assets/riversandroots/models/item/gnawed/cherry_4.json": "0d5d768be93d0fe859f6a55ce4bba1ca79776027f2d306d57174265d188cab80",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_4_0.json": "8f7c915a57487467e17d2b9393c862da67102b77d1af3edb7deddba78aa3f1eb",
+    "src/main/resources/assets/riversandroots/models/block/gnawed_cherry_4_1.json": "ef773e8212c6542a184f91123e5255f08413d26af1868b696e40046bee4d3119",
+    "src/main/resources/assets/riversandroots/blockstates/gnawed_log.json": "039632f3ec3a1eeceda15ce006f9dd19a500c34d08b29b74c2581bf06559165c"
+  }
+}

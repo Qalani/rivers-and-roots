@@ -1,0 +1,260 @@
+{
+  "variants": {
+    "facing=north,rim=0": {
+      "model": "riversandroots:block/beaver_dam_opening_rim0",
+      "y": 0
+    },
+    "facing=east,rim=0": {
+      "model": "riversandroots:block/beaver_dam_opening_rim0",
+      "y": 90
+    },
+    "facing=south,rim=0": {
+      "model": "riversandroots:block/beaver_dam_opening_rim0",
+      "y": 180
+    },
+    "facing=west,rim=0": {
+      "model": "riversandroots:block/beaver_dam_opening_rim0",
+      "y": 270
+    },
+    "facing=north,rim=1": {
+      "model": "riversandroots:block/beaver_dam_opening_rim1",
+      "y": 0
+    },
+    "facing=east,rim=1": {
+      "model": "riversandroots:block/beaver_dam_opening_rim1",
+      "y": 90
+    },
+    "facing=south,rim=1": {
+      "model": "riversandroots:block/beaver_dam_opening_rim1",
+      "y": 180
+    },
+    "facing=west,rim=1": {
+      "model": "riversandroots:block/beaver_dam_opening_rim1",
+      "y": 270
+    },
+    "facing=north,rim=2": {
+      "model": "riversandroots:block/beaver_dam_opening_rim2",
+      "y": 0
+    },
+    "facing=east,rim=2": {
+      "model": "riversandroots:block/beaver_dam_opening_rim2",
+      "y": 90
+    },
+    "facing=south,rim=2": {
+      "model": "riversandroots:block/beaver_dam_opening_rim2",
+      "y": 180
+    },
+    "facing=west,rim=2": {
+      "model": "riversandroots:block/beaver_dam_opening_rim2",
+      "y": 270
+    },
+    "facing=north,rim=3": {
+      "model": "riversandroots:block/beaver_dam_opening_rim3",
+      "y": 0
+    },
+    "facing=east,rim=3": {
+      "model": "riversandroots:block/beaver_dam_opening_rim3",
+      "y": 90
+    },
+    "facing=south,rim=3": {
+      "model": "riversandroots:block/beaver_dam_opening_rim3",
+      "y": 180
+    },
+    "facing=west,rim=3": {
+      "model": "riversandroots:block/beaver_dam_opening_rim3",
+      "y": 270
+    },
+    "facing=north,rim=4": {
+      "model": "riversandroots:block/beaver_dam_opening_rim4",
+      "y": 0
+    },
+    "facing=east,rim=4": {
+      "model": "riversandroots:block/beaver_dam_opening_rim4",
+      "y": 90
+    },
+    "facing=south,rim=4": {
+      "model": "riversandroots:block/beaver_dam_opening_rim4",
+      "y": 180
+    },
+    "facing=west,rim=4": {
+      "model": "riversandroots:block/beaver_dam_opening_rim4",
+      "y": 270
+    },
+    "facing=north,rim=5": {
+      "model": "riversandroots:block/beaver_dam_opening_rim5",
+      "y": 0
+    },
+    "facing=east,rim=5": {
+      "model": "riversandroots:block/beaver_dam_opening_rim5",
+      "y": 90
+    },
+    "facing=south,rim=5": {
+      "model": "riversandroots:block/beaver_dam_opening_rim5",
+      "y": 180
+    },
+    "facing=west,rim=5": {
+      "model": "riversandroots:block/beaver_dam_opening_rim5",
+      "y": 270
+    },
+    "facing=north,rim=6": {
+      "model": "riversandroots:block/beaver_dam_opening_rim6",
+      "y": 0
+    },
+    "facing=east,rim=6": {
+      "model": "riversandroots:block/beaver_dam_opening_rim6",
+      "y": 90
+    },
+    "facing=south,rim=6": {
+      "model": "riversandroots:block/beaver_dam_opening_rim6",
+      "y": 180
+    },
+    "facing=west,rim=6": {
+      "model": "riversandroots:block/beaver_dam_opening_rim6",
+      "y": 270
+    },
+    "facing=north,rim=7": {
+      "model": "riversandroots:block/beaver_dam_opening_rim7",
+      "y": 0
+    },
+    "facing=east,rim=7": {
+      "model": "riversandroots:block/beaver_dam_opening_rim7",
+      "y": 90
+    },
+    "facing=south,rim=7": {
+      "model": "riversandroots:block/beaver_dam_opening_rim7",
+      "y": 180
+    },
+    "facing=west,rim=7": {
+      "model": "riversandroots:block/beaver_dam_opening_rim7",
+      "y": 270
+    },
+    "facing=north,rim=8": {
+      "model": "riversandroots:block/beaver_dam_opening_rim8",
+      "y": 0
+    },
+    "facing=east,rim=8": {
+      "model": "riversandroots:block/beaver_dam_opening_rim8",
+      "y": 90
+    },
+    "facing=south,rim=8": {
+      "model": "riversandroots:block/beaver_dam_opening_rim8",
+      "y": 180
+    },
+    "facing=west,rim=8": {
+      "model": "riversandroots:block/beaver_dam_opening_rim8",
+      "y": 270
+    },
+    "facing=north,rim=9": {
+      "model": "riversandroots:block/beaver_dam_opening_rim9",
+      "y": 0
+    },
+    "facing=east,rim=9": {
+      "model": "riversandroots:block/beaver_dam_opening_rim9",
+      "y": 90
+    },
+    "facing=south,rim=9": {
+      "model": "riversandroots:block/beaver_dam_opening_rim9",
+      "y": 180
+    },
+    "facing=west,rim=9": {
+      "model": "riversandroots:block/beaver_dam_opening_rim9",
+      "y": 270
+    },
+    "facing=north,rim=10": {
+      "model": "riversandroots:block/beaver_dam_opening_rim10",
+      "y": 0
+    },
+    "facing=east,rim=10": {
+      "model": "riversandroots:block/beaver_dam_opening_rim10",
+      "y": 90
+    },
+    "facing=south,rim=10": {
+      "model": "riversandroots:block/beaver_dam_opening_rim10",
+      "y": 180
+    },
+    "facing=west,rim=10": {
+      "model": "riversandroots:block/beaver_dam_opening_rim10",
+      "y": 270
+    },
+    "facing=north,rim=11": {
+      "model": "riversandroots:block/beaver_dam_opening_rim11",
+      "y": 0
+    },
+    "facing=east,rim=11": {
+      "model": "riversandroots:block/beaver_dam_opening_rim11",
+      "y": 90
+    },
+    "facing=south,rim=11": {
+      "model": "riversandroots:block/beaver_dam_opening_rim11",
+      "y": 180
+    },
+    "facing=west,rim=11": {
+      "model": "riversandroots:block/beaver_dam_opening_rim11",
+      "y": 270
+    },
+    "facing=north,rim=12": {
+      "model": "riversandroots:block/beaver_dam_opening_rim12",
+      "y": 0
+    },
+    "facing=east,rim=12": {
+      "model": "riversandroots:block/beaver_dam_opening_rim12",
+      "y": 90
+    },
+    "facing=south,rim=12": {
+      "model": "riversandroots:block/beaver_dam_opening_rim12",
+      "y": 180
+    },
+    "facing=west,rim=12": {
+      "model": "riversandroots:block/beaver_dam_opening_rim12",
+      "y": 270
+    },
+    "facing=north,rim=13": {
+      "model": "riversandroots:block/beaver_dam_opening_rim13",
+      "y": 0
+    },
+    "facing=east,rim=13": {
+      "model": "riversandroots:block/beaver_dam_opening_rim13",
+      "y": 90
+    },
+    "facing=south,rim=13": {
+      "model": "riversandroots:block/beaver_dam_opening_rim13",
+      "y": 180
+    },
+    "facing=west,rim=13": {
+      "model": "riversandroots:block/beaver_dam_opening_rim13",
+      "y": 270
+    },
+    "facing=north,rim=14": {
+      "model": "riversandroots:block/beaver_dam_opening_rim14",
+      "y": 0
+    },
+    "facing=east,rim=14": {
+      "model": "riversandroots:block/beaver_dam_opening_rim14",
+      "y": 90
+    },
+    "facing=south,rim=14": {
+      "model": "riversandroots:block/beaver_dam_opening_rim14",
+      "y": 180
+    },
+    "facing=west,rim=14": {
+      "model": "riversandroots:block/beaver_dam_opening_rim14",
+      "y": 270
+    },
+    "facing=north,rim=15": {
+      "model": "riversandroots:block/beaver_dam_opening_rim15",
+      "y": 0
+    },
+    "facing=east,rim=15": {
+      "model": "riversandroots:block/beaver_dam_opening_rim15",
+      "y": 90
+    },
+    "facing=south,rim=15": {
+      "model": "riversandroots:block/beaver_dam_opening_rim15",
+      "y": 180
+    },
+    "facing=west,rim=15": {
+      "model": "riversandroots:block/beaver_dam_opening_rim15",
+      "y": 270
+    }
+  }
+}

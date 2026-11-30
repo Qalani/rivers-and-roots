@@ -1,0 +1,47 @@
+RIVERS AND ROOTS 1.18.0 — MINECRAFT 1.21.1 / FABRIC
+
+INSTALL
+
+Close Minecraft. Replace the previous Rivers and Roots JAR with rivers-and-roots-1.18.0.jar and keep one copy of the mod. Update every multiplayer client and the server together.
+
+The target remains Minecraft Java 1.21.1, Java 21, Fabric Loader 0.16.14 or later, and Fabric API for 1.21.1. The complete bundle includes fabric-api-0.116.3+1.21.1.jar if needed; keep a single Fabric API copy.
+
+Your supplied performance profile uses Fabric Loader 0.20.1. Keep that loader when using its C2ME 0.4.0-alpha.0.30+1.21.1 build: C2ME itself requires Loader 0.18.3 or later. Lithium and C2ME remain optional and have their own version requirements. The separate compatibility setup uses Loader 0.20.1 and Java 21; consult VALIDATION.md for its final results.
+
+WHAT CHANGES
+
+Beavers reuse natural-tree selection checks and construction-material classifications. Each real gnaw still performs a fresh protection check, and whole-tree felling freshly validates its parts. Nearby terrain or player-placement changes invalidate the affected selection cache.
+
+Herons reuse shoreline classifications, keep a wading search's destinations while waiting for pathfinding capacity, and pause briefly before repeating an unchanged failed search. Beavers retain usable routes, reuse collision samples within a search, and remember temporarily unreachable work destinations. Opening a route allows another attempt.
+
+Both species share a default allowance of 16 new pathfinding searches per dimension per tick. Individual decision times are staggered. Movement, steering, flight, reactions and animation continue at their normal tick rates. Animal decisions stay on the server thread, and the new scans do not load unavailable chunks.
+
+YOUR EXISTING WORLD
+
+Existing animals, colonies, construction progress, carried items, nests, eggs, fisheries, stored catches and tracked restoration tasks retain their saved state. The new caches are temporary runtime data and rebuild from the current terrain. Your current fishery upgrades, dock placement and recipes remain valid.
+
+The 1.17 live survey tracker, real skiff inventories and health, dockhand collections, relaxed curved journeys and scanner patches remain included. Read docs/FISHERY_1.17.0_GUIDE.md for fishery controls and crafting. If you are updating from before 1.17, docs/UPDATING_TO_1.17.0.txt explains its earlier real-entity migration and dock layout.
+
+OPTIONAL SETTINGS
+
+No configuration edit is required. If desired, add these fields to the existing object in config/riversandroots.json:
+
+  "aiPathfindingBudgetPerWorldTick": 16,
+  "aiDiagnosticsEnabled": false
+
+The path budget accepts values from 1 to 128. Lower values spread decisions over more ticks; higher values allow more new searches together. Missing fields use the defaults shown above. Restart the world/server after editing.
+
+Operators, or single-player users with commands enabled, can collect temporary counters in the current dimension:
+
+  /riversandroots performance start
+  /riversandroots performance status
+  /riversandroots performance dump
+  /riversandroots performance stop
+
+The dump command writes one RIVERS_AND_ROOTS_AI snapshot to the server log. Diagnostics are off by default. The reset subcommand clears the current totals while preserving whether recording is enabled.
+
+PERFORMANCE EVIDENCE
+
+The newer supplied 1.17 Spark capture already reports about 20 TPS, with 4.83 ms mean and 5.92 ms 95th-percentile tick processing in its final minute. The older 1.16 capture has inconsistent call-tree totals and does not support a reliable CPU attribution or a controlled version comparison.
+
+Controlled fixtures confirm fewer repeated scans and collision probes while preserving their answers. These reductions are not predictions of whole-world TPS or FPS. Read docs/AI_PERFORMANCE_1.18.0.md for the profile analysis, measured work counts, configuration and limitations. Final build, gameplay and compatibility results are recorded in VALIDATION.md and the accompanying validation report.

@@ -1,0 +1,54 @@
+RIVERS AND ROOTS 1.6.3 — BEAVER SURVEY PROGRESS HOTFIX
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+1. Fully close Minecraft and stop the server if using multiplayer.
+2. Replace the older Rivers and Roots JAR with rivers-and-roots-1.6.3.jar.
+3. Keep one compatible Fabric API JAR. The bundle includes the tested
+   fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+4. Reopen the existing world. No new world, chunk deletion or colony reset
+   is needed. Multiplayer clients and the server must use the same release.
+
+IF YOUR COLONY IS ALREADY SURVEYING
+
+Return to its forage cache and stay nearby. An existing unbuilt colony in
+the planning phase resumes automatically with the corrected terrain-loading
+manager. You do not need to replace the cache or create additional beavers.
+
+Right-click the cache to see the current loading or survey stage and progress.
+The server requests missing local terrain asynchronously while a player is
+nearby. Temporary survey tickets are released after planning or if the player
+leaves. Construction still needs its work area and workers to be active.
+
+If mobGriefing is disabled, the cache reports that autonomous work is paused.
+The mod respects that world setting and does not change it automatically.
+Increasing the game tick rate or randomTickSpeed is not a repair for a paused
+survey; this release fixes the missing terrain request itself.
+
+If you changed the simulation speed with /tick rate, use /tick rate 20 to
+return to the normal target. If you changed the separate randomTickSpeed
+game rule, restore its previous value. The mod does not change either setting.
+
+IF THE COLONY IS ABANDONED BEFORE CONSTRUCTION
+
+Right-click its original forage cache to request a new assessment. If that
+cache was removed, a replacement near the same site and existing living
+workers can reconnect to the failed colony. Owner, cooldown, protection and
+neighbouring-project checks still apply. Built or deliberately dismantled
+habitats are not reset by this feature.
+
+WHAT CHANGED
+
+The old survey required every column in a 48-block circle to be loaded, but
+stopped indefinitely at the first unavailable chunk without requesting it.
+Repeated ticks could never resolve terrain outside the loaded area. The new
+manager requests a bounded amount of local terrain without blocking the
+server thread, checks readiness at every survey step, and reports progress.
+
+Unfinished planning markers from older saves are discarded only when no
+construction, water or access edits have occurred. Existing colony identity,
+ownership and workers are retained. Completed work is preserved.
+
+VALIDATION.md describes the checks completed for this release and their
+limits. No interactive graphical Minecraft playtest is claimed.

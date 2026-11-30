@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "copper": "riversandroots:block/fishery_patinated_copper",
+    "rope": "riversandroots:block/fishery_rope",
+    "cloth": "minecraft:block/white_wool",
+    "stitch": "minecraft:block/sandstone_top",
+    "eye": "riversandroots:block/fishery_wet_timber",
+    "particle": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "name": "dyed_cloth_root",
+      "from": [
+        -0.065,
+        0,
+        0
+      ],
+      "to": [
+        0.065,
+        3.2,
+        1.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            6.4
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            3.1,
+            6.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            3.1,
+            6.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            3.1
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            3.1
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

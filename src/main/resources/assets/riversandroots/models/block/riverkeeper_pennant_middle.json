@@ -1,0 +1,125 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "copper": "riversandroots:block/fishery_patinated_copper",
+    "rope": "riversandroots:block/fishery_rope",
+    "cloth": "minecraft:block/white_wool",
+    "stitch": "minecraft:block/sandstone_top",
+    "eye": "riversandroots:block/fishery_wet_timber",
+    "particle": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "name": "cloth_middle_upper_taper",
+      "from": [
+        -0.065,
+        0.25,
+        0
+      ],
+      "to": [
+        0.065,
+        2.95,
+        0.775
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            5.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            5.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "cloth_middle_lower_taper",
+      "from": [
+        -0.065,
+        0.5,
+        0.775
+      ],
+      "to": [
+        0.065,
+        2.7,
+        1.55
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            4.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            1.55,
+            4.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#cloth",
+          "uv": [
+            0,
+            0,
+            0.26,
+            1.55
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

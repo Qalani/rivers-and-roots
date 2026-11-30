@@ -1,0 +1,10540 @@
+{
+  "format_version": 1,
+  "textures": {
+    "log": "riversandroots:block/beaver_long_log",
+    "mud": "minecraft:block/mud"
+  },
+  "particle": "log",
+  "source_reference": "art/beaver_structures/reference/long-log.json",
+  "model_name": "beaver_stockpile_overflowing",
+  "source_log_dimensions": [
+    4,
+    4,
+    32
+  ],
+  "log_scale": 1,
+  "bounds": {
+    "from": [
+      -8.0,
+      0.0,
+      -8.0
+    ],
+    "to": [
+      24.0,
+      28.863094514,
+      24.0
+    ]
+  },
+  "cuboids": [
+    {
+      "name": "permanent_cradle_left",
+      "from": [
+        -2.0,
+        0.0,
+        -8.0
+      ],
+      "to": [
+        2.0,
+        4.0,
+        24.0
+      ],
+      "origin": [
+        0.0,
+        2.0,
+        8.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "permanent_cradle_right",
+      "from": [
+        14.0,
+        0.0,
+        -8.0
+      ],
+      "to": [
+        18.0,
+        4.0,
+        24.0
+      ],
+      "origin": [
+        16.0,
+        2.0,
+        8.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_1_1",
+      "from": [
+        6.691136172,
+        4.961937574,
+        -13.67273515
+      ],
+      "to": [
+        10.691136172,
+        8.961937574,
+        18.32726485
+      ],
+      "origin": [
+        8.691136172,
+        6.961937574,
+        2.32726485
+      ],
+      "rotation": [
+        -3.234904789,
+        122.485084071,
+        0.246861648
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_1_2",
+      "from": [
+        5.668464921,
+        5.070792789,
+        -11.0
+      ],
+      "to": [
+        9.668464921,
+        9.070792789,
+        21.0
+      ],
+      "origin": [
+        7.668464921,
+        7.070792789,
+        5.0
+      ],
+      "rotation": [
+        -2.785914489,
+        116.072066146,
+        0.835200916
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_1_3",
+      "from": [
+        6.760094,
+        5.202286744,
+        -5.0
+      ],
+      "to": [
+        10.760094,
+        9.202286744,
+        27.0
+      ],
+      "origin": [
+        8.760094,
+        7.202286744,
+        11.0
+      ],
+      "rotation": [
+        -2.988023941,
+        131.404860108,
+        0.958791931
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_1_4",
+      "from": [
+        6.260551224,
+        5.271575797,
+        -3.007118143
+      ],
+      "to": [
+        10.260551224,
+        9.271575797,
+        28.992881857
+      ],
+      "origin": [
+        8.260551224,
+        7.271575797,
+        12.992881857
+      ],
+      "rotation": [
+        3.112720476,
+        54.315924383,
+        -0.737685693
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_2_1",
+      "from": [
+        -2.13065054,
+        8.326919115,
+        -7.778825543
+      ],
+      "to": [
+        1.86934946,
+        12.326919115,
+        24.221174457
+      ],
+      "origin": [
+        -0.13065054,
+        10.326919115,
+        8.221174457
+      ],
+      "rotation": [
+        1.371970654,
+        -22.039565133,
+        -0.768282325
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_2_2",
+      "from": [
+        3.0,
+        8.437032811,
+        -8.468390063
+      ],
+      "to": [
+        7.0,
+        12.437032811,
+        23.531609937
+      ],
+      "origin": [
+        5.0,
+        10.437032811,
+        7.531609937
+      ],
+      "rotation": [
+        -0.922206112,
+        -27.11717948,
+        -0.663751724
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_2_3",
+      "from": [
+        9.0,
+        8.82823389,
+        -8.773976578
+      ],
+      "to": [
+        13.0,
+        12.82823389,
+        23.226023422
+      ],
+      "origin": [
+        11.0,
+        10.82823389,
+        7.226023422
+      ],
+      "rotation": [
+        -2.801103074,
+        38.567654396,
+        -0.694542685
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_2_4",
+      "from": [
+        12.823942067,
+        8.463707186,
+        -7.496853424
+      ],
+      "to": [
+        16.823942067,
+        12.463707186,
+        24.503146576
+      ],
+      "origin": [
+        14.823942067,
+        10.463707186,
+        8.503146576
+      ],
+      "rotation": [
+        -0.78602268,
+        -27.492792914,
+        -0.121572064
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_3_1",
+      "from": [
+        5.826751754,
+        13.177707683,
+        -16.652542657
+      ],
+      "to": [
+        9.826751754,
+        17.177707683,
+        15.347457343
+      ],
+      "origin": [
+        7.826751754,
+        15.177707683,
+        -0.652542657
+      ],
+      "rotation": [
+        3.266834291,
+        70.136226032,
+        -0.990546236
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_3_2",
+      "from": [
+        5.776612135,
+        12.277065567,
+        -11.0
+      ],
+      "to": [
+        9.776612135,
+        16.277065567,
+        21.0
+      ],
+      "origin": [
+        7.776612135,
+        14.277065567,
+        5.0
+      ],
+      "rotation": [
+        1.073894693,
+        52.710536143,
+        0.485738793
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_3_3",
+      "from": [
+        5.45466172,
+        12.975136765,
+        -5.0
+      ],
+      "to": [
+        9.45466172,
+        16.975136765,
+        27.0
+      ],
+      "origin": [
+        7.45466172,
+        14.975136765,
+        11.0
+      ],
+      "rotation": [
+        3.287245599,
+        127.312424789,
+        0.447035047
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_3_4",
+      "from": [
+        5.832754426,
+        12.502488988,
+        -0.108529047
+      ],
+      "to": [
+        9.832754426,
+        16.502488988,
+        31.891470953
+      ],
+      "origin": [
+        7.832754426,
+        14.502488988,
+        15.891470953
+      ],
+      "rotation": [
+        1.369896209,
+        67.004400668,
+        0.430300996
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_4_1",
+      "from": [
+        -2.43983608,
+        16.168414299,
+        -8.110999976
+      ],
+      "to": [
+        1.56016392,
+        20.168414299,
+        23.889000024
+      ],
+      "origin": [
+        -0.43983608,
+        18.168414299,
+        7.889000024
+      ],
+      "rotation": [
+        0.198288824,
+        -20.711448062,
+        0.862390224
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_4_2",
+      "from": [
+        3.0,
+        16.196450243,
+        -8.233220604
+      ],
+      "to": [
+        7.0,
+        20.196450243,
+        23.766779396
+      ],
+      "origin": [
+        5.0,
+        18.196450243,
+        7.766779396
+      ],
+      "rotation": [
+        -0.667588377,
+        -19.566673139,
+        1.065662
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_4_3",
+      "from": [
+        9.0,
+        16.571854591,
+        -8.128066958
+      ],
+      "to": [
+        13.0,
+        20.571854591,
+        23.871933042
+      ],
+      "origin": [
+        11.0,
+        18.571854591,
+        7.871933042
+      ],
+      "rotation": [
+        1.535233186,
+        -19.127139882,
+        -0.104672457
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_4_4",
+      "from": [
+        11.157767998,
+        16.559098754,
+        -7.911337108
+      ],
+      "to": [
+        15.157767998,
+        20.559098754,
+        24.088662892
+      ],
+      "origin": [
+        13.157767998,
+        18.559098754,
+        8.088662892
+      ],
+      "rotation": [
+        1.256730038,
+        35.035167503,
+        0.124428809
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_5_1",
+      "from": [
+        6.677301365,
+        20.898885032,
+        -13.044922926
+      ],
+      "to": [
+        10.677301365,
+        24.898885032,
+        18.955077074
+      ],
+      "origin": [
+        8.677301365,
+        22.898885032,
+        2.955077074
+      ],
+      "rotation": [
+        -2.567302049,
+        125.465902279,
+        0.749185955
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_5_2",
+      "from": [
+        6.53502065,
+        20.190750892,
+        -11.0
+      ],
+      "to": [
+        10.53502065,
+        24.190750892,
+        21.0
+      ],
+      "origin": [
+        8.53502065,
+        22.190750892,
+        5.0
+      ],
+      "rotation": [
+        -0.312487348,
+        65.522280182,
+        0.106249879
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_5_3",
+      "from": [
+        5.500484696,
+        20.788222739,
+        -5.0
+      ],
+      "to": [
+        9.500484696,
+        24.788222739,
+        27.0
+      ],
+      "origin": [
+        7.500484696,
+        22.788222739,
+        11.0
+      ],
+      "rotation": [
+        -3.001699584,
+        127.031826338,
+        -0.981693361
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_5_4",
+      "from": [
+        5.36737146,
+        20.279767277,
+        -2.137080908
+      ],
+      "to": [
+        9.36737146,
+        24.279767277,
+        29.862919092
+      ],
+      "origin": [
+        7.36737146,
+        22.279767277,
+        13.862919092
+      ],
+      "rotation": [
+        1.110225885,
+        58.258456909,
+        1.164351226
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_6_1",
+      "from": [
+        1.356675601,
+        24.074941288,
+        -8.105322069
+      ],
+      "to": [
+        5.356675601,
+        28.074941288,
+        23.894677931
+      ],
+      "origin": [
+        3.356675601,
+        26.074941288,
+        7.894677931
+      ],
+      "rotation": [
+        0.405432897,
+        37.525441598,
+        0.952261412
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_6_2",
+      "from": [
+        3.0,
+        24.401382683,
+        -8.35208785
+      ],
+      "to": [
+        7.0,
+        28.401382683,
+        23.64791215
+      ],
+      "origin": [
+        5.0,
+        26.401382683,
+        7.64791215
+      ],
+      "rotation": [
+        -1.230510221,
+        -21.617888193,
+        0.238596617
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_6_3",
+      "from": [
+        9.0,
+        24.506547257,
+        -8.033486242
+      ],
+      "to": [
+        13.0,
+        28.506547257,
+        23.966513758
+      ],
+      "origin": [
+        11.0,
+        26.506547257,
+        7.966513758
+      ],
+      "rotation": [
+        -1.390360602,
+        23.740446457,
+        -0.38743957
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "collected_log_layer_6_4",
+      "from": [
+        10.133518974,
+        24.460470465,
+        -8.582980226
+      ],
+      "to": [
+        14.133518974,
+        28.460470465,
+        23.417019774
+      ],
+      "origin": [
+        12.133518974,
+        26.460470465,
+        7.417019774
+      ],
+      "rotation": [
+        0.926269693,
+        40.182396965,
+        0.149633706
+      ],
+      "role": "log",
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            8,
+            2
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            1,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            2,
+            10
+          ],
+          "material": "log",
+          "rotation": 0
+        }
+      }
+    }
+  ],
+  "quads": [
+    {
+      "vertices": [
+        [
+          2.0,
+          4.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          2.0,
+          4.0,
+          24.0
+        ],
+        [
+          2.0,
+          0.0,
+          24.0
+        ],
+        [
+          2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          4.0,
+          24.0
+        ],
+        [
+          -2.0,
+          0.0,
+          24.0
+        ],
+        [
+          2.0,
+          0.0,
+          24.0
+        ],
+        [
+          2.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          4.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          0.0,
+          24.0
+        ],
+        [
+          -2.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          4.0,
+          -8.0
+        ],
+        [
+          -2.0,
+          4.0,
+          24.0
+        ],
+        [
+          2.0,
+          4.0,
+          24.0
+        ],
+        [
+          2.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -2.0,
+          0.0,
+          24.0
+        ],
+        [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          -8.0
+        ],
+        [
+          2.0,
+          0.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_left",
+      "source_element": 0,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          18.0,
+          4.0,
+          -8.0
+        ],
+        [
+          18.0,
+          0.0,
+          -8.0
+        ],
+        [
+          14.0,
+          0.0,
+          -8.0
+        ],
+        [
+          14.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          18.0,
+          4.0,
+          24.0
+        ],
+        [
+          18.0,
+          0.0,
+          24.0
+        ],
+        [
+          18.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          4.0,
+          24.0
+        ],
+        [
+          14.0,
+          0.0,
+          24.0
+        ],
+        [
+          18.0,
+          0.0,
+          24.0
+        ],
+        [
+          18.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          4.0,
+          -8.0
+        ],
+        [
+          14.0,
+          0.0,
+          -8.0
+        ],
+        [
+          14.0,
+          0.0,
+          24.0
+        ],
+        [
+          14.0,
+          4.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          4.0,
+          -8.0
+        ],
+        [
+          14.0,
+          4.0,
+          24.0
+        ],
+        [
+          18.0,
+          4.0,
+          24.0
+        ],
+        [
+          18.0,
+          4.0,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          14.0,
+          0.0,
+          24.0
+        ],
+        [
+          14.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          0.0,
+          -8.0
+        ],
+        [
+          18.0,
+          0.0,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "permanent_cradle_right",
+      "source_element": 1,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -5.957796741,
+          7.992768871,
+          9.280404526
+        ],
+        [
+          -5.750190795,
+          4.0,
+          9.159175363
+        ],
+        [
+          -3.601890622,
+          4.009256113,
+          12.533300537
+        ],
+        [
+          -3.809496568,
+          8.002024984,
+          12.6545297
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.841936241,
+        -0.060057818,
+        0.53622423
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_1",
+      "source_element": 2,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          20.984162965,
+          9.914619035,
+          -7.878770837
+        ],
+        [
+          21.191768912,
+          5.921850163,
+          -8.0
+        ],
+        [
+          -5.750190795,
+          4.0,
+          9.159175363
+        ],
+        [
+          -5.957796741,
+          7.992768871,
+          9.280404526
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.537075043,
+        -0.002314028,
+        -0.843531294
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_1",
+      "source_element": 2,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          23.132463138,
+          9.923875147,
+          -4.504645663
+        ],
+        [
+          23.340069085,
+          5.931106276,
+          -4.625874826
+        ],
+        [
+          21.191768912,
+          5.921850163,
+          -8.0
+        ],
+        [
+          20.984162965,
+          9.914619035,
+          -7.878770837
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.841936241,
+        0.060057818,
+        -0.53622423
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_1",
+      "source_element": 2,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -3.809496568,
+          8.002024984,
+          12.6545297
+        ],
+        [
+          -3.601890622,
+          4.009256113,
+          12.533300537
+        ],
+        [
+          23.340069085,
+          5.931106276,
+          -4.625874826
+        ],
+        [
+          23.132463138,
+          9.923875147,
+          -4.504645663
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.537075043,
+        0.002314028,
+        0.843531294
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_1",
+      "source_element": 2,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -3.809496568,
+          8.002024984,
+          12.6545297
+        ],
+        [
+          23.132463138,
+          9.923875147,
+          -4.504645663
+        ],
+        [
+          20.984162965,
+          9.914619035,
+          -7.878770837
+        ],
+        [
+          -5.957796741,
+          7.992768871,
+          9.280404526
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.051901487,
+        0.998192218,
+        0.030307291
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_1",
+      "source_element": 2,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          23.340069085,
+          5.931106276,
+          -4.625874826
+        ],
+        [
+          -3.601890622,
+          4.009256113,
+          12.533300537
+        ],
+        [
+          -5.750190795,
+          4.0,
+          9.159175363
+        ],
+        [
+          21.191768912,
+          5.921850163,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.051901487,
+        -0.998192218,
+        -0.030307291
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_1",
+      "source_element": 2,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -7.668894885,
+          8.067302455,
+          10.26994902
+        ],
+        [
+          -7.43604298,
+          4.075,
+          10.184502544
+        ],
+        [
+          -5.678224574,
+          4.100625544,
+          13.777470368
+        ],
+        [
+          -5.911076479,
+          8.092927999,
+          13.862916844
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.896376541,
+        -0.061676799,
+        0.438981856
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_2",
+      "source_element": 3,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          21.015154416,
+          10.040960034,
+          -3.777470368
+        ],
+        [
+          21.248006321,
+          6.04865758,
+          -3.862916844
+        ],
+        [
+          -7.43604298,
+          4.075,
+          10.184502544
+        ],
+        [
+          -7.668894885,
+          8.067302455,
+          10.26994902
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.439454601,
+        -0.006406386,
+        -0.898241956
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_2",
+      "source_element": 3,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          22.772972822,
+          10.066585579,
+          -0.184502544
+        ],
+        [
+          23.005824727,
+          6.074283124,
+          -0.26994902
+        ],
+        [
+          21.248006321,
+          6.04865758,
+          -3.862916844
+        ],
+        [
+          21.015154416,
+          10.040960034,
+          -3.777470368
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.896376541,
+        0.061676799,
+        -0.438981856
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_2",
+      "source_element": 3,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -5.911076479,
+          8.092927999,
+          13.862916844
+        ],
+        [
+          -5.678224574,
+          4.100625544,
+          13.777470368
+        ],
+        [
+          23.005824727,
+          6.074283124,
+          -0.26994902
+        ],
+        [
+          22.772972822,
+          10.066585579,
+          -0.184502544
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.439454601,
+        0.006406386,
+        0.898241956
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_2",
+      "source_element": 3,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -5.911076479,
+          8.092927999,
+          13.862916844
+        ],
+        [
+          22.772972822,
+          10.066585579,
+          -0.184502544
+        ],
+        [
+          21.015154416,
+          10.040960034,
+          -3.777470368
+        ],
+        [
+          -7.668894885,
+          8.067302455,
+          10.26994902
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.058212976,
+        0.998075614,
+        0.021361619
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_2",
+      "source_element": 3,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          23.005824727,
+          6.074283124,
+          -0.26994902
+        ],
+        [
+          -5.678224574,
+          4.100625544,
+          13.777470368
+        ],
+        [
+          -7.43604298,
+          4.075,
+          10.184502544
+        ],
+        [
+          21.248006321,
+          6.04865758,
+          -3.862916844
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.058212976,
+        -0.998075614,
+        -0.021361619
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_2",
+      "source_element": 3,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -4.643008118,
+          8.141385553,
+          20.136462501
+        ],
+        [
+          -4.419794712,
+          4.15,
+          19.998559838
+        ],
+        [
+          -1.774663148,
+          4.194267965,
+          22.998779723
+        ],
+        [
+          -1.997876554,
+          8.185653518,
+          23.136682386
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.748058102,
+        -0.064653749,
+        0.660476319
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_3",
+      "source_element": 4,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          19.294851149,
+          10.210305524,
+          -0.998779723
+        ],
+        [
+          19.518064555,
+          6.218919971,
+          -1.136682386
+        ],
+        [
+          -4.419794712,
+          4.15,
+          19.998559838
+        ],
+        [
+          -4.643008118,
+          8.141385553,
+          20.136462501
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.661282891,
+        -0.011066991,
+        -0.750054971
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_3",
+      "source_element": 4,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          21.939982713,
+          10.254573489,
+          2.001440162
+        ],
+        [
+          22.163196119,
+          6.263187936,
+          1.863537499
+        ],
+        [
+          19.518064555,
+          6.218919971,
+          -1.136682386
+        ],
+        [
+          19.294851149,
+          10.210305524,
+          -0.998779723
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.748058102,
+        0.064653749,
+        -0.660476319
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_3",
+      "source_element": 4,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -1.997876554,
+          8.185653518,
+          23.136682386
+        ],
+        [
+          -1.774663148,
+          4.194267965,
+          22.998779723
+        ],
+        [
+          22.163196119,
+          6.263187936,
+          1.863537499
+        ],
+        [
+          21.939982713,
+          10.254573489,
+          2.001440162
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.661282891,
+        0.011066991,
+        0.750054971
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_3",
+      "source_element": 4,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -1.997876554,
+          8.185653518,
+          23.136682386
+        ],
+        [
+          21.939982713,
+          10.254573489,
+          2.001440162
+        ],
+        [
+          19.294851149,
+          10.210305524,
+          -0.998779723
+        ],
+        [
+          -4.643008118,
+          8.141385553,
+          20.136462501
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.055803352,
+        0.997846388,
+        0.034475666
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_3",
+      "source_element": 4,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          22.163196119,
+          6.263187936,
+          1.863537499
+        ],
+        [
+          -1.774663148,
+          4.194267965,
+          22.998779723
+        ],
+        [
+          -4.419794712,
+          4.15,
+          19.998559838
+        ],
+        [
+          19.518064555,
+          6.218919971,
+          -1.136682386
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.055803352,
+        -0.997846388,
+        -0.034475666
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_3",
+      "source_element": 4,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -3.423495764,
+          10.288111574,
+          2.112461007
+        ],
+        [
+          -3.651325306,
+          6.296615426,
+          1.985763715
+        ],
+        [
+          -5.984393857,
+          6.326655447,
+          5.234746438
+        ],
+        [
+          -5.756564315,
+          10.318151594,
+          5.36144373
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.810281002,
+        0.064737982,
+        -0.582454883
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_4",
+      "source_element": 5,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          22.505496305,
+          8.216496148,
+          20.751017277
+        ],
+        [
+          22.277666763,
+          4.225,
+          20.624319985
+        ],
+        [
+          -3.651325306,
+          6.296615426,
+          1.985763715
+        ],
+        [
+          -3.423495764,
+          10.288111574,
+          2.112461007
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.583267138,
+        -0.007510005,
+        -0.812245681
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_4",
+      "source_element": 5,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          20.172427754,
+          8.246536168,
+          24.0
+        ],
+        [
+          19.944598212,
+          4.255040021,
+          23.873302708
+        ],
+        [
+          22.277666763,
+          4.225,
+          20.624319985
+        ],
+        [
+          22.505496305,
+          8.216496148,
+          20.751017277
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.810281002,
+        -0.064737982,
+        0.582454883
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_4",
+      "source_element": 5,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -5.756564315,
+          10.318151594,
+          5.36144373
+        ],
+        [
+          -5.984393857,
+          6.326655447,
+          5.234746438
+        ],
+        [
+          19.944598212,
+          4.255040021,
+          23.873302708
+        ],
+        [
+          20.172427754,
+          8.246536168,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.583267138,
+        0.007510005,
+        0.812245681
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_4",
+      "source_element": 5,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -5.756564315,
+          10.318151594,
+          5.36144373
+        ],
+        [
+          20.172427754,
+          8.246536168,
+          24.0
+        ],
+        [
+          22.505496305,
+          8.216496148,
+          20.751017277
+        ],
+        [
+          -3.423495764,
+          10.288111574,
+          2.112461007
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.056957385,
+        0.997874037,
+        0.031674323
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_4",
+      "source_element": 5,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          19.944598212,
+          4.255040021,
+          23.873302708
+        ],
+        [
+          -5.984393857,
+          6.326655447,
+          5.234746438
+        ],
+        [
+          -3.651325306,
+          6.296615426,
+          1.985763715
+        ],
+        [
+          22.277666763,
+          4.225,
+          20.624319985
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.056957385,
+        -0.997874037,
+        -0.031674323
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_1_4",
+      "source_element": 5,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          7.738698919,
+          12.604122964,
+          -5.810492647
+        ],
+        [
+          7.721014756,
+          8.605147287,
+          -5.899266537
+        ],
+        [
+          4.01364827,
+          8.654862552,
+          -7.40025359
+        ],
+        [
+          4.031332434,
+          12.653838229,
+          -7.3114797
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.375426508,
+        0.018910853,
+        -0.926659223
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_1",
+      "source_element": 6,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          -4.274949351,
+          11.998975677,
+          23.842602503
+        ],
+        [
+          -4.292633514,
+          8.0,
+          23.753828614
+        ],
+        [
+          7.721014756,
+          8.605147287,
+          -5.899266537
+        ],
+        [
+          7.738698919,
+          12.604122964,
+          -5.810492647
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.926841621,
+        -0.012428816,
+        0.375246763
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_1",
+      "source_element": 6,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -7.982315836,
+          12.048690942,
+          22.34161545
+        ],
+        [
+          -8.0,
+          8.049715265,
+          22.25284156
+        ],
+        [
+          -4.292633514,
+          8.0,
+          23.753828614
+        ],
+        [
+          -4.274949351,
+          11.998975677,
+          23.842602503
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.375426508,
+        -0.018910853,
+        0.926659223
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_1",
+      "source_element": 6,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          4.031332434,
+          12.653838229,
+          -7.3114797
+        ],
+        [
+          4.01364827,
+          8.654862552,
+          -7.40025359
+        ],
+        [
+          -8.0,
+          8.049715265,
+          22.25284156
+        ],
+        [
+          -7.982315836,
+          12.048690942,
+          22.34161545
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.926841621,
+        0.012428816,
+        -0.375246763
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_1",
+      "source_element": 6,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          4.031332434,
+          12.653838229,
+          -7.3114797
+        ],
+        [
+          -7.982315836,
+          12.048690942,
+          22.34161545
+        ],
+        [
+          -4.274949351,
+          11.998975677,
+          23.842602503
+        ],
+        [
+          7.738698919,
+          12.604122964,
+          -5.810492647
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.004421041,
+        0.999743919,
+        0.022193472
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_1",
+      "source_element": 6,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -8.0,
+          8.049715265,
+          22.25284156
+        ],
+        [
+          4.01364827,
+          8.654862552,
+          -7.40025359
+        ],
+        [
+          7.721014756,
+          8.605147287,
+          -5.899266537
+        ],
+        [
+          -4.292633514,
+          8.0,
+          23.753828614
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.004421041,
+        -0.999743919,
+        -0.022193472
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_1",
+      "source_element": 6,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          14.106441892,
+          12.073873566,
+          -5.824791839
+        ],
+        [
+          14.030767419,
+          8.075,
+          -5.767489312
+        ],
+        [
+          10.470701622,
+          8.116243972,
+          -7.590736539
+        ],
+        [
+          10.546376095,
+          12.115117538,
+          -7.648039067
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.455535735,
+        -0.021373378,
+        -0.889960883
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_2",
+      "source_element": 7,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          -0.470701622,
+          12.75782165,
+          22.653956413
+        ],
+        [
+          -0.546376095,
+          8.758948084,
+          22.71125894
+        ],
+        [
+          14.030767419,
+          8.075,
+          -5.767489312
+        ],
+        [
+          14.106441892,
+          12.073873566,
+          -5.824791839
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.890016449,
+        -0.010310993,
+        0.455811807
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_2",
+      "source_element": 7,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -4.030767419,
+          12.799065622,
+          20.830709185
+        ],
+        [
+          -4.106441892,
+          8.800192056,
+          20.888011713
+        ],
+        [
+          -0.546376095,
+          8.758948084,
+          22.71125894
+        ],
+        [
+          -0.470701622,
+          12.75782165,
+          22.653956413
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.455535735,
+        0.021373378,
+        0.889960883
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_2",
+      "source_element": 7,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          10.546376095,
+          12.115117538,
+          -7.648039067
+        ],
+        [
+          10.470701622,
+          8.116243972,
+          -7.590736539
+        ],
+        [
+          -4.106441892,
+          8.800192056,
+          20.888011713
+        ],
+        [
+          -4.030767419,
+          12.799065622,
+          20.830709185
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.890016449,
+        0.010310993,
+        -0.455811807
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_2",
+      "source_element": 7,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          10.546376095,
+          12.115117538,
+          -7.648039067
+        ],
+        [
+          -4.030767419,
+          12.799065622,
+          20.830709185
+        ],
+        [
+          -0.470701622,
+          12.75782165,
+          22.653956413
+        ],
+        [
+          14.106441892,
+          12.073873566,
+          -5.824791839
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.018918618,
+        0.999718391,
+        -0.014325632
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_2",
+      "source_element": 7,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -4.106441892,
+          8.800192056,
+          20.888011713
+        ],
+        [
+          10.470701622,
+          8.116243972,
+          -7.590736539
+        ],
+        [
+          14.030767419,
+          8.075,
+          -5.767489312
+        ],
+        [
+          -0.546376095,
+          8.758948084,
+          22.71125894
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.018918618,
+        -0.999718391,
+        0.014325632
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_2",
+      "source_element": 7,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          2.55507496,
+          12.146404498,
+          -6.592285711
+        ],
+        [
+          2.628504122,
+          8.15,
+          -6.439448395
+        ],
+        [
+          -0.498756302,
+          8.187910685,
+          -3.945695196
+        ],
+        [
+          -0.572185464,
+          12.184315183,
+          -4.098532512
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.623240042,
+        -0.041317269,
+        -0.780938367
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_3",
+      "source_element": 8,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          22.498756302,
+          13.468557094,
+          18.39774204
+        ],
+        [
+          22.572185464,
+          9.472152596,
+          18.550579356
+        ],
+        [
+          2.628504122,
+          8.15,
+          -6.439448395
+        ],
+        [
+          2.55507496,
+          12.146404498,
+          -6.592285711
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.781815106,
+        -0.009477671,
+        -0.6234383
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_3",
+      "source_element": 8,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          19.371495878,
+          13.506467779,
+          20.89149524
+        ],
+        [
+          19.44492504,
+          9.510063281,
+          21.044332556
+        ],
+        [
+          22.572185464,
+          9.472152596,
+          18.550579356
+        ],
+        [
+          22.498756302,
+          13.468557094,
+          18.39774204
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.623240042,
+        0.041317269,
+        0.780938367
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_3",
+      "source_element": 8,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -0.572185464,
+          12.184315183,
+          -4.098532512
+        ],
+        [
+          -0.498756302,
+          8.187910685,
+          -3.945695196
+        ],
+        [
+          19.44492504,
+          9.510063281,
+          21.044332556
+        ],
+        [
+          19.371495878,
+          13.506467779,
+          20.89149524
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.781815106,
+        0.009477671,
+        0.6234383
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_3",
+      "source_element": 8,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -0.572185464,
+          12.184315183,
+          -4.098532512
+        ],
+        [
+          19.371495878,
+          13.506467779,
+          20.89149524
+        ],
+        [
+          22.498756302,
+          13.468557094,
+          18.39774204
+        ],
+        [
+          2.55507496,
+          12.146404498,
+          -6.592285711
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.018357291,
+        0.999101125,
+        -0.038209329
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_3",
+      "source_element": 8,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          19.44492504,
+          9.510063281,
+          21.044332556
+        ],
+        [
+          -0.498756302,
+          8.187910685,
+          -3.945695196
+        ],
+        [
+          2.628504122,
+          8.15,
+          -6.439448395
+        ],
+        [
+          22.572185464,
+          9.472152596,
+          18.550579356
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.018357291,
+        -0.999101125,
+        0.038209329
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_3",
+      "source_element": 8,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          24.0,
+          12.224560849,
+          -4.789684394
+        ],
+        [
+          23.966182115,
+          8.225,
+          -4.741008249
+        ],
+        [
+          20.41791447,
+          8.232528842,
+          -6.587556388
+        ],
+        [
+          20.451732354,
+          12.232089691,
+          -6.636232533
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.461563448,
+        -0.014697646,
+        -0.886985435
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_4",
+      "source_element": 9,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          9.229969663,
+          12.694885529,
+          23.59384954
+        ],
+        [
+          9.196151779,
+          8.695324681,
+          23.642525684
+        ],
+        [
+          23.966182115,
+          8.225,
+          -4.741008249
+        ],
+        [
+          24.0,
+          12.224560849,
+          -4.789684394
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.887066911,
+        -0.00188221,
+        0.461637035
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_4",
+      "source_element": 9,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          5.681702018,
+          12.702414371,
+          21.747301401
+        ],
+        [
+          5.647884133,
+          8.702853522,
+          21.795977545
+        ],
+        [
+          9.196151779,
+          8.695324681,
+          23.642525684
+        ],
+        [
+          9.229969663,
+          12.694885529,
+          23.59384954
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.461563448,
+        0.014697646,
+        0.886985435
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_4",
+      "source_element": 9,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          20.451732354,
+          12.232089691,
+          -6.636232533
+        ],
+        [
+          20.41791447,
+          8.232528842,
+          -6.587556388
+        ],
+        [
+          5.647884133,
+          8.702853522,
+          21.795977545
+        ],
+        [
+          5.681702018,
+          12.702414371,
+          21.747301401
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.887066911,
+        0.00188221,
+        -0.461637035
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_4",
+      "source_element": 9,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          20.451732354,
+          12.232089691,
+          -6.636232533
+        ],
+        [
+          5.681702018,
+          12.702414371,
+          21.747301401
+        ],
+        [
+          9.229969663,
+          12.694885529,
+          23.59384954
+        ],
+        [
+          24.0,
+          12.224560849,
+          -4.789684394
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.008454471,
+        0.999890212,
+        -0.012169036
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_4",
+      "source_element": 9,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          5.647884133,
+          8.702853522,
+          21.795977545
+        ],
+        [
+          20.41791447,
+          8.232528842,
+          -6.587556388
+        ],
+        [
+          23.966182115,
+          8.225,
+          -4.741008249
+        ],
+        [
+          9.196151779,
+          8.695324681,
+          23.642525684
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.008454471,
+        -0.999890212,
+        0.012169036
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_2_4",
+      "source_element": 9,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -6.357675373,
+          18.331919327,
+          -7.922547883
+        ],
+        [
+          -6.641063219,
+          14.342722352,
+          -8.0
+        ],
+        [
+          -8.0,
+          14.366218391,
+          -4.237987405
+        ],
+        [
+          -7.716612154,
+          18.355415365,
+          -4.160535288
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.93784934,
+        0.073210074,
+        -0.339232812
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_1",
+      "source_element": 10,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          23.653503508,
+          15.989196974,
+          2.932902091
+        ],
+        [
+          23.370115663,
+          12.0,
+          2.855449973
+        ],
+        [
+          -6.641063219,
+          14.342722352,
+          -8.0
+        ],
+        [
+          -6.357675373,
+          18.331919327,
+          -7.922547883
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.339734195,
+        -0.00587401,
+        -0.940503149
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_1",
+      "source_element": 10,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          22.294566727,
+          16.012693013,
+          6.694914685
+        ],
+        [
+          22.011178882,
+          12.023496038,
+          6.617462568
+        ],
+        [
+          23.370115663,
+          12.0,
+          2.855449973
+        ],
+        [
+          23.653503508,
+          15.989196974,
+          2.932902091
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.93784934,
+        -0.073210074,
+        0.339232812
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_1",
+      "source_element": 10,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -7.716612154,
+          18.355415365,
+          -4.160535288
+        ],
+        [
+          -8.0,
+          14.366218391,
+          -4.237987405
+        ],
+        [
+          22.011178882,
+          12.023496038,
+          6.617462568
+        ],
+        [
+          22.294566727,
+          16.012693013,
+          6.694914685
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.339734195,
+        0.00587401,
+        0.940503149
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_1",
+      "source_element": 10,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -7.716612154,
+          18.355415365,
+          -4.160535288
+        ],
+        [
+          22.294566727,
+          16.012693013,
+          6.694914685
+        ],
+        [
+          23.653503508,
+          15.989196974,
+          2.932902091
+        ],
+        [
+          -6.357675373,
+          18.331919327,
+          -7.922547883
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.070846961,
+        0.997299244,
+        0.019363029
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_1",
+      "source_element": 10,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          22.011178882,
+          12.023496038,
+          6.617462568
+        ],
+        [
+          -8.0,
+          14.366218391,
+          -4.237987405
+        ],
+        [
+          -6.641063219,
+          14.342722352,
+          -8.0
+        ],
+        [
+          23.370115663,
+          12.0,
+          2.855449973
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.070846961,
+        -0.997299244,
+        -0.019363029
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_1",
+      "source_element": 10,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -3.728086447,
+          16.479131134,
+          -6.260231693
+        ],
+        [
+          -3.753822794,
+          12.479471799,
+          -6.305650224
+        ],
+        [
+          -6.177104149,
+          12.458927355,
+          -3.123310613
+        ],
+        [
+          -6.151367801,
+          16.45858669,
+          -3.077892082
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.795575465,
+        0.01199773,
+        -0.605735697
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_2",
+      "source_element": 11,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          21.730328419,
+          16.09520378,
+          13.123310613
+        ],
+        [
+          21.704592072,
+          12.095544444,
+          13.077892082
+        ],
+        [
+          -3.753822794,
+          12.479471799,
+          -6.305650224
+        ],
+        [
+          -3.728086447,
+          16.479131134,
+          -6.260231693
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.605820339,
+        0.005136111,
+        -0.795584903
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_2",
+      "source_element": 11,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          19.307047064,
+          16.074659335,
+          16.305650224
+        ],
+        [
+          19.281310717,
+          12.075,
+          16.260231693
+        ],
+        [
+          21.704592072,
+          12.095544444,
+          13.077892082
+        ],
+        [
+          21.730328419,
+          16.09520378,
+          13.123310613
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.795575465,
+        -0.01199773,
+        0.605735697
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_2",
+      "source_element": 11,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -6.151367801,
+          16.45858669,
+          -3.077892082
+        ],
+        [
+          -6.177104149,
+          12.458927355,
+          -3.123310613
+        ],
+        [
+          19.281310717,
+          12.075,
+          16.260231693
+        ],
+        [
+          19.307047064,
+          16.074659335,
+          16.305650224
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.605820339,
+        -0.005136111,
+        0.795584903
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_2",
+      "source_element": 11,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -6.151367801,
+          16.45858669,
+          -3.077892082
+        ],
+        [
+          19.307047064,
+          16.074659335,
+          16.305650224
+        ],
+        [
+          21.730328419,
+          16.09520378,
+          13.123310613
+        ],
+        [
+          -3.728086447,
+          16.479131134,
+          -6.260231693
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.006434087,
+        0.999914834,
+        0.011354633
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_2",
+      "source_element": 11,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          19.281310717,
+          12.075,
+          16.260231693
+        ],
+        [
+          -6.177104149,
+          12.458927355,
+          -3.123310613
+        ],
+        [
+          -3.753822794,
+          12.479471799,
+          -6.305650224
+        ],
+        [
+          21.704592072,
+          12.095544444,
+          13.077892082
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.006434087,
+        -0.999914834,
+        -0.011354633
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_2",
+      "source_element": 11,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -6.39329784,
+          17.781356088,
+          19.022415418
+        ],
+        [
+          -6.544560363,
+          13.786635902,
+          19.161448815
+        ],
+        [
+          -4.119990614,
+          13.805553345,
+          22.342817021
+        ],
+        [
+          -3.96872809,
+          17.800273531,
+          22.203783624
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.794456622,
+        0.051144872,
+        0.605163514
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_3",
+      "source_element": 12,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          19.029314054,
+          16.144720186,
+          -0.342817021
+        ],
+        [
+          18.878051531,
+          12.15,
+          -0.203783624
+        ],
+        [
+          -6.544560363,
+          13.786635902,
+          19.161448815
+        ],
+        [
+          -6.39329784,
+          17.781356088,
+          19.022415418
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.606142437,
+        -0.004729361,
+        -0.795342051
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_3",
+      "source_element": 12,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          21.453883804,
+          16.163637629,
+          2.838551185
+        ],
+        [
+          21.30262128,
+          12.168917443,
+          2.977584582
+        ],
+        [
+          18.878051531,
+          12.15,
+          -0.203783624
+        ],
+        [
+          19.029314054,
+          16.144720186,
+          -0.342817021
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.794456622,
+        -0.051144872,
+        -0.605163514
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_3",
+      "source_element": 12,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -3.96872809,
+          17.800273531,
+          22.203783624
+        ],
+        [
+          -4.119990614,
+          13.805553345,
+          22.342817021
+        ],
+        [
+          21.30262128,
+          12.168917443,
+          2.977584582
+        ],
+        [
+          21.453883804,
+          16.163637629,
+          2.838551185
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.606142437,
+        0.004729361,
+        0.795342051
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_3",
+      "source_element": 12,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -3.96872809,
+          17.800273531,
+          22.203783624
+        ],
+        [
+          21.453883804,
+          16.163637629,
+          2.838551185
+        ],
+        [
+          19.029314054,
+          16.144720186,
+          -0.342817021
+        ],
+        [
+          -6.39329784,
+          17.781356088,
+          19.022415418
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.037815631,
+        0.998680046,
+        -0.034758349
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_3",
+      "source_element": 12,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          21.30262128,
+          12.168917443,
+          2.977584582
+        ],
+        [
+          -4.119990614,
+          13.805553345,
+          22.342817021
+        ],
+        [
+          -6.544560363,
+          13.786635902,
+          19.161448815
+        ],
+        [
+          18.878051531,
+          12.15,
+          -0.203783624
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.037815631,
+        -0.998680046,
+        0.034758349
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_3",
+      "source_element": 12,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -6.083755233,
+          16.779977976,
+          7.820299859
+        ],
+        [
+          -6.14174956,
+          12.78057289,
+          7.782941907
+        ],
+        [
+          -7.7043472,
+          12.768837297,
+          11.465081352
+        ],
+        [
+          -7.646352872,
+          16.768242383,
+          11.502439304
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.920425353,
+        0.016994916,
+        -0.390548772
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_4",
+      "source_element": 13,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          23.369856051,
+          16.236140679,
+          20.317860555
+        ],
+        [
+          23.311861723,
+          12.236735593,
+          20.280502602
+        ],
+        [
+          -6.14174956,
+          12.78057289,
+          7.782941907
+        ],
+        [
+          -6.083755233,
+          16.779977976,
+          7.820299859
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.39064941,
+        0.002933898,
+        -0.920534861
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_4",
+      "source_element": 13,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          21.807258412,
+          16.224405086,
+          24.0
+        ],
+        [
+          21.749264084,
+          12.225,
+          23.962642048
+        ],
+        [
+          23.311861723,
+          12.236735593,
+          20.280502602
+        ],
+        [
+          23.369856051,
+          16.236140679,
+          20.317860555
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.920425353,
+        -0.016994916,
+        0.390548772
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_4",
+      "source_element": 13,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -7.646352872,
+          16.768242383,
+          11.502439304
+        ],
+        [
+          -7.7043472,
+          12.768837297,
+          11.465081352
+        ],
+        [
+          21.749264084,
+          12.225,
+          23.962642048
+        ],
+        [
+          21.807258412,
+          16.224405086,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.39064941,
+        -0.002933898,
+        0.920534861
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_4",
+      "source_element": 13,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -7.646352872,
+          16.768242383,
+          11.502439304
+        ],
+        [
+          21.807258412,
+          16.224405086,
+          24.0
+        ],
+        [
+          23.369856051,
+          16.236140679,
+          20.317860555
+        ],
+        [
+          -6.083755233,
+          16.779977976,
+          7.820299859
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.014498582,
+        0.999851271,
+        0.009339488
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_4",
+      "source_element": 13,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          21.749264084,
+          12.225,
+          23.962642048
+        ],
+        [
+          -7.7043472,
+          12.768837297,
+          11.465081352
+        ],
+        [
+          -6.14174956,
+          12.78057289,
+          7.782941907
+        ],
+        [
+          23.311861723,
+          12.236735593,
+          20.280502602
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.014498582,
+        -0.999851271,
+        -0.009339488
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_3_4",
+      "source_element": 13,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          7.055229043,
+          20.336828598,
+          -6.363086779
+        ],
+        [
+          7.12032784,
+          16.337379325,
+          -6.376035287
+        ],
+        [
+          3.379258106,
+          16.281066179,
+          -7.790682265
+        ],
+        [
+          3.314159308,
+          20.280515451,
+          -7.777733756
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.353567478,
+        0.008783318,
+        -0.935367784
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_1",
+      "source_element": 14,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          -4.258930266,
+          20.055762419,
+          23.568682313
+        ],
+        [
+          -4.193831468,
+          16.056313146,
+          23.555733805
+        ],
+        [
+          7.12032784,
+          16.337379325,
+          -6.376035287
+        ],
+        [
+          7.055229043,
+          20.336828598,
+          -6.363086779
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.935267434,
+        0.014078287,
+        0.353661744
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_1",
+      "source_element": 14,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -8.0,
+          19.999449272,
+          22.154035335
+        ],
+        [
+          -7.934901203,
+          16.0,
+          22.141086827
+        ],
+        [
+          -4.193831468,
+          16.056313146,
+          23.555733805
+        ],
+        [
+          -4.258930266,
+          20.055762419,
+          23.568682313
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.353567478,
+        -0.008783318,
+        0.935367784
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_1",
+      "source_element": 14,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          3.314159308,
+          20.280515451,
+          -7.777733756
+        ],
+        [
+          3.379258106,
+          16.281066179,
+          -7.790682265
+        ],
+        [
+          -7.934901203,
+          16.0,
+          22.141086827
+        ],
+        [
+          -8.0,
+          19.999449272,
+          22.154035335
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.935267434,
+        -0.014078287,
+        -0.353661744
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_1",
+      "source_element": 14,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          3.314159308,
+          20.280515451,
+          -7.777733756
+        ],
+        [
+          -8.0,
+          19.999449272,
+          22.154035335
+        ],
+        [
+          -4.258930266,
+          20.055762419,
+          23.568682313
+        ],
+        [
+          7.055229043,
+          20.336828598,
+          -6.363086779
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.016274699,
+        0.999862318,
+        0.003237127
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_1",
+      "source_element": 14,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -7.934901203,
+          16.0,
+          22.141086827
+        ],
+        [
+          3.379258106,
+          16.281066179,
+          -7.790682265
+        ],
+        [
+          7.12032784,
+          16.337379325,
+          -6.376035287
+        ],
+        [
+          -4.193831468,
+          16.056313146,
+          23.555733805
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.016274699,
+        -0.999862318,
+        -0.003237127
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_1",
+      "source_element": 14,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          12.215421215,
+          20.144423908,
+          -6.660385789
+        ],
+        [
+          12.274203502,
+          16.14509694,
+          -6.616471733
+        ],
+        [
+          8.505845745,
+          16.075,
+          -7.956085943
+        ],
+        [
+          8.447063458,
+          20.074326968,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.335039593,
+        -0.005421143,
+        -0.942188454
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_2",
+      "source_element": 15,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          1.494154255,
+          20.317900486,
+          23.489644735
+        ],
+        [
+          1.552936542,
+          16.318573518,
+          23.533558792
+        ],
+        [
+          12.274203502,
+          16.14509694,
+          -6.616471733
+        ],
+        [
+          12.215421215,
+          20.144423908,
+          -6.660385789
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.942089439,
+        0.017524235,
+        0.334903553
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_2",
+      "source_element": 15,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -2.274203502,
+          20.247803547,
+          22.150030525
+        ],
+        [
+          -2.215421215,
+          16.248476578,
+          22.193944581
+        ],
+        [
+          1.552936542,
+          16.318573518,
+          23.533558792
+        ],
+        [
+          1.494154255,
+          20.317900486,
+          23.489644735
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.335039593,
+        0.005421143,
+        0.942188454
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_2",
+      "source_element": 15,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          8.447063458,
+          20.074326968,
+          -8.0
+        ],
+        [
+          8.505845745,
+          16.075,
+          -7.956085943
+        ],
+        [
+          -2.215421215,
+          16.248476578,
+          22.193944581
+        ],
+        [
+          -2.274203502,
+          20.247803547,
+          22.150030525
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.942089439,
+        -0.017524235,
+        -0.334903553
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_2",
+      "source_element": 15,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          8.447063458,
+          20.074326968,
+          -8.0
+        ],
+        [
+          -2.274203502,
+          20.247803547,
+          22.150030525
+        ],
+        [
+          1.494154255,
+          20.317900486,
+          23.489644735
+        ],
+        [
+          12.215421215,
+          20.144423908,
+          -6.660385789
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.014695572,
+        0.999831742,
+        -0.010978514
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_2",
+      "source_element": 15,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -2.215421215,
+          16.248476578,
+          22.193944581
+        ],
+        [
+          8.505845745,
+          16.075,
+          -7.956085943
+        ],
+        [
+          12.274203502,
+          16.14509694,
+          -6.616471733
+        ],
+        [
+          1.552936542,
+          16.318573518,
+          23.533558792
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.014695572,
+        -0.999831742,
+        0.010978514
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_2",
+      "source_element": 15,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          18.117219455,
+          20.986805091,
+          -6.533385466
+        ],
+        [
+          18.145029325,
+          16.988183457,
+          -6.634635873
+        ],
+        [
+          14.365860394,
+          16.995087549,
+          -7.945297737
+        ],
+        [
+          14.338050524,
+          20.993709183,
+          -7.84404733
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.327596245,
+        0.026193233,
+        -0.944454665
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_3",
+      "source_element": 16,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          7.634139606,
+          20.148621633,
+          23.689163821
+        ],
+        [
+          7.661949476,
+          16.15,
+          23.587913413
+        ],
+        [
+          18.145029325,
+          16.988183457,
+          -6.634635873
+        ],
+        [
+          18.117219455,
+          20.986805091,
+          -6.533385466
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.944792233,
+        -0.001726023,
+        0.327665466
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_3",
+      "source_element": 16,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          3.854970675,
+          20.155525725,
+          22.378501957
+        ],
+        [
+          3.882780545,
+          16.156904092,
+          22.27725155
+        ],
+        [
+          7.661949476,
+          16.15,
+          23.587913413
+        ],
+        [
+          7.634139606,
+          20.148621633,
+          23.689163821
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.327596245,
+        -0.026193233,
+        0.944454665
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_3",
+      "source_element": 16,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          14.338050524,
+          20.993709183,
+          -7.84404733
+        ],
+        [
+          14.365860394,
+          16.995087549,
+          -7.945297737
+        ],
+        [
+          3.882780545,
+          16.156904092,
+          22.27725155
+        ],
+        [
+          3.854970675,
+          20.155525725,
+          22.378501957
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.944792233,
+        0.001726023,
+        -0.327665466
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_3",
+      "source_element": 16,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          14.338050524,
+          20.993709183,
+          -7.84404733
+        ],
+        [
+          3.854970675,
+          20.155525725,
+          22.378501957
+        ],
+        [
+          7.634139606,
+          20.148621633,
+          23.689163821
+        ],
+        [
+          18.117219455,
+          20.986805091,
+          -6.533385466
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.006952467,
+        0.999655408,
+        0.025312602
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_3",
+      "source_element": 16,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          3.882780545,
+          16.156904092,
+          22.27725155
+        ],
+        [
+          14.365860394,
+          16.995087549,
+          -7.945297737
+        ],
+        [
+          18.145029325,
+          16.988183457,
+          -6.634635873
+        ],
+        [
+          7.661949476,
+          16.15,
+          23.587913413
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.006952467,
+        -0.999655408,
+        -0.025312602
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_3",
+      "source_element": 16,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          5.632406365,
+          20.893197508,
+          -6.12122505
+        ],
+        [
+          5.590727614,
+          16.894059733,
+          -6.193057764
+        ],
+        [
+          2.315535996,
+          16.886947013,
+          -3.896741306
+        ],
+        [
+          2.357214748,
+          20.886084788,
+          -3.824908591
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.573987301,
+        0.020685844,
+        -0.818602879
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_4",
+      "source_element": 17,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          24.0,
+          20.231250495,
+          20.074067089
+        ],
+        [
+          23.958321249,
+          16.23211272,
+          20.002234375
+        ],
+        [
+          5.590727614,
+          16.894059733,
+          -6.193057764
+        ],
+        [
+          5.632406365,
+          20.893197508,
+          -6.12122505
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.818797904,
+        0.00177818,
+        -0.574079115
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_4",
+      "source_element": 17,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          20.724808382,
+          20.224137775,
+          22.370383547
+        ],
+        [
+          20.683129631,
+          16.225,
+          22.298550833
+        ],
+        [
+          23.958321249,
+          16.23211272,
+          20.002234375
+        ],
+        [
+          24.0,
+          20.231250495,
+          20.074067089
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.573987301,
+        -0.020685844,
+        0.818602879
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_4",
+      "source_element": 17,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          2.357214748,
+          20.886084788,
+          -3.824908591
+        ],
+        [
+          2.315535996,
+          16.886947013,
+          -3.896741306
+        ],
+        [
+          20.683129631,
+          16.225,
+          22.298550833
+        ],
+        [
+          20.724808382,
+          20.224137775,
+          22.370383547
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.818797904,
+        -0.00177818,
+        0.574079115
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_4",
+      "source_element": 17,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          2.357214748,
+          20.886084788,
+          -3.824908591
+        ],
+        [
+          20.724808382,
+          20.224137775,
+          22.370383547
+        ],
+        [
+          24.0,
+          20.231250495,
+          20.074067089
+        ],
+        [
+          5.632406365,
+          20.893197508,
+          -6.12122505
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.010419688,
+        0.999784444,
+        0.017958179
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_4",
+      "source_element": 17,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          20.683129631,
+          16.225,
+          22.298550833
+        ],
+        [
+          2.315535996,
+          16.886947013,
+          -3.896741306
+        ],
+        [
+          5.590727614,
+          16.894059733,
+          -6.193057764
+        ],
+        [
+          23.958321249,
+          16.23211272,
+          20.002234375
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.010419688,
+        -0.999784444,
+        -0.017958179
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_4_4",
+      "source_element": 17,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -5.589930427,
+          23.99373551,
+          10.652310306
+        ],
+        [
+          -5.391765628,
+          20.0,
+          10.548351698
+        ],
+        [
+          -3.071090598,
+          20.030346323,
+          13.80619554
+        ],
+        [
+          -3.269255396,
+          24.024081833,
+          13.910154149
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.812988242,
+        -0.055427757,
+        0.579635991
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_1",
+      "source_element": 18,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          20.425693328,
+          25.767423741,
+          -7.896041392
+        ],
+        [
+          20.623858127,
+          21.773688231,
+          -8.0
+        ],
+        [
+          -5.391765628,
+          20.0,
+          10.548351698
+        ],
+        [
+          -5.589930427,
+          23.99373551,
+          10.652310306
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.580168758,
+        -0.007586581,
+        -0.814460961
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_1",
+      "source_element": 18,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          22.746368359,
+          25.797770064,
+          -4.638197549
+        ],
+        [
+          22.944533157,
+          21.804034554,
+          -4.742156157
+        ],
+        [
+          20.623858127,
+          21.773688231,
+          -8.0
+        ],
+        [
+          20.425693328,
+          25.767423741,
+          -7.896041392
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.812988242,
+        0.055427757,
+        -0.579635991
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_1",
+      "source_element": 18,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -3.269255396,
+          24.024081833,
+          13.910154149
+        ],
+        [
+          -3.071090598,
+          20.030346323,
+          13.80619554
+        ],
+        [
+          22.944533157,
+          21.804034554,
+          -4.742156157
+        ],
+        [
+          22.746368359,
+          25.797770064,
+          -4.638197549
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.580168758,
+        0.007586581,
+        0.814460961
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_1",
+      "source_element": 18,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -3.269255396,
+          24.024081833,
+          13.910154149
+        ],
+        [
+          22.746368359,
+          25.797770064,
+          -4.638197549
+        ],
+        [
+          20.425693328,
+          25.767423741,
+          -7.896041392
+        ],
+        [
+          -5.589930427,
+          23.99373551,
+          10.652310306
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.0495412,
+        0.998433877,
+        0.025989652
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_1",
+      "source_element": 18,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          22.944533157,
+          21.804034554,
+          -4.742156157
+        ],
+        [
+          -3.071090598,
+          20.030346323,
+          13.80619554
+        ],
+        [
+          -5.391765628,
+          20.0,
+          10.548351698
+        ],
+        [
+          20.623858127,
+          21.773688231,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.0495412,
+        -0.998433877,
+        -0.025989652
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_1",
+      "source_element": 18,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -5.211494182,
+          24.077970232,
+          -3.454095644
+        ],
+        [
+          -5.1842218,
+          20.078073419,
+          -3.445056572
+        ],
+        [
+          -6.841576396,
+          20.075,
+          0.195433271
+        ],
+        [
+          -6.868848778,
+          24.074896813,
+          0.186394199
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.910097246,
+        -0.007141611,
+        -0.414333199
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_2",
+      "source_element": 19,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          23.911617695,
+          24.306501783,
+          9.804566729
+        ],
+        [
+          23.938890077,
+          20.306604971,
+          9.813605801
+        ],
+        [
+          -5.1842218,
+          20.078073419,
+          -3.445056572
+        ],
+        [
+          -5.211494182,
+          24.077970232,
+          -3.454095644
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.414338649,
+        0.000768355,
+        -0.910122461
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_2",
+      "source_element": 19,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          22.254263099,
+          24.303428364,
+          13.445056572
+        ],
+        [
+          22.281535481,
+          20.303531552,
+          13.454095644
+        ],
+        [
+          23.938890077,
+          20.306604971,
+          9.813605801
+        ],
+        [
+          23.911617695,
+          24.306501783,
+          9.804566729
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.910097246,
+        0.007141611,
+        0.414333199
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_2",
+      "source_element": 19,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -6.868848778,
+          24.074896813,
+          0.186394199
+        ],
+        [
+          -6.841576396,
+          20.075,
+          0.195433271
+        ],
+        [
+          22.281535481,
+          20.303531552,
+          13.454095644
+        ],
+        [
+          22.254263099,
+          24.303428364,
+          13.445056572
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.414338649,
+        -0.000768355,
+        0.910122461
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_2",
+      "source_element": 19,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -6.868848778,
+          24.074896813,
+          0.186394199
+        ],
+        [
+          22.254263099,
+          24.303428364,
+          13.445056572
+        ],
+        [
+          23.911617695,
+          24.306501783,
+          9.804566729
+        ],
+        [
+          -5.211494182,
+          24.077970232,
+          -3.454095644
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.006818095,
+        0.999974203,
+        -0.002259768
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_2",
+      "source_element": 19,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          22.281535481,
+          20.303531552,
+          13.454095644
+        ],
+        [
+          -6.841576396,
+          20.075,
+          0.195433271
+        ],
+        [
+          -5.1842218,
+          20.078073419,
+          -3.445056572
+        ],
+        [
+          23.938890077,
+          20.306604971,
+          9.813605801
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.006818095,
+        -0.999974203,
+        0.002259768
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_2",
+      "source_element": 19,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -6.521007036,
+          24.188064328,
+          19.089388923
+        ],
+        [
+          -6.42225533,
+          20.191273846,
+          18.963238452
+        ],
+        [
+          -4.013574719,
+          20.15,
+          22.156442828
+        ],
+        [
+          -4.112326426,
+          24.146790482,
+          22.282593299
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.797985973,
+        -0.038699411,
+        0.601432242
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_3",
+      "source_element": 20,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          19.01454411,
+          25.426445478,
+          -0.156442828
+        ],
+        [
+          19.113295817,
+          21.429654996,
+          -0.282593299
+        ],
+        [
+          -6.42225533,
+          20.191273846,
+          18.963238452
+        ],
+        [
+          -6.521007036,
+          24.188064328,
+          19.089388923
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.602170153,
+        0.010318461,
+        -0.798301094
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_3",
+      "source_element": 20,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          21.423224721,
+          25.385171632,
+          3.036761548
+        ],
+        [
+          21.521976427,
+          21.38838115,
+          2.910611077
+        ],
+        [
+          19.113295817,
+          21.429654996,
+          -0.282593299
+        ],
+        [
+          19.01454411,
+          25.426445478,
+          -0.156442828
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.797985973,
+        0.038699411,
+        -0.601432242
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_3",
+      "source_element": 20,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -4.112326426,
+          24.146790482,
+          22.282593299
+        ],
+        [
+          -4.013574719,
+          20.15,
+          22.156442828
+        ],
+        [
+          21.521976427,
+          21.38838115,
+          2.910611077
+        ],
+        [
+          21.423224721,
+          25.385171632,
+          3.036761548
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.602170153,
+        -0.010318461,
+        0.798301094
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_3",
+      "source_element": 20,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -4.112326426,
+          24.146790482,
+          22.282593299
+        ],
+        [
+          21.423224721,
+          25.385171632,
+          3.036761548
+        ],
+        [
+          19.01454411,
+          25.426445478,
+          -0.156442828
+        ],
+        [
+          -6.521007036,
+          24.188064328,
+          19.089388923
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.024687927,
+        0.999197621,
+        0.031537618
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_3",
+      "source_element": 20,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          21.521976427,
+          21.38838115,
+          2.910611077
+        ],
+        [
+          -4.013574719,
+          20.15,
+          22.156442828
+        ],
+        [
+          -6.42225533,
+          20.191273846,
+          18.963238452
+        ],
+        [
+          19.113295817,
+          21.429654996,
+          -0.282593299
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.024687927,
+        -0.999197621,
+        -0.031537618
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_3",
+      "source_element": 20,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -5.19616755,
+          24.334534554,
+          3.766611897
+        ],
+        [
+          -5.18079907,
+          20.334771897,
+          3.725838184
+        ],
+        [
+          -7.284718184,
+          20.292010666,
+          7.127557726
+        ],
+        [
+          -7.300086664,
+          24.291773323,
+          7.168331439
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.850488395,
+        0.002094083,
+        -0.525989643
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_4",
+      "source_element": 21,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          22.019461103,
+          24.267523888,
+          20.598280458
+        ],
+        [
+          22.034829584,
+          20.267761231,
+          20.557506746
+        ],
+        [
+          -5.18079907,
+          20.334771897,
+          3.725838184
+        ],
+        [
+          -5.19616755,
+          24.334534554,
+          3.766611897
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.525979778,
+        0.010690308,
+        -0.850429885
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_4",
+      "source_element": 21,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          19.915541989,
+          24.224762657,
+          24.0
+        ],
+        [
+          19.93091047,
+          20.225,
+          23.959226287
+        ],
+        [
+          22.034829584,
+          20.267761231,
+          20.557506746
+        ],
+        [
+          22.019461103,
+          24.267523888,
+          20.598280458
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.850488395,
+        -0.002094083,
+        0.525989643
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_4",
+      "source_element": 21,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -7.300086664,
+          24.291773323,
+          7.168331439
+        ],
+        [
+          -7.284718184,
+          20.292010666,
+          7.127557726
+        ],
+        [
+          19.93091047,
+          20.225,
+          23.959226287
+        ],
+        [
+          19.915541989,
+          24.224762657,
+          24.0
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.525979778,
+        -0.010690308,
+        0.850429885
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_4",
+      "source_element": 21,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -7.300086664,
+          24.291773323,
+          7.168331439
+        ],
+        [
+          19.915541989,
+          24.224762657,
+          24.0
+        ],
+        [
+          22.019461103,
+          24.267523888,
+          20.598280458
+        ],
+        [
+          -5.19616755,
+          24.334534554,
+          3.766611897
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.00384212,
+        0.999940664,
+        0.010193428
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_4",
+      "source_element": 21,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          19.93091047,
+          20.225,
+          23.959226287
+        ],
+        [
+          -7.284718184,
+          20.292010666,
+          7.127557726
+        ],
+        [
+          -5.18079907,
+          20.334771897,
+          3.725838184
+        ],
+        [
+          22.034829584,
+          20.267761231,
+          20.557506746
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.00384212,
+        -0.999940664,
+        -0.010193428
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_5_4",
+      "source_element": 21,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          -4.828106341,
+          28.052355989,
+          -6.00133501
+        ],
+        [
+          -4.778868845,
+          24.052722035,
+          -6.023782683
+        ],
+        [
+          -7.950762503,
+          24.0,
+          -3.587328086
+        ],
+        [
+          -8.0,
+          27.999633955,
+          -3.564880413
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.609131876,
+        -0.003047706,
+        -0.793063092
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_1",
+      "source_element": 22,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          14.664113705,
+          28.149882575,
+          19.376683948
+        ],
+        [
+          14.713351202,
+          24.150248621,
+          19.354236275
+        ],
+        [
+          -4.778868845,
+          24.052722035,
+          -6.023782683
+        ],
+        [
+          -4.828106341,
+          28.052355989,
+          -6.00133501
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.792973415,
+        0.013180509,
+        -0.609113649
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_1",
+      "source_element": 22,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          11.492220047,
+          28.09716054,
+          21.813138545
+        ],
+        [
+          11.541457543,
+          24.097526586,
+          21.790690872
+        ],
+        [
+          14.713351202,
+          24.150248621,
+          19.354236275
+        ],
+        [
+          14.664113705,
+          28.149882575,
+          19.376683948
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.609131876,
+        0.003047706,
+        0.793063092
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_1",
+      "source_element": 22,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          -8.0,
+          27.999633955,
+          -3.564880413
+        ],
+        [
+          -7.950762503,
+          24.0,
+          -3.587328086
+        ],
+        [
+          11.541457543,
+          24.097526586,
+          21.790690872
+        ],
+        [
+          11.492220047,
+          28.09716054,
+          21.813138545
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.792973415,
+        -0.013180509,
+        0.609113649
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_1",
+      "source_element": 22,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          -8.0,
+          27.999633955,
+          -3.564880413
+        ],
+        [
+          11.492220047,
+          28.09716054,
+          21.813138545
+        ],
+        [
+          14.664113705,
+          28.149882575,
+          19.376683948
+        ],
+        [
+          -4.828106341,
+          28.052355989,
+          -6.00133501
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.012309374,
+        0.999908489,
+        0.005611918
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_1",
+      "source_element": 22,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          11.541457543,
+          24.097526586,
+          21.790690872
+        ],
+        [
+          -7.950762503,
+          24.0,
+          -3.587328086
+        ],
+        [
+          -4.778868845,
+          24.052722035,
+          -6.023782683
+        ],
+        [
+          14.713351202,
+          24.150248621,
+          19.354236275
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.012309374,
+        -0.999908489,
+        -0.005611918
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_1",
+      "source_element": 22,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          12.761460849,
+          28.08966017,
+          -6.526340727
+        ],
+        [
+          12.746467876,
+          24.0904855,
+          -6.446483532
+        ],
+        [
+          9.027854082,
+          24.075,
+          -7.920142806
+        ],
+        [
+          9.042847055,
+          28.07417467,
+          -8.0
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.368416092,
+        -0.019940787,
+        -0.92944712
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_2",
+      "source_element": 23,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          0.972145918,
+          28.727765366,
+          23.215967106
+        ],
+        [
+          0.957152945,
+          24.728590697,
+          23.2958243
+        ],
+        [
+          12.746467876,
+          24.0904855,
+          -6.446483532
+        ],
+        [
+          12.761460849,
+          28.08966017,
+          -6.526340727
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.929653448,
+        0.003871375,
+        0.368414818
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_2",
+      "source_element": 23,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          -2.746467876,
+          28.712279866,
+          21.742307833
+        ],
+        [
+          -2.761460849,
+          24.713105197,
+          21.822165027
+        ],
+        [
+          0.957152945,
+          24.728590697,
+          23.2958243
+        ],
+        [
+          0.972145918,
+          28.727765366,
+          23.215967106
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.368416092,
+        0.019940787,
+        0.92944712
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_2",
+      "source_element": 23,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          9.042847055,
+          28.07417467,
+          -8.0
+        ],
+        [
+          9.027854082,
+          24.075,
+          -7.920142806
+        ],
+        [
+          -2.761460849,
+          24.713105197,
+          21.822165027
+        ],
+        [
+          -2.746467876,
+          28.712279866,
+          21.742307833
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.929653448,
+        -0.003871375,
+        -0.368414818
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_2",
+      "source_element": 23,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          9.042847055,
+          28.07417467,
+          -8.0
+        ],
+        [
+          -2.746467876,
+          28.712279866,
+          21.742307833
+        ],
+        [
+          0.972145918,
+          28.727765366,
+          23.215967106
+        ],
+        [
+          12.761460849,
+          28.08966017,
+          -6.526340727
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.003748243,
+        0.999793667,
+        -0.019964299
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_2",
+      "source_element": 23,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          -2.761460849,
+          24.713105197,
+          21.822165027
+        ],
+        [
+          9.027854082,
+          24.075,
+          -7.920142806
+        ],
+        [
+          12.746467876,
+          24.0904855,
+          -6.446483532
+        ],
+        [
+          0.957152945,
+          24.728590697,
+          23.2958243
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.003748243,
+        -0.999793667,
+        0.019964299
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_2",
+      "source_element": 23,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          6.382612341,
+          28.148995141,
+          -7.524841772
+        ],
+        [
+          6.394645384,
+          24.15,
+          -7.435998826
+        ],
+        [
+          2.733214614,
+          24.174759324,
+          -5.825622568
+        ],
+        [
+          2.721181571,
+          28.173754465,
+          -5.914465514
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.402630408,
+        -0.021541877,
+        -0.91510912
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_3",
+      "source_element": 24,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          19.266785386,
+          28.83833519,
+          21.758650083
+        ],
+        [
+          19.278818429,
+          24.839340049,
+          21.847493029
+        ],
+        [
+          6.394645384,
+          24.15,
+          -7.435998826
+        ],
+        [
+          6.382612341,
+          28.148995141,
+          -7.524841772
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.915357692,
+        -0.006189831,
+        -0.402594065
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_3",
+      "source_element": 24,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          15.605354616,
+          28.863094514,
+          23.369026341
+        ],
+        [
+          15.617387659,
+          24.864099373,
+          23.457869288
+        ],
+        [
+          19.278818429,
+          24.839340049,
+          21.847493029
+        ],
+        [
+          19.266785386,
+          28.83833519,
+          21.758650083
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.402630408,
+        0.021541877,
+        0.91510912
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_3",
+      "source_element": 24,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          2.721181571,
+          28.173754465,
+          -5.914465514
+        ],
+        [
+          2.733214614,
+          24.174759324,
+          -5.825622568
+        ],
+        [
+          15.617387659,
+          24.864099373,
+          23.457869288
+        ],
+        [
+          15.605354616,
+          28.863094514,
+          23.369026341
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.915357692,
+        0.006189831,
+        0.402594065
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_3",
+      "source_element": 24,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          2.721181571,
+          28.173754465,
+          -5.914465514
+        ],
+        [
+          15.605354616,
+          28.863094514,
+          23.369026341
+        ],
+        [
+          19.266785386,
+          28.83833519,
+          21.758650083
+        ],
+        [
+          6.382612341,
+          28.148995141,
+          -7.524841772
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.003008261,
+        0.999748785,
+        -0.022210737
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_3",
+      "source_element": 24,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          15.617387659,
+          24.864099373,
+          23.457869288
+        ],
+        [
+          2.733214614,
+          24.174759324,
+          -5.825622568
+        ],
+        [
+          6.394645384,
+          24.15,
+          -7.435998826
+        ],
+        [
+          19.278818429,
+          24.839340049,
+          21.847493029
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.003008261,
+        -0.999748785,
+        0.022210737
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_3",
+      "source_element": 24,
+      "source_face": "down"
+    },
+    {
+      "vertices": [
+        [
+          3.354281606,
+          28.69594093,
+          -6.071036537
+        ],
+        [
+          3.323004716,
+          24.696368305,
+          -6.120438705
+        ],
+        [
+          0.267037949,
+          24.688387321,
+          -3.539546723
+        ],
+        [
+          0.298314839,
+          28.687959946,
+          -3.490144555
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.6451787,
+        0.014480854,
+        -0.763894463
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_4",
+      "source_element": 25,
+      "source_face": "north"
+    },
+    {
+      "vertices": [
+        [
+          24.0,
+          28.232553608,
+          18.37358627
+        ],
+        [
+          23.96872311,
+          24.232980984,
+          18.324184102
+        ],
+        [
+          3.323004716,
+          24.696368305,
+          -6.120438705
+        ],
+        [
+          3.354281606,
+          28.69594093,
+          -6.071036537
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          8.0,
+          1.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.763991692,
+        0.001995246,
+        -0.645222996
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_4",
+      "source_element": 25,
+      "source_face": "east"
+    },
+    {
+      "vertices": [
+        [
+          20.944033233,
+          28.224572625,
+          20.954478253
+        ],
+        [
+          20.912756343,
+          24.225,
+          20.905076084
+        ],
+        [
+          23.96872311,
+          24.232980984,
+          18.324184102
+        ],
+        [
+          24.0,
+          28.232553608,
+          18.37358627
+        ]
+      ],
+      "uv": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.6451787,
+        -0.014480854,
+        0.763894463
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_4",
+      "source_element": 25,
+      "source_face": "south"
+    },
+    {
+      "vertices": [
+        [
+          0.298314839,
+          28.687959946,
+          -3.490144555
+        ],
+        [
+          0.267037949,
+          24.688387321,
+          -3.539546723
+        ],
+        [
+          20.912756343,
+          24.225,
+          20.905076084
+        ],
+        [
+          20.944033233,
+          28.224572625,
+          20.954478253
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.763991692,
+        -0.001995246,
+        0.645222996
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_4",
+      "source_element": 25,
+      "source_face": "west"
+    },
+    {
+      "vertices": [
+        [
+          0.298314839,
+          28.687959946,
+          -3.490144555
+        ],
+        [
+          20.944033233,
+          28.224572625,
+          20.954478253
+        ],
+        [
+          24.0,
+          28.232553608,
+          18.37358627
+        ],
+        [
+          3.354281606,
+          28.69594093,
+          -6.071036537
+        ]
+      ],
+      "uv": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        0.007819223,
+        0.999893156,
+        0.012350542
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_4",
+      "source_element": 25,
+      "source_face": "up"
+    },
+    {
+      "vertices": [
+        [
+          20.912756343,
+          24.225,
+          20.905076084
+        ],
+        [
+          0.267037949,
+          24.688387321,
+          -3.539546723
+        ],
+        [
+          3.323004716,
+          24.696368305,
+          -6.120438705
+        ],
+        [
+          23.96872311,
+          24.232980984,
+          18.324184102
+        ]
+      ],
+      "uv": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          10.0
+        ],
+        [
+          2.0,
+          10.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "material": "log",
+      "normal": [
+        -0.007819223,
+        -0.999893156,
+        -0.012350542
+      ],
+      "shade": true,
+      "role": "log",
+      "element_name": "collected_log_layer_6_4",
+      "source_element": 25,
+      "source_face": "down"
+    }
+  ],
+  "level": 3,
+  "tier": "overflowing",
+  "permanent_cradle_logs": 2,
+  "collision_height": 28
+}

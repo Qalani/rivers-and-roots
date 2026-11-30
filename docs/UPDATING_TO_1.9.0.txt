@@ -1,0 +1,67 @@
+RIVERS AND ROOTS 1.9.0 — HEALTHY RIVERS, ADAPTABLE COLONIES
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Close Minecraft and stop a separate server before replacing the older mod
+with rivers-and-roots-1.9.0.jar. Keep one Rivers and Roots JAR and one
+compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. The tested Fabric Loader is 0.16.14.
+Update multiplayer clients and the server together. Back up an existing save
+before installing. No new world is required for the beaver changes.
+
+THE MAIN REQUIREMENT: A GOOD RIVER
+
+Beaver Forage now requires a local river condition of at least 60/100.
+It measures the nearby CONNECTED river or wetland, following water up to
+48 steps from the entrance. The score uses the same physical habitat rules
+as restoration. A high average for a Huge table area does not approve a
+separate poor local bank. Trees are helpful, but are no longer mandatory.
+
+Right-click a forage cache, or refresh the Survey Table's Beavers / Sites
+view, to see the local score, target and advice. Add mixed bank and aquatic
+plants, retain open connected water, and provide both shallows and deeper
+pockets. Condition scans run gradually and require currently loaded terrain.
+The forage remains unspent while the river needs restoration.
+
+SETTLING AN IMPERFECT BANK
+
+Place forage on a supported dry bank within 12 horizontal blocks of water.
+A canopy no longer disqualifies the entrance. Once the river is Good, the
+colony tries alternative dam positions and compact terrain-following pools.
+It can repair under-bank holes, use deeper supported foundations, build
+larger lodge platforms and cut suitable soft soil for approaches. A useful
+existing pool can qualify without an arbitrary amount of new water.
+
+Workers prefer reachable trees, including trees grown from planted saplings.
+If they need wood and have no usable tree, they can gather loose driftwood
+at a nearby water margin. Recognisable buildings, placed structural logs,
+protected claims and genuinely uncontained/deep-unsupported sites still
+prevent incompatible work.
+
+RECOVERING YOUR EXISTING FAILED COLONIES
+
+Refresh the table to discard old red recommendations. At a forage cache for
+a colony that failed before building, sneak-right-click with BOTH HANDS
+EMPTY. The river must be Good. If its condition scan is still running, that
+one click queues a single retry; it runs when the scan finishes. Ordinary
+right-click remains an inspection and never restarts the failed survey.
+
+The retry keeps the colony identity and surviving workers, and may choose a
+better bank nearby. A new cache near eligible stranded workers can reconnect
+them to a Good river. Already built or deliberately dismantled habitats are
+not reset. Existing settled colonies are not evicted if their score falls.
+
+OPTIONS
+
+New fields in config/riversandroots.json use their defaults automatically:
+beaverMinimumRiverQuality: 60
+beaverQualityRange: 48
+beaverConditionColumnsPerTick: 128
+beaverLocalPopulationCap: 12
+beaverSiteCandidates: 96
+
+The supplied lodge and full-size dam models, original log atlas and vanilla
+mud material references are unchanged. See BEAVER_GUIDE.md,
+BEAVER_SITE_SURVEY.md and ADAPTIVE_BEAVER_ENGINEERING.md for current details.
+VALIDATION.md states what was actually tested for this release.

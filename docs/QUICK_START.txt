@@ -1,0 +1,348 @@
+RIVERS AND ROOTS 1.12.0 — QUICK START
+Minecraft Java Edition 1.21.1 • Fabric • Java 21
+
+INSTALL
+
+Create a Minecraft Java 1.21.1 profile with Fabric Loader 0.16.14 or newer.
+Copy the two files from the release bundle's mods folder into that profile's
+mods folder: Rivers and Roots 1.12.0 and the supplied Fabric API dependency.
+Keep one version of each. Launch with Java 21 and open your 1.21.1 world.
+
+Multiplayer requires Rivers and Roots 1.12.0 and Fabric API on the server and
+every client. Existing installations can use UPDATING_TO_1.12.0.txt.
+
+YOUR FIRST RIVER SURVEY
+
+1. Find a river or wetland with exposed freshwater. Craft a River Survey
+   Table and place it on a dry bank within 12 blocks of the water. A Small
+   project needs at least 40 connected water columns and a measured path
+   extending at least 20 water steps from the anchor.
+
+2. Right-click the table. Your actual game camera rises above the river
+   and looks straight down at the live terrain and wildlife. Start with
+   Small in the Size dropdown. The survey follows connected water around
+   bends, along branches and into connected side pools.
+
+3. If the table shows Survey this reach, select it and click Track task.
+   Close with Esc or Close & work, then walk towards the marked frontier.
+   Exploring loads the next stretch; the survey remembers earlier ground
+   while you move. Return to the table when the reach is fully assessed.
+
+4. Select a challenge to read its instructions and inspect its real-world
+   targets. Click Track task to keep its markers and progress visible
+   while walking. Selecting a challenge alone only inspects it.
+
+5. Close the camera and make the habitat improvements. The tracked HUD
+   shows progress, instructions, and the nearest site's distance and
+   coordinates. J clears the tracked task; you can rebind that key.
+
+6. Return to the table to collect verified quality uplift as Restoration
+   Marks. You can claim incremental improvement before finishing all tasks.
+   Open Rewards to buy Riverkeeper equipment or a Beaver Forage Bundle.
+   Completing the whole plan also awards its River Steward Plaque.
+
+Plans respond to the habitat that is missing. Possible work includes
+opening channels, reconnecting planted margins, mixing plant groups,
+adding flowers or aquatic plants, growing leafy shade, creating shallow
+riffles or deeper refuges, adding woody cover, and connecting side pools.
+Healthy existing features count. Every plan also has an overall-quality
+goal. Read the displayed quantities; the plan is not a fixed checklist.
+
+Beavers can now improve suitable habitat through dams and connected pools.
+Their actual changes count in the same habitat checks as your own work.
+
+CHOOSE A PROJECT SIZE
+
+  Small  — up to 50 water steps; up to 5 goals; final quality 70/100.
+           Needs 20 measured steps and 40 water columns.
+  Medium — up to 100 water steps; up to 8 goals; final quality 73/100.
+           Needs 70 measured steps and 160 water columns.
+  Large  — up to 175 water steps; up to 12 goals; final quality 76/100.
+           Needs 130 measured steps and 350 water columns.
+  Huge   — up to 300 water steps; up to 16 goals; final quality 79/100.
+           Needs 230 measured steps and 700 water columns.
+
+Goal maxima include the final quality goal; healthy reaches may need fewer.
+The sidebar explains whether the actual surveyed river qualifies. Selecting
+Huge for a small pond does not qualify it for a Huge reward. Changing size
+keeps the anchor and your physical work, creates a new plan, and clears the
+old tracked task. It does not reset rewards already earned at that site.
+
+LIVE CAMERA AND FIELDWORK CONTROLS
+
+  WASD / arrow keys       Pan; hold Shift to move faster.
+  Left / middle drag     Pan over the live world.
+  Q / E                  Rotate the view.
+  Wheel over the world   Zoom; + / - and the on-screen buttons also work.
+  Wheel over the sidebar Scroll the challenge list.
+  Right drag             Rotate and tilt the camera.
+  T / Tilt view button   Toggle the optional tilt and bird's-eye view.
+  H / Home button        Recenter the overhead view on loaded river terrain.
+  Click a challenge      Show instructions and focus its first loaded target.
+  F / Next target        Cycle that challenge's loaded target locations.
+  Track task             Keep one task visible after closing the camera.
+  Untrack / J            Clear its field markers and progress panel.
+  R / Refresh            Request a fresh assessment of the same reach.
+  Esc / Close & work     Restore normal controls; keep an explicitly
+                         tracked task visible while working.
+  F1                     Temporarily hide the field HUD and markers.
+
+Rebind J in Controls > Rivers and Roots > Clear tracked restoration task.
+
+The camera uses real chunks and Minecraft's normal render distance and fog.
+Pan and focus on individual locations when a long reach does not fit in
+view. Higher render distance can show more terrain where the server supplies
+it; selecting Huge does not make the entire 300-step reach render at once.
+
+Your character remains at the table while viewing the river. The world
+keeps running, and damage or losing the table ends the view. Close it to
+walk and build. The camera does not teleport you or provide remote building.
+
+Normal survey updates are requested about every ten seconds at 20 TPS;
+large scans share a bounded queue and can take longer. Tracked exploration
+keeps the table's own chunk available, without loading the entire river.
+Tracking ends if cleared, disconnected, or taken outside the selected range
+plus 64 blocks from the table. It also ends on death, changing worlds or
+losing the table. Reward evidence must be no more than five game minutes
+old when the accepted survey starts; time spent running the scan is allowed.
+Revisit older stretches if the claim panel asks for fresh observations.
+
+EARN MARKS AND EQUIP A RIVERKEEPER
+
+The survey records an accepted baseline before your work. Positive absolute
+quality uplift is multiplied by the measured water footprint. A poor river
+restored to good condition earns more than a small gain to an already
+excellent river of the same size. Moving the table or changing size does
+not reset previously paid improvement. See RESTORATION_REWARDS.md.
+
+Buy equipment in the table's Rewards tab:
+  Riverkeeper Hood       40 Marks — longer underwater breathing.
+  Riverkeeper Coat       65 Marks — crouch to resist water currents.
+  Riverkeeper Trousers   55 Marks — avoid reed-bed Slowness.
+  Marsh Waders           75 Marks — native Depth Strider III travel.
+  Riverbed Spade         45 Marks — faster underwater digging.
+  Beaver Forage Bundle   12 Marks — attract a suitable local colony.
+
+Wear all four clothing pieces and crouch for Quiet Approach: nearby herons
+and beavers tolerate close observation. Attacking suppresses the effect for
+five seconds at normal tick rate; hurting a creature still causes its
+normal response.
+The spade is separate. Repair clothing with leather and the spade with a
+diamond. Normal enchantment and armor rules apply.
+
+The Reed Planter and Watershed Staff no longer plant areas. Carry old ones
+to a Survey Table to exchange them for Marks. The craftable Survey Staff
+still gives quick habitat readings.
+
+SETTLE A BEAVER COLONY
+
+Use the Survey Table's Beavers tab (Sites on a compact screen) to assess
+potential settlement spots. Select a result to focus the exact forage-bundle
+placement and preview its pond, dam, lodge and earthworks. The table checks
+up to 64/80/88/96 alternatives by reach size and shows the best eight;
+it can finish early after finding four suitable alternatives.
+Green can mean Suitable after earthworks: the planned changes are part of
+the real colony work. Amber needs river restoration; red explains a rejection; grey
+needs exploration. Cards report mud, clearance and excavation counts.
+The preview is a sample of the selected connected river and does not place
+blocks or create a colony. Refresh after changing a site.
+
+Your first ten earned Marks also grant a Beaver Forage Bundle. Place it on
+a dry supported bank within twelve blocks of freshwater. The connected
+local river needs condition 60/100 or better; trees are no longer mandatory. Right-click for its status. Failed surveys keep their explanation;
+sneak-right-click with both hands empty to request one retry. If the river
+condition check is pending, that retry runs once when it finishes.
+After about a loaded minute a small colony can arrive; a spent bundle cannot
+keep producing more beavers.
+
+Watch them gnaw, pick up visible timber and return to the shared Stockpile.
+Gnaws one through four give a small mouth load. Only the fifth actual tree
+fall gives the full two-block log dragged behind at an angle. Timber enters
+the shared supply after a one-second deposit; loads survive save/reload.
+Their pool can rise by up to two blocks within a 48-block radius. Open
+terrain receives irregular, graded mud shoulders for water containment.
+Blue survey outlines show the planned pool edge; amber marks the dam/lodge.
+Brown marks the proposed earthworks. Beavers can build supported lodge pads,
+grade short approaches and cut modest obstacles in soft soil. Stable support,
+containment and protected construction still constrain sites. Beavers try
+smaller pools and alternative dams, and can gather loose river driftwood.
+
+After YOU successfully place a block within 64 horizontal blocks of a beaver
+habitat, a warning says that beavers may damage or destroy it. The action bar
+has a ten-second cooldown per player and habitat at normal tick rate. Chat
+receives your first warning for that habitat during the loaded world/server
+session. A remaining lodge or colony can keep the warning active after the
+dam is removed. Beaver construction does not trigger that player warning.
+Survey tables are exempt from that warning and construction tracking, even
+if they were placed in an older version. Beavers cannot damage the table.
+Cobblestone, obsidian and other blocks with blast resistance 6 or higher
+are protected from all beaver changes, including blocked-route clearance.
+
+Beavers avoid ordinary player structures and seek detours. A narrow path
+exception can clear at most two eligible log/fence obstacles needed for
+lodge/work access after repeated navigation failures. Autonomous changes
+respect mobGriefing and protection checks. Read BEAVER_GUIDE.md for details.
+
+Right-click a fresh gnaw mark for one Beaver Tooth Fragment. Four fragments
+craft a Beaver Tooth. Teeth craft and upgrade the four Sustainable Fishery tiers. The marked
+trunk has four saved gnaw stages; the FIFTH completed gnaw fells the tree.
+A cut at the second trunk block leaves a stump. Mining/replacing gnawed
+wood cannot rearm a fragment. Protected or exceptionally large trees remain
+standing; ordinary falling trees drop wood without damaging landing terrain.
+See BEAVER_TIMBER_GUIDE.md for load sizes, timing and the complete cycle.
+
+NEW RIVER LANDSCAPES
+
+Visit newly generated Overworld river chunks to see the reshaped channels,
+shallows, gravel bars and habitat variety. Some stretches start rich and
+healthy; others need substantial restoration. Old chunks are not reshaped.
+A Survey Table works in either, but survey before beginning improvements
+that you want credited. WORLD_GENERATION.md explains the terrain rules.
+
+CRAFT THE TABLE AND HABITAT MATERIALS
+
+River Survey Table — one table, shaped:
+  Top row:    Reed Bed, Compass, Reed Bed.
+  Middle row: Oak Planks, Book, Oak Planks.
+  Bottom row: Stick, empty, Stick.
+
+Riffle Gravel — four blocks, shapeless:
+  Three Gravel plus one Cobblestone.
+  This stable riverbed material does not fall and supports Reed Beds.
+  Leave water above it. Natural gravel also satisfies shallow-riffle goals.
+
+Brushwood Bundles — three bundles, shaped:
+  Top row:    Stick, Stick, Stick.
+  Middle row: Reed Bed, Reed Bed, Reed Bed.
+  Bottom row: Stick, Stick, Stick.
+  Low, passable cover for solid banks. Bundles can be waterlogged, but
+  woody bank-shelter goals ask for dry bank cover.
+
+Other useful recipes:
+  Reed Beds: two sugar cane + one seagrass -> two beds, shapeless.
+  Rushes: one sugar cane + one seagrass -> two rushes, shapeless.
+  Marsh Iris: one blue orchid + one seagrass -> two iris, shapeless.
+  Field Journal: book + feather + Reed Bed, shapeless.
+  Survey Staff: a diagonal of bottom-left stick, centre stick,
+                and top-right amethyst shard.
+
+The craftable Survey Staff provides habitat reports. For nests, baskets, thatch and mats, see
+LIVING_WETLANDS_GUIDE.txt. Natural plants generate in new river/swamp terrain;
+plant explored areas yourself. Restoration works in existing terrain.
+
+TRY IT IN CREATIVE
+
+Open the Rivers and Roots Creative tab or Creative Search. All current
+items and all 21 custom blocks are available, including lodges, dams,
+openings, reinforced mud and Stockpiles. Gnawed logs offer eight wood
+types at four cut stages. Beaver Pool Water Bucket places stationary
+water with player ownership; hand-placed structures do not start a colony.
+The two retired mass-planting rewards remain hidden compatibility items.
+
+/give @s riversandroots:river_survey_table
+/give @s riversandroots:riffle_gravel 32
+/give @s riversandroots:brushwood_bundle 8
+/give @s riversandroots:reed_bed 32
+/give @s riversandroots:rushes 32
+/give @s riversandroots:marsh_iris 32
+/give @s riversandroots:heron_spawn_egg 2
+/give @s riversandroots:beaver_spawn_egg 2
+/give @s riversandroots:beaver_forage_bundle
+/give @s riversandroots:heron_nest
+/give @s riversandroots:field_journal
+/give @s riversandroots:survey_staff
+
+Find the Spade under Tools & Utilities and the Riverkeeper clothing under
+Combat. The reward Waders carry Depth Strider III. Beaver eggs are in Spawn
+Eggs; forage and tooth items are also available for Creative testing.
+
+Use a river long and wide enough for the selected tier. Put reeds, rushes
+and iris on suitable dirt, sand, gravel, clay or mud, with water touching
+the plant or its bank. Leave open water between patches. Boats stop at Reed
+Beds; creatures push through with Slowness I. Cast three to six blocks from
+reeds for their fishing benefit while keeping the bobber in clear water.
+
+WATCH A HERON FAMILY
+
+Place a nest on a supported dry bank close to the water. Spawn two adults
+nearby, then feed each raw cod or salmon. In Survival, sneak as you approach.
+A suitable nest develops two eggs. Eggs need about five attended, loaded
+minutes to hatch. Chicks grow over ten loaded minutes; feeding accelerates
+growth. Herons fish more around dawn/dusk, rest occasionally at midday and
+sleep at night. They can fly between suitable patches and carry a visible
+fish back to chicks. Watch their planted crouch and fast takeoff wingbeats.
+
+STAFF, JOURNAL AND COMMANDS
+
+Ordinary Survey Staff use gives a quick habitat report. Sneak-use opens a
+nearby River Survey Table. The journal keeps discoveries, recent surveys,
+completed sites and any old timed project's location as a reference.
+
+  /riversandroots journal                Open your journal.
+  /riversandroots survey                 Read local watershed conditions.
+  /riversandroots restoration start      Open a nearby River Survey Table.
+  /riversandroots restoration status     Open a nearby River Survey Table.
+  /riversandroots restoration abandon    Clear an old project reference.
+  /riversandroots watershed inspect      Inspect local watershed conditions.
+  /riversandroots watershed rescan       Queue a watershed scan; needs
+                                        cheats/operator permission level 2.
+
+The other commands above are available to ordinary players. The watershed
+report normally refreshes about once a minute; the table's connected-reach
+assessment has its own shorter interval. Abandon does not reset a table's
+plan or erase discoveries and completed rewards. Use Untrack or J to end
+current field tracking.
+
+FILES
+
+mods/                       The mod JAR and Fabric API dependency.
+source/                     Complete Gradle project, documentation and tests.
+model/                      Editable heron and beaver Blockbench projects.
+previews/                   Model and content previews, not game screenshots.
+RIVER_SURVEY_GUIDE.txt       Full camera, fieldwork, challenges and tools guide.
+BEAVER_GUIDE.md              Beavers, warnings, construction and water behavior.
+RESTORATION_REWARDS.md       Riverkeeper gear and measured-uplift accounting.
+WORLD_GENERATION.md          New river terrain, forms and conditions.
+UPDATING_TO_1.12.0.txt         Installation and restoration-plan migration.
+LIVING_WETLANDS_GUIDE.txt     Wildlife, plants, crafts and journal details.
+README.md                   Full installation and development guide.
+VALIDATION.md               Completed checks and current playtesting limits.
+
+Original code and original assets are MIT-licensed. The imported Exotic Birds
+heron model and texture, credited to Pavocado / ThePavoReality, retain their
+original All Rights Reserved status; see THIRD_PARTY_NOTICES.txt. Fabric API
+retains its own notices. The supplied Forge Exotic Birds JAR is not a
+dependency for this Fabric build.
+
+BEAVER CONSTRUCTION
+
+Workers now prepare a shared Stockpile beside the works and fell trees
+intersecting the actual footprint before placing banks, dams or lodge
+parts. Gnaws 1–4 give the small mouth log; only the fifth actual tree
+fall gives the full dragging log. Every load must be deposited.
+
+Right-click a Stockpile to inspect its supply. Empty, Low, Stocked and
+Overflowing tiers use the original two-block timber model. Craft one
+from three logs and four sticks. A collected filled pile retains its
+wood when placed again. Keep its staging area and access clear.
+
+Reinforced mud has visible through-logs and uses vanilla mud. Original
+water columns more than two blocks deep or farther than two orthogonal
+steps from dry shore use solid dam support. Dams have a framed submerged
+2x1, 2x2 or 3x2 opening with a clear continuous centre. Read
+BEAVER_TIMBER_GUIDE.md for current delivery, clearance and structure rules.
+
+DAM PROFILES AND POOL FILLING IN 1.12.0
+
+New colony plans use bowed dams, broader lower timber toes, uneven tops
+and retaining banks with varied margins and stepped shoulders. Completed
+colonies retain their placed layout. Existing dam openings receive the
+fix for overlapping timber and mud faces without changing the original
+full-size log texture or the supplied lodge model.
+
+One- and two-block water rises are tried before a useful-existing-pool
+fallback. The retaining work must finish before actual source water fills
+from the bottom upward. Missing retaining terrain or a blocked lower cell
+pauses the fill; it resumes after the obstruction is removed and the
+terrain is loaded and checked again. Save/reload keeps its progress.
+The final surface never exceeds two blocks above the original river.

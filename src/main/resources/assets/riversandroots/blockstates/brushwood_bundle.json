@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/brushwood_bundle",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/brushwood_bundle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/brushwood_bundle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/brushwood_bundle",
+      "y": 270
+    }
+  }
+}

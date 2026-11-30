@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/fishery_catch_store",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/fishery_catch_store",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/fishery_catch_store",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/fishery_catch_store",
+      "y": 270
+    }
+  }
+}

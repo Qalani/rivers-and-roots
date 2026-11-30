@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/river_steward_plaque",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/river_steward_plaque",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/river_steward_plaque",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/river_steward_plaque",
+      "y": 270
+    }
+  }
+}

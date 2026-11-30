@@ -1,0 +1,333 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "copper": "riversandroots:block/fishery_patinated_copper",
+    "rope": "riversandroots:block/fishery_rope",
+    "cloth": "minecraft:block/white_wool",
+    "stitch": "minecraft:block/sandstone_top",
+    "eye": "riversandroots:block/fishery_wet_timber",
+    "particle": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "name": "mast_foot",
+      "from": [
+        -0.35,
+        0,
+        -0.35
+      ],
+      "to": [
+        0.35,
+        0.55,
+        0.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.1
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "timber_mast",
+      "from": [
+        -0.18,
+        0.55,
+        -0.18
+      ],
+      "to": [
+        0.18,
+        9.35,
+        0.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            0.72,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "copper_finial",
+      "from": [
+        -0.28,
+        9.35,
+        -0.28
+      ],
+      "to": [
+        0.28,
+        9.8,
+        0.28
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            0.9000000000000021
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.12,
+            1.12
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower_lashing",
+      "from": [
+        -0.24,
+        6.0,
+        -0.24
+      ],
+      "to": [
+        0.24,
+        6.35,
+        0.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.6999999999999993
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        },
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        }
+      }
+    },
+    {
+      "name": "upper_lashing",
+      "from": [
+        -0.24,
+        8.95,
+        -0.24
+      ],
+      "to": [
+        0.24,
+        9.3,
+        0.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.7000000000000028
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        },
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            0,
+            0,
+            0.96,
+            0.96
+          ]
+        }
+      }
+    }
+  ]
+}

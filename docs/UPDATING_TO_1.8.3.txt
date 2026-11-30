@@ -1,0 +1,37 @@
+RIVERS AND ROOTS 1.8.3 — YOUR BEAVER LODGE
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Fully close Minecraft and stop a separate server before replacing the older
+Rivers and Roots JAR with rivers-and-roots-1.8.3.jar. Keep one version of this
+mod and one compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+Existing lodges receive the supplied model when resources load. Their block
+identifier, saved facing, colony records and construction behaviour remain.
+No new world or rebuilt colony is needed to see the new lodge appearance.
+
+THE MODEL AND MATERIALS
+
+The lodge now uses the model you supplied in beaver-lodge.json and the
+matching Blockbench project. Its original angled logs and texture mapping
+are retained through a custom client model loader for Minecraft 1.21.1.
+
+Minecraft's official mud texture fills the gaps and lines the interior
+walls. The mod obtains that material from the game's block atlas, so a
+resource pack that replaces vanilla mud also affects the lodge. The custom
+mud image embedded in the supplied project is not used by the mod.
+
+The adapted editable Blockbench project and original JSON reference are in
+model/structures. The source includes the reproducible importer.
+USER_LODGE_PREVIEW.png shows the actual exterior and interior geometry;
+it is a model render rather than an in-game screenshot.
+
+All previous adaptive engineering, survey-site previews, protected-build
+checks and the guarded removal of obsolete lodge backing remain in place.
+The dam artwork and waterlogged swimming sill are unchanged.
+
+BEAVER_STRUCTURE_ART.md explains the model integration. VALIDATION.md
+records the current build, asset and client model checks and their scope.

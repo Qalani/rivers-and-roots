@@ -1,0 +1,174 @@
+UPDATING RIVERS AND ROOTS TO 1.5.0
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL THE UPDATE
+
+1. Stop Minecraft or your server and keep a backup of the world.
+2. Remove the older Rivers and Roots JAR from the mods folder and install
+   the 1.5.0 JAR. Keep one Rivers and Roots version installed.
+3. Keep Fabric Loader 0.16.14 or newer and a compatible Fabric API for
+   Minecraft 1.21.1. The release bundle includes its Fabric API dependency.
+   Continue to launch with Java 21.
+4. On multiplayer, update the server and every client to the same version.
+5. Open the existing 1.21.1 world. A new world is not required.
+
+There are no additional runtime dependencies for this update. The adapted
+heron model and texture are included; the supplied Forge Exotic Birds JAR
+is not a dependency for this Fabric build.
+
+WHAT CHANGES IN RESTORATION
+
+The River Survey Table still moves your actual camera over live terrain,
+opening with a straight-down bird's-eye view. Version 1.5.0 adds selectable
+project sizes, plans based on each river's deficiencies, persistent task
+tracking, exploration of extended reaches, and practical reward tools.
+
+  Size      Connected range    Maximum goals    Final quality
+  Small     50 water steps     5                70/100
+  Medium    100 water steps    8                73/100
+  Large     175 water steps    12               76/100
+  Huge      300 water steps    16               79/100
+
+Goal maxima include the final overall-quality goal. Healthy reaches may
+receive fewer tasks. Plans choose among channel opening, planted margins,
+plant diversity, flowers, aquatic planting, leafy shade, shallow riffles,
+deeper refuges, woody shelter and side pools, according to what is missing.
+
+A tier also needs a real connected reach of sufficient size:
+
+  Small: at least 20 measured path steps and 40 connected water columns.
+  Medium: at least 70 steps and 160 columns.
+  Large: at least 130 steps and 350 columns.
+  Huge: at least 230 steps and 700 columns.
+
+Both measurements must qualify. A larger selection does not make a small
+pond eligible for the larger reward. The sidebar explains unmet conditions.
+
+EXISTING TABLES AND HABITAT WORK
+
+A 1.4 table retains its original river anchor. Its old fixed seven-goal
+plan is replaced once by a plan based on the current habitat, after the
+new survey is complete and the selected tier qualifies. Existing plants,
+pools, riffles, cover and open water count towards that assessment. The
+update does not remove those physical improvements.
+
+An old tiny pond may fall short of the new Small requirements. Extend its
+connected waterway or establish a table beside a qualifying river. The
+table does not silently jump to an unrelated pond if its anchor is drained.
+
+After migration, the new plan's target locations stay fixed between normal
+refreshes and world reloads. Changing Size intentionally generates another
+plan at the same anchor and clears the old tracked task. Your physical
+work remains. The selected size is saved with the table.
+
+Water and bank observations are refreshed after loading the table or
+reloading the world. A table may briefly show Survey this reach before its
+plan or current progress can be assessed.
+
+EXPLORING AND TRACKING
+
+For a reach that extends into unloaded terrain, select Survey this reach,
+click Track task, close the camera, and walk to the marked frontier. The
+survey retains earlier observations while your normal movement loads the
+next part. It temporarily keeps the table's own chunk available during
+tracking, without loading the entire river.
+
+For habitat work, select a challenge and click Track task before closing
+the camera. Its progress, short instructions, nearest-site distance and
+coordinates remain in a small HUD panel; loaded target sites stay marked.
+Selecting a task alone only inspects it. F or Next target cycles loaded
+sites in the survey camera.
+
+Use Untrack or the default J key to clear field tracking. Rebind J under
+Controls > Rivers and Roots > Clear tracked restoration task. Closing the
+camera keeps a tracked task. Changing size clears it. Tracking also ends
+on disconnect, death, changing worlds, losing the table, or moving beyond
+the selected range plus 64 horizontal blocks from the table.
+
+The camera uses normal Minecraft terrain rendering and fog. Large reaches
+may require panning and focusing on individual sites. Higher render distance
+can help where the server supplies chunks; choosing Huge does not force
+all 300 water steps to render simultaneously.
+
+NEW FUNCTIONAL REWARDS
+
+Small — Reed Planter
+  Plant a local 3-by-3 patch using your off-hand Reed Beds, Rushes, Marsh
+  Iris, sugar cane or seagrass. Existing plants and solid blocks remain.
+  256 durability; repair with bamboo in an anvil.
+
+Medium — Riverbed Spade
+  Diamond-speed shovel with diamond durability. Held in the main hand,
+  it removes the normal submerged mining multiplier penalty. The separate
+  floating penalty remains, so standing on the bed helps. Repair with
+  diamonds in an anvil.
+
+Large — Marsh Waders
+  Equip these leather-protection boots for native Depth Strider III
+  underwater movement. 260 durability; repair with leather in an anvil.
+
+Huge — Watershed Staff
+  Plant up to a 5-by-5 patch using off-hand supplies, accepting the
+  Planter's plants plus flowers and saplings. Off-hand bone meal can also
+  tend existing Rushes and Marsh Iris, producing their usual extra plants
+  without removing the parents. 1,024 durability; repair with amethyst
+  shards in an anvil.
+
+Planting tools skip unsuitable, blocked, out-of-reach or unloaded positions.
+Each successful placement or tending action consumes the supplied item and
+one durability. They respect normal placement and permission checks.
+They have no crafting recipes: earn them through restoration.
+
+Higher-tier claims include any lower-tier tools not yet earned by that
+player at that site. Completing Large first grants the Planter, Spade and
+Waders; later completing Huge there grants the remaining Staff. Each
+successful site can still award one decorative River Steward Plaque per
+player. The rewards are recorded by dimension and river-anchor chunk;
+replacing the table does not reset the record.
+
+OLDER CLAIMS, JOURNALS AND TIMED PROJECTS
+
+Existing plaque claims stay recorded. Tool claims use a separate new record,
+so an earlier completed site can earn the new tools after its current plan
+qualifies, without granting a second plaque. Journal discoveries, survey
+history, wildlife and habitat blocks remain usable.
+
+For pre-1.4 timed projects, the journal retains the old project location as
+a reference. Craft a table there to assess the habitat under the current
+system. Old elapsed time does not complete the new physical challenges.
+The restoration abandon command clears the old location reference while
+preserving discoveries, rewards and any placed table or current plan.
+
+The craftable Survey Staff still provides habitat reports; sneak-use opens
+a nearby table. The earned Watershed Staff is a separate planting tool.
+
+FRESH CHECKS AND SETTINGS
+
+Complete the selected goals together, return to the table, and choose
+Claim reward. The server requests a new survey before awarding anything.
+The reach must have no unknown survey areas, meet the chosen tier's actual
+extent, and use observations no more than five game minutes old when the
+accepted survey begins. Time spent running that scan is allowed. Revisit
+older stretches if the table asks for fresh field observations.
+There is no healthy-condition waiting timer.
+
+Existing config/riversandroots.json settings remain usable. Missing settings
+use defaults. restorationRange defaults to 50 and now supports the four
+sizes; use 50, 100, 175 or 300 for new tables. Existing tables keep their
+selected size until changed in the Size dropdown. The default table refresh
+remains 200 ticks, about ten seconds at 20 TPS; scans share a bounded work
+queue. restorationHoldTicks remains readable for compatibility and has no
+effect on these physical challenges.
+
+Heron behavior, nests, chicks, recipes and the original imported model and
+texture are preserved. Wetland plants generate naturally in newly generated
+terrain; explored terrain can be planted by hand. All current restoration
+features work in existing suitable freshwater terrain.
+
+READ NEXT
+
+QUICK_START.txt gives installation, recipes and the first-project workflow.
+RIVER_SURVEY_GUIDE.txt covers every task kind, tool, control and survey limit.
+LIVING_WETLANDS_GUIDE.txt covers wildlife, plants, crafts and journal use.
+VALIDATION.md records completed checks and current playtesting limits.
+THIRD_PARTY_NOTICES.txt records the imported heron assets and other credits.

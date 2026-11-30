@@ -1,0 +1,1106 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "wet": "riversandroots:block/fishery_wet_timber",
+    "rope": "riversandroots:block/fishery_rope",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "woven": "riversandroots:block/woven_reed_mat",
+    "wicker": "riversandroots:block/wicker",
+    "rushes": "riversandroots:block/rushes",
+    "brushwood": "riversandroots:block/brushwood",
+    "soil": "minecraft:block/mud",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "particle": "riversandroots:block/fishery_weathered_timber"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.28,
+        0.28,
+        0.28
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "roof_edge_binding_-16_16_west_0",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        1,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_edge_binding_-16_16_south_0",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        1,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_end_fascia_30_south_0",
+      "from": [
+        2,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0.6666666666666666,
+            0.0,
+            5.333333333333334,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-16_16_west_0",
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        2,
+        3.375,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.375
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-16_16_up_0",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        3.375,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-16_16_south_0",
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        2,
+        3.375,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.375
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-14_16_west_0",
+      "from": [
+        2,
+        3.375,
+        0
+      ],
+      "to": [
+        4,
+        4.125,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            0.7499999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-14_16_down_0",
+      "from": [
+        3,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        4.125,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            1.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-14_16_down_1",
+      "from": [
+        2,
+        0,
+        0
+      ],
+      "to": [
+        3,
+        4.125,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            3.0,
+            1.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-14_16_up_0",
+      "from": [
+        2,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        4.125,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-14_16_south_0",
+      "from": [
+        2,
+        1,
+        0
+      ],
+      "to": [
+        4,
+        4.125,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-12_16_west_0",
+      "from": [
+        4,
+        4.125,
+        0
+      ],
+      "to": [
+        6,
+        4.875,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-12_16_west_1",
+      "from": [
+        4,
+        4.125,
+        14
+      ],
+      "to": [
+        6,
+        4.875,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-12_16_down_0",
+      "from": [
+        4,
+        0,
+        0
+      ],
+      "to": [
+        6,
+        4.875,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-12_16_up_0",
+      "from": [
+        4,
+        0,
+        0
+      ],
+      "to": [
+        6,
+        4.875,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-12_16_south_0",
+      "from": [
+        4,
+        1,
+        0
+      ],
+      "to": [
+        6,
+        4.875,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.8750000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-10_16_west_0",
+      "from": [
+        6,
+        4.875,
+        0
+      ],
+      "to": [
+        8,
+        5.625,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            0.7499999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-10_16_west_1",
+      "from": [
+        6,
+        4.875,
+        14
+      ],
+      "to": [
+        8,
+        5.625,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            0.7499999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-10_16_down_0",
+      "from": [
+        6,
+        0,
+        0
+      ],
+      "to": [
+        8,
+        5.625,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-10_16_up_0",
+      "from": [
+        6,
+        0,
+        0
+      ],
+      "to": [
+        8,
+        5.625,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-10_16_south_0",
+      "from": [
+        6,
+        1,
+        0
+      ],
+      "to": [
+        8,
+        5.625,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            4.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-8_16_west_0",
+      "from": [
+        8,
+        5.625,
+        0
+      ],
+      "to": [
+        10,
+        6.375,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            0.7500000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-8_16_west_1",
+      "from": [
+        8,
+        5.625,
+        14
+      ],
+      "to": [
+        10,
+        6.375,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            0.7500000000000002
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-8_16_down_0",
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        6.375,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-8_16_up_0",
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        6.375,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-8_16_south_0",
+      "from": [
+        8,
+        1,
+        0
+      ],
+      "to": [
+        10,
+        6.375,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            5.375
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-6_16_west_0",
+      "from": [
+        10,
+        6.375,
+        0
+      ],
+      "to": [
+        12,
+        7.125,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-6_16_west_1",
+      "from": [
+        10,
+        6.375,
+        14
+      ],
+      "to": [
+        12,
+        7.125,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-6_16_down_0",
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        7.125,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-6_16_up_0",
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        7.125,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-6_16_south_0",
+      "from": [
+        10,
+        1,
+        0
+      ],
+      "to": [
+        12,
+        7.125,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-4_16_west_0",
+      "from": [
+        12,
+        7.125,
+        0
+      ],
+      "to": [
+        14,
+        7.875,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-4_16_west_1",
+      "from": [
+        12,
+        7.125,
+        14
+      ],
+      "to": [
+        14,
+        7.875,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-4_16_down_0",
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        14,
+        7.875,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-4_16_up_0",
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        14,
+        7.875,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-4_16_south_0",
+      "from": [
+        12,
+        1,
+        0
+      ],
+      "to": [
+        14,
+        7.875,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-2_16_west_0",
+      "from": [
+        14,
+        7.875,
+        0
+      ],
+      "to": [
+        16,
+        8.625,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            0.7500000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-2_16_west_1",
+      "from": [
+        14,
+        7.875,
+        14
+      ],
+      "to": [
+        16,
+        8.625,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#reed",
+          "uv": [
+            14.0,
+            0.0,
+            16.0,
+            0.7500000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-2_16_down_0",
+      "from": [
+        14,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8.625,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-2_16_up_0",
+      "from": [
+        14,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8.625,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "roof_sheaf_-2_16_south_0",
+      "from": [
+        14,
+        1,
+        0
+      ],
+      "to": [
+        16,
+        8.625,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#reed",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            7.625
+          ]
+        }
+      }
+    }
+  ]
+}

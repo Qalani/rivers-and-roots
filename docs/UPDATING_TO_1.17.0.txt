@@ -1,0 +1,25 @@
+RIVERS AND ROOTS 1.17.0 — MINECRAFT 1.21.1 / FABRIC
+
+INSTALL
+
+Close Minecraft. Replace the previous Rivers and Roots JAR with rivers-and-roots-1.17.0.jar and keep one copy of the mod. Update every multiplayer client and the server together.
+
+The target remains Minecraft Java 1.21.1, Java 21, Fabric Loader 0.16.14 or later, and Fabric API for 1.21.1. The complete bundle includes the tested fabric-api-0.116.3+1.21.1.jar if needed; do not install a duplicate copy.
+
+YOUR EXISTING FISHERY
+
+Your 1.16 building, central water-level landing, side docks, scanner canopy and rear catch store keep their layout and recipes. No new crafting is needed. Existing stored fish and earned fractional catches remain. Older virtual boat trips restart with real skiffs and a dockhand instead of completing as invisible rewards.
+
+Skiffs now have real hitboxes, 20 health and nine cargo slots. Right-click opens cargo. Sneak-right-click with a plank repairs four health. A returning fleet earns catch into its actual boats; the 12-health dockhand then walks out, lifts up to 16 fish at a time and carries them into storage. Right-click a loaded worker to retrieve its catch.
+
+Full storage or a broken dock does not erase the worker's carried fish. Make space, repair the walkway or collect the fish yourself. A destroyed crew member can be replaced after 30 seconds of game time. Unloaded entities are not replaced, and unloading/reloading does not generate extra fish or teleport boats home.
+
+If updating from 1.15 or earlier, keep the main fishery on a dry bank, place a Fishery Landing in water one block in front and one block below it, and move side docks to that row (up to two each side). Leave clear water in front of each berth. The canopy belongs directly above the core; the catch store belongs directly behind it. Old building tiers now behave as one standard core.
+
+LIVE RESTORATION TRACKING
+
+Select a task at the River Survey Table and click Track. Its loaded work sites now update while you build, with progress reflected in both the top-right tracker and the table. Whole-river quality and reward checks still use the complete connected-reach survey.
+
+For Shape a shallow riffle, the counter measures marked water columns with exactly one water block over Riffle Gravel or natural gravel. An 8-column goal needs eight suitable columns, rather than any eight placed gravel blocks. Raise a deep bed until one water block remains and keep the river connected.
+
+Read docs/FISHERY_1.17.0_GUIDE.md for all four upgrade recipes, placement and crew controls. The earlier relaxed boat journeys, scanner patches, herons and beavers remain included.

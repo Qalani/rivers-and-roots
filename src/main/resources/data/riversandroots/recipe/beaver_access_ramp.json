@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " M",
+    "LM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:mud"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "id": "riversandroots:beaver_access_ramp",
+    "count": 2
+  }
+}

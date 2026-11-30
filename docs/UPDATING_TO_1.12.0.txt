@@ -1,0 +1,55 @@
+RIVERS AND ROOTS 1.12.0 — CREATIVE BLOCKS, DAM PROFILES AND POOLS
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+Close Minecraft and stop a separate server before updating. Replace the
+previous mod with rivers-and-roots-1.12.0.jar, keeping one Rivers and Roots
+JAR. Update clients and server together. Use Fabric API 0.116.3+1.21.1
+(included) and Fabric Loader 0.16.14 or later; 0.16.14 is the tested loader.
+Keep a backup of your existing world. A new world is not required.
+
+CREATIVE INVENTORY
+Open the Rivers and Roots tab or use Creative Search. Every current mod
+item and all 21 registered custom blocks now have a usable entry,
+including the lodge, solid dam, opening, reinforced mud and Stockpile.
+Gnawed logs have eight wood types at each of four stages. They place with
+the selected appearance and no free collectible tooth fragment.
+
+Beaver Pool Water Bucket places stationary water. It keeps normal bucket
+waterlogging behavior and marks free water as player placed, so a colony
+will not remove that water when its own pool recedes. Hand-placed dam and
+lodge blocks are building materials; they do not create a colony or start
+automatic flooding. The two retired mass-planting items remain hidden.
+
+DAM OPENING FLICKER
+Overlapping mud bindings and coplanar timber faces have been removed from
+the opening geometry. Existing placed opening blocks receive this fix.
+The supplied full-size logs, their UVs and original texture are retained.
+The actual submerged passage remains clear through every dam layer.
+
+IRREGULAR DAMS AND WALLS
+New plans curve the dam toward its banks, vary its upstream/downstream
+outlines, widen the lower timber toes and add uneven upper courses.
+Retaining banks have varied shore margins and stepped shoulders. All
+variation keeps the required water-retaining height continuous.
+Completed colonies keep their existing placed layout. The supplied lodge
+model and existing stockpile/wood-delivery system remain unchanged.
+
+POOL WATER
+The planner tries one- and two-block rises before its useful-existing-pool
+fallback. Two blocks above the original river is the maximum rise.
+The whole retaining construction must finish before filling begins.
+Actual source water is added gradually from the bottom upward, with
+containment rechecked in bounded steps before each new layer.
+
+Unloaded retaining chunks pause filling. A protected block, changed lower
+cell or missing support also pauses the exact pending position instead
+of being skipped. Clear the obstruction and keep the terrain loaded to
+resume. Save/reload preserves progress; containment is checked again.
+Opening a retaining face or dismantling the dam starts gradual recession
+of the colony's added water, preserving original water and player edits.
+
+Good river condition (60/100 by default) remains the main attraction gate.
+Survey-table immunity, strong-block protection, gnaw progress, tree
+clearance, shared stockpiles and existing water ownership are retained.
+
+See BEAVER_GUIDE.md, BEAVER_DAM_ART.md and VALIDATION.md for details.

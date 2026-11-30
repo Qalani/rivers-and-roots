@@ -1,0 +1,223 @@
+{
+  "release": "1.21.0",
+  "authoring": "Original named native cuboids, explicit UVs and existing material references",
+  "generator": "art/riverkeeper_building_assets.py",
+  "license": "MIT for original project assets",
+  "palette": "Weathered and wet timber, rope, woven reeds and wicker, thatch, aged and patinated copper, warm light",
+  "new_raster_assets": [
+    {
+      "file": "src/main/resources/assets/riversandroots/textures/entity/signs/riverkeeper.png",
+      "sha256": "415cc01264201be0cb1e42fb5c1d5d84828ab442ce7688d086f3df886d02f60b",
+      "method": "UV atlas assembled from three existing original project sprites; no vanilla pixels"
+    }
+  ],
+  "vanilla_texture_pixels_embedded": false,
+  "vanilla_references": [
+    "minecraft:block/mud",
+    "minecraft:block/ochre_froglight_side"
+  ],
+  "surfaces": "All opaque axis-aligned internal/shared faces removed before per-cell clipping",
+  "world_model_bounds": [
+    0,
+    16
+  ],
+  "deck_top_pixels": 16,
+  "bridge_offsets": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "hide_offsets": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      1,
+      0,
+      -1
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      -1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      -1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      2,
+      -1
+    ],
+    [
+      1,
+      2,
+      -1
+    ],
+    [
+      -1,
+      2,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      -1,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      -1,
+      3,
+      -1
+    ],
+    [
+      0,
+      3,
+      -1
+    ],
+    [
+      1,
+      3,
+      -1
+    ],
+    [
+      -1,
+      3,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      3,
+      0
+    ],
+    [
+      -1,
+      3,
+      1
+    ],
+    [
+      0,
+      3,
+      1
+    ],
+    [
+      1,
+      3,
+      1
+    ]
+  ],
+  "hide_door_and_interior": "Actual air at center and north doorway on both wall levels; no placeholder blocks",
+  "sign": "Vanilla editable standing/wall sign body and text with original weathered-timber UV atlas",
+  "inventory_models": "Whole bridge and hide assemblies scaled to native inventory bounds",
+  "pennant": "Separate original generator art/riverkeeper_pennant_assets.py"
+}

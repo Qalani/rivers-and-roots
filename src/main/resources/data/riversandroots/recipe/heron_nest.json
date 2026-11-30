@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "RSR",
+    "S S"
+  ],
+  "key": {
+    "R": {
+      "item": "riversandroots:reed_bed"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "riversandroots:heron_nest",
+    "count": 1
+  }
+}

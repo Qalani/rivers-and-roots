@@ -1,0 +1,54 @@
+RIVERS AND ROOTS 1.27.0 — TRANSPORT PLANNING AND ASSIGNMENT
+
+Minecraft Java 1.21.1 / Fabric / Java 21.
+Close Minecraft and replace the old mod with rivers-and-roots-1.27.0.jar.
+Keep only one Rivers and Roots JAR and keep Fabric API for 1.21.1 installed.
+Update clients and server together: the planning and landing-menu messages changed.
+Back up the world before updating. No new world or separate resource download is needed.
+
+THE SAME CAMERA IN BOTH PLANNERS
+Transport Hub and River Survey Table now use one shared camera/control implementation.
+WASD or arrows pan; Shift pans faster; Q/E rotates.
+Left or middle drag grabs the terrain. Right drag rotates horizontally and tilts vertically.
+T or Tilt view toggles overhead/tilted views. H, Home or the Home button resets the view.
+Wheel, +/- and keypad +/- zoom. Both screens have the same visible camera buttons.
+Your character stays at the desk; loaded-terrain limits and camera/HUD restoration remain.
+
+CHOOSE A POSSIBLE ROUTE BY CLICKING ITS LINE
+Open the Transport Hub and let its connected-water survey and preview search finish.
+It checks possible connections among nearby loaded landings, even before they are linked
+or supplied with crew, boats or cargo. Results appear progressively within the work budget.
+Click a route line. Shared stretches or two available directions open named choices.
+Choose the intended source -> destination, then click Link route to apply it.
+Marker selection and the Source/To buttons remain available.
+Range is directional: a Range Tower extends the sending landing's allowance.
+Preview searches and actual travel use loaded, clear water; they do not load chunks.
+
+NAME YOUR LANDINGS
+Right-click a Delivery Landing and edit the name in its cargo menu.
+Use Save or Enter to apply up to 48 plain characters; Unicode names are supported.
+Saving an empty field restores Delivery Landing. Surrounding whitespace is removed.
+The saved name appears in the hub and its route choices and survives world reloads.
+Rename each landing at its own menu; its cargo, crews, berths and route stay intact.
+
+ASSIGNING A TRANSPORT SKIFF
+Launch a Transport Skiff in front of a free berth and add a River Crew to its empty seat.
+Empty its cargo before assignment; installed Speed/Capacity modules can remain fitted.
+It must be unassigned, within four horizontal blocks of a free berth's mooring water,
+at the same surface-water height, with a clear water approach to that berth.
+Open Fleet at the hub, select the source and boat, and click Assign skiff when eligible.
+The Fleet message and actual command now use the same physical eligibility check.
+Diagnostics distinguish crew, cargo, prior ownership, full/reserved berths, distance,
+water height, facing, and obstacles or unloaded water along the approach.
+The boat approaches the berth physically after assignment; assignment does not teleport it.
+
+EXISTING SAVES AND CRAFTING
+Existing 1.26 boats, workers, UUIDs, routes, cargo, names, modules and upgrades remain saved.
+No boats or landings need rebuilding just to adopt this update.
+All 1.26 crafting recipes, module tiers, cargo limits, range and crane effects are unchanged.
+Models, textures and audio resources retain their existing 1.26 bytes.
+The earlier 1.25 delivery-boat and single-boat-landing migrations remain available.
+The River Waybill stays retired; the Transport Hub remains the route-planning block.
+
+See docs/RIVER_DELIVERIES.md for full setup, controls, placement and exact recipes.
+See CHANGELOG.md and VALIDATION.md for changes, executed checks and testing limits.

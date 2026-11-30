@@ -1,0 +1,22 @@
+{
+  "block.riversandroots.riverkeeper_boardwalk": "Riverkeeper Boardwalk",
+  "block.riversandroots.riverkeeper_boardwalk_corner": "Riverkeeper Boardwalk Corner",
+  "block.riversandroots.riverkeeper_boardwalk_steps": "Riverkeeper Boardwalk Steps",
+  "block.riversandroots.riverkeeper_footbridge": "Riverkeeper Footbridge",
+  "block.riversandroots.riverkeeper_viewing_hide": "Riverkeeper Viewing Hide",
+  "block.riversandroots.riverkeeper_marker_sign": "Riverkeeper Marker Sign",
+  "block.riversandroots.riverkeeper_wall_marker_sign": "Riverkeeper Marker Sign",
+  "block.riversandroots.riverkeeper_habitat_basket": "Riverkeeper Habitat Basket",
+  "block.riversandroots.riverkeeper_lantern": "Riverkeeper Lantern",
+  "block.riversandroots.riverkeeper_boardwalk.tip": "Waterloggable timber deck for riverside paths.",
+  "block.riversandroots.riverkeeper_boardwalk_corner.tip": "Turn your path with L-shaped timber joinery.",
+  "block.riversandroots.riverkeeper_boardwalk_steps.tip": "Four shallow treads; the low end faces you when placed.",
+  "block.riversandroots.riverkeeper_footbridge.tip": "One item places a 3-block bridge with rails. Needs 1 × 3 × 2 clear space.",
+  "block.riversandroots.riverkeeper_viewing_hide.tip": "One item places a thatched hide. Needs 3 × 3 × 4 clear space; doorway faces you.",
+  "block.riversandroots.riverkeeper_marker_sign.tip": "Write on either side; use dye, glow ink or honeycomb like a wooden sign.",
+  "block.riversandroots.riverkeeper_habitat_basket.tip": "A planted wicker refuge for the water's edge. Can hold water.",
+  "block.riversandroots.riverkeeper_lantern.tip": "A warm light in a timber-and-copper cage. Place or hang from a block.",
+  "item.riversandroots.riverkeeper_boat_pennant": "Riverkeeper Boat Pennant",
+  "item.riversandroots.riverkeeper_boat_pennant.tooltip": "Use on a fishery boat to attach; remove with shears.",
+  "item.riversandroots.riverkeeper_boat_pennant.dye_hint": "Dye in a crafting grid to choose your crew's colours."
+}

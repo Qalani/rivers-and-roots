@@ -1,0 +1,34 @@
+{
+  "release": "1.28.0",
+  "model": "src/main/resources/assets/riversandroots/models/block/delivery_landing.json",
+  "sha256": "0f36b52a8e66891c76d047343a71e63c81d06996f63c865e95f1fb7cddacd05d",
+  "elements": 296,
+  "explicit_uvs_valid": true,
+  "materials_resolve": true,
+  "overlapping_coplanar_faces": 0,
+  "native_generator_matches": true,
+  "model_front": "north / negative Z",
+  "blockstate_rotations": {
+    "facing=north": {
+      "model": "riversandroots:block/delivery_landing",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/delivery_landing",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/delivery_landing",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/delivery_landing",
+      "y": 270
+    }
+  },
+  "deck_collision_unchanged": true,
+  "direction_marker_raise_pixels": 0.08,
+  "unchanged_raster_assets": 98,
+  "new_raster_assets": 0,
+  "preview_limit": "Technical geometry/material projection, not an in-game screenshot; simplified material colours."
+}

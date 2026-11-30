@@ -1,0 +1,470 @@
+RIVERS AND ROOTS 1.5.0 — LIVING WETLANDS GUIDE
+Minecraft Java Edition 1.21.1 • Fabric • Java 21
+
+Bring a riverbank to life with flying herons, nests and chicks, visible fish
+catches, daily routines, new plants and reed crafts, habitat effects, a field
+journal, and river restoration. The wildlife and crafts cover additions
+1, 2, 3, 4, 9, 10, 11 and 12 from the feature selection. Version 1.5.0 expands
+the River Survey Table with four project sizes, habitat-specific plans,
+tracked fieldwork and practical restoration tools. The live overhead camera
+and faster heron takeoff wingbeats introduced in 1.4.0 remain.
+
+GET STARTED
+
+Find a river, swamp, mangrove swamp, or a freshwater pond with a shallow edge.
+Leave a clear pool and channel, plant the margins, and keep a dry bank beside
+the water. Craft a Field Journal and Survey Staff using the recipes below.
+Right-click the staff for a quick habitat report; right-click the journal
+to read your discoveries and completed sites. For restoration, craft a
+River Survey Table, place it on the bank within 12 blocks of exposed water,
+and right-click it to lift your actual camera above the connected river.
+Select a challenge and use Track task to keep its markers visible after
+closing the camera. RIVER_SURVEY_GUIDE.txt explains the live camera, field
+tracking, project sizes and all eleven possible kinds of improvement.
+
+All times below assume 20 game ticks per second. A paused game, unloaded
+area, or slower server makes real-world waiting longer. Egg incubation also
+requires an attending parent. Survey results update through a queue, so
+riverbank changes are not always reflected immediately.
+
+1. HERON FLIGHT AND LANDING
+
+Adult herons occasionally take off, cross a short stretch of water, and
+land on another suitable shore or shallow patch. Watch for the lift-off,
+wingbeats, folded-neck flight pose, and settling feet as they land. They
+choose short, clear routes in loaded terrain; trees, low roofs, or an
+unsuitable landing area can prevent a flight.
+
+A non-sneaking Survival player within about four blocks, or an injury,
+can startle an adult into flight. Sneak for a closer look. Creative players
+do not trigger the approach response. Chicks stay on the ground.
+
+Herons still prefer shallow water and water-adjacent banks when walking.
+They scan, strike, preen, stretch, shake, and turn their heads between trips.
+Takeoff now begins with a brief planted crouch, then repeated fast power
+strokes and rising legs before blending into the existing cruising motion.
+
+2. NESTS, EGGS AND CHICKS
+
+For a dependable start:
+
+  • Craft and place a Heron Nest on a dry block with a solid top surface.
+  • Keep water within four horizontal blocks, at the nest's level or one
+    block below it. Leave an accessible dry shoreline next to the nest.
+  • Bring two adult herons nearby and right-click each with one raw cod
+    or raw salmon. Their readiness lasts one minute by default.
+  • Give them room to approach. A pair uses the nest and lays two eggs.
+
+An occupied nest shows its eggs and three stages of shell development.
+Right-click it with an empty hand to see its incubation percentage.
+At the default setting, hatching takes five minutes of loaded incubation
+with an adult parent nearby and not flying. A parent may leave and return;
+incubation pauses while it is absent. Keep the nest's water contact and
+support intact, and leave enough space for the chicks to appear.
+
+Chicks start small, stay near home, and grow visibly toward adult size.
+Default growth takes ten minutes of loaded time. A parent's fish delivery
+removes ten seconds from a chick's remaining growth, with a ten-second
+feeding cooldown. A player can feed raw cod or salmon to remove thirty
+seconds, at most once per second. Feeding also heals the chick.
+
+Adults wait twenty loaded minutes after claiming a nest before nesting
+again. A newly mature chick waits ten loaded minutes before nesting.
+The default nesting population cap is eight herons in the nearby area;
+eggs can wait for room instead of exceeding that cap.
+
+Healthy waterways can support natural nesting. A pair of adults that has
+been loaded for at least a minute can find or build a nest when the habitat
+is Thriving and live fish are nearby. Natural construction respects the
+mobGriefing game rule. Player-placed nests can still be used when that
+rule is false. Nesting is opportunistic, so good habitat does not guarantee
+an immediate clutch.
+
+Breaking a nest drops an empty nest. Its eggs and incubation progress are
+lost; there is no separate egg item to collect or move.
+
+3. VISIBLE FISH CATCHES
+
+A scan can lead to a beak strike when the heron detects nearby live fish.
+After a successful display, a small fish is visible in its beak before it
+is swallowed. Parents with chicks may carry the fish home and lower their
+heads in a feeding animation.
+
+These are wildlife displays: they leave the real fish population intact
+and do not generate collectible fish items. Watching a scan turn into a
+strike remains a useful hint that live fish are close by.
+
+4. DAILY ROUTINES
+
+Herons favor fishing around dawn and dusk. During the middle of the day
+they take short rests between activities. At night they settle into a
+sleeping pose; during rain or storms they look for a reachable dry,
+covered bank. A nearby nest can become a resting place.
+
+For builders, an open shallow feeding area plus a sheltered bank gives
+them more useful places to go. A startled bird can interrupt its rest.
+
+9. WETLAND PLANTS AND REED CRAFTS
+
+Rushes and flowering Marsh Iris grow in newly generated river, swamp and
+mangrove-swamp terrain. In an explored area, craft and plant them yourself.
+Both grow on dirt-family blocks, sand, gravel, clay, mud, muddy mangrove
+roots or moss. Their base needs shallow source water or direct contact
+with water beside it, including water one block below the adjacent bank.
+They cannot grow fully submerged with water above them.
+
+Harvest a plant to collect it. Bone meal on a valid planted rush or iris
+drops one additional plant while leaving the original in place. They
+contribute to habitat vegetation and can be composted. Removing all nearby
+water makes a dry-bank plant wither. Harvesting a waterlogged plant leaves
+its water behind.
+
+Use Reed Beds to craft Thatch, Thatch Stairs, Thatch Slabs, Woven Reed Mats
+and Wicker Baskets. Thatch makes warm-looking roofs and walls, while the
+mat gives paths and floors a woven finish. A Wicker Basket is a functional
+nine-slot container: right-click to open it. Its contents are saved and
+spill out when it is broken, alongside the basket itself.
+
+The established Reed Bed mechanics still apply: the tall reeds slow
+living creatures and stop boats. Rushes and iris are small, passable plants.
+Keep reed patches at the margins so boats, herons and fishing lines have
+an open channel. Thatch, mats and baskets are flammable.
+
+10. VISIBLE HABITAT CONDITIONS
+
+Small local effects reflect a recent river survey:
+
+  • Thriving water has gentle bubbles, underwater flecks and occasional
+    insect-like motes near a bank during clear daytime weather.
+  • Normal water has quieter bubble activity.
+  • Sparse water shows subtle green and brown algae/silt-like flecks.
+
+These are visual clues, not new insects, algae blocks or a fluid type.
+They appear only near suitable assessed water, and normal particle
+settings affect their visibility. Use the staff for a precise reading.
+
+Thriving means a good balance of open water, nearby plants and few built
+barriers. Sparse can mean bare banks, enclosed water, or an overfilled
+channel. Oceans and unsuitable dry areas remain neutral. Thriving habitat
+can also encourage locally capped fish and heron activity.
+
+11. FIELD JOURNAL AND SURVEY STAFF
+
+Right-click a Field Journal to read your notes. Use Previous/Next or the
+left/right arrow keys and Page Up/Page Down to turn pages; Close or Escape
+returns to the world. The journal does not pause the world.
+
+Carrying a journal or staff begins automatic nearby observations. Once
+started, the notes belong to your player, so they survive losing the book,
+making a second copy, or traveling between dimensions. Observations run
+periodically; opening the journal or surveying also checks the surroundings.
+
+There are twelve discoveries: herons, chicks, nests, eggs, reed beds,
+rushes, marsh iris, the three habitat states, flight and visible fishing.
+The journal also shows recent surveys, completed restoration sites and,
+when present, the old timed project's location as a reference.
+
+Right-click the Survey Staff while aiming at a bank or water to inspect
+that stretch. The survey reports habitat score, open water, vegetated
+water, blocked edges, coverage and practical advice. If it says a survey
+is being prepared, wait a few seconds and try again. An updated assessment
+may take longer in a busy area; the usual watershed rescan interval is one
+minute. Sneak-use opens a nearby River Survey Table. The table has its own
+connected-reach assessment and normally requests updates every ten seconds
+while a player is nearby or conducting tracked fieldwork. The craftable
+Survey Staff gives reports; the separately earned Watershed Staff plants
+and tends habitat. Its use is described below.
+
+12. RIVER SURVEY TABLE AND RESTORATION
+
+Craft a River Survey Table and place it on a dry bank within 12 blocks of
+exposed freshwater. Right-click it to move your actual camera above the
+reach, looking straight down at live terrain, water and wildlife.
+
+Use the Size dropdown to select a connected-water project. The range
+follows water around bends and along suitable branches and side pools.
+A disconnected pond is included only after a real water connection exists.
+The table measures the actual reach before generating its habitat plan.
+
+  Small: up to 50 water steps and 5 goals; final quality 70/100.
+    Needs at least 20 measured path steps and 40 connected water columns.
+  Medium: up to 100 water steps and 8 goals; final quality 73/100.
+    Needs at least 70 measured path steps and 160 connected water columns.
+  Large: up to 175 water steps and 12 goals; final quality 76/100.
+    Needs at least 130 measured path steps and 350 connected water columns.
+  Huge: up to 300 water steps and 16 goals; final quality 79/100.
+    Needs at least 230 measured path steps and 700 connected water columns.
+
+Both the farthest connected path and the water-column count must qualify.
+Selecting Huge for a small pond does not make it eligible. Goal counts are
+maxima including the final quality goal; healthy reaches may need fewer.
+Larger plans spread work across more stretches and increase patch quantities.
+
+The table saves its anchor, size and plan. Normal refreshes and reloads keep
+the same target locations. Changing size retains the anchor and physical
+work but generates a new plan and clears the old tracked task. Existing
+healthy habitat counts and can be left intact. An initially Thriving reach
+is allowed; the table's measurements are separate from the chunk report.
+
+Exploration and field tracking
+
+If the connected water extends into unloaded terrain, the table first shows
+Survey this reach. Select it, click Track task, close the camera, and walk
+towards the marked frontier. The survey retains earlier water and bank
+observations while your ordinary movement loads more of the river. During
+tracking it temporarily keeps the table's own chunk available, without
+loading or generating the entire selected waterway.
+
+Once a plan is ready, select a challenge to inspect it, then click Track
+task to keep its sites marked while walking. Close with Esc or Close & work.
+A small HUD shows progress, short instructions, nearest-site distance and
+coordinates. The nearest loaded site has a white border and vertical marker.
+Selecting a task alone only inspects it; explicit tracking keeps it visible.
+
+Use Untrack or the default J key to clear fieldwork. Rebind J in Controls >
+Rivers and Roots > Clear tracked restoration task. Closing the camera keeps
+a tracked task; changing project size clears it. Tracking also ends on
+disconnect, death, changing worlds, losing the table, or moving farther
+than the chosen range plus 64 horizontal blocks from the table. F1 hides
+the field HUD and markers temporarily.
+
+Camera controls
+
+Pan with WASD/arrows or left/middle drag; hold Shift to pan faster. Rotate
+with Q/E, zoom with the wheel or +/-, and use F or Next target to cycle a
+task's loaded sites. Right drag rotates and tilts; T toggles optional tilt
+and the straight-down view. H/Home recentres on loaded river terrain.
+R/Refresh requests a new assessment. The wheel scrolls tasks when the
+pointer is over the sidebar. Approach unloaded sites on foot using tracking.
+
+The camera uses Minecraft's actual rendered chunks and normal fog. Pan and
+focus on individual sites when a long reach cannot fit at the useful camera
+height. Increasing render distance can help where the server supplies chunks;
+it does not promise that an entire Huge reach will render simultaneously.
+
+Close the camera to build. Your character remains beside the table while
+the world runs and can still be hurt. Damage, death, displacement or losing
+the table returns normal camera control. The camera does not teleport your
+body or provide remote building.
+
+Habitat-specific challenges
+
+The planner chooses useful improvements from eleven kinds of goal. It does
+not assign every kind to every river; the displayed local quantities and
+locations are the targets for that plan:
+
+  • Give the river room: restore open water where built barriers or dense
+    obstructions enclose a patch.
+  • Reconnect the planted margins: distribute vegetation along stretches
+    where too few water columns have nearby plants.
+  • Mix the bank planting: establish different groups from reeds/rushes,
+    flowers, aquatic plants and woody growth, normally three groups.
+  • Create a flowering bank: spread flowers across separate suitable
+    bank positions where flowers are missing.
+  • Bring back aquatic planting: establish seagrass, lily pads or other
+    suitable aquatic plants around open water where they are absent.
+  • Restore patches of leafy shade: grow bank trees or add leaves above
+    and beside water while keeping the channel open underneath.
+  • Shape a shallow riffle: create one-block-deep water over Riffle Gravel
+    or natural gravel in a reach that lacks shallows.
+  • Make a cool refuge: create two- or three-block-deep connected columns
+    where the shallow reach lacks deeper water.
+  • Reconnect a side pool: excavate and fill the marked bank footprint
+    with shallow water and connect it to the river. This is selected only
+    where a narrow reach and usable bank site make it useful.
+  • Add woody shelter: provide the displayed bank positions with Brushwood
+    Bundles, logs or mangrove roots where local cover is missing.
+  • A living river reach: achieve the selected tier's overall quality
+    through open water, distributed plants, varied depth and woody cover.
+
+Leafy shade is a separate measurement from the four biodiversity groups.
+A pile of logs supplies woody cover but does not replace an overhead canopy.
+
+The side pool prepares future beaver habitat. Version 1.5.0 does not add
+beavers, and no beaver encounter is required. Riffle Gravel is a stable
+riverbed block that does not fall; Brushwood Bundles are low, passable cover
+that can be waterlogged. Use dry bank cover for a woody-shelter goal.
+
+Complete the selected goals in any order and preserve the improvements.
+There is no healthy-condition waiting timer. A goal can reopen if its
+habitat is removed. Normal updates are requested about every ten seconds,
+with large surveys sharing a bounded queue. The current plan's progress
+uses observations refreshed after loading the table or reloading the world.
+
+Return to the table and choose Claim reward when all selected goals are
+healthy. The server requests a fresh assessment before awarding anything.
+The selected tier must qualify, unknown terrain must be surveyed, and the
+water/bank observations must be no more than five game minutes old at the
+accepted survey's start. Time spent running that scan is allowed. Revisit
+older stretches when the sidebar asks for fresh field evidence.
+
+Practical rewards
+
+  Small — Reed Planter. Hold it in the main hand and Reed Beds, Rushes,
+    Marsh Iris, sugar cane or seagrass in the off hand. Use on a bank or
+    riverbed to plant up to a 3-by-3 patch from that stack. It has 256
+    durability and can be repaired with bamboo in an anvil.
+
+  Medium — Riverbed Spade. A shovel with diamond mining speed and
+    durability. Held in the main hand, it raises the normal submerged
+    mining multiplier from 0.2 to 1.0. The separate floating penalty still
+    applies, so stand on the bed for grounded mining. Repair with diamonds
+    in an anvil. Inventory/off-hand storage does not activate the bonus.
+
+  Large — Marsh Waders. Leather-protection boots awarded with native
+    Depth Strider III for underwater movement. Equip them in the boots
+    slot. They have 260 durability and can be repaired with leather in
+    an anvil.
+
+  Huge — Watershed Staff. Use in the main hand with off-hand planting
+    supplies for up to a 5-by-5 patch. It accepts the Planter's plants
+    plus flowers and saplings. Off-hand bone meal can also tend existing
+    Rushes and Marsh Iris, dropping their normal extra plants while
+    preserving the parents. It has 1,024 durability; repair with amethyst
+    shards in an anvil.
+
+Both planting tools skip unsuitable, blocked, out-of-reach or unloaded
+positions, and leave existing plants and blocks in place. They use your
+supplies and obey normal placement and permission checks. Each successful
+placement or tending action consumes one supplied item and one durability.
+Their action-bar message reports the actual amount of work completed.
+
+A higher-tier claim includes every lower-tier tool you have not already
+earned at that site. Completing Large first gives the Planter, Spade and
+Waders. Completing Huge later gives only the remaining Staff. Each player
+can earn each tier's tool once per site, plus one decorative River Steward
+Plaque and the restoration advancements. Place the plaque on solid support.
+
+Reward records use the dimension and river anchor's chunk. Replacing or
+resizing the table does not reset them. The journal keeps up to 256 sites.
+Players can share a table's work and each player's reward record is separate.
+Items drop beside the player if their inventory is full.
+
+Older projects
+
+A 1.4 table retains its river anchor and regenerates its old fixed plan
+once from the current habitat. Physical improvements continue to count.
+Existing plaque claims stay recorded; a separate tool record allows older
+sites to earn the new tools after completing a qualifying current plan.
+A tiny old pond may need more connected water to meet the new requirements.
+
+Pre-1.4 timed projects keep their location as a Field Journal reference.
+Place a table there to assess the habitat; old elapsed time does not complete
+physical challenges. The abandon command clears the old reference while
+preserving discoveries, earned rewards and placed tables. Use Untrack or J
+to stop current field tracking.
+
+For complete instructions, measurements, selection limits and migration,
+see RIVER_SURVEY_GUIDE.txt and UPDATING_TO_1.5.0.txt.
+
+RECIPES
+
+Recipes using “reed beds” use the existing Reed Bed item; there is no
+separate harvested reed material. “Shapeless” means any arrangement.
+
+  2 Reed Beds      — 2 sugar cane + 1 seagrass, shapeless.
+  2 Rushes         — 1 sugar cane + 1 seagrass, shapeless.
+  2 Marsh Iris     — 1 blue orchid + 1 seagrass, shapeless.
+  2 Thatch         — 4 reed beds in a 2-by-2 square.
+  4 Thatch Stairs  — 6 thatch in the usual stair pattern.
+  6 Thatch Slabs   — 3 thatch in a horizontal row.
+  3 Woven Reed Mats — 2 reed beds in a horizontal row.
+  1 Wicker Basket  — 8 reed beds around an empty center.
+  1 Heron Nest     — 5 reed beds and 3 sticks: top row reed/reed/reed;
+                     middle row reed/stick/reed; bottom row stick/empty/stick.
+  1 Field Journal  — 1 book + 1 feather + 1 reed bed, shapeless.
+  1 Survey Staff   — a diagonal of 2 sticks ending in 1 amethyst shard:
+                     bottom-left stick, center stick, top-right shard.
+  1 River Survey Table — top row Reed Bed/Compass/Reed Bed;
+                     middle row Oak Planks/Book/Oak Planks;
+                     bottom row Stick/empty/Stick.
+  4 Riffle Gravel  — 3 gravel + 1 cobblestone, shapeless.
+  3 Brushwood Bundles — top and bottom rows of 3 sticks each;
+                     middle row of 3 Reed Beds.
+
+The River Steward Plaque, Reed Planter, Riverbed Spade, Marsh Waders and
+Watershed Staff are earned through restoration and have no crafting recipes.
+The craftable Survey Staff is the separate habitat-report tool. Recipe-book
+entries unlock when you acquire the relevant ingredients.
+
+USEFUL COMMANDS
+
+  /riversandroots                        Quick habitat reading.
+  /riversandroots journal                Open the field journal.
+  /riversandroots survey                 Survey your current location.
+  /riversandroots restoration start      Open a nearby River Survey Table.
+  /riversandroots restoration status     Open a nearby River Survey Table.
+  /riversandroots restoration abandon    Clear an old project reference.
+  /riversandroots watershed rescan       Queue a new scan; requires an
+                                        operator/cheats permission level 2.
+
+The other commands above are available to ordinary players. In Creative,
+look for plants, the nest, Riffle Gravel and Brushwood Bundles under Natural
+Blocks; thatch and mats under Building Blocks; the basket, plaque and
+River Survey Table under Functional Blocks; and journal tools, the Reed
+Planter, Riverbed Spade and Watershed Staff under Tools & Utilities. The
+Combat group contains the reward Marsh Waders with Depth Strider III.
+The heron has a spawn egg.
+
+UPGRADING AN EXISTING WORLD
+
+Use an existing Minecraft Java 1.21.1 Fabric world or create a new one.
+Close the game/server, replace the older Rivers and Roots JAR with the
+1.5.0 JAR, keep a compatible Fabric API installed, then reopen the world.
+Install the same mod version and Fabric API on every multiplayer client
+and the server. Keep a normal backup before updating a world.
+
+Existing herons gain the new behavior and animations after reloading;
+existing reeds and watershed data remain usable. New plants appear
+naturally only in terrain generated after this update: explored chunks
+are not replanted. Crafting, planting, nesting, surveys and restoration
+work in existing terrain, so you do not need to restart your world.
+The table and restoration materials are also craftable in existing worlds.
+Existing 1.4 tables receive a new habitat-specific plan once, and recorded
+plaque claims remain. New functional tool claims have their own record.
+See UPDATING_TO_1.5.0.txt for the plan and reward migration details.
+
+Existing configuration files are preserved. Missing new settings use
+their defaults; add keys manually if you want to change them. The adapted
+heron appearance is included directly, so Exotic Birds is not a runtime
+dependency. Use the Fabric build for 1.21.1 with Java 21.
+
+CONFIGURATION
+
+Edit config/riversandroots.json while the world/server is stopped, then
+restart. Multiplayer behavior uses the server's settings. Relevant
+defaults are:
+
+  heronFlightEnabled: true           Allow adult flights.
+  heronNestingEnabled: true          Allow nesting and incubation.
+  heronEggHatchTicks: 6000            Five minutes of attended incubation.
+  heronChickGrowthTicks: 12000        Ten minutes before feeding bonuses.
+  maxNearbyNestingHerons: 4          Legacy field; 1.15 enforces four resident herons per chunk.
+  habitatParticlesEnabled: true      Show habitat appearance clues.
+  restorationRange: 50              Default size for new river tables.
+                                     Use 50, 100, 175 or 300.
+  restorationColumnsPerTick: 128    Shared table scan budget per world tick.
+  restorationRescanTicks: 200       Usual ten-second table refresh interval.
+  thrivingWildlifeEnabled: true      Extra activity in Thriving habitat.
+  wildlifePulseIntervalTicks: 400    Check for that activity every 20 seconds.
+  maxNearbyFish: 12                 Cap for the habitat fish bonus.
+  maxNearbyHerons: 2                Cap for the habitat heron bonus.
+  watershedRescanIntervalTicks: 1200 Usual one-minute survey refresh.
+  watershedColumnsPerTick: 12       Work budget for habitat scanning.
+
+The Size dropdown changes an existing table's selected range. The wildlife
+caps govern the mod's bonus spawning; the family cap is a separate nesting
+limit. Existing fishing settings remain available in the same configuration. The legacy restorationHoldTicks setting is still
+readable for compatibility but no longer imposes a restoration waiting
+timer. Use docs/riversandroots.example.json as the full reference,
+RIVER_SURVEY_GUIDE.txt for table limits, tools and settings, and README.md
+for installation and development details. VALIDATION.md records completed
+checks and current playtesting limits.
+
+CREDITS
+
+The original heron model and texture are adapted from the supplied Exotic
+Birds file by Pavocado / ThePavoReality and retain their original All Rights
+Reserved status. Original code and original assets are MIT-licensed; see
+THIRD_PARTY_NOTICES.txt. Fabric API retains its own license and notices.
+The supplied Forge Exotic Birds JAR is not a dependency of this Fabric build.

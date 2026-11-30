@@ -1,0 +1,970 @@
+{
+  "parent": "minecraft:block/acacia_log",
+  "textures": {
+    "core": "minecraft:block/stripped_acacia_log",
+    "cut_end": "minecraft:block/stripped_acacia_log_top"
+  },
+  "elements": [
+    {
+      "name": "intact_bark",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "down": {
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_0_0",
+      "from": [
+        0,
+        5,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            0,
+            0,
+            16,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_0_1",
+      "from": [
+        0,
+        5,
+        15.5
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            0,
+            15.5,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_0_2",
+      "from": [
+        0,
+        5,
+        0.5
+      ],
+      "to": [
+        0.5,
+        5,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            0,
+            0.5,
+            0.5,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_0_3",
+      "from": [
+        15.5,
+        5,
+        0.5
+      ],
+      "to": [
+        16,
+        5,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            15.5,
+            0.5,
+            16,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cut_waist_1",
+      "from": [
+        0.5,
+        5,
+        0.5
+      ],
+      "to": [
+        15.5,
+        6,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            10,
+            15.5,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            10,
+            15.5,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            10,
+            15.5,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            10,
+            15.5,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_1_0",
+      "from": [
+        0.5,
+        6,
+        0.5
+      ],
+      "to": [
+        15.5,
+        6,
+        1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            0.5,
+            0.5,
+            15.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_1_1",
+      "from": [
+        0.5,
+        6,
+        15
+      ],
+      "to": [
+        15.5,
+        6,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            0.5,
+            15,
+            15.5,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_1_2",
+      "from": [
+        0.5,
+        6,
+        1
+      ],
+      "to": [
+        1,
+        6,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            0.5,
+            1,
+            1,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_1_3",
+      "from": [
+        15,
+        6,
+        1
+      ],
+      "to": [
+        15.5,
+        6,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            15,
+            1,
+            15.5,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "cut_waist_2",
+      "from": [
+        1,
+        6,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core",
+          "uv": [
+            1,
+            9,
+            15,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#core",
+          "uv": [
+            1,
+            9,
+            15,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#core",
+          "uv": [
+            1,
+            9,
+            15,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#core",
+          "uv": [
+            1,
+            9,
+            15,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_2_0",
+      "from": [
+        1,
+        7,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        1.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            1,
+            1,
+            15,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_2_1",
+      "from": [
+        1,
+        7,
+        14.5
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            1,
+            14.5,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_2_2",
+      "from": [
+        1,
+        7,
+        1.5
+      ],
+      "to": [
+        1.5,
+        7,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            1,
+            1.5,
+            1.5,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_2_3",
+      "from": [
+        14.5,
+        7,
+        1.5
+      ],
+      "to": [
+        15,
+        7,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cut_end",
+          "uv": [
+            14.5,
+            1.5,
+            15,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cut_waist_3",
+      "from": [
+        1.5,
+        7,
+        1.5
+      ],
+      "to": [
+        14.5,
+        9,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core",
+          "uv": [
+            1.5,
+            7,
+            14.5,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#core",
+          "uv": [
+            1.5,
+            7,
+            14.5,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#core",
+          "uv": [
+            1.5,
+            7,
+            14.5,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#core",
+          "uv": [
+            1.5,
+            7,
+            14.5,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_3_0",
+      "from": [
+        1,
+        9,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        1.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            1,
+            14.5,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_3_1",
+      "from": [
+        1,
+        9,
+        14.5
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            1,
+            1,
+            15,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_3_2",
+      "from": [
+        1,
+        9,
+        1.5
+      ],
+      "to": [
+        1.5,
+        9,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            1,
+            1.5,
+            1.5,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_3_3",
+      "from": [
+        14.5,
+        9,
+        1.5
+      ],
+      "to": [
+        15,
+        9,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            14.5,
+            1.5,
+            15,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cut_waist_4",
+      "from": [
+        1,
+        9,
+        1
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core",
+          "uv": [
+            1,
+            6,
+            15,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#core",
+          "uv": [
+            1,
+            6,
+            15,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#core",
+          "uv": [
+            1,
+            6,
+            15,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#core",
+          "uv": [
+            1,
+            6,
+            15,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_4_0",
+      "from": [
+        0.5,
+        10,
+        0.5
+      ],
+      "to": [
+        15.5,
+        10,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            0.5,
+            15,
+            15.5,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_4_1",
+      "from": [
+        0.5,
+        10,
+        15
+      ],
+      "to": [
+        15.5,
+        10,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            0.5,
+            0.5,
+            15.5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_4_2",
+      "from": [
+        0.5,
+        10,
+        1
+      ],
+      "to": [
+        1,
+        10,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            0.5,
+            1,
+            1,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_4_3",
+      "from": [
+        15,
+        10,
+        1
+      ],
+      "to": [
+        15.5,
+        10,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            15,
+            1,
+            15.5,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "cut_waist_5",
+      "from": [
+        0.5,
+        10,
+        0.5
+      ],
+      "to": [
+        15.5,
+        11,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            5,
+            15.5,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            5,
+            15.5,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            5,
+            15.5,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#core",
+          "uv": [
+            0.5,
+            5,
+            15.5,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_5_0",
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        0.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            0,
+            15.5,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_5_1",
+      "from": [
+        0,
+        11,
+        15.5
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            0,
+            0,
+            16,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_5_2",
+      "from": [
+        0,
+        11,
+        0.5
+      ],
+      "to": [
+        0.5,
+        11,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            0,
+            0.5,
+            0.5,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "exposed_ring_5_3",
+      "from": [
+        15.5,
+        11,
+        0.5
+      ],
+      "to": [
+        16,
+        11,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cut_end",
+          "uv": [
+            15.5,
+            0.5,
+            16,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "intact_bark",
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

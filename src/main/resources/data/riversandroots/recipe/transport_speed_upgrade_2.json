@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MUM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "U": {
+      "item": "riversandroots:transport_speed_upgrade_1"
+    }
+  },
+  "result": {
+    "id": "riversandroots:transport_speed_upgrade_2",
+    "count": 1
+  }
+}

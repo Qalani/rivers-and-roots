@@ -1,0 +1,29 @@
+RIVERS AND ROOTS 1.8.4 — FULL-SIZE DAM TIMBERS
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Close Minecraft and stop a separate server before replacing the older Rivers
+and Roots JAR with rivers-and-roots-1.8.4.jar. Keep one version of the mod and
+one compatible Fabric API JAR. The bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+YOUR UPDATED DAMS
+
+Every timber uses the supplied log at its original 4 by 4 by 32 model-unit
+size: a quarter-block square and two blocks long. Logs overlap across dam
+sections, with varied tilts, an uneven crest and Minecraft mud in the gaps.
+Four dry layouts and four submerged layouts provide stable variation.
+
+The submerged foundation uses the same full-size logs, recessed down into
+the mud. Its visible top remains within the existing two-unit swimming sill.
+The dam's water containment, collision and colony construction stay in place.
+
+Existing dams update when their resources load. You do not need a new world
+or a rebuilt colony. The supplied lodge model remains available as before.
+
+DAM_PREVIEW.png shows actual model renders. Editable projects are under
+model/structures; full source and the generator are under source.
+BEAVER_DAM_ART.md explains geometry, materials and reproduction.
+VALIDATION.md records current checks and their scope.

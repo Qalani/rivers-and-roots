@@ -1,0 +1,240 @@
+{
+  "credit": "Rivers and Roots \u2014 editable native Minecraft model",
+  "texture_size": [
+    16,
+    16
+  ],
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "riversandroots:block/fishery_weathered_timber",
+    "log": "riversandroots:block/beaver_long_log",
+    "copper": "riversandroots:block/fishery_aged_copper",
+    "patina": "riversandroots:block/fishery_patinated_copper",
+    "reed": "riversandroots:block/thatch",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "dark": "riversandroots:block/fishery_wet_timber",
+    "particle": "riversandroots:block/fishery_weathered_timber"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.6,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.24,
+        0.24,
+        0.24
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "engine_body_west_0",
+      "from": [
+        -2.5,
+        0.0,
+        -2.0
+      ],
+      "to": [
+        2.5,
+        3.9749999999999996,
+        3.0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine_body_east_0",
+      "from": [
+        -2.5,
+        0.0,
+        -2.0
+      ],
+      "to": [
+        2.5,
+        3.9749999999999996,
+        3.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine_body_down_0",
+      "from": [
+        -2.5,
+        0.0,
+        -2.0
+      ],
+      "to": [
+        2.5,
+        3.9749999999999996,
+        3.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine_body_up_0",
+      "from": [
+        -2.5,
+        0.0,
+        -2.0
+      ],
+      "to": [
+        2.5,
+        3.9749999999999996,
+        3.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine_body_north_0",
+      "from": [
+        -2.5,
+        0.0,
+        -2.0
+      ],
+      "to": [
+        2.5,
+        3.9749999999999996,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine_body_south_0",
+      "from": [
+        -2.5,
+        0.0,
+        -2.0
+      ],
+      "to": [
+        2.5,
+        3.9749999999999996,
+        3.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#patina",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    }
+  ]
+}

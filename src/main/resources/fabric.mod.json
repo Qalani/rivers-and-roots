@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "riversandroots",
+  "version": "${version}",
+  "name": "Rivers and Roots",
+  "description": "Living rivers with varied wildlife calls, expressive fishery crews and gentle skiff audio, water voles, beaver engineering, herons, Riverkeeper buildings and restoration surveys.",
+  "authors": [
+    "Ben"
+  ],
+  "license": "MIT for original code; CC0-1.0 and CC-BY-4.0 for audio; All Rights Reserved for Exotic Birds heron assets",
+  "custom": {
+    "riversandroots:credits": "Heron model and texture adapted from Exotic Birds by Pavocado / ThePavoReality. See THIRD_PARTY_NOTICES.txt.",
+    "riversandroots:audio_credits": "Edited CC0 and CC BY 4.0 recordings. Grey heron calls by dobroide. Full authors, source links, licences and modifications in AUDIO_CREDITS.txt."
+  },
+  "icon": "assets/riversandroots/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.riversandroots.RiversAndRoots"
+    ],
+    "client": [
+      "dev.riversandroots.client.RiversAndRootsClient"
+    ]
+  },
+  "mixins": [
+    "riversandroots.mixins.json",
+    {
+      "config": "riversandroots.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.3+1.21.1"
+  }
+}

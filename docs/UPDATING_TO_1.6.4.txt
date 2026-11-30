@@ -1,0 +1,61 @@
+RIVERS AND ROOTS 1.6.4 — BEAVER SURVEY INSPECTION HOTFIX
+Minecraft Java Edition 1.21.1 / Fabric / Java 21
+
+INSTALL
+
+Fully close Minecraft and stop a separate server before replacing the older
+Rivers and Roots JAR with rivers-and-roots-1.6.4.jar. Keep only one version of
+this mod. Retain Fabric API for Minecraft 1.21.1; the bundle includes the tested
+fabric-api-0.116.3+1.21.1.jar. Fabric Loader 0.16.14 is the tested loader.
+Update multiplayer clients and the server to the same release.
+
+Reopen your existing world. No new world, cache, colony, or extra beavers are
+needed to apply this update.
+
+CHECKING A COLONY
+
+Right-click its forage cache normally to see the current status. This is now
+an inspection only: it cannot start a new survey or consume a replacement
+cache. If planning has stopped, the result and its failure reason remain
+visible on subsequent checks. Terminal reasons appear in chat, where long
+explanations can wrap and remain readable.
+
+In 1.6.3, an ordinary click on a failed colony immediately requested another
+survey. A player checking progress could therefore keep restarting that
+survey without first seeing why the previous attempt had stopped.
+
+RETRYING A FAILED PLAN
+
+Read and address the reported obstruction or site problem. Then sneak and
+right-click the forage cache with both hands empty to request another assessment.
+Sneaking is normally bound to Shift. The same explicit action works through
+an eligible replacement cache if the original cache was removed.
+
+The existing owner, cooldown, protection, overlap and construction-history
+checks still apply. Retrying keeps the colony identity and living workers.
+It does not guarantee that unsuitable terrain will pass the same assessment.
+Already built, filled or dismantled habitats are not reset.
+
+READING SURVEY PROGRESS
+
+The survey has eight distinct stages, each with its own work count:
+  1/8 Terrain
+  2/8 Bank contours
+  3/8 Connected pool
+  4/8 Access before filling
+  5/8 Access after filling
+  6/8 Shoreline
+  7/8 Dry lodge sites
+  8/8 Containment
+
+A counter starting again at the next numbered stage is forward progress,
+not a new survey. A valid completed plan enters construction. A failed plan
+keeps its reason and waits for an explicit retry.
+
+Stay nearby while planning. The 1.6.3 asynchronous terrain-loading fix is
+retained, including progress while chunks load and cleanup afterwards.
+mobGriefing is respected; disabled autonomous work is reported as paused.
+
+VALIDATION.md and validation-results.json state exactly which checks were
+run for this release and which earlier results are retained as history.
+No interactive graphical Minecraft playtest is claimed.

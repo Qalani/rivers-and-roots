@@ -1,0 +1,580 @@
+{
+  "variants": {
+    "assembled=false,facing=north,part=0": {
+      "model": "riversandroots:block/beaver_lodge_legacy",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=north,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=0": {
+      "model": "riversandroots:block/beaver_lodge",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=true,facing=north,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 0
+    },
+    "assembled=false,facing=east,part=0": {
+      "model": "riversandroots:block/beaver_lodge_legacy",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=east,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=0": {
+      "model": "riversandroots:block/beaver_lodge",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=true,facing=east,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 90
+    },
+    "assembled=false,facing=south,part=0": {
+      "model": "riversandroots:block/beaver_lodge_legacy",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=south,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=0": {
+      "model": "riversandroots:block/beaver_lodge",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=true,facing=south,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 180
+    },
+    "assembled=false,facing=west,part=0": {
+      "model": "riversandroots:block/beaver_lodge_legacy",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=false,facing=west,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=0": {
+      "model": "riversandroots:block/beaver_lodge",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=1": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=2": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=3": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=4": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=5": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=6": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=7": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=8": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=9": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=10": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=11": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=12": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=13": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=14": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=15": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=16": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    },
+    "assembled=true,facing=west,part=17": {
+      "model": "riversandroots:block/beaver_lodge_part",
+      "y": 270
+    }
+  }
+}

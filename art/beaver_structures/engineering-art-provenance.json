@@ -1,0 +1,849 @@
+{
+  "release": "1.14.0",
+  "source_log_sha256": "03a0e5a8f0849ff279441ce6d7cd5c6c68ef859bf7effc7b40050307973dcd45",
+  "source_atlas_sha256": "7e414b3e48cc10b3cab45f1f8f1e3d734fc3a43aa6a0a856b078030bf17c5892",
+  "source_dimensions": [
+    4,
+    4,
+    32
+  ],
+  "source_dimensions_blocks": [
+    0.25,
+    0.25,
+    2
+  ],
+  "log_scale": 1,
+  "log_uvs_copied_exactly": true,
+  "mud_material": "minecraft:block/mud",
+  "mud_texture_pixels_embedded": false,
+  "source_atlas_pixels_changed": false,
+  "stockpile_footprint": [
+    -8,
+    24
+  ],
+  "opening_clearance_blocks": {
+    "2x1": [
+      1.75,
+      0.75
+    ],
+    "2x2": [
+      1.75,
+      1.75
+    ],
+    "3x2": [
+      2.75,
+      1.75
+    ]
+  },
+  "models": {
+    "beaver_stockpile_empty": {
+      "logs": 2,
+      "quads": 12,
+      "bounds": {
+        "from": [
+          -2.0,
+          0.0,
+          -8.0
+        ],
+        "to": [
+          18.0,
+          4.0,
+          24.0
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_stockpile_empty_mesh.json",
+      "blockbench": "beaver_stockpile_empty.bbmodel",
+      "level": 0,
+      "tier": "empty",
+      "permanent_cradle_logs": 2,
+      "collision_height": 4
+    },
+    "beaver_stockpile_low": {
+      "logs": 6,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "to": [
+          24.0,
+          8.0,
+          24.0
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_stockpile_low_mesh.json",
+      "blockbench": "beaver_stockpile_low.bbmodel",
+      "level": 1,
+      "tier": "low",
+      "permanent_cradle_logs": 2,
+      "collision_height": 8
+    },
+    "beaver_stockpile_stocked": {
+      "logs": 14,
+      "quads": 84,
+      "bounds": {
+        "from": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "to": [
+          24.0,
+          16.384461146,
+          24.0
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_stockpile_stocked_mesh.json",
+      "blockbench": "beaver_stockpile_stocked.bbmodel",
+      "level": 2,
+      "tier": "stocked",
+      "permanent_cradle_logs": 2,
+      "collision_height": 16
+    },
+    "beaver_stockpile_overflowing": {
+      "logs": 26,
+      "quads": 156,
+      "bounds": {
+        "from": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "to": [
+          24.0,
+          28.863094514,
+          24.0
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_stockpile_overflowing_mesh.json",
+      "blockbench": "beaver_stockpile_overflowing.bbmodel",
+      "level": 3,
+      "tier": "overflowing",
+      "permanent_cradle_logs": 2,
+      "collision_height": 28
+    },
+    "beaver_reinforced_mud": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -7.636576406,
+          0.0,
+          -7.451718802
+        ],
+        "to": [
+          23.636576406,
+          14.0,
+          23.451718802
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_mesh.json",
+      "blockbench": "beaver_reinforced_mud.bbmodel",
+      "variant": 0,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_capped": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -7.636576406,
+          0.0,
+          -7.451718802
+        ],
+        "to": [
+          23.636576406,
+          16.0,
+          23.451718802
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_capped_mesh.json",
+      "blockbench": "beaver_reinforced_mud_capped.bbmodel",
+      "variant": 0,
+      "capped": true,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    "beaver_dam_border": {
+      "logs": 16,
+      "quads": 102,
+      "bounds": {
+        "from": [
+          0.0,
+          -0.495725199,
+          -9.714385412
+        ],
+        "to": [
+          16.0,
+          16.483972581,
+          25.948391093
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_border_mesh.json",
+      "blockbench": "beaver_dam_border.bbmodel",
+      "variant": 0,
+      "flow": "north",
+      "width_bounds": [
+        0,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_alt1": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -7.06617211,
+          0.0,
+          -6.840335145
+        ],
+        "to": [
+          23.06617211,
+          14.0,
+          22.840335145
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_alt1_mesh.json",
+      "blockbench": "beaver_reinforced_mud_alt1.bbmodel",
+      "variant": 1,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_alt1_capped": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -7.06617211,
+          0.0,
+          -6.840335145
+        ],
+        "to": [
+          23.06617211,
+          16.0,
+          22.840335145
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_alt1_capped_mesh.json",
+      "blockbench": "beaver_reinforced_mud_alt1_capped.bbmodel",
+      "variant": 1,
+      "capped": true,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    "beaver_dam_border_alt1": {
+      "logs": 16,
+      "quads": 102,
+      "bounds": {
+        "from": [
+          0.0,
+          -0.517683717,
+          -10.039893679
+        ],
+        "to": [
+          16.0,
+          16.523224583,
+          25.897489367
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_border_alt1_mesh.json",
+      "blockbench": "beaver_dam_border_alt1.bbmodel",
+      "variant": 1,
+      "flow": "north",
+      "width_bounds": [
+        0,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_alt2": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -6.302347084,
+          0.0,
+          -7.471753913
+        ],
+        "to": [
+          22.302347084,
+          14.0,
+          23.471753913
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_alt2_mesh.json",
+      "blockbench": "beaver_reinforced_mud_alt2.bbmodel",
+      "variant": 2,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_alt2_capped": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -6.302347084,
+          0.0,
+          -7.471753913
+        ],
+        "to": [
+          22.302347084,
+          16.0,
+          23.471753913
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_alt2_capped_mesh.json",
+      "blockbench": "beaver_reinforced_mud_alt2_capped.bbmodel",
+      "variant": 2,
+      "capped": true,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    "beaver_dam_border_alt2": {
+      "logs": 16,
+      "quads": 102,
+      "bounds": {
+        "from": [
+          0.0,
+          -0.482846053,
+          -9.93484909
+        ],
+        "to": [
+          16.0,
+          16.512235565,
+          26.019951633
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_border_alt2_mesh.json",
+      "blockbench": "beaver_dam_border_alt2.bbmodel",
+      "variant": 2,
+      "flow": "north",
+      "width_bounds": [
+        0,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_alt3": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -5.354921284,
+          0.0,
+          -7.904263346
+        ],
+        "to": [
+          21.354921284,
+          14.0,
+          23.904263346
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_alt3_mesh.json",
+      "blockbench": "beaver_reinforced_mud_alt3.bbmodel",
+      "variant": 3,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    "beaver_reinforced_mud_alt3_capped": {
+      "logs": 3,
+      "quads": 24,
+      "bounds": {
+        "from": [
+          -5.354921284,
+          0.0,
+          -7.904263346
+        ],
+        "to": [
+          21.354921284,
+          16.0,
+          23.904263346
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_reinforced_mud_alt3_capped_mesh.json",
+      "blockbench": "beaver_reinforced_mud_alt3_capped.bbmodel",
+      "variant": 3,
+      "capped": true,
+      "collision_body": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    "beaver_dam_border_alt3": {
+      "logs": 16,
+      "quads": 102,
+      "bounds": {
+        "from": [
+          0.0,
+          -0.468313456,
+          -9.97503112
+        ],
+        "to": [
+          16.0,
+          16.507565417,
+          25.729150723
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_border_alt3_mesh.json",
+      "blockbench": "beaver_dam_border_alt3.bbmodel",
+      "variant": 3,
+      "flow": "north",
+      "width_bounds": [
+        0,
+        16
+      ]
+    },
+    "beaver_dam_opening_rim1": {
+      "logs": 2,
+      "quads": 18,
+      "bounds": {
+        "from": [
+          -3.563606052,
+          -8.100201986,
+          -0.760689536
+        ],
+        "to": [
+          1.567576041,
+          24.100201986,
+          16.760689536
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim1_mesh.json",
+      "blockbench": "beaver_dam_opening_rim1.bbmodel",
+      "rim": 1,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim2": {
+      "logs": 2,
+      "quads": 18,
+      "bounds": {
+        "from": [
+          14.45,
+          -8.100201986,
+          -0.760689536
+        ],
+        "to": [
+          19.563606052,
+          24.100201986,
+          16.760689536
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim2_mesh.json",
+      "blockbench": "beaver_dam_opening_rim2.bbmodel",
+      "rim": 2,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim3": {
+      "logs": 4,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -3.563606052,
+          -8.100201986,
+          -0.760689536
+        ],
+        "to": [
+          19.563606052,
+          24.100201986,
+          16.760689536
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim3_mesh.json",
+      "blockbench": "beaver_dam_opening_rim3.bbmodel",
+      "rim": 3,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim4": {
+      "logs": 2,
+      "quads": 18,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -4.128154165,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          1.533562782,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim4_mesh.json",
+      "blockbench": "beaver_dam_opening_rim4.bbmodel",
+      "rim": 4,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim5": {
+      "logs": 4,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim5_mesh.json",
+      "blockbench": "beaver_dam_opening_rim5.bbmodel",
+      "rim": 5,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim6": {
+      "logs": 4,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim6_mesh.json",
+      "blockbench": "beaver_dam_opening_rim6.bbmodel",
+      "rim": 6,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim7": {
+      "logs": 6,
+      "quads": 54,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim7_mesh.json",
+      "blockbench": "beaver_dam_opening_rim7.bbmodel",
+      "rim": 7,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim8": {
+      "logs": 2,
+      "quads": 18,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          14.449174547,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          20.128154165,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim8_mesh.json",
+      "blockbench": "beaver_dam_opening_rim8.bbmodel",
+      "rim": 8,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim9": {
+      "logs": 4,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim9_mesh.json",
+      "blockbench": "beaver_dam_opening_rim9.bbmodel",
+      "rim": 9,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim10": {
+      "logs": 4,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim10_mesh.json",
+      "blockbench": "beaver_dam_opening_rim10.bbmodel",
+      "rim": 10,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim11": {
+      "logs": 6,
+      "quads": 54,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim11_mesh.json",
+      "blockbench": "beaver_dam_opening_rim11.bbmodel",
+      "rim": 11,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim12": {
+      "logs": 4,
+      "quads": 36,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -4.128154165,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          20.128154165,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim12_mesh.json",
+      "blockbench": "beaver_dam_opening_rim12.bbmodel",
+      "rim": 12,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim13": {
+      "logs": 6,
+      "quads": 54,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim13_mesh.json",
+      "blockbench": "beaver_dam_opening_rim13.bbmodel",
+      "rim": 13,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim14": {
+      "logs": 6,
+      "quads": 54,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim14_mesh.json",
+      "blockbench": "beaver_dam_opening_rim14.bbmodel",
+      "rim": 14,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    },
+    "beaver_dam_opening_rim15": {
+      "logs": 8,
+      "quads": 72,
+      "bounds": {
+        "from": [
+          -8.132558584,
+          -8.100201986,
+          -1.066495228
+        ],
+        "to": [
+          24.132558584,
+          24.100201986,
+          17.066495228
+        ]
+      },
+      "runtime_mesh": "models/block/beaver_dam_opening_rim15_mesh.json",
+      "blockbench": "beaver_dam_opening_rim15.bbmodel",
+      "rim": 15,
+      "rim_bits": {
+        "left": 1,
+        "right": 2,
+        "bottom": 4,
+        "top": 8
+      },
+      "facing": "north",
+      "clearance_intrusion": 2
+    }
+  }
+}

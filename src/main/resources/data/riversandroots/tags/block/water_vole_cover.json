@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:sugar_cane",
+    "#minecraft:leaves",
+    "riversandroots:reed_bed",
+    "riversandroots:rushes",
+    "riversandroots:marsh_iris",
+    "riversandroots:riverkeeper_habitat_basket"
+  ]
+}

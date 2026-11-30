@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.riversandroots.worldgen.RiverTerrainPlannerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:04:37" hostname="474c3fd02591" time="0.107">
+  <properties/>
+  <testcase name="wetlandTerrainActuallyWidensTheRiverAndBuildsBothShallowsAndRefuges()" classname="dev.riversandroots.worldgen.RiverTerrainPlannerTest" time="0.035"/>
+  <testcase name="thePlanLeavesFarGroundAndHighCliffsUntouched()" classname="dev.riversandroots.worldgen.RiverTerrainPlannerTest" time="0.002"/>
+  <testcase name="chunkPartitionAndIterationOrderDoNotChangeTheTerrainPlan()" classname="dev.riversandroots.worldgen.RiverTerrainPlannerTest" time="0.01"/>
+  <testcase name="gravelBarsDoNotSealTheWholeMainChannel()" classname="dev.riversandroots.worldgen.RiverTerrainPlannerTest" time="0.055"/>
+  <testcase name="shoaledStretchesHaveLessDeepWaterThanHealthyOnes()" classname="dev.riversandroots.worldgen.RiverTerrainPlannerTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,105 @@
+RIVERS AND ROOTS 1.29.0 — CACHED ROUTES, FULLER HOLDS AND RETURN CARGO
+
+Minecraft Java 1.21.1 / Fabric / Java 21.
+Close Minecraft and replace the old mod with rivers-and-roots-1.29.0.jar.
+Keep only one Rivers and Roots JAR and keep Fabric API for 1.21.1 installed.
+Update the server and every client together. Back up the world before updating.
+The transport protocol has changed; older peers receive guidance to update.
+No new world or separate resource download is needed.
+
+EXISTING ROUTES AND CARGO
+Existing 1.28 landings, names, crews, skiffs, routes, inventories, modules and upgrades
+retain their saved state. Parcels already carried by a worker or boat keep their
+custody during migration. Return collection defaults to OFF on existing routes.
+You can enable it at the hub when ready; ordinary outward deliveries still work.
+Changed filters and return settings apply to the NEXT round trip, allowing a trip
+already underway to finish with its saved cargo choices.
+Do not dismantle or reassign a fleet just to enable the new loading behavior.
+
+ROUTES START SEARCHING WHEN THE HUB OPENS
+A Transport Hub is a planning desk. Delivery Landings are the actual boat stops.
+Open the hub near two loaded landings with suitable entrances into the same level
+of connected water. A direct search begins immediately from the landing entrances;
+it does not wait for a full ecological survey or a separate River Survey Table.
+Connections appear progressively as bounded search work proves them.
+Nearby hubs with the same endpoints share cached paths and checked failures.
+Reopening a planner can reuse those results. The running world keeps at most eight
+cached endpoint networks; a world restart or eviction may require a fresh search.
+Relevant terrain, endpoint, range and chunk changes cause rechecks. Harmless bank
+changes, renaming and cargo edits do not routinely throw away usable route geometry.
+No preview or boat route force-loads chunks. Load the river and stops normally.
+
+SELECT A GLOWING ROUTE
+Possible connections use thin glowing teal lines in the Survey Table's palette.
+Their click area remains wider than the visible line. Click a line, choose the
+named direction if several routes overlap, then press Link route.
+A is the fleet's home landing; B is the destination. Each A has one destination
+and up to five assigned boats, with additional berths provided by side docks.
+Camera controls remain shared with the Survey Table: T toggles tilt; H/Home resets;
+WASD/arrows pan; Shift pans faster; Q/E rotates; right-drag rotates and tilts;
+the wheel or +/- zooms. Closing the planner restores the normal camera and HUD.
+
+LOAD MORE THAN ONE PARCEL
+Supply a River Crew at A, a River Crew at B and a River Crew aboard the Transport Skiff.
+Launch an empty, crewed, unassigned skiff within four horizontal blocks of a free
+source berth's mooring water, at the same water height with a clear approach.
+Select it under Fleet and use Assign skiff. Resume the source if it is paused.
+Put supplies in the landing's inventory or its attached rear Cargo Store.
+The worker now repeats visible handovers across every unlocked cargo slot.
+Base capacity is 18 slots with 16 items per worker parcel. Capacity I–IV provides
+27/36/45/54 slots and 24/32/48/64 items per parcel. Normal stack limits still apply.
+The parcel size is not the whole trip's cargo limit.
+Available matching stock, receiving space and the boat's hold limit the load.
+Each loading visit takes a finite allowance from the stock available at its start.
+The boat can leave partially filled; continuous hopper input cannot extend the
+same visit forever. Later supplies can travel on a later visit.
+Keep the deck, boarding edge and receiving berth clear for real hand contact.
+
+FISH OUTWARD, STONE HOMEWARD: ONE BOAT, TWO CARGO CHOICES
+1. Link A to B in the hub's Routes tab.
+2. Choose A -> B. Cycle Sample to a fish item in your hotbar and press Use filter.
+3. Choose B -> A. Cycle Sample to stone and press Use filter.
+4. Switch Return cargo: On. Supply fish at A and stone at B.
+5. Resume in Fleet if needed. Allow the next round trip to begin.
+The same A-owned skiff unloads fish at B, receives stone from B's worker and brings
+it home to A's worker. No second boat or separate B-owned route is required.
+Samples are never consumed. Filters match item components as well as item type.
+Any cargo clears only the selected direction's filter. Hover the direction or
+Sample controls to read the saved choice, including at a compact GUI scale.
+The boat can travel outward empty to collect B's eligible goods. If neither side
+has eligible cargo, it waits at A. Return cargo: Off disables later collection
+at B while preserving its saved filter and ordinary travel home.
+
+PREVENTING ACCIDENTAL CARGO LOOPS
+Goods delivered from one end are excluded from immediate automatic shipment back
+to that same origin. Any cargo at both ends therefore does not endlessly circulate
+the same supplies. The received goods remain in real storage for normal use.
+Freshly added stock can travel. To deliberately send received items back, withdraw
+and reinsert them; ordinary manual, menu and hopper removals update this eligibility.
+Receipt records persist with the landing and rear store when the world is saved.
+
+RANGE AND RECOVERY
+Routes allow 160 connected water steps normally, or 320 with a Range Tower on A.
+That tower covers the same fleet's return leg; B does not need a second tower.
+B needs its own range upgrade only to originate a separate longer route.
+Pause/Resume, Return and Clear are now in the hub's Fleet tab and remain available
+in the local landing menu. Fleet Return recalls the boats and pauses the route;
+it is separate from the Routes tab's Return cargo loading setting.
+Wait for boats to return empty and complete active handovers before clearing or
+relinking a route. Cargo held by a worker stays with that worker until transferred.
+If a destination is unavailable, blocked or full, restore access or storage space;
+the actual inventory holder keeps the cargo while the route waits.
+
+CRAFTING, APPEARANCE AND OTHER SAVED CONTENT
+Recipes, physical upgrade positions, module tiers, cargo-slot counts, individual
+parcel limits, models, textures and audio resources retain their 1.28 definitions.
+The loading change uses the skiff's existing available slots through more handovers.
+Existing landings keep their facing. The copper arrow still points to mooring water;
+use the guarded Face water control on an idle, unattached landing if necessary.
+The earlier 1.25 delivery-boat and single-boat-landing migrations remain supported.
+The River Waybill remains retired; the Transport Hub is the planning block.
+Established fishing fleets, wildlife, colonies and restoration records remain saved.
+
+See docs/RIVER_DELIVERIES.md for setup, controls, placement and exact recipes.
+See CHANGELOG.md and VALIDATION.md for changes, executed checks and testing limits.
+The retained model previews are asset inspections, not a new graphical playtest.

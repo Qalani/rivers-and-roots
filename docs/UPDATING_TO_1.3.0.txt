@@ -1,0 +1,39 @@
+RIVERS AND ROOTS 1.3.0 — LIVING WETLANDS
+Minecraft Java 1.21.1 • Fabric • Java 21
+
+UPGRADE YOUR EXISTING INSTALLATION
+1. Close Minecraft and stop the server if you play multiplayer.
+2. Back up your existing 1.21.1 world.
+3. Remove the older rivers-and-roots JAR from the profile's mods folder.
+4. Put rivers-and-roots-1.3.0.jar into that same folder.
+5. Keep one compatible Fabric API installation. The bundle includes the tested
+   fabric-api-0.116.3+1.21.1.jar if you need it.
+6. Start the 1.21.1 Fabric profile. The server and every client should use 1.3.0.
+
+Existing herons gain flight, daily routines and nesting behavior. Existing reed
+beds and watershed records keep their identifiers. New settings use their
+defaults when absent from your existing config. Journal data is saved per player
+in the world when you begin using the journal, survey staff or their commands.
+
+Rushes and marsh iris generate in new river and swamp terrain. Craft and plant
+them in areas you have already explored; this update does not rewrite old chunks.
+
+START EXPLORING THE UPDATE
+- Craft a Field Journal: book + feather + reed bed, shapeless.
+- Craft a Survey Staff: amethyst shard above two diagonal sticks.
+- Use the staff beside a river for a habitat report and practical next step.
+- Sneak-use it at a Normal or Sparse site to start a restoration project.
+- Place a Heron Nest on a supported dry bank close to water. Sneak toward two
+  nearby adults and feed each raw cod or salmon to encourage a clutch.
+- Look for takeoff/landing, visible catches, parent deliveries, chicks, midday
+  rests, nighttime sleep and sheltering during rain.
+
+READ MORE
+LIVING_WETLANDS_GUIDE.txt contains controls, recipes, timings and project rules.
+README.md covers installation, fishing, the watershed and customization.
+VALIDATION.md records the checks completed and the remaining playtesting limits.
+
+The adapted heron model remains the one from your supplied Exotic Birds file,
+credited to Pavocado / ThePavoReality. Its original notices are included in
+THIRD_PARTY_NOTICES.txt. Exotic Birds is not a runtime dependency; the supplied
+Forge 1.20.1 JAR does not belong in this Fabric installation.

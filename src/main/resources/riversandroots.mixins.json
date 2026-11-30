@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "dev.riversandroots.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FishingBobberEntityMixin",
+    "RiverGenerationMixin",
+    "RiverkeeperCurrentMixin",
+    "RestorationWorldUpdatesMixin",
+    "AiWorldUpdatesMixin",
+    "BeaverBlockPlacementMixin",
+    "BeaverBucketPlacementMixin",
+    "BeaverPlayerBreakMixin",
+    "BeaverPoolFluidMixin",
+    "DisplayEntityAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

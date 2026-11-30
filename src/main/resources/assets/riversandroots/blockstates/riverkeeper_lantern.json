@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "riversandroots:block/riverkeeper_lantern"
+    },
+    "hanging=true": {
+      "model": "riversandroots:block/riverkeeper_lantern_hanging"
+    }
+  }
+}

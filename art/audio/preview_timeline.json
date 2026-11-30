@@ -1,0 +1,390 @@
+{
+  "description": "Edited sample audition, not a recording from Minecraft. Order: herons, beavers, voles, crews, skiffs.",
+  "duration_seconds": 78.94065759637188,
+  "clips": [
+    {
+      "clip": "heron/call_1.ogg",
+      "group": "heron",
+      "start_seconds": 0.8,
+      "end_seconds": 1.297
+    },
+    {
+      "clip": "heron/call_2.ogg",
+      "group": "heron",
+      "start_seconds": 1.537,
+      "end_seconds": 2.104
+    },
+    {
+      "clip": "heron/call_3.ogg",
+      "group": "heron",
+      "start_seconds": 2.344,
+      "end_seconds": 2.911
+    },
+    {
+      "clip": "heron/hurt_1.ogg",
+      "group": "heron",
+      "start_seconds": 3.151,
+      "end_seconds": 3.918
+    },
+    {
+      "clip": "heron/hurt_2.ogg",
+      "group": "heron",
+      "start_seconds": 4.158,
+      "end_seconds": 4.705
+    },
+    {
+      "clip": "heron/hurt_3.ogg",
+      "group": "heron",
+      "start_seconds": 4.945,
+      "end_seconds": 5.583
+    },
+    {
+      "clip": "heron/flap_1.ogg",
+      "group": "heron",
+      "start_seconds": 5.823,
+      "end_seconds": 6.303
+    },
+    {
+      "clip": "heron/flap_2.ogg",
+      "group": "heron",
+      "start_seconds": 6.543,
+      "end_seconds": 7.09
+    },
+    {
+      "clip": "beaver/chatter_1.ogg",
+      "group": "beaver",
+      "start_seconds": 8.13,
+      "end_seconds": 9.333
+    },
+    {
+      "clip": "beaver/chatter_2.ogg",
+      "group": "beaver",
+      "start_seconds": 9.573,
+      "end_seconds": 11.17
+    },
+    {
+      "clip": "beaver/chatter_3.ogg",
+      "group": "beaver",
+      "start_seconds": 11.41,
+      "end_seconds": 12.923
+    },
+    {
+      "clip": "beaver/chatter_4.ogg",
+      "group": "beaver",
+      "start_seconds": 13.163,
+      "end_seconds": 14.32
+    },
+    {
+      "clip": "beaver/hurt_1.ogg",
+      "group": "beaver",
+      "start_seconds": 14.56,
+      "end_seconds": 15.65
+    },
+    {
+      "clip": "beaver/hurt_2.ogg",
+      "group": "beaver",
+      "start_seconds": 15.89,
+      "end_seconds": 17.409
+    },
+    {
+      "clip": "beaver/hurt_3.ogg",
+      "group": "beaver",
+      "start_seconds": 17.649,
+      "end_seconds": 18.974
+    },
+    {
+      "clip": "beaver/gnaw_1.ogg",
+      "group": "beaver",
+      "start_seconds": 19.214,
+      "end_seconds": 20.736
+    },
+    {
+      "clip": "beaver/gnaw_2.ogg",
+      "group": "beaver",
+      "start_seconds": 20.976,
+      "end_seconds": 22.625
+    },
+    {
+      "clip": "beaver/gnaw_3.ogg",
+      "group": "beaver",
+      "start_seconds": 22.865,
+      "end_seconds": 24.209
+    },
+    {
+      "clip": "beaver/eat_1.ogg",
+      "group": "beaver",
+      "start_seconds": 24.449,
+      "end_seconds": 26.038
+    },
+    {
+      "clip": "beaver/eat_2.ogg",
+      "group": "beaver",
+      "start_seconds": 26.278,
+      "end_seconds": 27.432
+    },
+    {
+      "clip": "beaver/eat_3.ogg",
+      "group": "beaver",
+      "start_seconds": 27.672,
+      "end_seconds": 28.908
+    },
+    {
+      "clip": "beaver/snore_1.ogg",
+      "group": "beaver",
+      "start_seconds": 29.148,
+      "end_seconds": 30.473
+    },
+    {
+      "clip": "beaver/snore_2.ogg",
+      "group": "beaver",
+      "start_seconds": 30.713,
+      "end_seconds": 32.073
+    },
+    {
+      "clip": "beaver/snore_3.ogg",
+      "group": "beaver",
+      "start_seconds": 32.313,
+      "end_seconds": 33.43
+    },
+    {
+      "clip": "water_vole/squeak_1.ogg",
+      "group": "water_vole",
+      "start_seconds": 34.47,
+      "end_seconds": 34.742
+    },
+    {
+      "clip": "water_vole/squeak_2.ogg",
+      "group": "water_vole",
+      "start_seconds": 34.982,
+      "end_seconds": 35.568
+    },
+    {
+      "clip": "water_vole/squeak_3.ogg",
+      "group": "water_vole",
+      "start_seconds": 35.808,
+      "end_seconds": 36.148
+    },
+    {
+      "clip": "water_vole/nibble_1.ogg",
+      "group": "water_vole",
+      "start_seconds": 36.388,
+      "end_seconds": 37.477
+    },
+    {
+      "clip": "water_vole/nibble_2.ogg",
+      "group": "water_vole",
+      "start_seconds": 37.717,
+      "end_seconds": 38.505
+    },
+    {
+      "clip": "water_vole/nibble_3.ogg",
+      "group": "water_vole",
+      "start_seconds": 38.745,
+      "end_seconds": 40.172
+    },
+    {
+      "clip": "crew/greeting_1.ogg",
+      "group": "crew",
+      "start_seconds": 41.212,
+      "end_seconds": 41.852
+    },
+    {
+      "clip": "crew/greeting_2.ogg",
+      "group": "crew",
+      "start_seconds": 42.092,
+      "end_seconds": 42.802
+    },
+    {
+      "clip": "crew/greeting_3.ogg",
+      "group": "crew",
+      "start_seconds": 43.042,
+      "end_seconds": 43.39
+    },
+    {
+      "clip": "crew/chat_1.ogg",
+      "group": "crew",
+      "start_seconds": 43.63,
+      "end_seconds": 44.355
+    },
+    {
+      "clip": "crew/chat_2.ogg",
+      "group": "crew",
+      "start_seconds": 44.595,
+      "end_seconds": 45.557
+    },
+    {
+      "clip": "crew/chat_3.ogg",
+      "group": "crew",
+      "start_seconds": 45.797,
+      "end_seconds": 46.783
+    },
+    {
+      "clip": "crew/cheer_1.ogg",
+      "group": "crew",
+      "start_seconds": 47.023,
+      "end_seconds": 47.63
+    },
+    {
+      "clip": "crew/cheer_2.ogg",
+      "group": "crew",
+      "start_seconds": 47.87,
+      "end_seconds": 48.677
+    },
+    {
+      "clip": "crew/cheer_3.ogg",
+      "group": "crew",
+      "start_seconds": 48.917,
+      "end_seconds": 49.539
+    },
+    {
+      "clip": "crew/grumble_1.ogg",
+      "group": "crew",
+      "start_seconds": 49.779,
+      "end_seconds": 50.815
+    },
+    {
+      "clip": "crew/grumble_2.ogg",
+      "group": "crew",
+      "start_seconds": 51.055,
+      "end_seconds": 52.092
+    },
+    {
+      "clip": "crew/grumble_3.ogg",
+      "group": "crew",
+      "start_seconds": 52.332,
+      "end_seconds": 53.368
+    },
+    {
+      "clip": "crew/surprised_1.ogg",
+      "group": "crew",
+      "start_seconds": 53.608,
+      "end_seconds": 54.069
+    },
+    {
+      "clip": "crew/surprised_2.ogg",
+      "group": "crew",
+      "start_seconds": 54.309,
+      "end_seconds": 54.869
+    },
+    {
+      "clip": "crew/surprised_3.ogg",
+      "group": "crew",
+      "start_seconds": 55.109,
+      "end_seconds": 55.589
+    },
+    {
+      "clip": "crew/handover_1.ogg",
+      "group": "crew",
+      "start_seconds": 55.829,
+      "end_seconds": 56.478
+    },
+    {
+      "clip": "crew/handover_2.ogg",
+      "group": "crew",
+      "start_seconds": 56.718,
+      "end_seconds": 57.34
+    },
+    {
+      "clip": "crew/handover_3.ogg",
+      "group": "crew",
+      "start_seconds": 57.58,
+      "end_seconds": 58.024
+    },
+    {
+      "clip": "skiff/paddle_1.ogg",
+      "group": "skiff",
+      "start_seconds": 59.064,
+      "end_seconds": 60.164
+    },
+    {
+      "clip": "skiff/paddle_2.ogg",
+      "group": "skiff",
+      "start_seconds": 60.404,
+      "end_seconds": 61.504
+    },
+    {
+      "clip": "skiff/paddle_3.ogg",
+      "group": "skiff",
+      "start_seconds": 61.744,
+      "end_seconds": 62.844
+    },
+    {
+      "clip": "skiff/paddle_4.ogg",
+      "group": "skiff",
+      "start_seconds": 63.084,
+      "end_seconds": 64.184
+    },
+    {
+      "clip": "skiff/creak_1.ogg",
+      "group": "skiff",
+      "start_seconds": 64.424,
+      "end_seconds": 66.064
+    },
+    {
+      "clip": "skiff/creak_2.ogg",
+      "group": "skiff",
+      "start_seconds": 66.304,
+      "end_seconds": 67.464
+    },
+    {
+      "clip": "skiff/creak_3.ogg",
+      "group": "skiff",
+      "start_seconds": 67.704,
+      "end_seconds": 68.864
+    },
+    {
+      "clip": "skiff/bump_1.ogg",
+      "group": "skiff",
+      "start_seconds": 69.104,
+      "end_seconds": 70.011
+    },
+    {
+      "clip": "skiff/bump_2.ogg",
+      "group": "skiff",
+      "start_seconds": 70.251,
+      "end_seconds": 71.158
+    },
+    {
+      "clip": "skiff/bump_3.ogg",
+      "group": "skiff",
+      "start_seconds": 71.398,
+      "end_seconds": 72.305
+    },
+    {
+      "clip": "skiff/moor_1.ogg",
+      "group": "skiff",
+      "start_seconds": 72.545,
+      "end_seconds": 73.152
+    },
+    {
+      "clip": "skiff/moor_2.ogg",
+      "group": "skiff",
+      "start_seconds": 73.392,
+      "end_seconds": 74.35
+    },
+    {
+      "clip": "skiff/moor_3.ogg",
+      "group": "skiff",
+      "start_seconds": 74.59,
+      "end_seconds": 75.71
+    },
+    {
+      "clip": "skiff/splash_1.ogg",
+      "group": "skiff",
+      "start_seconds": 75.95,
+      "end_seconds": 77.069
+    },
+    {
+      "clip": "skiff/splash_2.ogg",
+      "group": "skiff",
+      "start_seconds": 77.309,
+      "end_seconds": 77.725
+    },
+    {
+      "clip": "skiff/splash_3.ogg",
+      "group": "skiff",
+      "start_seconds": 77.965,
+      "end_seconds": 78.701
+    }
+  ]
+}
