@@ -1,0 +1,130 @@
+RIVERS AND ROOTS 1.25.0 — AUDIO CREDITS
+
+These recordings have their own licences. They are not relicensed under the MIT code licence.
+All bundled recordings derive from CC0 1.0 or CC BY 4.0 sources. No endorsement by a source creator is implied.
+Freesound sources were edited from their public high-quality audio previews.
+The original titles, creators, source and licence links are retained below.
+
+CHANGES
+Trimmed distinct takes/excerpts, mixed to mono, filtered, level adjusted, short fades, Vorbis encoding; selected foley lightly pitch adapted. See per-clip processing records.
+Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling.
+
+20081221.grey.heron.wav
+Creator: dobroide
+Source: https://freesound.org/people/dobroide/sounds/65264/
+Licence: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Adapted files: heron/call_1.ogg, heron/call_2.ogg, heron/call_3.ogg, heron/hurt_1.ogg, heron/hurt_2.ogg, heron/hurt_3.ogg
+
+wings flapping.wav
+Creator: tommy_mooney
+Source: https://freesound.org/people/tommy_mooney/sounds/386706/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: heron/flap_1.ogg, heron/flap_2.ogg
+
+rat gnawing a rusk.wav
+Creator: Zabuhailo
+Source: https://freesound.org/people/Zabuhailo/sounds/143250/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: beaver/eat_1.ogg, beaver/eat_2.ogg, beaver/eat_3.ogg, water_vole/nibble_1.ogg, water_vole/nibble_2.ogg, water_vole/nibble_3.ogg
+
+Chipmunk - rodent - rat - squirrel angry or chattering
+Creator: CGVega
+Source: https://freesound.org/people/CGVega/sounds/554043/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: beaver/chatter_1.ogg, beaver/chatter_2.ogg, beaver/chatter_3.ogg, beaver/chatter_4.ogg, beaver/hurt_1.ogg, beaver/hurt_2.ogg, beaver/hurt_3.ogg, water_vole/squeak_2.ogg, water_vole/squeak_3.ogg
+
+Mouse Rodent Squeak Whistle
+Creator: SecureSubset
+Source: https://freesound.org/people/SecureSubset/sounds/800274/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: water_vole/squeak_1.ogg
+
+mousegnaw.wav
+Creator: vumseplutten1709
+Source: https://freesound.org/people/vumseplutten1709/sounds/215764/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: beaver/gnaw_1.ogg, beaver/gnaw_2.ogg, beaver/gnaw_3.ogg
+
+SNORING
+Creator: wanaki
+Source: https://freesound.org/people/wanaki/sounds/768329/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: beaver/snore_1.ogg, beaver/snore_2.ogg, beaver/snore_3.ogg
+
+hmm oh.wav
+Creator: esperar
+Source: https://freesound.org/people/esperar/sounds/170778/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/greeting_2.ogg, crew/handover_1.ogg, crew/handover_2.ogg
+
+deep laugh chuckle.mp3
+Creator: hsmith1986
+Source: https://freesound.org/people/hsmith1986/sounds/458101/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/cheer_3.ogg
+
+Male Gasp 1.wav
+Creator: jawbutch
+Source: https://freesound.org/people/jawbutch/sounds/344407/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/surprised_1.ogg
+
+Male Gasp 4.wav
+Creator: jawbutch
+Source: https://freesound.org/people/jawbutch/sounds/344415/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/surprised_2.ogg
+
+Grumbling.wav
+Creator: Belizarius
+Source: https://freesound.org/people/Belizarius/sounds/680092/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/chat_2.ogg, crew/chat_3.ogg, crew/grumble_1.ogg, crew/grumble_2.ogg, crew/grumble_3.ogg
+
+Little Grunts
+Creator: crueltyinc
+Source: https://opengameart.org/content/little-grunts
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/greeting_3.ogg, crew/handover_3.ogg, crew/chat_1.ogg, crew/surprised_3.ogg
+
+hmmmm
+Creator: DAN2008
+Source: https://freesound.org/people/DAN2008/sounds/165011/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/greeting_1.ogg
+
+Wood Creak Single V5
+Creator: Rudmer_Rotteveel
+Source: https://freesound.org/people/Rudmer_Rotteveel/sounds/506660/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: skiff/creak_1.ogg, skiff/moor_1.ogg, skiff/moor_2.ogg
+
+rowing boat from inside.wav
+Creator: Fenodyrie
+Source: https://freesound.org/people/Fenodyrie/sounds/588307/
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: skiff/paddle_1.ogg, skiff/paddle_2.ogg, skiff/paddle_3.ogg, skiff/paddle_4.ogg, skiff/creak_2.ogg, skiff/creak_3.ogg, skiff/moor_3.ogg
+
+Tiny creatures sounds
+Creator: fvcalderan
+Source: https://opengameart.org/content/tiny-creatures-sounds
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: crew/cheer_1.ogg, crew/cheer_2.ogg
+
+6 short water splashes
+Creator: ezwa (submitted by qubodup)
+Source: https://opengameart.org/content/6-short-water-splashes
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: skiff/splash_1.ogg, skiff/splash_2.ogg, skiff/splash_3.ogg
+
+35 wooden cracks/hits/destructions
+Creator: Independent.nu (submitted by qubodup)
+Source: https://opengameart.org/content/35-wooden-crackshitsdestructions
+Licence: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adapted files: skiff/bump_1.ogg, skiff/bump_2.ogg, skiff/bump_3.ogg
+
+Detailed edit intervals, filters, source and output SHA-256 hashes are in AUDIO_SOURCES.json.
+Portable processing scripts and used source recordings are included under art/audio in the editable source bundle.
+
+VANILLA MINECRAFT EVENT REFERENCES — 1.24
+Additional animation effects reference installed Minecraft 1.21.1 sound events, including villager voices, footsteps, water, fishing lines, cloth, wood, grass, mud and soft animal breathing. Event aliases adjust levels and pitch/playback speed and provide mob-specific subtitles. Minecraft audio files are not redistributed in this JAR/source bundle, and their rights are not changed by the licences above. The full event/alias mapping is in art/audio/vanilla_bindings.json and AUDIO_SOURCES.json.
