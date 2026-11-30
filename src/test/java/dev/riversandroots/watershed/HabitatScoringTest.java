@@ -1,37 +1,48 @@
 package dev.riversandroots.watershed;
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
 
 class HabitatScoringTest {
     private static HabitatMetrics habitat(int water, int open, int green, int blockedEdges) {
-        return new HabitatMetrics(256, 256, water, water / 2, open, green,
-                blockedEdges, water, water, 0);
+        return new HabitatMetrics(256, 256, water, water / 2, open, green, blockedEdges, water, water, 0);
     }
 
     @Test
     void restoringVegetatedBanksImprovesTheSameOpenRiver() {
-        assertEquals(WatershedState.SPARSE,
-                HabitatScoring.evaluate(habitat(100, 100, 0, 0), WatershedState.NORMAL).state());
-        assertEquals(WatershedState.NORMAL,
-                HabitatScoring.evaluate(habitat(100, 100, 30, 0), WatershedState.NORMAL).state());
-        assertEquals(WatershedState.THRIVING,
-                HabitatScoring.evaluate(habitat(100, 100, 65, 0), WatershedState.NORMAL).state());
+        assertEquals(
+                WatershedState.SPARSE,
+                HabitatScoring.evaluate(habitat(100, 100, 0, 0), WatershedState.NORMAL)
+                        .state());
+        assertEquals(
+                WatershedState.NORMAL,
+                HabitatScoring.evaluate(habitat(100, 100, 30, 0), WatershedState.NORMAL)
+                        .state());
+        assertEquals(
+                WatershedState.THRIVING,
+                HabitatScoring.evaluate(habitat(100, 100, 65, 0), WatershedState.NORMAL)
+                        .state());
     }
 
     @Test
     void enclosingEvenAVegetatedRiverMakesItSparse() {
-        assertEquals(WatershedState.SPARSE,
-                HabitatScoring.evaluate(habitat(100, 100, 100, 200), WatershedState.THRIVING).state());
+        assertEquals(
+                WatershedState.SPARSE,
+                HabitatScoring.evaluate(habitat(100, 100, 100, 200), WatershedState.THRIVING)
+                        .state());
     }
 
     @Test
     void reedsNeedOpenWaterRatherThanUnlimitedPlantSpam() {
-        assertEquals(WatershedState.SPARSE,
-                HabitatScoring.evaluate(habitat(100, 5, 100, 0), WatershedState.NORMAL).state());
-        assertEquals(WatershedState.THRIVING,
-                HabitatScoring.evaluate(habitat(100, 70, 80, 0), WatershedState.NORMAL).state());
+        assertEquals(
+                WatershedState.SPARSE,
+                HabitatScoring.evaluate(habitat(100, 5, 100, 0), WatershedState.NORMAL)
+                        .state());
+        assertEquals(
+                WatershedState.THRIVING,
+                HabitatScoring.evaluate(habitat(100, 70, 80, 0), WatershedState.NORMAL)
+                        .state());
     }
 
     @Test
@@ -47,7 +58,8 @@ class HabitatScoringTest {
         var partial = new HabitatMetrics(256, 64, 20, 10, 20, 0, 20, 20, 20, 0);
         var fringeOnly = new HabitatMetrics(256, 256, 100, 0, 100, 0, 100, 100, 100, 0);
         assertFalse(HabitatScoring.evaluate(partial, WatershedState.SPARSE).applicable());
-        assertEquals(WatershedState.NORMAL,
+        assertEquals(
+                WatershedState.NORMAL,
                 HabitatScoring.evaluate(partial, WatershedState.SPARSE).state());
         assertFalse(HabitatScoring.evaluate(fringeOnly, WatershedState.SPARSE).applicable());
     }
@@ -55,14 +67,18 @@ class HabitatScoringTest {
     @Test
     void thresholdsHaveHysteresisToAvoidStateFlicker() {
         var nearThriving = habitat(100, 100, 50, 0); // 0.65
-        assertEquals(WatershedState.NORMAL,
+        assertEquals(
+                WatershedState.NORMAL,
                 HabitatScoring.evaluate(nearThriving, WatershedState.NORMAL).state());
-        assertEquals(WatershedState.THRIVING,
+        assertEquals(
+                WatershedState.THRIVING,
                 HabitatScoring.evaluate(nearThriving, WatershedState.THRIVING).state());
         var nearSparse = habitat(100, 100, 15, 0); // 0.405
-        assertEquals(WatershedState.NORMAL,
+        assertEquals(
+                WatershedState.NORMAL,
                 HabitatScoring.evaluate(nearSparse, WatershedState.NORMAL).state());
-        assertEquals(WatershedState.SPARSE,
+        assertEquals(
+                WatershedState.SPARSE,
                 HabitatScoring.evaluate(nearSparse, WatershedState.SPARSE).state());
     }
 
@@ -70,15 +86,16 @@ class HabitatScoringTest {
     void sufficientPlayerMadeFreshwaterWorksOutsideRiverBiomes() {
         var pond = new HabitatMetrics(256, 256, 40, 25, 30, 32, 0, 40, 0, 0);
         assertTrue(HabitatScoring.evaluate(pond, WatershedState.NORMAL).applicable());
-        assertEquals(WatershedState.THRIVING,
+        assertEquals(
+                WatershedState.THRIVING,
                 HabitatScoring.evaluate(pond, WatershedState.NORMAL).state());
     }
 
     @Test
     void unknownAndTimeRollbackAreAlwaysRescheduled() {
         assertTrue(HabitatSnapshot.unknown().isStale(100, 1200));
-        var snapshot = new HabitatSnapshot(WatershedState.NORMAL, true, true, 0.5,
-                256, 40, 40, 10, 0, 1.0, 5000, Long.MIN_VALUE);
+        var snapshot = new HabitatSnapshot(
+                WatershedState.NORMAL, true, true, 0.5, 256, 40, 40, 10, 0, 1.0, 5000, Long.MIN_VALUE);
         assertFalse(snapshot.isStale(5100, 1200));
         assertTrue(snapshot.isStale(6200, 1200));
         assertTrue(snapshot.isStale(10, 1200));

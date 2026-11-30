@@ -21,8 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(FishingBobberEntity.class)
 public abstract class FishingBobberEntityMixin {
-    @Shadow private int waitCountdown;
-    @Unique private int riversAndRoots$previousWait;
+    @Shadow
+    private int waitCountdown;
+
+    @Unique
+    private int riversAndRoots$previousWait;
 
     @Inject(method = "tickFishingLogic", at = @At("HEAD"))
     private void riversAndRoots$rememberWait(BlockPos pos, CallbackInfo ci) {
@@ -34,11 +37,12 @@ public abstract class FishingBobberEntityMixin {
         FishingBobberEntity bobber = (FishingBobberEntity) (Object) this;
         // Scale only a newly generated wait: scaling every tick would compound the
         // bonus exponentially and could make the hook's bite window impossible to use.
-        if (riversAndRoots$previousWait <= 0 && waitCountdown > 0
-                && bobber.getWorld() instanceof ServerWorld world) {
+        if (riversAndRoots$previousWait <= 0 && waitCountdown > 0 && bobber.getWorld() instanceof ServerWorld world) {
             boolean reeds = ReedFishing.hasNearbyReeds(world, pos, RiversAndRoots.CONFIG.reedFishingRadius);
             WatershedState habitat = WatershedManager.getState(world, pos);
-            double multiplier = ReedFishing.waitMultiplier(reeds, habitat,
+            double multiplier = ReedFishing.waitMultiplier(
+                    reeds,
+                    habitat,
                     RiversAndRoots.CONFIG.reedCatchRateBonus,
                     RiversAndRoots.CONFIG.thrivingCatchRateBonus,
                     RiversAndRoots.CONFIG.sparseCatchRatePenalty);
@@ -46,14 +50,18 @@ public abstract class FishingBobberEntityMixin {
         }
     }
 
-    @ModifyArg(method = "use", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/loot/context/LootContextParameterSet$Builder;luck(F)Lnet/minecraft/loot/context/LootContextParameterSet$Builder;"),
+    @ModifyArg(
+            method = "use",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target =
+                                    "Lnet/minecraft/loot/context/LootContextParameterSet$Builder;luck(F)Lnet/minecraft/loot/context/LootContextParameterSet$Builder;"),
             index = 0)
     private float riversAndRoots$localFishingLuck(float vanillaLuck) {
         FishingBobberEntity bobber = (FishingBobberEntity) (Object) this;
         if (bobber.getWorld() instanceof ServerWorld world
-                && ReedFishing.hasNearbyReeds(world, bobber.getBlockPos(),
-                        RiversAndRoots.CONFIG.reedFishingRadius)) {
+                && ReedFishing.hasNearbyReeds(world, bobber.getBlockPos(), RiversAndRoots.CONFIG.reedFishingRadius)) {
             return vanillaLuck + RiversAndRoots.CONFIG.reedFishingLuckBonus;
         }
         return vanillaLuck;

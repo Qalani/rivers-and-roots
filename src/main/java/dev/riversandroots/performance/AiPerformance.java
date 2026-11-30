@@ -4,20 +4,23 @@ import dev.riversandroots.beaver.engineering.BeaverTreeEligibilityCache;
 import dev.riversandroots.entity.HeronHabitat;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 
 /** Server-thread invalidation hooks; neither reads terrain nor changes another system's work schedule. */
 public final class AiPerformance {
     private static final java.util.Set<ServerWorld> PENDING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
     private AiPerformance() {}
 
     public static void register() {
         ServerTickEvents.START_WORLD_TICK.register(AiPerformance::flushPending);
-        ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> chunkChanged(world, chunk.getPos().x, chunk.getPos().z));
-        ServerChunkEvents.CHUNK_UNLOAD.register((world, chunk) -> chunkChanged(world, chunk.getPos().x, chunk.getPos().z));
+        ServerChunkEvents.CHUNK_LOAD.register(
+                (world, chunk) -> chunkChanged(world, chunk.getPos().x, chunk.getPos().z));
+        ServerChunkEvents.CHUNK_UNLOAD.register(
+                (world, chunk) -> chunkChanged(world, chunk.getPos().x, chunk.getPos().z));
         ServerWorldEvents.UNLOAD.register((server, world) -> {
             PENDING.remove(world);
             BeaverTreeEligibilityCache.clear(world);
@@ -43,14 +46,20 @@ public final class AiPerformance {
     }
 
     public static void blockChanged(ServerWorld world, BlockPos pos) {
-        if (!world.getServer().isOnThread()) { PENDING.add(world); return; }
+        if (!world.getServer().isOnThread()) {
+            PENDING.add(world);
+            return;
+        }
         BeaverTreeEligibilityCache.blockChanged(world, pos);
         HeronHabitat.blockChanged(world, pos);
         AiWorldRevision.blockChanged(world, pos);
     }
 
     private static void chunkChanged(ServerWorld world, int x, int z) {
-        if (!world.getServer().isOnThread()) { PENDING.add(world); return; }
+        if (!world.getServer().isOnThread()) {
+            PENDING.add(world);
+            return;
+        }
         BeaverTreeEligibilityCache.chunkChanged(world, x, z);
         HeronHabitat.chunkChanged(world, x, z);
         AiWorldRevision.chunkChanged(world, x, z);

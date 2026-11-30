@@ -16,8 +16,7 @@ public record HabitatSnapshot(
         long representativeWater) {
 
     public static HabitatSnapshot unknown() {
-        return new HabitatSnapshot(WatershedState.NORMAL, false, false, 0.5,
-                0, 0, 0, 0, 0, 0.0, -1L, Long.MIN_VALUE);
+        return new HabitatSnapshot(WatershedState.NORMAL, false, false, 0.5, 0, 0, 0, 0, 0, 0.0, -1L, Long.MIN_VALUE);
     }
 
     public boolean isStale(long worldTime, int interval) {

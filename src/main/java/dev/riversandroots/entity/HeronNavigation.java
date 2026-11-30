@@ -1,33 +1,33 @@
 package dev.riversandroots.entity;
 
+import dev.riversandroots.fishery.FisherySkiffEntity;
 import dev.riversandroots.performance.AiDiagnostics;
 import dev.riversandroots.performance.AiWorkBudget;
-import dev.riversandroots.fishery.FisherySkiffEntity;
 import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.ai.pathing.AmphibiousPathNodeMaker;
 import net.minecraft.entity.ai.pathing.MobNavigation;
 import net.minecraft.entity.ai.pathing.Path;
 import net.minecraft.entity.ai.pathing.PathNode;
 import net.minecraft.entity.ai.pathing.PathNodeNavigator;
 import net.minecraft.entity.ai.pathing.PathNodeType;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.TypeFilter;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.TypeFilter;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.ChunkCache;
-
-import java.util.Set;
-import java.util.List;
-import java.util.ArrayList;
 
 /** Rejects unsuitable intermediate nodes as well as unsuitable destinations. */
 public final class HeronNavigation extends MobNavigation {
     private boolean lastSearchDeferred;
+
     public HeronNavigation(MobEntity entity, World world) {
         super(entity, world);
         setCanSwim(false);
@@ -68,17 +68,20 @@ public final class HeronNavigation extends MobNavigation {
 
     /** A shared world budget governs decisions, never steering or animation ticks. */
     @Override
-    protected Path findPathToAny(Set<BlockPos> positions, int range, boolean useHeadPos,
-                                 int distance, float followRange) {
+    protected Path findPathToAny(
+            Set<BlockPos> positions, int range, boolean useHeadPos, int distance, float followRange) {
         lastSearchDeferred = false;
         if (positions.isEmpty() || entity.getY() < world.getBottomY() || !isAtValidPosition()) return null;
-        if (currentPath != null && !currentPath.isFinished() && positions.contains(getTargetPos())
+        if (currentPath != null
+                && !currentPath.isFinished()
+                && positions.contains(getTargetPos())
                 && usableNextNode()) {
             if (world instanceof ServerWorld server) AiDiagnostics.increment(server, "heron.path.reused");
             return currentPath;
         }
         if (currentPath != null && !currentPath.isFinished() && !usableNextNode()) currentPath = null;
-        if (!(world instanceof ServerWorld server)) return super.findPathToAny(positions, range, useHeadPos, distance, followRange);
+        if (!(world instanceof ServerWorld server))
+            return super.findPathToAny(positions, range, useHeadPos, distance, followRange);
         if (!AiWorkBudget.tryAcquire(server, entity.getUuid())) {
             lastSearchDeferred = true;
             AiDiagnostics.increment(server, "heron.path.deferred");
@@ -86,12 +89,20 @@ public final class HeronNavigation extends MobNavigation {
         }
         AiDiagnostics.increment(server, "heron.path.request");
         long started = AiDiagnostics.start(server);
-        try { return super.findPathToAny(positions, range, useHeadPos, distance, followRange); }
-        finally { AiDiagnostics.finish(server, "heron.path", started); }
+        try {
+            return super.findPathToAny(positions, range, useHeadPos, distance, followRange);
+        } finally {
+            AiDiagnostics.finish(server, "heron.path", started);
+        }
     }
 
-    public boolean wasLastSearchDeferred() { return lastSearchDeferred; }
-    public void clearSearchDeferral() { lastSearchDeferred = false; }
+    public boolean wasLastSearchDeferred() {
+        return lastSearchDeferred;
+    }
+
+    public void clearSearchDeferral() {
+        lastSearchDeferred = false;
+    }
 
     /** The body can still touch a dry bank after its centre crosses over lower water. */
     public boolean isSteppingIntoShallowWater() {
@@ -101,7 +112,8 @@ public final class HeronNavigation extends MobNavigation {
         // real shallows. Deep water, inland displacement and stale routes still
         // use normal recovery; this does not broaden any path-node habitat rule.
         return feet.getY() == next.getY() + 1
-                && Math.abs(feet.getX() - next.getX()) <= 1 && Math.abs(feet.getZ() - next.getZ()) <= 1
+                && Math.abs(feet.getX() - next.getX()) <= 1
+                && Math.abs(feet.getZ() - next.getZ()) <= 1
                 && HeronHabitat.isShallowWater(world, feet.down())
                 && HeronHabitat.isShallowWater(world, next);
     }
@@ -124,7 +136,8 @@ public final class HeronNavigation extends MobNavigation {
     public boolean startMovingAlong(Path path, double speed) {
         // Vanilla clears the active route for null. An exhausted budget is not
         // an unreachable destination: keep following a usable existing route.
-        if (path == null && lastSearchDeferred) return currentPath != null && !currentPath.isFinished() && usableNextNode();
+        if (path == null && lastSearchDeferred)
+            return currentPath != null && !currentPath.isFinished() && usableNextNode();
         return super.startMovingAlong(path, speed);
     }
 
@@ -143,7 +156,8 @@ public final class HeronNavigation extends MobNavigation {
     }
 
     private boolean usableNextNode() {
-        return currentPath == null || currentPath.isFinished()
+        return currentPath == null
+                || currentPath.isFinished()
                 || !HeronHabitat.isWadingCell(world, entity.getBlockPos())
                 || HeronHabitat.isWadingCell(world, currentPath.getCurrentNodePos());
     }
@@ -151,7 +165,8 @@ public final class HeronNavigation extends MobNavigation {
     @Override
     public void tick() {
         Path path = getCurrentPath();
-        if (path != null && !path.isFinished()
+        if (path != null
+                && !path.isFinished()
                 && HeronHabitat.isWadingCell(world, entity.getBlockPos())
                 && !HeronHabitat.isWadingCell(world, path.getCurrentNodePos())) {
             // A player may remove water or add a wall after the path was found.
@@ -164,7 +179,11 @@ public final class HeronNavigation extends MobNavigation {
         private boolean recovering;
         private final Long2ByteOpenHashMap suitability = new Long2ByteOpenHashMap();
         private final List<Box> boatObstacles = new ArrayList<>();
-        WadingNodeMaker() { super(true); suitability.defaultReturnValue((byte)-1); }
+
+        WadingNodeMaker() {
+            super(true);
+            suitability.defaultReturnValue((byte) -1);
+        }
 
         @Override
         public void init(ChunkCache cache, MobEntity entity) {
@@ -179,16 +198,26 @@ public final class HeronNavigation extends MobNavigation {
             // Snapshot nearby hulls once per search, not at every expanded node.
             List<FisherySkiffEntity> boats = new ArrayList<>();
             double range = Math.min(128, entity.getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE) + 2);
-            entity.getWorld().collectEntitiesByType(TypeFilter.instanceOf(FisherySkiffEntity.class),
-                    entity.getBoundingBox().expand(range), FisherySkiffEntity::isAlive, boats, 128);
+            entity.getWorld()
+                    .collectEntitiesByType(
+                            TypeFilter.instanceOf(FisherySkiffEntity.class),
+                            entity.getBoundingBox().expand(range),
+                            FisherySkiffEntity::isAlive,
+                            boats,
+                            128);
             double halfWidth = entity.getWidth() / 2.0 + .025, height = entity.getHeight();
             for (FisherySkiffEntity boat : boats) {
                 Box hull = boat.getBoundingBox();
                 // Convert body intersection into a feet-point swept-volume test.
                 // The asymmetric vertical expansion allows a genuine route above
                 // a hull while refusing one whose bird body overlaps it.
-                boatObstacles.add(new Box(hull.minX - halfWidth, hull.minY - height, hull.minZ - halfWidth,
-                        hull.maxX + halfWidth, hull.maxY, hull.maxZ + halfWidth));
+                boatObstacles.add(new Box(
+                        hull.minX - halfWidth,
+                        hull.minY - height,
+                        hull.minZ - halfWidth,
+                        hull.maxX + halfWidth,
+                        hull.maxY,
+                        hull.maxZ + halfWidth));
             }
             if (entity.getWorld() instanceof ServerWorld world) {
                 AiDiagnostics.increment(world, "heron.path.boat_snapshot");
@@ -197,7 +226,11 @@ public final class HeronNavigation extends MobNavigation {
         }
 
         @Override
-        public void clear() { suitability.clear(); boatObstacles.clear(); super.clear(); }
+        public void clear() {
+            suitability.clear();
+            boatObstacles.clear();
+            super.clear();
+        }
 
         @Override
         public PathNode getStart() {
@@ -220,7 +253,7 @@ public final class HeronNavigation extends MobNavigation {
             boolean answer = HeronHabitat.isWadingCell(entity.getWorld(), pos);
             // Local to one synchronous A* search; never survives a block edit,
             // changes world, or grows with the lifetime of a bird.
-            if (suitability.size() < 4096) suitability.put(pos.asLong(), (byte)(answer ? 1 : 0));
+            if (suitability.size() < 4096) suitability.put(pos.asLong(), (byte) (answer ? 1 : 0));
             return answer;
         }
 
@@ -257,9 +290,11 @@ public final class HeronNavigation extends MobNavigation {
                 }
                 // Displacement recovery can cross ordinary land, but only while
                 // the bird is outside its habitat. Normal wading never can.
-                if (suitable || (recovering && candidate.type != PathNodeType.LAVA
-                        && candidate.type != PathNodeType.DAMAGE_FIRE
-                        && candidate.type != PathNodeType.DANGER_FIRE)) {
+                if (suitable
+                        || (recovering
+                                && candidate.type != PathNodeType.LAVA
+                                && candidate.type != PathNodeType.DAMAGE_FIRE
+                                && candidate.type != PathNodeType.DANGER_FIRE)) {
                     successors[accepted++] = candidate;
                 }
             }

@@ -17,5 +17,7 @@ public final class HeronEntityRenderer extends MobEntityRenderer<HeronEntity, He
     }
 
     @Override
-    public Identifier getTexture(HeronEntity entity) { return TEXTURE; }
+    public Identifier getTexture(HeronEntity entity) {
+        return TEXTURE;
+    }
 }

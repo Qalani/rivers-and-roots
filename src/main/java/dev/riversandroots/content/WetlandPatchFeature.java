@@ -12,9 +12,15 @@ import net.minecraft.world.gen.feature.util.FeatureContext;
 
 /** Small mixed shoreline patches; never excavates substrate or fills channels. */
 public final class WetlandPatchFeature extends Feature<DefaultFeatureConfig> {
-    public WetlandPatchFeature() { super(DefaultFeatureConfig.CODEC); }
-    @Override public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
-        var world = context.getWorld(); var random = context.getRandom(); var origin = context.getOrigin();
+    public WetlandPatchFeature() {
+        super(DefaultFeatureConfig.CODEC);
+    }
+
+    @Override
+    public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+        var world = context.getWorld();
+        var random = context.getRandom();
+        var origin = context.getOrigin();
         int placed = 0;
         for (int attempt = 0; attempt < 24; attempt++) {
             int x = origin.getX() + random.nextInt(7) - random.nextInt(7);
@@ -24,12 +30,15 @@ public final class WetlandPatchFeature extends Feature<DefaultFeatureConfig> {
                 BlockPos pos = surface.down(depth);
                 BlockState current = world.getBlockState(pos);
                 if (!(current.isAir() || current.isOf(Blocks.WATER))) continue;
-                boolean wet = world.getFluidState(pos).isIn(FluidTags.WATER) && world.getFluidState(pos).isStill();
+                boolean wet = world.getFluidState(pos).isIn(FluidTags.WATER)
+                        && world.getFluidState(pos).isStill();
                 if (!world.getFluidState(pos).isEmpty() && !wet) continue;
                 WetlandPlantBlock plant = random.nextInt(4) == 0 ? WetlandContent.MARSH_IRIS : WetlandContent.RUSHES;
                 BlockState state = plant.getDefaultState().with(WetlandPlantBlock.WATERLOGGED, wet);
                 if (!state.canPlaceAt(world, pos)) continue;
-                world.setBlockState(pos, state, Block.NOTIFY_LISTENERS); placed++; break;
+                world.setBlockState(pos, state, Block.NOTIFY_LISTENERS);
+                placed++;
+                break;
             }
         }
         return placed > 0;

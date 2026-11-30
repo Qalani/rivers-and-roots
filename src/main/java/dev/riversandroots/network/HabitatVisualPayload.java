@@ -10,7 +10,11 @@ import net.minecraft.util.math.BlockPos;
 public record HabitatVisualPayload(BlockPos surface, int state, float score) implements CustomPayload {
     public static final Id<HabitatVisualPayload> ID = new Id<>(RiversAndRoots.id("habitat_visual"));
     public static final PacketCodec<RegistryByteBuf, HabitatVisualPayload> CODEC = PacketCodec.of(
-            (payload, buf) -> { buf.writeBlockPos(payload.surface); buf.writeByte(payload.state); buf.writeFloat(payload.score); },
+            (payload, buf) -> {
+                buf.writeBlockPos(payload.surface);
+                buf.writeByte(payload.state);
+                buf.writeFloat(payload.score);
+            },
             buf -> new HabitatVisualPayload(buf.readBlockPos(), buf.readUnsignedByte(), buf.readFloat()));
 
     public HabitatVisualPayload {
@@ -19,5 +23,8 @@ public record HabitatVisualPayload(BlockPos surface, int state, float score) imp
         score = Float.isFinite(score) ? Math.clamp(score, 0.0F, 1.0F) : 0.5F;
     }
 
-    @Override public Id<? extends CustomPayload> getId() { return ID; }
+    @Override
+    public Id<? extends CustomPayload> getId() {
+        return ID;
+    }
 }

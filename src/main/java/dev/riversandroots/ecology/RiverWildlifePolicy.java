@@ -2,7 +2,7 @@ package dev.riversandroots.ecology;
 
 /** Continuous habitat policy for the locally capped addition to vanilla fish spawning. */
 public final class RiverWildlifePolicy {
-    private RiverWildlifePolicy() { }
+    private RiverWildlifePolicy() {}
 
     public static double quality(double score) {
         return Double.isFinite(score) ? Math.clamp(score, 0.0, 1.0) : 0.0;

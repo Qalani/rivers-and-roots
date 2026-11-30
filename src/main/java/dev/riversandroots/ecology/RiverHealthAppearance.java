@@ -4,7 +4,8 @@ package dev.riversandroots.ecology;
 public final class RiverHealthAppearance {
     public static final int SILTY_WATER = 0x74734B;
     public static final int HEALTHY_WATER = 0x38B9BC;
-    private RiverHealthAppearance() { }
+
+    private RiverHealthAppearance() {}
 
     /** Keep the original biome colour at fifty quality and retain it in both endpoint palettes. */
     public static int waterColor(int biomeColor, double score) {

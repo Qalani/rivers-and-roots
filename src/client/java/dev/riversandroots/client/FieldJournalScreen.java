@@ -1,5 +1,7 @@
 package dev.riversandroots.client;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -7,9 +9,6 @@ import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /** A local, paginated view of the server's field notes and restoration progress. */
 public final class FieldJournalScreen extends Screen {
@@ -39,15 +38,20 @@ public final class FieldJournalScreen extends Screen {
                 pages.add(List.copyOf(lines.subList(offset, Math.min(lines.size(), offset + linesPerPage))));
             }
         }
-        if (pages.isEmpty()) pages.add(List.of(Text.literal("Use the survey staff beside a river to begin your field notes.").asOrderedText()));
+        if (pages.isEmpty())
+            pages.add(List.of(Text.literal("Use the survey staff beside a river to begin your field notes.")
+                    .asOrderedText()));
         page = MathHelper.clamp(page, 0, pages.size() - 1);
         int buttonY = top + panelHeight - 34;
         previous = addDrawableChild(ButtonWidget.builder(Text.literal("Previous"), button -> turn(-1))
-                .dimensions(left + 16, buttonY, 86, 20).build());
+                .dimensions(left + 16, buttonY, 86, 20)
+                .build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), button -> close())
-                .dimensions(left + panelWidth / 2 - 35, buttonY, 70, 20).build());
+                .dimensions(left + panelWidth / 2 - 35, buttonY, 70, 20)
+                .build());
         next = addDrawableChild(ButtonWidget.builder(Text.literal("Next"), button -> turn(1))
-                .dimensions(left + panelWidth - 102, buttonY, 86, 20).build());
+                .dimensions(left + panelWidth - 102, buttonY, 86, 20)
+                .build());
         updateButtons();
     }
 
@@ -74,23 +78,43 @@ public final class FieldJournalScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawText(textRenderer, textRenderer.trimToWidth(title.getString(), panelWidth - 122), left + 22, top + 18, 0xFF234B3B, false);
+        context.drawText(
+                textRenderer,
+                textRenderer.trimToWidth(title.getString(), panelWidth - 122),
+                left + 22,
+                top + 18,
+                0xFF234B3B,
+                false);
         String counter = (page + 1) + " / " + pages.size();
-        context.drawText(textRenderer, counter, left + panelWidth - 22 - textRenderer.getWidth(counter), top + 18, 0xFF60755A, false);
+        context.drawText(
+                textRenderer,
+                counter,
+                left + panelWidth - 22 - textRenderer.getWidth(counter),
+                top + 18,
+                0xFF60755A,
+                false);
         List<OrderedText> lines = pages.get(page);
         for (int i = 0; i < lines.size(); i++) {
-            context.drawText(textRenderer, lines.get(i), left + 24, top + 54 + i * 12,
-                    i == 0 ? 0xFF234B3B : 0xFF343B30, false);
+            context.drawText(
+                    textRenderer, lines.get(i), left + 24, top + 54 + i * 12, i == 0 ? 0xFF234B3B : 0xFF343B30, false);
         }
     }
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_LEFT || keyCode == GLFW.GLFW_KEY_PAGE_UP) { turn(-1); return true; }
-        if (keyCode == GLFW.GLFW_KEY_RIGHT || keyCode == GLFW.GLFW_KEY_PAGE_DOWN) { turn(1); return true; }
+        if (keyCode == GLFW.GLFW_KEY_LEFT || keyCode == GLFW.GLFW_KEY_PAGE_UP) {
+            turn(-1);
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_RIGHT || keyCode == GLFW.GLFW_KEY_PAGE_DOWN) {
+            turn(1);
+            return true;
+        }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
-    public boolean shouldPause() { return false; }
+    public boolean shouldPause() {
+        return false;
+    }
 }

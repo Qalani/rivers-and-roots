@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(BiomeColors.class)
 public abstract class RiverWaterColorMixin {
     @Inject(method = "getWaterColor", at = @At("RETURN"), cancellable = true)
-    private static void riversandroots$riverCondition(BlockRenderView view, BlockPos pos, CallbackInfoReturnable<Integer> info) {
+    private static void riversandroots$riverCondition(
+            BlockRenderView view, BlockPos pos, CallbackInfoReturnable<Integer> info) {
         info.setReturnValue(HabitatVisualEffects.waterColor(view, pos, info.getReturnValueI()));
     }
 }

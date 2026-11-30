@@ -36,51 +36,88 @@ public final class BeaverDamOpeningBlock extends Block implements Waterloggable 
 
     public BeaverDamOpeningBlock(Settings settings) {
         super(settings);
-        setDefaultState(stateManager.getDefaultState().with(FACING, Direction.NORTH)
-                .with(WATERLOGGED, false).with(RIM, LEFT | RIGHT | BOTTOM | TOP));
+        setDefaultState(stateManager
+                .getDefaultState()
+                .with(FACING, Direction.NORTH)
+                .with(WATERLOGGED, false)
+                .with(RIM, LEFT | RIGHT | BOTTOM | TOP));
     }
 
-    @Override public MapCodec<BeaverDamOpeningBlock> getCodec() { return CODEC; }
-    @Override protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    @Override
+    public MapCodec<BeaverDamOpeningBlock> getCodec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(FACING, WATERLOGGED, RIM);
     }
-    @Override public BlockState getPlacementState(ItemPlacementContext context) {
-        return getDefaultState().with(FACING, context.getHorizontalPlayerFacing().getOpposite())
-                .with(WATERLOGGED, context.getWorld().getFluidState(context.getBlockPos()).isOf(Fluids.WATER));
+
+    @Override
+    public BlockState getPlacementState(ItemPlacementContext context) {
+        return getDefaultState()
+                .with(FACING, context.getHorizontalPlayerFacing().getOpposite())
+                .with(
+                        WATERLOGGED,
+                        context.getWorld().getFluidState(context.getBlockPos()).isOf(Fluids.WATER));
     }
-    @Override protected FluidState getFluidState(BlockState state) {
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
         return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
     }
-    @Override protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
         return SHAPES[state.get(FACING).getHorizontal()][state.get(RIM)];
     }
-    @Override protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+
+    @Override
+    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
         VoxelShape frame = getCollisionShape(state, world, pos, context);
         // An unframed interior cell remains selectable without adding any physical obstacle.
         return frame.isEmpty() ? createCuboidShape(0, 0, 0, 16, .5, 16) : frame;
     }
-    @Override protected VoxelShape getCullingShape(BlockState state, BlockView world, BlockPos pos) {
+
+    @Override
+    protected VoxelShape getCullingShape(BlockState state, BlockView world, BlockPos pos) {
         return VoxelShapes.empty();
     }
-    @Override protected boolean canPathfindThrough(BlockState state, NavigationType type) {
+
+    @Override
+    protected boolean canPathfindThrough(BlockState state, NavigationType type) {
         return type == NavigationType.LAND || type == NavigationType.WATER && state.get(WATERLOGGED);
     }
-    @Override protected BlockState rotate(BlockState state, BlockRotation rotation) {
+
+    @Override
+    protected BlockState rotate(BlockState state, BlockRotation rotation) {
         return state.with(FACING, rotation.rotate(state.get(FACING)));
     }
-    @Override protected BlockState mirror(BlockState state, BlockMirror mirror) {
+
+    @Override
+    protected BlockState mirror(BlockState state, BlockMirror mirror) {
         if (mirror == BlockMirror.NONE) return state;
         int rim = state.get(RIM);
         int mirroredRim = (rim & (BOTTOM | TOP)) | ((rim & LEFT) << 1) | ((rim & RIGHT) >> 1);
         return state.rotate(mirror.getRotation(state.get(FACING))).with(RIM, mirroredRim);
     }
-    @Override protected BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighbour,
-                                                            WorldAccess world, BlockPos pos, BlockPos neighbourPos) {
+
+    @Override
+    protected BlockState getStateForNeighborUpdate(
+            BlockState state,
+            Direction direction,
+            BlockState neighbour,
+            WorldAccess world,
+            BlockPos pos,
+            BlockPos neighbourPos) {
         if (state.get(WATERLOGGED)) world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         return super.getStateForNeighborUpdate(state, direction, neighbour, world, pos, neighbourPos);
     }
-    @Override protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState replacement, boolean moved) {
-        if (!replacement.isOf(this) && !(replacement.getBlock() instanceof BeaverDamBlock)
+
+    @Override
+    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState replacement, boolean moved) {
+        if (!replacement.isOf(this)
+                && !(replacement.getBlock() instanceof BeaverDamBlock)
                 && world instanceof ServerWorld server) BeaverEngineering.damRemoved(server, pos);
         super.onStateReplaced(state, world, pos, replacement, moved);
     }

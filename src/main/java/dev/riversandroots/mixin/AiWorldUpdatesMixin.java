@@ -13,9 +13,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Observe successful changes after vanilla/performance mods apply them; never replace their logic. */
 @Mixin(World.class)
 public abstract class AiWorldUpdatesMixin {
-    @Inject(method = "setBlockState(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;II)Z", at = @At("RETURN"))
-    private void riversandroots$invalidateAi(BlockPos pos, BlockState state, int flags, int depth,
-                                             CallbackInfoReturnable<Boolean> result) {
-        if (result.getReturnValueZ() && (Object)this instanceof ServerWorld world) AiPerformance.blockChanged(world, pos);
+    @Inject(
+            method = "setBlockState(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;II)Z",
+            at = @At("RETURN"))
+    private void riversandroots$invalidateAi(
+            BlockPos pos, BlockState state, int flags, int depth, CallbackInfoReturnable<Boolean> result) {
+        if (result.getReturnValueZ() && (Object) this instanceof ServerWorld world)
+            AiPerformance.blockChanged(world, pos);
     }
 }

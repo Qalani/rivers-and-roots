@@ -6,6 +6,9 @@ import dev.riversandroots.entity.ModEntities;
 import dev.riversandroots.nesting.HeronNestBlock;
 import dev.riversandroots.nesting.HeronNestBlockEntity;
 import dev.riversandroots.nesting.Nesting;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
@@ -23,23 +26,19 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.GameRules;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
 /** Real entity ticks and block entities, isolated from neighbouring test habitats. */
 public final class HeronLifecycleGameTests implements FabricGameTest {
     private static void river(TestContext context) {
         context.setTime(6000);
         context.getWorld().resetWeather();
-        for (int x = 10; x <= 38; x++) for (int z = 10; z <= 38; z++) {
-            context.setBlockState(x, 0, z, Blocks.STONE);
-            context.setBlockState(x, 1, z, Blocks.GRASS_BLOCK);
-            context.setBlockState(x, 2, z, Blocks.GRASS_BLOCK);
-            for (int y = 3; y <= 8; y++) context.setBlockState(x, y, z, Blocks.AIR);
-        }
-        for (int x = 12; x <= 36; x++) for (int z = 22; z <= 26; z++)
-            context.setBlockState(x, 2, z, Blocks.WATER);
+        for (int x = 10; x <= 38; x++)
+            for (int z = 10; z <= 38; z++) {
+                context.setBlockState(x, 0, z, Blocks.STONE);
+                context.setBlockState(x, 1, z, Blocks.GRASS_BLOCK);
+                context.setBlockState(x, 2, z, Blocks.GRASS_BLOCK);
+                for (int y = 3; y <= 8; y++) context.setBlockState(x, y, z, Blocks.AIR);
+            }
+        for (int x = 12; x <= 36; x++) for (int z = 22; z <= 26; z++) context.setBlockState(x, 2, z, Blocks.WATER);
     }
 
     private static HeronEntity bird(TestContext context, float x, float z) {
@@ -61,8 +60,11 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
     }
 
     private static List<HeronEntity> chicks(TestContext context, BlockPos nest) {
-        return context.getWorld().getEntitiesByClass(HeronEntity.class, new Box(nest).expand(8, 4, 8),
-                chick -> chick.isBaby() && nest.equals(chick.getNestPos()));
+        return context.getWorld()
+                .getEntitiesByClass(
+                        HeronEntity.class,
+                        new Box(nest).expand(8, 4, 8),
+                        chick -> chick.isBaby() && nest.equals(chick.getNestPos()));
     }
 
     @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_flight", skyAccess = true, tickLimit = 280)
@@ -76,11 +78,18 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
         int[] movingTicks = {0};
         double[] highest = {start.y};
         boolean[] airborne = {false};
-        context.runAtTick(5, () -> context.assertTrue(heron.requestFlightTo(destination), "An open shore-to-shore route must be accepted"));
+        context.runAtTick(
+                5,
+                () -> context.assertTrue(
+                        heron.requestFlightTo(destination), "An open shore-to-shore route must be accepted"));
         context.runAtEveryTick(() -> {
-            if (context.getTick() < 6) { previous[0] = heron.getPos(); return; }
+            if (context.getTick() < 6) {
+                previous[0] = heron.getPos();
+                return;
+            }
             double step = heron.getPos().distanceTo(previous[0]);
-            context.assertTrue(step < .45, "Flight must use bounded physical steps rather than teleporting; step=" + step);
+            context.assertTrue(
+                    step < .45, "Flight must use bounded physical steps rather than teleporting; step=" + step);
             if (step > .01) movingTicks[0]++;
             previous[0] = heron.getPos();
             highest[0] = Math.max(highest[0], heron.getY());
@@ -88,28 +97,44 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
             airborne[0] |= heron.isFlying();
             if (airborne[0] && !heron.isFlying()) {
                 context.assertFalse(heron.hasNoGravity(), "Landing must always restore normal gravity");
-                context.assertTrue(phases.contains(HeronEntity.TAKEOFF) && phases.contains(HeronEntity.FLYING)
-                        && phases.contains(HeronEntity.LANDING), "The visible takeoff, flight and landing phases must all run");
-                context.assertTrue(highest[0] > start.y + 1.8 && movingTicks[0] > 30, "Flight must visibly rise and move for many ticks");
-                context.assertTrue(heron.getPos().squaredDistanceTo(destination.toBottomCenterPos()) < 1,
+                context.assertTrue(
+                        phases.contains(HeronEntity.TAKEOFF)
+                                && phases.contains(HeronEntity.FLYING)
+                                && phases.contains(HeronEntity.LANDING),
+                        "The visible takeoff, flight and landing phases must all run");
+                context.assertTrue(
+                        highest[0] > start.y + 1.8 && movingTicks[0] > 30,
+                        "Flight must visibly rise and move for many ticks");
+                context.assertTrue(
+                        heron.getPos().squaredDistanceTo(destination.toBottomCenterPos()) < 1,
                         "The bird must finish at its checked landing site");
-                context.assertTrue(HeronHabitat.isWadingCell(context.getWorld(), heron.getBlockPos()), "Landing must return to a safe shore cell");
+                context.assertTrue(
+                        HeronHabitat.isWadingCell(context.getWorld(), heron.getBlockPos()),
+                        "Landing must return to a safe shore cell");
                 context.complete();
             }
         });
     }
 
-    @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_flight_obstruction", skyAccess = true, tickLimit = 90)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_flight_obstruction",
+            skyAccess = true,
+            tickLimit = 90)
     public void obstructedRoutesAreRejectedAndInterruptedFlightRestoresGravity(TestContext context) {
         river(context);
         HeronEntity heron = bird(context, 16.5F, 24.5F);
         BlockPos destination = context.getAbsolutePos(new BlockPos(29, 2, 24));
         for (int z = 20; z <= 28; z++) for (int y = 2; y <= 8; y++) context.setBlockState(22, y, z, Blocks.STONE);
         context.runAtTick(5, () -> {
-            context.assertFalse(heron.requestFlightTo(destination), "A wall crossing the whole flight corridor must reject the route");
+            context.assertFalse(
+                    heron.requestFlightTo(destination),
+                    "A wall crossing the whole flight corridor must reject the route");
             context.assertFalse(heron.hasNoGravity(), "A rejected route must not disable gravity");
             for (int z = 20; z <= 28; z++) for (int y = 3; y <= 8; y++) context.setBlockState(22, y, z, Blocks.AIR);
-            context.assertTrue(heron.requestFlightTo(destination), "The route must become available when the aerial corridor opens");
+            context.assertTrue(
+                    heron.requestFlightTo(destination),
+                    "The route must become available when the aerial corridor opens");
         });
         context.runAtTick(30, () -> {
             context.assertTrue(heron.isFlying(), "The bird must be in real flight before the interruption");
@@ -120,16 +145,23 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
             context.assertTrue(reloaded != null, "A reload fixture must be created");
             reloaded.setNoGravity(true);
             reloaded.readCustomDataFromNbt(saved);
-            context.assertFalse(reloaded.isFlying() || reloaded.hasNoGravity(), "Loading must restore a safe ground AI state");
+            context.assertFalse(
+                    reloaded.isFlying() || reloaded.hasNoGravity(), "Loading must restore a safe ground AI state");
             heron.setAiDisabled(true);
         });
         context.runAtTick(35, () -> {
-            context.assertFalse(heron.isFlying() || heron.hasNoGravity(), "Disabling AI mid-flight must immediately restore gravity");
+            context.assertFalse(
+                    heron.isFlying() || heron.hasNoGravity(),
+                    "Disabling AI mid-flight must immediately restore gravity");
             context.complete();
         });
     }
 
-    @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_player_nesting", skyAccess = true, tickLimit = 300)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_player_nesting",
+            skyAccess = true,
+            tickLimit = 300)
     public void FeedingTwoAdultsUsesAPlayerNestEvenWithMobGriefingDisabled(TestContext context) {
         river(context);
         // The full documented four-block setback must still have a usable
@@ -138,52 +170,85 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
         HeronEntity first = bird(context, 23.5F, 21.5F);
         HeronEntity second = bird(context, 25.5F, 21.5F);
         boolean griefing = context.getWorld().getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING);
-        context.getWorld().getGameRules().get(GameRules.DO_MOB_GRIEFING).set(false, context.getWorld().getServer());
+        context.getWorld()
+                .getGameRules()
+                .get(GameRules.DO_MOB_GRIEFING)
+                .set(false, context.getWorld().getServer());
         PlayerEntity player = context.createMockPlayer(GameMode.SURVIVAL);
         player.setStackInHand(Hand.MAIN_HAND, new ItemStack(Items.COD, 2));
         first.interact(player, Hand.MAIN_HAND);
         second.interact(player, Hand.MAIN_HAND);
-        context.assertTrue(player.getStackInHand(Hand.MAIN_HAND).isEmpty(), "Breeding must consume exactly one raw fish per adult");
+        context.assertTrue(
+                player.getStackInHand(Hand.MAIN_HAND).isEmpty(),
+                "Breeding must consume exactly one raw fish per adult");
         context.runAtTick(260, () -> {
-            context.getWorld().getGameRules().get(GameRules.DO_MOB_GRIEFING).set(griefing, context.getWorld().getServer());
+            context.getWorld()
+                    .getGameRules()
+                    .get(GameRules.DO_MOB_GRIEFING)
+                    .set(griefing, context.getWorld().getServer());
             HeronNestBlockEntity nest = Nesting.nest(context.getWorld(), home);
-            context.assertTrue(nest != null && nest.getCachedState().get(HeronNestBlock.EGGS) == 2,
+            context.assertTrue(
+                    nest != null && nest.getCachedState().get(HeronNestBlock.EGGS) == 2,
                     "A pair fed raw fish must lay two visible eggs in the nest four blocks from water; state="
-                            + context.getWorld().getBlockState(home) + ", phases=" + first.getFishingPhase() + "/" + second.getFishingPhase());
-            context.assertTrue(home.equals(first.getNestPos()) && home.equals(second.getNestPos()), "Both parents must remember their nest");
-            context.assertTrue(nest.isParent(first) && nest.isParent(second), "The nest must remember both parent identities");
+                            + context.getWorld().getBlockState(home) + ", phases=" + first.getFishingPhase() + "/"
+                            + second.getFishingPhase());
+            context.assertTrue(
+                    home.equals(first.getNestPos()) && home.equals(second.getNestPos()),
+                    "Both parents must remember their nest");
+            context.assertTrue(
+                    nest.isParent(first) && nest.isParent(second), "The nest must remember both parent identities");
             NbtCompound saved = nest.createNbt(context.getWorld().getRegistryManager());
             HeronNestBlockEntity loaded = new HeronNestBlockEntity(home, nest.getCachedState());
             loaded.readComponentlessNbt(saved, context.getWorld().getRegistryManager());
-            context.assertTrue(loaded.isParent(first) && loaded.isParent(second)
-                    && loaded.getIncubationTicks() == nest.getIncubationTicks(), "Parent ownership and incubation must survive saving");
+            context.assertTrue(
+                    loaded.isParent(first)
+                            && loaded.isParent(second)
+                            && loaded.getIncubationTicks() == nest.getIncubationTicks(),
+                    "Parent ownership and incubation must survive saving");
             context.complete();
         });
     }
 
-    @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_incubation", skyAccess = true, tickLimit = 170)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_incubation",
+            skyAccess = true,
+            tickLimit = 170)
     public void EggsWaitForAttendanceThenHatchIntoLivingChicks(TestContext context) {
         river(context);
         BlockPos home = nest(context);
-        context.getWorld().setBlockState(home, Nesting.HERON_NEST.getDefaultState().with(HeronNestBlock.EGGS, 2).with(HeronNestBlock.HATCH, 2));
+        context.getWorld()
+                .setBlockState(
+                        home,
+                        Nesting.HERON_NEST
+                                .getDefaultState()
+                                .with(HeronNestBlock.EGGS, 2)
+                                .with(HeronNestBlock.HATCH, 2));
         HeronNestBlockEntity nest = Nesting.nest(context.getWorld(), home);
         NbtCompound almostReady = new NbtCompound();
         almostReady.putInt("IncubationTicks", Math.max(0, Nesting.hatchTicks() - 40));
         nest.readComponentlessNbt(almostReady, context.getWorld().getRegistryManager());
         int savedProgress = nest.getIncubationTicks();
         context.runAtTick(60, () -> {
-            context.assertTrue(nest.getIncubationTicks() == savedProgress && chicks(context, home).isEmpty(),
+            context.assertTrue(
+                    nest.getIncubationTicks() == savedProgress
+                            && chicks(context, home).isEmpty(),
                     "Unattended eggs must pause incubation rather than create wildlife from nothing");
             HeronEntity attendant = bird(context, 23.5F, 21.5F);
             attendant.setAiDisabled(true);
         });
         context.runAtTick(140, () -> {
             List<HeronEntity> chicks = chicks(context, home);
-            context.assertTrue(chicks.size() == 2, "Two attended eggs must hatch into two actual heron entities; found=" + chicks.size()
-                    + ", progress=" + nest.getIncubationTicks() + ", siteValid=" + Nesting.validSite(context.getWorld(), home));
-            context.assertTrue(nest.getCachedState().get(HeronNestBlock.EGGS) == 0, "Hatched eggs must disappear from the nest");
+            context.assertTrue(
+                    chicks.size() == 2,
+                    "Two attended eggs must hatch into two actual heron entities; found=" + chicks.size()
+                            + ", progress=" + nest.getIncubationTicks() + ", siteValid="
+                            + Nesting.validSite(context.getWorld(), home));
+            context.assertTrue(
+                    nest.getCachedState().get(HeronNestBlock.EGGS) == 0, "Hatched eggs must disappear from the nest");
             for (HeronEntity chick : chicks) {
-                context.assertTrue(chick.isAlive() && chick.getHeight() < 1.1 && chick.getChickProgress() < .05,
+                context.assertTrue(
+                        chick.isAlive() && chick.getHeight() < 1.1 && chick.getChickProgress() < .05,
                         "A newly hatched chick must have a small physical body and juvenile growth state");
                 context.assertFalse(chick.isFlying(), "Newborn chicks must remain near the nest");
             }
@@ -207,25 +272,37 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
         chick.readCustomDataFromNbt(saved);
         NbtCompound secondSave = new NbtCompound();
         chick.writeCustomDataToNbt(secondSave);
-        context.assertTrue(chick.isBaby() && home.equals(chick.getNestPos()) && secondSave.getInt("RRChickAge") == 40
-                && secondSave.getInt("RRBreedingCooldown") == 400 && secondSave.getInt("RRChickTotal") == 144000,
+        context.assertTrue(
+                chick.isBaby()
+                        && home.equals(chick.getNestPos())
+                        && secondSave.getInt("RRChickAge") == 40
+                        && secondSave.getInt("RRBreedingCooldown") == 400
+                        && secondSave.getInt("RRChickTotal") == 144000,
                 "Growth, the maximum configured duration, home and breeding cooldown must survive a round trip");
         context.runAtTick(60, () -> {
             context.assertFalse(chick.isBaby(), "The final loaded growth ticks must produce an adult");
-            context.assertTrue(chick.getHeight() > smallHeight * 1.7 && Math.abs(chick.getChickProgress() - 1) < .001,
+            context.assertTrue(
+                    chick.getHeight() > smallHeight * 1.7 && Math.abs(chick.getChickProgress() - 1) < .001,
                     "Maturing must restore both adult dimensions and adult rendering progress");
             NbtCompound adult = new NbtCompound();
             chick.writeCustomDataToNbt(adult);
-            context.assertTrue(adult.getInt("RRBreedingCooldown") > 11000,
+            context.assertTrue(
+                    adult.getInt("RRBreedingCooldown") > 11000,
                     "Newly grown chicks must have a breeding cooldown to prevent instant population growth");
             HeronEntity legacy = ModEntities.HERON.create(context.getWorld());
             legacy.readCustomDataFromNbt(new NbtCompound());
-            context.assertFalse(legacy.isBaby() || legacy.hasNoGravity(), "Existing herons without new NBT must load as ordinary adults");
+            context.assertFalse(
+                    legacy.isBaby() || legacy.hasNoGravity(),
+                    "Existing herons without new NBT must load as ordinary adults");
             context.complete();
         });
     }
 
-    @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_parent_delivery", skyAccess = true, tickLimit = 800)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_parent_delivery",
+            skyAccess = true,
+            tickLimit = 800)
     public void ParentCarriesACosmeticCatchHomeAndFeedsTheChick(TestContext context) {
         river(context);
         BlockPos home = nest(context);
@@ -247,50 +324,75 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
             chick.writeCustomDataToNbt(growth);
             int extraGrowth = total - growth.getInt("RRChickAge") - chick.age;
             if (feeding[0] && extraGrowth >= 190) {
-                context.assertTrue(carried[0], "A parent must visibly carry its caught fish before the feeding display");
-                context.assertTrue(fish.isAlive() && fish.getHealth() == fishHealth,
+                context.assertTrue(
+                        carried[0], "A parent must visibly carry its caught fish before the feeding display");
+                context.assertTrue(
+                        fish.isAlive() && fish.getHealth() == fishHealth,
                         "The visible catch must leave the real fish unharmed and create no farmable item");
                 context.assertFalse(parent.isHoldingFish(), "The cosmetic fish must disappear when delivered");
                 context.complete();
             }
         });
-        context.runAtTick(760, () -> context.assertTrue(feeding[0],
-                "A parent with nearby fish and a hungry chick must complete a feeding visit; carrying=" + carried[0]
-                        + ", phase=" + parent.getFishingPhase() + ", fish=" + parent.getNearbyFishCount()
-                        + ", nest=" + parent.getNestPos() + ", chick=" + chick.getBlockPos()));
+        context.runAtTick(
+                760,
+                () -> context.assertTrue(
+                        feeding[0],
+                        "A parent with nearby fish and a hungry chick must complete a feeding visit; carrying="
+                                + carried[0]
+                                + ", phase=" + parent.getFishingPhase() + ", fish=" + parent.getNearbyFishCount()
+                                + ", nest=" + parent.getNestPos() + ", chick=" + chick.getBlockPos()));
     }
 
-    @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_day_night", skyAccess = true, tickLimit = 400)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_day_night",
+            skyAccess = true,
+            tickLimit = 400)
     public void HeronSleepsAtNightAndResumesActivityAtDawn(TestContext context) {
         river(context);
         context.setTime(18000);
         HeronEntity heron = bird(context, 24.5F, 24.5F);
         context.runAtTick(220, () -> {
-            context.assertTrue(heron.getFishingPhase() == HeronEntity.SLEEPING,
+            context.assertTrue(
+                    heron.getFishingPhase() == HeronEntity.SLEEPING,
                     "The real AI must settle into its sleeping pose at night; phase=" + heron.getFishingPhase());
             context.setTime(0);
         });
         context.runAtTick(300, () -> {
             context.setTime(6000);
-            context.assertTrue(heron.getFishingPhase() != HeronEntity.SLEEPING && !heron.isFlying(),
+            context.assertTrue(
+                    heron.getFishingPhase() != HeronEntity.SLEEPING && !heron.isFlying(),
                     "Dawn must wake the bird and release the daytime activity goals");
             context.complete();
         });
     }
 
-    @GameTest(templateName = "riversandroots-test:habitat", batchId = "heron_storm_shelter", skyAccess = true, tickLimit = 360)
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_storm_shelter",
+            skyAccess = true,
+            tickLimit = 360)
     public void StormSendsTheHeronUnderAvailableBankShelter(TestContext context) {
         river(context);
-        for (int x = 22; x <= 27; x++) for (int z = 20; z <= 22; z++)
-            context.setBlockState(x, 5, z, Blocks.OAK_LEAVES.getDefaultState().with(net.minecraft.state.property.Properties.PERSISTENT, true));
+        for (int x = 22; x <= 27; x++)
+            for (int z = 20; z <= 22; z++)
+                context.setBlockState(
+                        x,
+                        5,
+                        z,
+                        Blocks.OAK_LEAVES
+                                .getDefaultState()
+                                .with(net.minecraft.state.property.Properties.PERSISTENT, true));
         HeronEntity heron = bird(context, 24.5F, 24.5F);
         context.getWorld().setWeather(0, 1200, true, true);
         context.runAtTick(300, () -> {
             boolean sheltered = heron.getFishingPhase() == HeronEntity.SHELTERING;
             boolean covered = !context.getWorld().isSkyVisible(BlockPos.ofFloored(heron.getEyePos()));
             context.getWorld().resetWeather();
-            context.assertTrue(sheltered && covered,
-                    "A storm must produce a sheltering pose under the reachable canopy; phase=" + heron.getFishingPhase() + ", covered=" + covered);
+            context.assertTrue(
+                    sheltered && covered,
+                    "A storm must produce a sheltering pose under the reachable canopy; phase="
+                            + heron.getFishingPhase() + ", covered=" + covered);
             context.complete();
         });
     }

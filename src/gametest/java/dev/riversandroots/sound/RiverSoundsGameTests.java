@@ -7,6 +7,10 @@ import dev.riversandroots.fishery.FisheryDockhandEntity;
 import dev.riversandroots.fishery.FisheryEntities;
 import dev.riversandroots.fishery.FisherySkiffEntity;
 import dev.riversandroots.vole.WaterVoleContent;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
@@ -22,63 +26,76 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-
 /** Real server dispatch/registry checks. These do not claim to evaluate what a human hears. */
 public final class RiverSoundsGameTests implements FabricGameTest {
-    private record Probe(LivingEntity entity, SoundEvent sound, int group) { }
+    private record Probe(LivingEntity entity, SoundEvent sound, int group) {}
 
-    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE, batchId="river_audio_registry")
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "river_audio_registry")
     public void everyDeclaredSoundHasItsOwnRegisteredModIdentity(TestContext test) {
         HashSet<Identifier> ids = new HashSet<>();
         HashSet<SoundEvent> events = new HashSet<>();
         int count = 0;
-        for (Field field : RiverSounds.class.getFields()) if (field.getType() == SoundEvent.class) {
-            try {
-                SoundEvent event = (SoundEvent)field.get(null);
-                Identifier id = Registries.SOUND_EVENT.getId(event);
-                test.assertTrue(id != null && id.getNamespace().equals(RiversAndRoots.MOD_ID),
-                        field.getName() + " is available in the live Minecraft sound registry under this mod's namespace");
-                test.assertTrue(Registries.SOUND_EVENT.get(id) == event && ids.add(id) && events.add(event),
-                        field.getName() + " has a distinct registered event instead of aliasing another behaviour");
-                count++;
-            } catch (IllegalAccessException e) { throw new AssertionError("Public sound constant was inaccessible", e); }
-        }
-        test.assertTrue(count == 53 && ids.size() == 53, "All 53 wildlife, crew and hull events registered before registry freeze");
+        for (Field field : RiverSounds.class.getFields())
+            if (field.getType() == SoundEvent.class) {
+                try {
+                    SoundEvent event = (SoundEvent) field.get(null);
+                    Identifier id = Registries.SOUND_EVENT.getId(event);
+                    test.assertTrue(
+                            id != null && id.getNamespace().equals(RiversAndRoots.MOD_ID),
+                            field.getName()
+                                    + " is available in the live Minecraft sound registry under this mod's namespace");
+                    test.assertTrue(
+                            Registries.SOUND_EVENT.get(id) == event && ids.add(id) && events.add(event),
+                            field.getName() + " has a distinct registered event instead of aliasing another behaviour");
+                    count++;
+                } catch (IllegalAccessException e) {
+                    throw new AssertionError("Public sound constant was inaccessible", e);
+                }
+            }
+        test.assertTrue(
+                count == 53 && ids.size() == 53,
+                "All 53 wildlife, crew and hull events registered before registry freeze");
         test.complete();
     }
 
-    @GameTest(templateName="riversandroots-test:habitat", batchId="river_audio_dispatch_gates")
+    @GameTest(templateName = "riversandroots-test:habitat", batchId = "river_audio_dispatch_gates")
     public void livingSilentDeadAndIndependentlyMutedEntitiesUseTheActualServerDispatchGates(TestContext test) {
         double[] volumes = volumes();
         List<Probe> actors = actors(test);
         try {
             allVolumes(1);
-            for (Probe probe : actors) test.assertTrue(play(probe, .2F, 1), "A living server entity can dispatch its short sound");
+            for (Probe probe : actors)
+                test.assertTrue(play(probe, .2F, 1), "A living server entity can dispatch its short sound");
             for (int muted = 0; muted < 3; muted++) {
-                allVolumes(1); volume(muted, 0);
-                for (Probe probe : actors) test.assertTrue(play(probe, .2F, 1) == (probe.group() != muted),
-                        "Muting one group suppresses only that group, leaving the other two useful controls independent");
+                allVolumes(1);
+                volume(muted, 0);
+                for (Probe probe : actors)
+                    test.assertTrue(
+                            play(probe, .2F, 1) == (probe.group() != muted),
+                            "Muting one group suppresses only that group, leaving the other two useful controls independent");
             }
             allVolumes(1);
             for (Probe probe : actors) {
                 probe.entity().setSilent(true);
                 test.assertFalse(play(probe, .2F, 1), "Vanilla Silent NBT suppresses all new sounds");
                 probe.entity().setSilent(false);
-                test.assertFalse(play(probe, 0, 1) || play(probe, Float.NaN, 1)
-                                || play(probe, Float.POSITIVE_INFINITY, 1) || play(probe, .2F, Float.NaN),
+                test.assertFalse(
+                        play(probe, 0, 1)
+                                || play(probe, Float.NaN, 1)
+                                || play(probe, Float.POSITIVE_INFINITY, 1)
+                                || play(probe, .2F, Float.NaN),
                         "Empty/non-finite audio parameters never reach Minecraft's sound broadcaster");
                 probe.entity().setHealth(0);
                 test.assertFalse(play(probe, .2F, 1), "Dead entities cannot continue ambient or activity sounds");
             }
             test.complete();
-        } finally { restoreVolumes(volumes); actors.forEach(probe -> probe.entity().discard()); }
+        } finally {
+            restoreVolumes(volumes);
+            actors.forEach(probe -> probe.entity().discard());
+        }
     }
 
-    @GameTest(templateName="riversandroots-test:habitat", batchId="river_audio_gameplay_integrity")
+    @GameTest(templateName = "riversandroots-test:habitat", batchId = "river_audio_gameplay_integrity")
     public void soundDispatchCannotMoveAnimalsChangeTheirAiOrTransferRealCargo(TestContext test) {
         double[] volumes = volumes();
         List<Probe> actors = actors(test);
@@ -91,48 +108,70 @@ public final class RiverSoundsGameTests implements FabricGameTest {
                 if (animal instanceof FisherySkiffEntity boat) {
                     ItemStack salmon = new ItemStack(Items.SALMON, 11);
                     salmon.set(DataComponentTypes.CUSTOM_NAME, Text.literal("A real catch, not an audio effect"));
-                    boat.setStack(0, salmon); boat.setStack(1, new ItemStack(Items.COD, 7));
+                    boat.setStack(0, salmon);
+                    boat.setStack(1, new ItemStack(Items.COD, 7));
                 }
                 if (animal instanceof FisheryDockhandEntity worker) {
-                    NbtCompound state = new NbtCompound(); worker.writeCustomDataToNbt(state);
-                    state.put("CarriedCatch", new ItemStack(Items.COD, 5).encode(test.getWorld().getRegistryManager()));
+                    NbtCompound state = new NbtCompound();
+                    worker.writeCustomDataToNbt(state);
+                    state.put(
+                            "CarriedCatch",
+                            new ItemStack(Items.COD, 5).encode(test.getWorld().getRegistryManager()));
                     worker.readCustomDataFromNbt(state);
                 }
                 // Full entity NBT includes UUID, transforms, flags, health, AI phase and any real cargo/crew identity.
                 NbtCompound before = animal.writeNbt(new NbtCompound());
                 for (int attempt = 0; attempt < 20; attempt++)
-                    test.assertTrue(play(probe, .15F, .9F + attempt * .01F), "The real server dispatch accepts finite short sound requests");
+                    test.assertTrue(
+                            play(probe, .15F, .9F + attempt * .01F),
+                            "The real server dispatch accepts finite short sound requests");
                 NbtCompound after = animal.writeNbt(new NbtCompound());
-                test.assertTrue(before.equals(after),
-                        "Dispatch leaves all persisted movement, health, AI, inventory and worker identity unchanged for " + animal.getType());
+                test.assertTrue(
+                        before.equals(after),
+                        "Dispatch leaves all persisted movement, health, AI, inventory and worker identity unchanged for "
+                                + animal.getType());
             }
             test.complete();
-        } finally { restoreVolumes(volumes); actors.forEach(probe -> probe.entity().discard()); }
+        } finally {
+            restoreVolumes(volumes);
+            actors.forEach(probe -> probe.entity().discard());
+        }
     }
 
-    @GameTest(templateName="riversandroots-test:habitat", batchId="river_audio_native_death")
+    @GameTest(templateName = "riversandroots-test:habitat", batchId = "river_audio_native_death")
     public void nativeDeathVoicesKeepTheirTimingWithoutAllowingDeadAmbientLoops(TestContext test) {
-        var heron=ModEntities.HERON.create(test.getWorld());
-        heron.refreshPositionAndAngles(test.getAbsolutePos(new BlockPos(4,3,4)),0,0);
+        var heron = ModEntities.HERON.create(test.getWorld());
+        heron.refreshPositionAndAngles(test.getAbsolutePos(new BlockPos(4, 3, 4)), 0, 0);
         try {
             heron.setHealth(0);
-            test.assertTrue(RiverSounds.playNativeVoice(heron,RiverSounds.HERON_DEATH,.15F,.95F),
+            test.assertTrue(
+                    RiverSounds.playNativeVoice(heron, RiverSounds.HERON_DEATH, .15F, .95F),
                     "Minecraft may play the native death hook after health reaches zero");
-            test.assertFalse(RiverSounds.playWildlife(heron,RiverSounds.HERON_RUSTLE,.15F,1),
+            test.assertFalse(
+                    RiverSounds.playWildlife(heron, RiverSounds.HERON_RUSTLE, .15F, 1),
                     "Death eligibility must not reopen ordinary animation sounds");
-            test.assertFalse(RiverSounds.playNativeVoice(heron,RiverSounds.HERON_RUSTLE,.15F,1),
+            test.assertFalse(
+                    RiverSounds.playNativeVoice(heron, RiverSounds.HERON_RUSTLE, .15F, 1),
                     "Only explicitly registered injury/death voices use this narrow hook");
-            test.assertFalse(RiverSounds.playNativeVoice(heron,RiverSounds.HERON_DEATH,0,1),
+            test.assertFalse(
+                    RiverSounds.playNativeVoice(heron, RiverSounds.HERON_DEATH, 0, 1),
                     "An already scaled mute is retained without a second volume multiplier");
             heron.setSilent(true);
-            test.assertFalse(RiverSounds.playNativeVoice(heron,RiverSounds.HERON_DEATH,.15F,1),"Silent NBT also silences native death voices");
-            heron.setSilent(false);heron.discard();
-            test.assertFalse(RiverSounds.playNativeVoice(heron,RiverSounds.HERON_DEATH,.15F,1),"Removed entities cannot replay a death voice");
+            test.assertFalse(
+                    RiverSounds.playNativeVoice(heron, RiverSounds.HERON_DEATH, .15F, 1),
+                    "Silent NBT also silences native death voices");
+            heron.setSilent(false);
+            heron.discard();
+            test.assertFalse(
+                    RiverSounds.playNativeVoice(heron, RiverSounds.HERON_DEATH, .15F, 1),
+                    "Removed entities cannot replay a death voice");
             test.complete();
-        } finally {heron.discard();}
+        } finally {
+            heron.discard();
+        }
     }
 
-    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE, batchId="river_audio_unloaded_chunks")
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "river_audio_unloaded_chunks")
     public void distantAudioDispatchNeverRequestsTheUnloadedTerrainAtItsPosition(TestContext test) {
         double[] volumes = volumes();
         var heron = ModEntities.HERON.create(test.getWorld());
@@ -141,14 +180,20 @@ public final class RiverSoundsGameTests implements FabricGameTest {
             allVolumes(1);
             // An actual entity object can be queued for loading without its surrounding terrain being present yet.
             heron.refreshPositionAndAngles(distant.getX() + .5, distant.getY(), distant.getZ() + .5, 0, 0);
-            test.assertTrue(test.getWorld().getChunkManager().getWorldChunk(distant.getX() >> 4, distant.getZ() >> 4) == null,
+            test.assertTrue(
+                    test.getWorld().getChunkManager().getWorldChunk(distant.getX() >> 4, distant.getZ() >> 4) == null,
                     "The fixture begins outside every loaded test region");
-            test.assertTrue(RiverSounds.playWildlife(heron, RiverSounds.HERON_CALL, .2F, 1),
+            test.assertTrue(
+                    RiverSounds.playWildlife(heron, RiverSounds.HERON_CALL, .2F, 1),
                     "A positional sound can be dispatched without reading blocks at its source");
-            test.assertTrue(test.getWorld().getChunkManager().getWorldChunk(distant.getX() >> 4, distant.getZ() >> 4) == null,
+            test.assertTrue(
+                    test.getWorld().getChunkManager().getWorldChunk(distant.getX() >> 4, distant.getZ() >> 4) == null,
                     "Sound dispatch did not synchronously create or load its distant source chunk");
             test.complete();
-        } finally { restoreVolumes(volumes); heron.discard(); }
+        } finally {
+            restoreVolumes(volumes);
+            heron.discard();
+        }
     }
 
     private static List<Probe> actors(TestContext test) {
@@ -167,6 +212,7 @@ public final class RiverSoundsGameTests implements FabricGameTest {
         }
         return result;
     }
+
     private static boolean play(Probe probe, float volume, float pitch) {
         return switch (probe.group()) {
             case 0 -> RiverSounds.playWildlife(probe.entity(), probe.sound(), volume, pitch);
@@ -174,12 +220,23 @@ public final class RiverSoundsGameTests implements FabricGameTest {
             default -> RiverSounds.playSkiff(probe.entity(), probe.sound(), volume, pitch);
         };
     }
+
     private static double[] volumes() {
-        return new double[]{RiversAndRoots.CONFIG.wildlifeSoundVolume,
-                RiversAndRoots.CONFIG.fisheryCrewSoundVolume, RiversAndRoots.CONFIG.fisherySkiffSoundVolume};
+        return new double[] {
+            RiversAndRoots.CONFIG.wildlifeSoundVolume,
+            RiversAndRoots.CONFIG.fisheryCrewSoundVolume,
+            RiversAndRoots.CONFIG.fisherySkiffSoundVolume
+        };
     }
-    private static void restoreVolumes(double[] values) { for (int n = 0; n < 3; n++) volume(n, values[n]); }
-    private static void allVolumes(double value) { for (int n = 0; n < 3; n++) volume(n, value); }
+
+    private static void restoreVolumes(double[] values) {
+        for (int n = 0; n < 3; n++) volume(n, values[n]);
+    }
+
+    private static void allVolumes(double value) {
+        for (int n = 0; n < 3; n++) volume(n, value);
+    }
+
     private static void volume(int group, double value) {
         switch (group) {
             case 0 -> RiversAndRoots.CONFIG.wildlifeSoundVolume = value;

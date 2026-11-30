@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import dev.riversandroots.RiversAndRoots;
 import dev.riversandroots.watershed.WatershedManager;
 import net.minecraft.block.*;
+import net.minecraft.block.enums.DoubleBlockHalf;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -22,7 +23,6 @@ import net.minecraft.registry.tag.TagKey;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.block.enums.DoubleBlockHalf;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -42,8 +42,7 @@ import org.jetbrains.annotations.Nullable;
 public final class ReedBedBlock extends TallPlantBlock implements Waterloggable {
     public static final MapCodec<ReedBedBlock> CODEC = createCodec(ReedBedBlock::new);
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
-    public static final TagKey<Block> SUBSTRATES = TagKey.of(RegistryKeys.BLOCK,
-            RiversAndRoots.id("reed_substrates"));
+    public static final TagKey<Block> SUBSTRATES = TagKey.of(RegistryKeys.BLOCK, RiversAndRoots.id("reed_substrates"));
 
     private static final VoxelShape OUTLINE = VoxelShapes.union(
             Block.createCuboidShape(2, 0, 2, 6, 16, 6),
@@ -52,8 +51,10 @@ public final class ReedBedBlock extends TallPlantBlock implements Waterloggable 
 
     public ReedBedBlock(Settings settings) {
         super(settings);
-        setDefaultState(getStateManager().getDefaultState()
-                .with(HALF, DoubleBlockHalf.LOWER).with(WATERLOGGED, false));
+        setDefaultState(getStateManager()
+                .getDefaultState()
+                .with(HALF, DoubleBlockHalf.LOWER)
+                .with(WATERLOGGED, false));
     }
 
     @Override
@@ -68,32 +69,30 @@ public final class ReedBedBlock extends TallPlantBlock implements Waterloggable 
     }
 
     @Override
-    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos,
-                                         ShapeContext context) {
+    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
         return OUTLINE;
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos,
-                                           ShapeContext context) {
+    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
         // ChestBoatEntity also extends BoatEntity. The empty fallback is important for
         // living-entity movement and vanilla's source-water fishing check.
-        return context instanceof EntityShapeContext entityContext
-                && entityContext.getEntity() instanceof BoatEntity
-                ? VoxelShapes.fullCube() : VoxelShapes.empty();
+        return context instanceof EntityShapeContext entityContext && entityContext.getEntity() instanceof BoatEntity
+                ? VoxelShapes.fullCube()
+                : VoxelShapes.empty();
     }
 
     @Override
     protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
-        if (!world.isClient && entity instanceof LivingEntity living
-                &&!dev.riversandroots.content.RiverkeeperEquipment.reedProtection(living)) {
+        if (!world.isClient
+                && entity instanceof LivingEntity living
+                && !dev.riversandroots.content.RiverkeeperEquipment.reedProtection(living)) {
             StatusEffectInstance existing = living.getStatusEffect(StatusEffects.SLOWNESS);
             // Apply on first contact, including a player crossing the block in
             // fewer than ten ticks. Refresh by remaining duration instead of an
             // entity-age modulo, and preserve stronger or infinite potion effects.
             if (existing == null || (existing.getAmplifier() == 0 && existing.isDurationBelow(10))) {
-                living.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS,
-                        25, 0, false, false, true));
+                living.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 25, 0, false, false, true));
             }
         }
     }
@@ -114,10 +113,8 @@ public final class ReedBedBlock extends TallPlantBlock implements Waterloggable 
     }
 
     @Override
-    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer,
-                         ItemStack itemStack) {
-        world.setBlockState(pos.up(), getDefaultState().with(HALF, DoubleBlockHalf.UPPER),
-                Block.NOTIFY_ALL);
+    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+        world.setBlockState(pos.up(), getDefaultState().with(HALF, DoubleBlockHalf.UPPER), Block.NOTIFY_ALL);
         requestHabitatUpdate(world, pos);
     }
 
@@ -144,8 +141,13 @@ public final class ReedBedBlock extends TallPlantBlock implements Waterloggable 
     }
 
     @Override
-    protected BlockState getStateForNeighborUpdate(BlockState state, Direction direction,
-            BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState getStateForNeighborUpdate(
+            BlockState state,
+            Direction direction,
+            BlockState neighborState,
+            WorldAccess world,
+            BlockPos pos,
+            BlockPos neighborPos) {
         if (state.get(WATERLOGGED)) {
             world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         }
@@ -171,22 +173,20 @@ public final class ReedBedBlock extends TallPlantBlock implements Waterloggable 
     }
 
     @Override
-    public boolean canFillWithFluid(@Nullable PlayerEntity player, BlockView world, BlockPos pos,
-                                    BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(
+            @Nullable PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         return state.get(HALF) == DoubleBlockHalf.LOWER
                 && Waterloggable.super.canFillWithFluid(player, world, pos, state, fluid);
     }
 
     @Override
-    public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state,
-                                    FluidState fluidState) {
+    public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state, FluidState fluidState) {
         return state.get(HALF) == DoubleBlockHalf.LOWER
                 && Waterloggable.super.tryFillWithFluid(world, pos, state, fluidState);
     }
 
     @Override
-    public ItemStack tryDrainFluid(@Nullable PlayerEntity player, WorldAccess world, BlockPos pos,
-                                   BlockState state) {
+    public ItemStack tryDrainFluid(@Nullable PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
         if (state.get(HALF) != DoubleBlockHalf.LOWER || !state.get(WATERLOGGED)) {
             return ItemStack.EMPTY;
         }
@@ -206,8 +206,7 @@ public final class ReedBedBlock extends TallPlantBlock implements Waterloggable 
     }
 
     @Override
-    protected void onStateReplaced(BlockState state, World world, BlockPos pos,
-                                   BlockState newState, boolean moved) {
+    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
         super.onStateReplaced(state, world, pos, newState, moved);
         if (!newState.isOf(this)) requestHabitatUpdate(world, pos);
     }

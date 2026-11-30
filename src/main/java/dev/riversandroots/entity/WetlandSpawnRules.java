@@ -22,25 +22,32 @@ public final class WetlandSpawnRules {
     }
 
     public static boolean hasFreshWater(ServerWorldAccess world, BlockPos center, int radius) {
-        for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
-            if (dx * dx + dz * dz > radius * radius) continue;
-            BlockPos column = center.add(dx, 0, dz);
-            if (!readable(world, column)) continue;
-            for (int dy = -3; dy <= 2; dy++) {
-                BlockPos water = column.up(dy);
-                if (world.getFluidState(water).isIn(FluidTags.WATER)
-                        && !world.getFluidState(water.up()).isIn(FluidTags.WATER)
-                        && world.isSkyVisible(water.up()) && !world.getBiome(water).isIn(BiomeTags.IS_OCEAN)) return true;
+        for (int dx = -radius; dx <= radius; dx++)
+            for (int dz = -radius; dz <= radius; dz++) {
+                if (dx * dx + dz * dz > radius * radius) continue;
+                BlockPos column = center.add(dx, 0, dz);
+                if (!readable(world, column)) continue;
+                for (int dy = -3; dy <= 2; dy++) {
+                    BlockPos water = column.up(dy);
+                    if (world.getFluidState(water).isIn(FluidTags.WATER)
+                            && !world.getFluidState(water.up()).isIn(FluidTags.WATER)
+                            && world.isSkyVisible(water.up())
+                            && !world.getBiome(water).isIn(BiomeTags.IS_OCEAN)) return true;
+                }
             }
-        }
         return false;
     }
 
     /** Vanilla MobEntity rejects all fluids here; these animals may occupy water, but never lava. */
     public static boolean canOccupy(MobEntity entity, WorldView world) {
         var box = entity.getBoundingBox();
-        for (BlockPos p : BlockPos.iterate(MathHelper.floor(box.minX), MathHelper.floor(box.minY), MathHelper.floor(box.minZ),
-                MathHelper.floor(box.maxX - 1.0E-7), MathHelper.floor(box.maxY - 1.0E-7), MathHelper.floor(box.maxZ - 1.0E-7))) {
+        for (BlockPos p : BlockPos.iterate(
+                MathHelper.floor(box.minX),
+                MathHelper.floor(box.minY),
+                MathHelper.floor(box.minZ),
+                MathHelper.floor(box.maxX - 1.0E-7),
+                MathHelper.floor(box.maxY - 1.0E-7),
+                MathHelper.floor(box.maxZ - 1.0E-7))) {
             if (!readable(world, p)) return false;
             var fluid = world.getFluidState(p);
             if (!fluid.isEmpty() && !fluid.isIn(FluidTags.WATER)) return false;

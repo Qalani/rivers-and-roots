@@ -1,22 +1,37 @@
 package dev.riversandroots.fishery;
 
 import dev.riversandroots.sound.RiverSounds;
+import java.util.UUID;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.UUID;
-
 /** Short server-owned voices. Audio never consumes the worker's behaviour RNG or holds up a job. */
 final class FisheryCrewAudio {
-    enum Cue { GREETING, CHAT, CHEER, GRUMBLE, SURPRISED, HANDOVER, HURT, EFFORT }
+    enum Cue {
+        GREETING,
+        CHAT,
+        CHEER,
+        GRUMBLE,
+        SURPRISED,
+        HANDOVER,
+        HURT,
+        EFFORT
+    }
 
     /** Tick-counted so paused/unloaded workers neither accumulate a backlog nor replay a conversation. */
     static final class VoiceGate {
         private int remaining;
-        void tick() { if (remaining > 0) remaining--; }
-        void clear() { remaining = 0; }
+
+        void tick() {
+            if (remaining > 0) remaining--;
+        }
+
+        void clear() {
+            remaining = 0;
+        }
+
         boolean claim(boolean urgent) {
             if (!urgent && remaining > 0) return false;
             remaining = 25;
@@ -30,7 +45,9 @@ final class FisheryCrewAudio {
     private int idleDelay = -1;
     private int lastUnloadRustle = Integer.MIN_VALUE;
 
-    FisheryCrewAudio(Entity owner) { this.owner = owner; }
+    FisheryCrewAudio(Entity owner) {
+        this.owner = owner;
+    }
 
     void tick() {
         voice.tick();
@@ -47,8 +64,14 @@ final class FisheryCrewAudio {
         rustle(.055F);
     }
 
-    void beginSocial() { voice.clear(); handover.restore(-1, false); }
-    void restoreHandover(int elapsed, boolean transferred) { handover.restore(elapsed, transferred); }
+    void beginSocial() {
+        voice.clear();
+        handover.restore(-1, false);
+    }
+
+    void restoreHandover(int elapsed, boolean transferred) {
+        handover.restore(elapsed, transferred);
+    }
 
     void social(int type, int role, int variant, int elapsed) {
         Cue cue = socialCue(type, role, variant, elapsed, personality());
@@ -71,12 +94,16 @@ final class FisheryCrewAudio {
 
     /** Foot contacts share the renderer's .45-radian walking phase, and require real movement. */
     void footstep(double distanceSquared) {
-        if (!Double.isFinite(distanceSquared) || distanceSquared < .000001 || distanceSquared > .04 || !footContact(owner.age)) return;
-        RiverSounds.playCrew(owner, RiverSounds.CREW_STEP, .09F, .90F + variation(owner.getUuid(), owner.age, 7) * .025F);
+        if (!Double.isFinite(distanceSquared)
+                || distanceSquared < .000001
+                || distanceSquared > .04
+                || !footContact(owner.age)) return;
+        RiverSounds.playCrew(
+                owner, RiverSounds.CREW_STEP, .09F, .90F + variation(owner.getUuid(), owner.age, 7) * .025F);
     }
 
     void unloading(int elapsed) {
-        if (elapsed != 4 || (long)owner.age - lastUnloadRustle < 40) return;
+        if (elapsed != 4 || (long) owner.age - lastUnloadRustle < 40) return;
         lastUnloadRustle = owner.age;
         rustle(.08F);
     }
@@ -89,60 +116,76 @@ final class FisheryCrewAudio {
 
     void collision(int elapsed, int variant) {
         Cue cue = collisionCue(elapsed, variant);
-        if (cue != null) play(cue, cue == Cue.SURPRISED ? .32F : cue == Cue.GRUMBLE ? .24F : .17F,
-                cue == Cue.SURPRISED);
+        if (cue != null)
+            play(cue, cue == Cue.SURPRISED ? .32F : cue == Cue.GRUMBLE ? .24F : .17F, cue == Cue.SURPRISED);
         int v = Math.floorMod(variant, 4);
         if (elapsed == 10 + v) rustle(.22F); // The tiny worker lands on the wooden seat.
         if (elapsed == 23 + v) rustle(.11F); // Hands and clothing shift while pushing upright.
     }
 
     private void rustle(float volume) {
-        RiverSounds.playCrew(owner, RiverSounds.CREW_GESTURE, volume,
+        RiverSounds.playCrew(
+                owner,
+                RiverSounds.CREW_GESTURE,
+                volume,
                 .92F + variation(owner.getUuid(), owner.age + 713L, 9) * .015F);
     }
 
     boolean play(Cue cue, float volume, boolean urgent) {
-        if (!(owner.getWorld() instanceof ServerWorld) || !owner.isAlive() || owner.isSilent()
-                || owner instanceof FisherySkiffEntity hull && !hull.hasCrew() || !voice.claim(urgent)) return false;
-        SoundEvent sound = switch (cue) {
-            case GREETING -> RiverSounds.CREW_GREETING;
-            case CHAT -> RiverSounds.CREW_CHAT;
-            case CHEER -> RiverSounds.CREW_CHEER;
-            case GRUMBLE -> RiverSounds.CREW_GRUMBLE;
-            case SURPRISED -> RiverSounds.CREW_SURPRISED;
-            case HANDOVER -> RiverSounds.CREW_HANDOVER;
-            case HURT -> RiverSounds.CREW_HURT;
-            case EFFORT -> RiverSounds.CREW_EFFORT;
-        };
+        if (!(owner.getWorld() instanceof ServerWorld)
+                || !owner.isAlive()
+                || owner.isSilent()
+                || owner instanceof FisherySkiffEntity hull && !hull.hasCrew()
+                || !voice.claim(urgent)) return false;
+        SoundEvent sound =
+                switch (cue) {
+                    case GREETING -> RiverSounds.CREW_GREETING;
+                    case CHAT -> RiverSounds.CREW_CHAT;
+                    case CHEER -> RiverSounds.CREW_CHEER;
+                    case GRUMBLE -> RiverSounds.CREW_GRUMBLE;
+                    case SURPRISED -> RiverSounds.CREW_SURPRISED;
+                    case HANDOVER -> RiverSounds.CREW_HANDOVER;
+                    case HURT -> RiverSounds.CREW_HURT;
+                    case EFFORT -> RiverSounds.CREW_EFFORT;
+                };
         float level = personality() == FisheryCrewPersonality.SHY ? volume * .75F : volume;
         float smallVariation = (variation(owner.getUuid(), owner.age + cue.ordinal() * 71, 11) - 5) * .004F;
         return RiverSounds.playCrew(owner, sound, level, voicePitch(owner.getUuid(), personality()) + smallVariation);
     }
 
     private FisheryCrewPersonality personality() {
-        return owner instanceof FisherySkiffEntity boat ? boat.getCrewPersonality()
-                : owner instanceof FisheryDockhandEntity worker ? worker.getCrewPersonality() : FisheryCrewPersonality.SHY;
+        return owner instanceof FisherySkiffEntity boat
+                ? boat.getCrewPersonality()
+                : owner instanceof FisheryDockhandEntity worker
+                        ? worker.getCrewPersonality()
+                        : FisheryCrewPersonality.SHY;
     }
 
     /** Uses the existing saved identity, so a reload does not give a familiar worker a different voice. */
     static float voicePitch(UUID identity, FisheryCrewPersonality personality) {
-        float base = switch (personality) {
-            case SHY -> 1.07F;
-            case SHOW_OFF -> 1.10F;
-            case GRUMBLER -> .92F;
-            case STORYTELLER -> 1.01F;
-        };
+        float base =
+                switch (personality) {
+                    case SHY -> 1.07F;
+                    case SHOW_OFF -> 1.10F;
+                    case GRUMBLER -> .92F;
+                    case STORYTELLER -> 1.01F;
+                };
         return base + (variation(identity, 1223, 101) - 50) * .0012F;
     }
 
     /** The short samples fit alternating turns; handoff speech is reserved for actual item contact. */
     static @Nullable Cue socialCue(int type, int role, int variant, int elapsed, FisheryCrewPersonality personality) {
-        if (type < FisherySocialState.WAVE || type > FisherySocialState.SHOW_CATCH
-                || elapsed < 0 || elapsed >= FisherySocialState.duration(type, variant)) return null;
+        if (type < FisherySocialState.WAVE
+                || type > FisherySocialState.SHOW_CATCH
+                || elapsed < 0
+                || elapsed >= FisherySocialState.duration(type, variant)) return null;
         int first = (role == FisherySocialState.INITIATOR ? 4 : 33) + Math.floorMod(variant, 4);
-        boolean extraStory = role == FisherySocialState.INITIATOR && personality == FisheryCrewPersonality.STORYTELLER
-                && type == FisherySocialState.CHAT && elapsed == 65 + Math.floorMod(variant, 4);
-        boolean extraBanter = role == FisherySocialState.INITIATOR && type == FisherySocialState.BANTER
+        boolean extraStory = role == FisherySocialState.INITIATOR
+                && personality == FisheryCrewPersonality.STORYTELLER
+                && type == FisherySocialState.CHAT
+                && elapsed == 65 + Math.floorMod(variant, 4);
+        boolean extraBanter = role == FisherySocialState.INITIATOR
+                && type == FisherySocialState.BANTER
                 && elapsed == 65 + Math.floorMod(variant, 4);
         if (elapsed != first && !extraStory && !extraBanter) return null;
         return switch (type) {
@@ -157,7 +200,8 @@ final class FisheryCrewAudio {
     static int gestureTick(int type, int role, int variant) {
         if (type < FisherySocialState.WAVE || type > FisherySocialState.SHOW_CATCH) return -1;
         return (type == FisherySocialState.HAT_TIP ? 16 : 8)
-                + (role == FisherySocialState.RESPONDER ? 7 : 0) + Math.floorMod(variant, 4);
+                + (role == FisherySocialState.RESPONDER ? 7 : 0)
+                + Math.floorMod(variant, 4);
     }
 
     static @Nullable Cue collisionCue(int elapsed, int variant) {
@@ -169,7 +213,7 @@ final class FisheryCrewAudio {
     }
 
     static boolean footContact(int age) {
-        return age > 0 && (int)Math.floor(age * .45 / Math.PI) != (int)Math.floor((age - 1) * .45 / Math.PI);
+        return age > 0 && (int) Math.floor(age * .45 / Math.PI) != (int) Math.floor((age - 1) * .45 / Math.PI);
     }
 
     /** A repeated shared-clock update or reload cannot replay the physical transfer sound. */
@@ -177,9 +221,17 @@ final class FisheryCrewAudio {
         static final int RUSTLE = 1, OFFER = 2, TRANSFER = 4, ACKNOWLEDGE = 8;
         private int age = -1;
         private boolean transferred;
-        void restore(int elapsed, boolean hasTransferred) { age = elapsed; transferred = hasTransferred; }
+
+        void restore(int elapsed, boolean hasTransferred) {
+            age = elapsed;
+            transferred = hasTransferred;
+        }
+
         int advance(int role, int variant, int elapsed, boolean hasTransferred) {
-            if (elapsed < age) { restore(elapsed, hasTransferred); return 0; }
+            if (elapsed < age) {
+                restore(elapsed, hasTransferred);
+                return 0;
+            }
             int result = 0, v = Math.floorMod(variant, 4);
             boolean giver = role == FisherySocialState.INITIATOR;
             if (elapsed > age) {
@@ -194,16 +246,24 @@ final class FisheryCrewAudio {
         }
     }
 
-    static boolean paddling(double horizontalDistanceSquared, boolean inWater, boolean docked, boolean fishing, boolean reacting) {
-        return inWater && !docked && !fishing && !reacting && Double.isFinite(horizontalDistanceSquared)
-                && horizontalDistanceSquared > .00004 && horizontalDistanceSquared < .04;
+    static boolean paddling(
+            double horizontalDistanceSquared, boolean inWater, boolean docked, boolean fishing, boolean reacting) {
+        return inWater
+                && !docked
+                && !fishing
+                && !reacting
+                && Double.isFinite(horizontalDistanceSquared)
+                && horizontalDistanceSquared > .00004
+                && horizontalDistanceSquared < .04;
     }
 
     /** Independent deterministic texture variation; no change to navigation, catch or personality choices. */
     static int variation(UUID identity, long tick, int bound) {
-        long value = identity.getMostSignificantBits() ^ Long.rotateLeft(identity.getLeastSignificantBits(), 23) ^ tick * 0x9E3779B97F4A7C15L;
+        long value = identity.getMostSignificantBits()
+                ^ Long.rotateLeft(identity.getLeastSignificantBits(), 23)
+                ^ tick * 0x9E3779B97F4A7C15L;
         value = (value ^ value >>> 30) * 0xBF58476D1CE4E5B9L;
         value = (value ^ value >>> 27) * 0x94D049BB133111EBL;
-        return (int)Math.floorMod(value ^ value >>> 31, bound);
+        return (int) Math.floorMod(value ^ value >>> 31, bound);
     }
 }
