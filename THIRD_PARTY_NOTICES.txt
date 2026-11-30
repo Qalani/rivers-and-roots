@@ -1,0 +1,82 @@
+RIVERS AND ROOTS — THIRD-PARTY NOTICES
+
+EXOTIC BIRDS HERON MODEL AND TEXTURE
+
+Heron model and texture adapted from Exotic Birds by Pavocado / ThePavoReality.
+Source supplied by the user: exoticbirds-1.20.1-1.0.1.jar
+Original target: Minecraft Java 1.20.1, Forge; mod version 1.0.1.
+Source archive SHA-256:
+bf17851898a6fb473c711f6c897f833823967af40dd6d32fde95c7de958e99aa
+
+Source components:
+- net/pavocado/exoticbirds/client/model/HeronModel.class (model geometry)
+- assets/exoticbirds/textures/entity/heron/heron_great_blue.png (texture)
+
+Original license metadata: All Rights Reserved.
+Official project: https://www.curseforge.com/minecraft/mc-mods/exotic-birds
+Official license: https://www.curseforge.com/minecraft/mc-mods/exotic-birds/license
+Author's original post and compilation terms:
+https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1282698-exotic-birds-herons-owls-pelicans-and-more
+
+This is a user-requested adaptation of their supplied material. The imported
+heron geometry and texture, adapted geometry, Blockbench export, and rendered
+previews are not covered by Rivers and Roots' MIT license. No permission or
+endorsement from the original author is claimed. This adaptation does not
+grant permission to publish or redistribute the borrowed assets in a new mod.
+
+The Fabric port, new animation system, gameplay logic, and other original
+Rivers and Roots contributions remain covered by the included MIT license.
+
+FABRIC API
+
+The complete download bundle includes Fabric API as a separate dependency.
+Its upstream license and notices remain inside that dependency JAR.
+
+USER-SUPPLIED BEAVER LOG TEXTURE AND MODEL REFERENCE
+
+Source files supplied by the user for the 1.8.1 structure artwork:
+- long-log.png (64 by 64 pixel texture atlas)
+- long-log.json (Blockbench-exported long-log geometry and UV reference)
+
+The original files are retained under art/beaver_structures/reference.
+The PNG is reused without changing its pixels. New dam and lodge layouts
+reuse the supplied bark and cut-end mapping. No additional original-author
+or license information accompanied these files; they are not represented
+as original MIT-licensed Rivers and Roots texture artwork.
+
+Mud filling and opaque material particles reference Minecraft's own texture
+identifiers. The mod does not include copies of those vanilla texture files.
+
+LODGE SHAPE REFERENCES
+
+The reference photographs and diagrams supplied for the 1.8.2 lodge update
+guided the broad mound silhouette, sloping branch arrangement and recessed
+entrance. They are not used as texture pixels, embedded in the models or
+redistributed with this release. The lodge continues to use the supplied
+long-log atlas described above and Minecraft's own mud resource identifier.
+
+USER-SUPPLIED BEAVER LODGE MODEL — 1.8.3
+
+The user supplied beaver-lodge.json and beaver-lodge.bbmodel as their own
+model. The 1.8.3 lodge preserves that model's timber arrangement, rotations
+and log UV mapping, with a common placement transform and an added mud
+interior lining. The original exported JSON is included as a reference.
+The editable project replaces the embedded custom mud image with an
+external reference to Minecraft's official minecraft:block/mud material.
+The original attachment remains separate from the adapted source files.
+
+The embedded long-log.png is byte-identical to the previously supplied
+64 by 64 atlas. Its pixels are reused unchanged. Neither the supplied
+custom mud image nor a copy of Minecraft's mud PNG is redistributed.
+Minecraft and installed resource packs supply the official mud texture
+through the block atlas at resource-load time.
+
+RIVER AUDIO — 1.23.0
+
+New sound recordings are separately licensed CC0 1.0 or CC BY 4.0. Grey-heron
+recordings are by dobroide under CC BY 4.0. Full titles, creators, source URLs,
+licence links and modification notices are in AUDIO_CREDITS.txt, included in
+the mod JAR. Per-file provenance is in AUDIO_SOURCES.json. These recordings
+are not covered by the MIT code licence. No source-creator endorsement is claimed.
+
+Minecraft sound references (Rivers and Roots 1.24.0): additional animation effects use named Minecraft sound events from the player's installed game. No Minecraft audio files are included or relicensed. See AUDIO_CREDITS.txt and art/audio/vanilla_bindings.json for the references.

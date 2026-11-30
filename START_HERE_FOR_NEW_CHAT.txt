@@ -1,0 +1,145 @@
+RIVERS AND ROOTS — SOURCE HANDOVER
+Version 1.29.0 | Minecraft Java 1.21.1 | Fabric | Java 21
+Prepared 30 November 2026
+
+START HERE
+
+This archive contains the exact editable source from the completed 1.29.0
+release. Continue from this version; earlier versions in the conversation are
+historical. No gameplay code was changed while preparing this source archive.
+
+The archive root is the Gradle project: src/, build.gradle, gradle.properties,
+gradlew, gradlew.bat, and gradle/wrapper/. All original project files, assets,
+licences and documentation retain their released bytes.
+
+Read README.md, CHANGELOG.md, VALIDATION.md, docs/UPDATING_TO_1.29.0.txt and
+docs/RIVER_DELIVERIES.md first. Use the project's pinned dependencies. The wrapper
+uses Gradle 8.12; compilation targets Java 21. On a normal development computer,
+run ./gradlew build (Windows: .\gradlew.bat build) from the extracted project root.
+Dependencies are downloaded normally; this archive excludes build caches and
+compiled release mods. The Gradle wrapper JAR is included as required build tooling.
+
+LATEST COMPLETED CHANGES
+
+1. Immediate cached route discovery
+
+Opening a Transport Hub starts direct, resumable multi-target BFS between nearby
+Delivery Landing entrances. It no longer waits for the ecological survey or a
+complete observed-water index. Connections appear progressively.
+
+Hubs with identical endpoint sets share positive routes and checked failures.
+The cache is bounded to eight networks per world. Additional active searches
+queue when necessary. Reopening reuses completed traversal without a fixed expiry.
+World restarts and bounded eviction can require rebuilding the runtime cache.
+
+Relevant terrain changes trigger bounded rechecks. Rejected frontier cells are
+watched, so opening a channel retries failed connections. New shortcuts also
+reoptimize valid routes; obstructions withdraw affected paths while other routes
+remain available. Names and cargo edits do not discard usable route geometry.
+
+Opening uses up to 128 work units; the shared world allowance is 2,048 per tick,
+with individual continuations capped at 512. Existing AI quotas still apply.
+Searches use loaded chunks and retain freshwater exclusions. Normal route range
+is 160 connected water steps, or 320 with the home landing's Range Tower.
+
+2. Route appearance
+
+Transport lines use thin teal cores with translucent glow layers and warm
+selection highlights. The palette is shared with the Survey Table. The wider
+mouse target, projection, clipping, overlap choices and shared camera controls
+are retained.
+
+3. Full-hold loading
+
+The old loading state departed after one parcel. Dockhands now repeat physical
+handovers until the finite selected batch, available hold or compatible receiving
+space is exhausted. Cargo slots remain 18 base, then 27/36/45/54 with Capacity I–IV.
+Parcel limits remain 16 base, then 24/32/48/64. Item components and normal stack
+limits remain significant.
+
+Each visit captures a finite loading allowance so continuous hopper supply cannot
+delay departure indefinitely. Receiving-space checks account for cargo already
+aboard. Shared workers give waiting boats turns between parcels; greetings occur
+once per visit, while actual handovers retain their movement, animation and sound.
+
+4. Independent return cargo
+
+The saved home route has separate outward and return filters and an explicit
+return-enabled flag. The same A-owned boat unloads at B, collects B's selected
+goods and brings them home. In Routes, choose A -> B or B -> A, select a hotbar
+Sample, then Use filter. Any cargo clears only that direction. Enable Return
+cargo explicitly; existing saves default to off. Pause/Resume, Return home and
+Clear route are in Fleet.
+
+Changes apply to the next round trip. Active journeys keep their saved choices
+across reloads. A boat can travel outward empty to collect return goods, and waits
+at home when neither direction has eligible cargo. The home range upgrade covers
+that fleet's return leg.
+
+Bounded inventory origin records prevent automatically returning newly delivered
+goods to their immediate sender. Normal withdrawals retire those records, so
+intentional removal and reinsertion permits sending goods back. Cancellation
+preserves real cargo and its previous origin portions, including parcels already
+aboard a home-docked hull. Completed deliveries record their immediate sending dock.
+
+KEY SOURCE ENTRY POINTS
+
+Under src/main/java/dev/riversandroots/fishery/:
+  TransportRoutePlanner.java
+  TransportHubManager.java
+  TransportHubBlockEntity.java
+  RiverDeliveryLandingBlockEntity.java
+  RiverDeliveryTransfer.java
+  FisheryDockhandEntity.java
+  FisherySkiffEntity.java
+  DeliveryCargoLedger.java
+  DeliveryCargoBatch.java
+  DeliveryCargoStoreBlockEntity.java
+
+Payloads are under src/main/java/dev/riversandroots/network/. The changed channels
+are transport_hub_v2 and transport_action_v2; update clients and server together.
+
+Client controls and drawing are under src/client/java/dev/riversandroots/client/
+survey/, including TransportHubScreen, TransportWorldOverlay and SurveyHighlightPalette.
+Unit tests are under src/test/; Minecraft GameTests are under src/gametest/.
+
+EXECUTED VALIDATION OF THIS SOURCE VERSION
+
+The completed release passed:
+  456 complete Minecraft GameTests.
+  172 JUnit tests across 26 suites.
+  88 focused transport/restoration GameTests.
+  211 selected production GameTests using the exact release JAR with Fabric Loader
+  0.20.1, original Lithium 0.15.4+mc1.21.1 and C2ME 0.4.0-alpha.0.30+1.21.1.
+
+Focused and compatibility runs repeat selected cases. Tests covered full-hold
+loading, 80 cod outward and 96 stone home, saving/reloading, mid-trip filter edits,
+cancelled handovers, cargo origin restoration, blocked routes and cache reuse.
+
+The 1,296-cell route fixture measured 39 work units to the first route with direct
+BFS versus 1,335 with observed-basin indexing first. This is a search-work result,
+not an FPS/TPS or wall-clock benchmark. No graphical playtest in the user's world
+was performed. See VALIDATION.md and validation-evidence/ for original reports.
+
+Historical build-host and compatibility scripts are retained with the evidence.
+Their absolute workspace paths describe the prior run and need adapting before
+reuse. The normal project build uses the wrapper above. The hosted build's optional
+Unix-socket fallback was a host-only Loom adapter and is not gameplay code.
+
+PRESERVE DURING FUTURE WORK
+
+Keep real inventory custody, visible hand contact, saved identities, personalities,
+animations and sounds. Optimize decisions rather than movement or animation tick
+rates. Keep caches bounded and world-specific, invalidate them correctly, and avoid
+synchronously loading unloaded chunks.
+
+Wildlife, restoration, the fishery, Riverkeeper decorations, recipes, models,
+textures and audio are all included. Follow the user's next request; preparing
+this handoff did not initiate another feature change.
+
+PROVENANCE
+
+The source was extracted from the verified completed 1.29.0 release. Every original
+release-manifest entry and every extracted source file was checksum-verified.
+SOURCE_PACKAGE.json records the original release digest and package contents.
+SHA256SUMS.json covers every file in this source archive except itself.
