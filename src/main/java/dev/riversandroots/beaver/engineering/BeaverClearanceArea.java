@@ -1,5 +1,6 @@
 package dev.riversandroots.beaver.engineering;
 
+import dev.riversandroots.util.Columns;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -24,7 +25,7 @@ final class BeaverClearanceArea {
     }
 
     static long key(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
+        return Columns.column(x, z);
     }
 
     static int x(long key) {

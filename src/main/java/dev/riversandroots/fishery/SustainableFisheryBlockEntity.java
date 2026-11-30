@@ -1,5 +1,7 @@
 package dev.riversandroots.fishery;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.entity.HeronEntity;
 import dev.riversandroots.restoration.RestorationManager;
 import dev.riversandroots.restoration.RestorationTier;
@@ -395,7 +397,7 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
         boolean sameRoute = true;
         for (FisheryTrip trip : trips)
             for (BlockPos water : trip.route())
-                if (!assessment.water.containsKey(FisheryManager.column(water))) {
+                if (!assessment.water.containsKey(column(water))) {
                     sameRoute = false;
                     break;
                 }

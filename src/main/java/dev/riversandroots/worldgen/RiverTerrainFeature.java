@@ -1,5 +1,7 @@
 package dev.riversandroots.worldgen;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
 import java.util.HashMap;
@@ -47,22 +49,19 @@ public final class RiverTerrainFeature extends Feature<DefaultFeatureConfig> {
         var noise = RiverEcology.generationNoise(server, generator, world.getSeed());
         Map<Long, RiverTerrainPlanner.OriginalColumn> originals = new HashMap<>();
         Map<Long, RiverForm> forms = new HashMap<>();
-        RiverTerrainPlanner.OriginalTerrain source =
-                (x, z) -> originals.computeIfAbsent(((long) x << 32) ^ (z & 0xffffffffL), ignored -> {
-                    var biome = generator
-                            .getBiomeSource()
-                            .getBiome(x >> 2, waterY >> 2, z >> 2, noise.getMultiNoiseSampler());
-                    boolean river = biome.isIn(BiomeTags.IS_RIVER)
-                            || biome.matchesKey(BiomeKeys.SWAMP)
-                            || biome.matchesKey(BiomeKeys.MANGROVE_SWAMP);
-                    return new RiverTerrainPlanner.OriginalColumn(
-                            () -> generator.getHeight(x, z, Heightmap.Type.OCEAN_FLOOR_WG, world, noise), river, () -> {
-                                BlockPos p = new BlockPos(x, waterY, z);
-                                return forms.computeIfAbsent(
-                                        RiverEcology.formKey(p),
-                                        ignoredForm -> RiverEcology.form(world.getSeed(), p, generator, noise));
-                            });
-                });
+        RiverTerrainPlanner.OriginalTerrain source = (x, z) -> originals.computeIfAbsent(column(x, z), ignored -> {
+            var biome = generator.getBiomeSource().getBiome(x >> 2, waterY >> 2, z >> 2, noise.getMultiNoiseSampler());
+            boolean river = biome.isIn(BiomeTags.IS_RIVER)
+                    || biome.matchesKey(BiomeKeys.SWAMP)
+                    || biome.matchesKey(BiomeKeys.MANGROVE_SWAMP);
+            return new RiverTerrainPlanner.OriginalColumn(
+                    () -> generator.getHeight(x, z, Heightmap.Type.OCEAN_FLOOR_WG, world, noise), river, () -> {
+                        BlockPos p = new BlockPos(x, waterY, z);
+                        return forms.computeIfAbsent(
+                                RiverEcology.formKey(p),
+                                ignoredForm -> RiverEcology.form(world.getSeed(), p, generator, noise));
+                    });
+        });
         int changed = 0;
         for (int x = position.getStartX(); x < position.getStartX() + 16; x++)
             for (int z = position.getStartZ(); z < position.getStartZ() + 16; z++) {

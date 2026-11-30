@@ -1,5 +1,7 @@
 package dev.riversandroots.fishery;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.restoration.survey.RiverSection;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -324,14 +326,6 @@ public final class FisheryFishingPatches {
                 && loaded(world, pos)
                 && world.getFluidState(pos).isIn(FluidTags.WATER)
                 && world.getBlockState(pos).getCollisionShape(world, pos).isEmpty();
-    }
-
-    private static long column(BlockPos pos) {
-        return column(pos.getX(), pos.getZ());
-    }
-
-    private static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 
     private static double horizontalSquared(BlockPos a, BlockPos b) {

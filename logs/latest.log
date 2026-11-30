@@ -1,4 +1,4 @@
-[19:20:44] [Test worker/WARN]: Could not read /tmp/junit-6930132602120556392/riversandroots.json; using safe defaults. The existing file is preserved.
+[19:26:04] [Test worker/WARN]: Could not read /tmp/junit-11624049134917774336/riversandroots.json; using safe defaults. The existing file is preserved.
 com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 8 path $.not
 	at com.google.gson.internal.Streams.parse(Streams.java:61) ~[gson-2.10.1.jar:?]
 	at com.google.gson.JsonParser.parseReader(JsonParser.java:102) ~[gson-2.10.1.jar:?]

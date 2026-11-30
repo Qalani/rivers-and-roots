@@ -1,5 +1,7 @@
 package dev.riversandroots.restoration;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.network.RestorationPayload;
 import dev.riversandroots.restoration.survey.ConnectedRiverScanner;
 import dev.riversandroots.restoration.survey.RiverSection;
@@ -403,13 +405,5 @@ public final class LiveFieldwork {
 
     private static boolean near(BlockPos a, BlockPos b, int radius) {
         return Math.abs(a.getX() - b.getX()) <= radius && Math.abs(a.getZ() - b.getZ()) <= radius;
-    }
-
-    private static long column(BlockPos pos) {
-        return column(pos.getX(), pos.getZ());
-    }
-
-    private static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 }

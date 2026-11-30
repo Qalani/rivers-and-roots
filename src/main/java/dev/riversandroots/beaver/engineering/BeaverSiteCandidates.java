@@ -1,5 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
+import static dev.riversandroots.util.Columns.horizontalSquared;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -64,7 +66,7 @@ final class BeaverSiteCandidates {
         List<Choice> remaining = new ArrayList<>(retained), selected = new ArrayList<>();
         remaining.sort(Comparator.comparingInt(Choice::readiness)
                 .thenComparingInt(c -> c.wooded ? 0 : 1)
-                .thenComparingLong(c -> horizontal(c.pos, seed))
+                .thenComparingLong(c -> horizontalSquared(c.pos, seed))
                 .thenComparingLong(c -> c.pos.asLong()));
         selected.add(remaining.removeFirst());
         while (!remaining.isEmpty() && selected.size() < maximum) {
@@ -72,7 +74,7 @@ final class BeaverSiteCandidates {
             long bestDistance = -1;
             for (Choice choice : remaining) {
                 long distance = Long.MAX_VALUE;
-                for (Choice prior : selected) distance = Math.min(distance, horizontal(prior.pos, choice.pos));
+                for (Choice prior : selected) distance = Math.min(distance, horizontalSquared(prior.pos, choice.pos));
                 if (distance < MIN_SPACING * MIN_SPACING) continue;
                 long score = distance + (choice.wooded ? 16 : 0);
                 // A far unloaded edge can never displace an assessable loaded alternative.
@@ -91,11 +93,6 @@ final class BeaverSiteCandidates {
             remaining.remove(best);
         }
         return selected.stream().map(Choice::pos).toList();
-    }
-
-    private static long horizontal(BlockPos a, BlockPos b) {
-        long x = (long) a.getX() - b.getX(), z = (long) a.getZ() - b.getZ();
-        return x * x + z * z;
     }
 
     private static long mix(long value) {

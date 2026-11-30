@@ -1,6 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
 import dev.riversandroots.beaver.BeaverEntity;
+import dev.riversandroots.util.Columns;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -119,7 +120,7 @@ final class BeaverAccessRamps {
     }
 
     static long column(BlockPos p) {
-        return ((long) p.getX() << 32) ^ (p.getZ() & 0xffffffffL);
+        return Columns.column(p);
     }
 
     private static List<BlockPos> offsets() {

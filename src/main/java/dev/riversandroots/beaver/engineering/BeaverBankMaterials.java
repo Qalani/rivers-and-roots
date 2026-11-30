@@ -1,5 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
+import static dev.riversandroots.util.Columns.column;
+
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.block.BlockState;
@@ -52,7 +54,7 @@ public final class BeaverBankMaterials {
     public static Survey liveSurvey(ServerWorld world, int referenceY) {
         Map<Long, Column> sampled = new HashMap<>();
         return (x, z) -> {
-            long key = ((long) x << 32) ^ (z & 0xffffffffL);
+            long key = column(x, z);
             if (sampled.containsKey(key)) return sampled.get(key);
             BlockPos at = new BlockPos(x, referenceY, z);
             if (!BeaverEngineering.loaded(world, at)) return null;

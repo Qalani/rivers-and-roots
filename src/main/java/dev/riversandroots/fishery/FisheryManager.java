@@ -1,5 +1,7 @@
 package dev.riversandroots.fishery;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.entity.HeronEntity;
 import dev.riversandroots.restoration.RestorationTier;
 import dev.riversandroots.restoration.RiverSurveyTableBlockEntity;
@@ -479,14 +481,6 @@ public final class FisheryManager {
             }
             return List.copyOf(path);
         }
-    }
-
-    static long column(BlockPos pos) {
-        return column(pos.getX(), pos.getZ());
-    }
-
-    static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 
     static final class RuntimeState {

@@ -1,5 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
+import static dev.riversandroots.util.Columns.column;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -217,7 +219,7 @@ final class BeaverDamUpgrade {
                 BlockPos from = columnPosition(key);
                 for (Direction direction : Direction.Type.HORIZONTAL) {
                     BlockPos next = from.offset(direction);
-                    long nextKey = columnKey(next);
+                    long nextKey = column(next);
                     if (!within(next) || !BeaverEngineering.loaded(world, next) || !originalWet(next)) continue;
                     if (plannedOpen(next)) {
                         if (connectedWater.add(nextKey)) frontier.add(nextKey);
@@ -310,7 +312,7 @@ final class BeaverDamUpgrade {
                     "The saved pool's original river approach cannot be verified; its existing retaining passages are preserved");
             return false;
         }
-        long key = columnKey(best);
+        long key = column(best);
         connectedWater.add(key);
         frontier.add(key);
         return true;
@@ -353,7 +355,7 @@ final class BeaverDamUpgrade {
             if (!dam.contains(pos.asLong()) || !BeaverDamLayout.structural(futureState(pos))) return false;
         }
         if (firstExit <= 0) return false;
-        long outside = columnKey(start.offset(facing, firstExit));
+        long outside = column(start.offset(facing, firstExit));
         if (connectedWater.contains(outside)) return false;
         blockedExits.add(outside);
         if (tunnels.size() >= 16) {
@@ -432,10 +434,6 @@ final class BeaverDamUpgrade {
 
     private int waterY() {
         return Math.min(colony.anchor.getY(), colony.surfaceY);
-    }
-
-    private static long columnKey(BlockPos pos) {
-        return ((long) pos.getX() << 32) ^ (pos.getZ() & 0xffffffffL);
     }
 
     private BlockPos columnPosition(long value) {

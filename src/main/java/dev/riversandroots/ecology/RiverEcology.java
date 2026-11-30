@@ -1,5 +1,7 @@
 package dev.riversandroots.ecology;
 
+import static dev.riversandroots.util.Columns.column;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.riversandroots.RiversAndRoots;
@@ -358,16 +360,9 @@ public final class RiverEcology {
         return (p.getX() >> 4) == chunk.x && (p.getZ() >> 4) == chunk.z;
     }
 
-    private static long column(BlockPos p) {
-        return column(p.getX(), p.getZ());
-    }
     /** All climate and form region boundaries align to vanilla's four-block biome cells. */
     public static long formKey(BlockPos pos) {
         return BlockPos.asLong(pos.getX() >> 2, pos.getY() >> 2, pos.getZ() >> 2);
-    }
-
-    private static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 
     private static final class Stats {

@@ -1,5 +1,7 @@
 package dev.riversandroots.restoration.survey;
 
+import static dev.riversandroots.util.Columns.column;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -133,13 +135,5 @@ public final class TaskRewardEvidence {
 
     private static Part direct(BlockPos pos, int groups) {
         return new Part(pos, groups, List.of(pos));
-    }
-
-    private static long column(BlockPos pos) {
-        return column(pos.getX(), pos.getZ());
-    }
-
-    private static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 }

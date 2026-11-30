@@ -1,5 +1,7 @@
 package dev.riversandroots.client.survey;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.network.FisherySurveyPayload;
 import dev.riversandroots.network.RestorationPayload;
 import java.util.ArrayList;
@@ -123,9 +125,5 @@ public final class SurveyFishPatches {
 
     public static String bonus(FisherySurveyPayload.PatchView patch) {
         return String.format(java.util.Locale.ROOT, "%.2f× catch rate", patch.multiplierPermille() / 1000.0);
-    }
-
-    private static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 }

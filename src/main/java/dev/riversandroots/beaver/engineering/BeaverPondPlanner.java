@@ -2,6 +2,7 @@ package dev.riversandroots.beaver.engineering;
 
 import dev.riversandroots.beaver.BeaverContent;
 import dev.riversandroots.beaver.BeaverTreeFelling;
+import dev.riversandroots.util.Columns;
 import java.util.*;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -1855,7 +1856,7 @@ final class BeaverPondPlanner {
     }
 
     private static long key(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
+        return Columns.column(x, z);
     }
 
     private static int x(long k) {

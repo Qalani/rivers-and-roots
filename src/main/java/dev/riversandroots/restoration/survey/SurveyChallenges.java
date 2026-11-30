@@ -1,5 +1,7 @@
 package dev.riversandroots.restoration.survey;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
 import dev.riversandroots.restoration.RestorationTier;
@@ -628,9 +630,9 @@ public final class SurveyChallenges {
                 waterBuckets
                         .computeIfAbsent(bucket(c.pos().getX(), c.pos().getZ()), k -> new ArrayList<>())
                         .add(c);
-                long zone =
-                        ((long) Math.floorDiv(c.pos().getX() - section.seed().getX(), 16) << 32)
-                                ^ (Math.floorDiv(c.pos().getZ() - section.seed().getZ(), 16) & 0xffffffffL);
+                long zone = column(
+                        Math.floorDiv(c.pos().getX() - section.seed().getX(), 16),
+                        Math.floorDiv(c.pos().getZ() - section.seed().getZ(), 16));
                 zones.computeIfAbsent(zone, k -> new Zone()).add(c);
             }
             for (var b : section.banks()) {
@@ -651,7 +653,7 @@ public final class SurveyChallenges {
             List<RiverSection.WaterCell> out = new ArrayList<>();
             for (int x = Math.floorDiv(p.getX() - radius, 8); x <= Math.floorDiv(p.getX() + radius, 8); x++)
                 for (int z = Math.floorDiv(p.getZ() - radius, 8); z <= Math.floorDiv(p.getZ() + radius, 8); z++) {
-                    var cells = waterBuckets.get(((long) x << 32) ^ (z & 0xffffffffL));
+                    var cells = waterBuckets.get(column(x, z));
                     if (cells != null)
                         for (var c : cells)
                             if (inside(c.pos(), p, radius) && Math.abs(c.pos().getY() - p.getY()) <= 3) out.add(c);
@@ -663,7 +665,7 @@ public final class SurveyChallenges {
             List<RiverSection.BankCell> out = new ArrayList<>();
             for (int x = Math.floorDiv(p.getX() - radius, 8); x <= Math.floorDiv(p.getX() + radius, 8); x++)
                 for (int z = Math.floorDiv(p.getZ() - radius, 8); z <= Math.floorDiv(p.getZ() + radius, 8); z++) {
-                    var cells = bankBuckets.get(((long) x << 32) ^ (z & 0xffffffffL));
+                    var cells = bankBuckets.get(column(x, z));
                     if (cells != null)
                         for (var b : cells)
                             if (inside(b.pos(), p, radius) && Math.abs(b.pos().getY() - p.getY()) <= 5) out.add(b);
@@ -672,7 +674,7 @@ public final class SurveyChallenges {
         }
 
         private static long bucket(int x, int z) {
-            return ((long) Math.floorDiv(x, 8) << 32) ^ (Math.floorDiv(z, 8) & 0xffffffffL);
+            return column(Math.floorDiv(x, 8), Math.floorDiv(z, 8));
         }
     }
 
@@ -696,9 +698,5 @@ public final class SurveyChallenges {
 
     private static int percent(int n, int d) {
         return d == 0 ? 0 : (int) Math.round(n * 100.0 / d);
-    }
-
-    private static long column(BlockPos p) {
-        return ((long) p.getX() << 32) ^ (p.getZ() & 0xffffffffL);
     }
 }
