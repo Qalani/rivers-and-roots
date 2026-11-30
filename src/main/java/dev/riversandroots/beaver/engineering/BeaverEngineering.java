@@ -1,5 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
+import static dev.riversandroots.util.Columns.horizontalSquared;
+
 import dev.riversandroots.RiversAndRoots;
 import dev.riversandroots.beaver.BeaverEntity;
 import dev.riversandroots.content.RestorationContent;
@@ -136,7 +138,7 @@ public final class BeaverEngineering {
             if (forage == null
                     && c.phase != BeaverEngineeringState.Phase.ABANDONED
                     && c.phase != BeaverEngineeringState.Phase.DRAINING
-                    && horizontal(c.anchor, waterAnchor) <= 32 * 32) {
+                    && horizontalSquared(c.anchor, waterAnchor) <= 32 * 32) {
                 if (c.owner == null && owner != null) {
                     c.owner = owner;
                     data.markDirty();
@@ -195,7 +197,7 @@ public final class BeaverEngineering {
     /** A small living-space separation; full overlap is checked against actual proposed edits. */
     public static boolean settlementOverlaps(ServerWorld world, BlockPos anchor, @Nullable UUID except) {
         for (var c : state(world).colonies.values())
-            if (!c.id.equals(except) && active(c) && horizontal(c.anchor, anchor) < 12L * 12) return true;
+            if (!c.id.equals(except) && active(c) && horizontalSquared(c.anchor, anchor) < 12L * 12) return true;
         return false;
     }
 
@@ -206,8 +208,9 @@ public final class BeaverEngineering {
     static boolean planOverlaps(ServerWorld world, BeaverEngineeringState.Colony candidate, @Nullable UUID except) {
         Set<Long> proposed = occupiedCells(candidate);
         for (var other : state(world).colonies.values()) {
-            if (other.id.equals(except) || !active(other) || horizontal(other.anchor, candidate.anchor) > 104L * 104)
-                continue;
+            if (other.id.equals(except)
+                    || !active(other)
+                    || horizontalSquared(other.anchor, candidate.anchor) > 104L * 104) continue;
             for (long cell : occupiedCells(other)) if (proposed.contains(cell)) return true;
         }
         return false;
@@ -246,7 +249,7 @@ public final class BeaverEngineering {
         var c = data.colonies.get(id);
         if (!retryable(c)
                 || c.owner != null && !c.owner.equals(owner)
-                || horizontal(c.anchor, forage) > 64 * 64
+                || horizontalSquared(c.anchor, forage) > 64 * 64
                 || !permitted(world, water, id)
                 || knownPlayerBuild(world, water)
                 || settlementOverlaps(world, water, id)) return null;
@@ -280,7 +283,7 @@ public final class BeaverEngineering {
         long distance = Long.MAX_VALUE;
         for (var c : state(server).colonies.values())
             if (c.phase != BeaverEngineeringState.Phase.ABANDONED) {
-                long d = horizontal(c.anchor, pos);
+                long d = horizontalSquared(c.anchor, pos);
                 if (d <= HABITAT_RADIUS * HABITAT_RADIUS && d < distance) {
                     distance = d;
                     closest = c;
@@ -518,7 +521,7 @@ public final class BeaverEngineering {
         long nearest = Long.MAX_VALUE;
         for (var c : state(world).colonies.values()) {
             if (!retryable(c) || !workers.contains(c.id) || c.owner != null && !c.owner.equals(requester)) continue;
-            long distance = horizontal(c.anchor, cache);
+            long distance = horizontalSquared(c.anchor, cache);
             if (distance <= 64 * 64 && distance < nearest) {
                 best = c;
                 nearest = distance;
@@ -944,7 +947,7 @@ public final class BeaverEngineering {
         if (active != null) return active;
         // An opened dam can leave an inhabited lodge. Dismantling the pond does not erase the habitat warning.
         for (var c : state(world).colonies.values())
-            if (horizontal(c.anchor, pos) <= HABITAT_RADIUS * HABITAT_RADIUS) {
+            if (horizontalSquared(c.anchor, pos) <= HABITAT_RADIUS * HABITAT_RADIUS) {
                 if (loaded(world, c.lodge) && world.getBlockState(c.lodge).isOf(BeaverStructures.LODGE)) return c.id;
                 if (!world.getEntitiesByClass(
                                 dev.riversandroots.beaver.BeaverEntity.class,
@@ -1283,10 +1286,10 @@ public final class BeaverEngineering {
                 || nearConstructedArea(world, obstacle)) return false;
         BlockPos essential = lodge(world, id);
         WorkTarget work = nextWork(world, id);
-        if (work != null && horizontal(obstacle, work.pos()) <= 8 * 8) essential = work.pos();
+        if (work != null && horizontalSquared(obstacle, work.pos()) <= 8 * 8) essential = work.pos();
         if (essential == null) return false;
-        if (horizontal(obstacle, essential) > 8 * 8 || horizontal(beaver.getBlockPos(), essential) > 20 * 20)
-            return false;
+        if (horizontalSquared(obstacle, essential) > 8 * 8
+                || horizontalSquared(beaver.getBlockPos(), essential) > 20 * 20) return false;
         if (beaver instanceof PathAwareEntity mob) {
             var route = mob.getNavigation().findPathTo(essential, 1);
             // A shared-budget deferral proves nothing about reachability and
@@ -1387,10 +1390,5 @@ public final class BeaverEngineering {
                 || s.isOf(Blocks.MUDDY_MANGROVE_ROOTS)
                 || s.isOf(Blocks.SAND)
                 || s.isOf(Blocks.GRAVEL);
-    }
-
-    private static long horizontal(BlockPos a, BlockPos b) {
-        long x = (long) a.getX() - b.getX(), z = (long) a.getZ() - b.getZ();
-        return x * x + z * z;
     }
 }

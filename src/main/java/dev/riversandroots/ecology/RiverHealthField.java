@@ -1,5 +1,6 @@
 package dev.riversandroots.ecology;
 
+import dev.riversandroots.util.Columns;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -57,6 +58,6 @@ public final class RiverHealthField {
     }
 
     public static long key(int x, int z) {
-        return (long) x << 32 ^ (z & 0xffffffffL);
+        return Columns.column(x, z);
     }
 }

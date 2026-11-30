@@ -1,5 +1,7 @@
 package dev.riversandroots.entity;
 
+import static dev.riversandroots.util.Columns.column;
+
 import java.util.*;
 import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.server.world.ServerWorld;
@@ -134,7 +136,7 @@ public final class HeronPopulation {
     }
 
     private static long chunkKey(BlockPos pos) {
-        return ((long) (pos.getX() >> 4) << 32) ^ ((pos.getZ() >> 4) & 0xffffffffL);
+        return column(pos.getX() >> 4, pos.getZ() >> 4);
     }
 
     @Nullable

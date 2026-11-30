@@ -1,5 +1,7 @@
 package dev.riversandroots.restoration.survey;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.beaver.engineering.BeaverDamOpeningBlock;
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
@@ -595,14 +597,6 @@ public final class ConnectedRiverScanner {
 
     private static int plantMask(BlockState s) {
         return RiverEcology.plantMask(s);
-    }
-
-    private static long column(BlockPos p) {
-        return column(p.getX(), p.getZ());
-    }
-
-    private static long column(int x, int z) {
-        return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 
     private record Surface(

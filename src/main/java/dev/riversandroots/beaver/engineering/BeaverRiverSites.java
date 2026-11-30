@@ -1,5 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
+import static dev.riversandroots.util.Columns.horizontalSquared;
+
 import dev.riversandroots.beaver.BeaverForageBlockEntity;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -89,7 +91,7 @@ final class BeaverRiverSites {
             if (result.size() >= MAX_ANCHORS) break;
             boolean duplicate = false;
             for (var prior : result)
-                if (prior.upstream() == r.site.upstream() && horizontal(prior.pos(), r.site.pos()) < 9) {
+                if (prior.upstream() == r.site.upstream() && horizontalSquared(prior.pos(), r.site.pos()) < 9) {
                     duplicate = true;
                     break;
                 }
@@ -122,7 +124,7 @@ final class BeaverRiverSites {
             for (Direction direction : Direction.Type.HORIZONTAL) {
                 BlockPos adjacent = from.offset(direction);
                 long column = ChunkPos.toLong(adjacent.getX(), adjacent.getZ());
-                if (result.containsKey(column) || horizontal(adjacent, start) > 24 * 24) continue;
+                if (result.containsKey(column) || horizontalSquared(adjacent, start) > 24 * 24) continue;
                 BlockPos to = surface(world, adjacent);
                 if (to == null) continue;
                 BlockPos high = from.getY() >= to.getY() ? from : to;
@@ -155,10 +157,5 @@ final class BeaverRiverSites {
                 total++;
             }
         return total;
-    }
-
-    private static long horizontal(BlockPos a, BlockPos b) {
-        long dx = (long) a.getX() - b.getX(), dz = (long) a.getZ() - b.getZ();
-        return dx * dx + dz * dz;
     }
 }

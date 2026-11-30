@@ -1,5 +1,7 @@
 package dev.riversandroots.beaver.engineering;
 
+import static dev.riversandroots.util.Columns.column;
+
 import dev.riversandroots.beaver.BeaverContent;
 import dev.riversandroots.beaver.BeaverTreeFelling;
 import java.util.*;
@@ -417,9 +419,5 @@ final class BeaverColonyPreparation {
                     if (clear) return true;
                 }
         return false;
-    }
-
-    private static long column(BlockPos p) {
-        return ((long) p.getX() << 32) ^ (p.getZ() & 0xffffffffL);
     }
 }
