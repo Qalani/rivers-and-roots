@@ -29,6 +29,11 @@ public final class GameTestIsolation {
         for (Entity entity : world.iterateEntities()) if (!(entity instanceof PlayerEntity)) leftovers.add(entity);
         leftovers.forEach(Entity::discard);
         int colonies = BeaverTestIsolation.forgetAllColonies(world);
+        // Finished tests' landings stay in the world; they must not keep their areas loaded and running.
+        // Tests that need delivery chunk loading switch it on for their own batch.
+        if (dev.riversandroots.RiversAndRoots.CONFIG != null)
+            dev.riversandroots.RiversAndRoots.CONFIG.deliveryChunkLoading = false;
+        dev.riversandroots.fishery.DeliveryChunkLoader.get(world).releaseAll(world);
         if (!leftovers.isEmpty() || colonies > 0)
             LOGGER.info(
                     "Cleared {} leftover entities and {} beaver colonies before the next batch",

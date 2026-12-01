@@ -26,5 +26,7 @@
   "beaverQualityRange": 48,
   "beaverConditionColumnsPerTick": 128,
   "beaverLocalPopulationCap": 12,
-  "beaverSiteCandidates": 96
+  "beaverSiteCandidates": 96,
+  "deliveryChunkLoading": true,
+  "deliveryMaxLoadedChunks": 64
 }

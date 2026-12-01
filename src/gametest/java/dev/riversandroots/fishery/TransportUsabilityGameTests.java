@@ -326,4 +326,101 @@ public final class TransportUsabilityGameTests implements FabricGameTest {
         test.assertTrue(trip.outwardTicks() * 2 < leisurely.outwardTicks(), "Cargo runs are over twice as quick");
         test.complete();
     }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "transport_stowed_voyage",
+            skyAccess = true,
+            tickLimit = 4000)
+    public void aBoatCrossesUnwatchedRiverAsDataAndReappearsIntactAtTheDestination(TestContext test) {
+        Fixture f = fixture(test);
+        var boat = FisheryTestProvisioning.placeTransportCrewed(
+                test, f.source().launchWater(), f.source().launchFacing());
+        test.assertTrue(f.source().assignSkiff(boat), "The boat belongs to the source");
+        java.util.UUID id = boat.getUuid();
+        String nickname = boat.getCrewNickname();
+        f.source().setStack(0, new ItemStack(Items.COD, 16));
+        int fromX = test.getAbsolutePos(new BlockPos(18, 0, 0)).getX(),
+                toX = test.getAbsolutePos(new BlockPos(30, 0, 0)).getX();
+        RiverDeliveryLandingBlockEntity.unwatchedForTests =
+                pos -> pos.getX() >= Math.min(fromX, toX) && pos.getX() <= Math.max(fromX, toX);
+        boolean[] stowed = {false}, reloaded = {false};
+        test.runAtEveryTick(() -> {
+            var world = test.getWorld();
+            var live = world.getEntity(id) instanceof FisherySkiffEntity hull && hull.isAlive() ? hull : null;
+            int skiffs = world.getEntitiesByClass(
+                            FisherySkiffEntity.class,
+                            new net.minecraft.util.math.Box(f.source().getPos()).expand(48),
+                            FisherySkiffEntity::isAlive)
+                    .size();
+            if (f.source().stowedBoats() > 0) {
+                stowed[0] = true;
+                test.assertTrue(live == null && skiffs == 0, "A stowed boat is not also in the world");
+                test.assertTrue(
+                        stored(test, f.source(), Items.COD) + stored(test, f.target(), Items.COD) == 0,
+                        "The cargo travels with the stowed boat, not at either landing");
+                if (!reloaded[0]) {
+                    reloaded[0] = true;
+                    var lookup = world.getRegistryManager();
+                    f.source().read(f.source().createNbt(lookup), lookup);
+                    test.assertTrue(f.source().stowedBoats() == 1, "A stowed boat survives saving and loading");
+                }
+            } else test.assertTrue(skiffs <= 1, "There is never a second copy of the boat");
+            if (stowed[0] && live != null && stored(test, f.target(), Items.COD) == 16 && live.isEmpty()) {
+                RiverDeliveryLandingBlockEntity.unwatchedForTests = null;
+                test.assertTrue(
+                        live.getCrewNickname().equals(nickname)
+                                && f.source().assignedSkiffs().contains(id),
+                        "The same hull and crew reappear and stay on the route");
+                test.complete();
+            }
+        });
+        test.runAtTick(3900, () -> RiverDeliveryLandingBlockEntity.unwatchedForTests = null);
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "transport_chunk_hold",
+            skyAccess = true,
+            tickLimit = 200)
+    public void aWorkingRouteHoldsBothLandingsAndReleasesThemWhenTheLandingIsRemoved(TestContext test) {
+        Fixture f = fixture(test);
+        var boat = FisheryTestProvisioning.placeTransportCrewed(
+                test, f.source().launchWater(), f.source().launchFacing());
+        test.assertTrue(f.source().assignSkiff(boat), "The boat belongs to the source");
+        f.source().setStack(0, new ItemStack(Items.COD, 16));
+        var loader = DeliveryChunkLoader.get(test.getWorld());
+        dev.riversandroots.RiversAndRoots.CONFIG.deliveryChunkLoading = true;
+        test.runAtTick(60, () -> {
+            test.assertTrue(f.source().hasWork(), "A stocked route has work");
+            test.assertTrue(loader.holding(f.source().getPos()), "A working route holds its landings' chunks");
+            test.assertTrue(loader.loadedChunks() > 0, "The hold is backed by real forced-chunk tickets");
+            test.getWorld().breakBlock(f.source().getPos(), false);
+            test.assertFalse(loader.holding(f.source().getPos()), "Removing the landing releases its chunks at once");
+            dev.riversandroots.RiversAndRoots.CONFIG.deliveryChunkLoading = false;
+            test.complete();
+        });
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "transport_side_berth_reroute")
+    public void anotherDestinationBerthReusesTheKnownRouteWithoutTheHub(TestContext test) {
+        var world = test.getWorld();
+        List<BlockPos> channel = IntStream.rangeClosed(0, 7)
+                .mapToObj(x -> test.getAbsolutePos(new BlockPos(x, 2, 3)))
+                .toList();
+        for (BlockPos cell : channel) {
+            world.setBlockState(cell.down(), Blocks.STONE.getDefaultState(), FLAGS);
+            world.setBlockState(cell, Blocks.WATER.getDefaultState(), FLAGS);
+            for (int y = 1; y <= 2; y++) world.setBlockState(cell.up(y), Blocks.AIR.getDefaultState(), FLAGS);
+        }
+        List<BlockPos> known = channel.subList(0, 5);
+        var longer = RiverDeliveryLandingBlockEntity.rerouteToBerth(world, known, channel.get(7));
+        test.assertTrue(longer.equals(channel), "A berth further along extends the route through open water");
+        var shorter = RiverDeliveryLandingBlockEntity.rerouteToBerth(world, known, channel.get(2));
+        test.assertTrue(shorter.equals(channel.subList(0, 3)), "A berth the route already passes trims it");
+        var dry = RiverDeliveryLandingBlockEntity.rerouteToBerth(
+                world, known, channel.get(4).north(2));
+        test.assertTrue(dry.isEmpty(), "Unreachable water falls back to the hub's full planning");
+        test.complete();
+    }
 }

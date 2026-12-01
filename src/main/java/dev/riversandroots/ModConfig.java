@@ -58,6 +58,13 @@ public final class ModConfig {
     public int aiPathfindingBudgetPerWorldTick = 16;
     /** Optional aggregate counters; can also be enabled temporarily with /riversandroots performance start. */
     public boolean aiDiagnosticsEnabled = false;
+    /**
+     * Keep both landings of a working delivery route loaded, so cargo keeps moving while players are away. Boats
+     * travel the river between them without loading it.
+     */
+    public boolean deliveryChunkLoading = true;
+    /** Most chunks all delivery routes may keep loaded in one world at once. */
+    public int deliveryMaxLoadedChunks = 64;
 
     public static ModConfig load() {
         return load(FabricLoader.getInstance().getConfigDir().resolve("riversandroots.json"));
@@ -123,6 +130,7 @@ public final class ModConfig {
         beaverLocalPopulationCap = clamp(beaverLocalPopulationCap, 2, 24);
         beaverSiteCandidates = clamp(beaverSiteCandidates, 24, 128);
         aiPathfindingBudgetPerWorldTick = clamp(aiPathfindingBudgetPerWorldTick, 1, 128);
+        deliveryMaxLoadedChunks = clamp(deliveryMaxLoadedChunks, 0, 1024);
     }
 
     private static int clamp(int value, int min, int max) {
