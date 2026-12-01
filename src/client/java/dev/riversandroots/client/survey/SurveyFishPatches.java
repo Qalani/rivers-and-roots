@@ -13,7 +13,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** Scanner evidence belongs only to its current table session, range and revision. */
 public final class SurveyFishPatches {
-    public static final int COLOR = 0xFFE6C879, SELECTED_COLOR = 0xFFFFF0B2;
+    public static final int COLOR = SurveyHighlightPalette.alpha(SurveyHighlightPalette.GOLD, 255),
+            SELECTED_COLOR = 0xFFFFF0B2;
     private static FisherySurveyPayload latest;
     private static BlockPos selected;
     private static boolean visible;

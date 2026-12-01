@@ -9,6 +9,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
@@ -30,6 +31,10 @@ public final class TransportHubScreen extends Screen {
     private UUID choiceSession;
     private int choiceOffset, choiceCursor, popupX, popupY, popupWidth, popupRows;
     private Key hoveredRoute;
+    private int cargoLinesTop = -1, cargoLinesBottom = -1;
+    /** Landing status id: a route change or release is waiting for the fleet to come home. */
+    private static final int SWITCHING_AFTER_TRIP = 25;
+
     private ButtonWidget routesTab,
             fleetTab,
             sourceButton,
@@ -85,7 +90,7 @@ public final class TransportHubScreen extends Screen {
         sample = button("Sample: any", x, 158, w, 18, this::cycleSample);
         sample.setTooltip(Tooltip.of(Text.literal(
                 "Choose a sample from your hotbar. Selecting a filter never consumes or moves the item.")));
-        filter = button("Use filter", x, 180, half, 18, () -> send(filterAction()));
+        filter = button("Add sample", x, 180, half, 18, () -> send(filterAction()));
         clearFilter = button("Any cargo", x + half + 4, 180, w - half - 4, 18, () -> {
             hotbar = -1;
             send(filterAction());
@@ -243,11 +248,26 @@ public final class TransportHubScreen extends Screen {
         if (b != null)
             boatButton.setTooltip(Tooltip.of(Text.literal(b.name() + "\n" + fleetMessage(b) + "\nSpeed "
                     + roman(b.speedTier()) + " · Capacity " + roman(b.capacityTier()))));
-        link.active = cooldown == 0 && s != null && d != null;
-        link.setTooltip(Tooltip.of(Text.literal(
-                s != null && !s.canClear()
-                        ? "Save the selected direction. Boats that are away finish their current trip first, then switch."
-                        : "Save the selected direction. Route lines are previews until you click Link route.")));
+        boolean savedPair =
+                s != null && d != null && s.hasDestination() && s.destination().equals(d.pos());
+        // The button says what a click would do: nothing, keep the saved route, change it, or link one.
+        boolean switching = s != null && s.status() == SWITCHING_AFTER_TRIP;
+        link.setMessage(Text.literal(
+                savedPair
+                        ? switching ? "Keep route" : "Linked"
+                        : s != null && s.hasDestination() ? "Change route" : "Link route"));
+        link.active = cooldown == 0 && s != null && d != null && (!savedPair || switching);
+        link.setTooltip(
+                Tooltip.of(
+                        Text.literal(
+                                savedPair && !switching
+                                        ? "This is " + name(s)
+                                                + "'s saved route. Choose another destination to change it."
+                                        : savedPair
+                                                ? "Cancel the pending change or release and keep this route."
+                                                : s != null && !s.canClear()
+                                                        ? "Save the selected direction. Boats that are away finish their current trip first, then switch."
+                                                        : "Save the selected direction. Route lines are previews until you link one.")));
         // Keep rejected candidates actionable so the server can explain the exact current obstacle.
         assign.active = cooldown == 0 && s != null && b != null;
         assign.setTooltip(Tooltip.of(Text.literal(
@@ -255,9 +275,8 @@ public final class TransportHubScreen extends Screen {
                         ? "Launch a Transport Skiff in front of this landing and seat a River Crew. A landing with a route takes it on by itself."
                         : assignmentMessage(b))));
         focus.active = fleet ? b != null : d != null;
-        boolean savedPair =
-                s != null && d != null && s.hasDestination() && s.destination().equals(d.pos());
-        filter.active = clearFilter.active = cooldown == 0 && savedPair;
+        filter.active = cooldown == 0 && savedPair && hotbar >= 0;
+        clearFilter.active = cooldown == 0 && savedPair;
         sample.active = savedPair;
         outboundDirection.active = savedPair && editingReturn;
         returnDirection.active = savedPair && !editingReturn;
@@ -281,8 +300,10 @@ public final class TransportHubScreen extends Screen {
                         : "Link A and B first. Each saved route has independent outbound and return cargo choices.")));
         String filterHelp = !savedPair
                 ? "Link the selected landings first."
-                : (editingReturn ? "Save the B → A return filter. " : "Save the A → B outbound filter. ")
-                        + "Changes apply to the next round trip. The sample stays in your hotbar.";
+                : hotbar < 0
+                        ? "Click Sample to pick an item from your hotbar first."
+                        : "Add this sample to " + (editingReturn ? "B → A" : "A → B")
+                                + ", alongside any already saved (up to six). Changes apply to the next round trip. The sample stays in your hotbar.";
         filter.setTooltip(Tooltip.of(Text.literal(filterHelp)));
         clearFilter.setTooltip(Tooltip.of(Text.literal(
                 !savedPair
@@ -294,14 +315,14 @@ public final class TransportHubScreen extends Screen {
         clear.active = cooldown == 0 && s != null && (s.hasDestination() || s.assigned() > 0);
         pause.setMessage(Text.literal(s != null && s.paused() ? "Resume" : "Pause"));
         String item = hotbar < 0 || client.player == null
-                ? "Any item"
+                ? ""
                 : client.player.getInventory().getStack(hotbar).getName().getString();
-        sample.setMessage(Text.literal(trim("Sample: " + item, sideWidth - 26)));
+        sample.setMessage(
+                Text.literal(trim(item.isEmpty() ? "Sample: click to pick" : "Sample: " + item, sideWidth - 26)));
         sample.setTooltip(Tooltip.of(Text.literal((editingReturn ? "Editing B → A" : "Editing A → B")
-                + (s == null ? "" : "\nSaved filter: " + (editingReturn ? s.returnFilter() : s.filter()))
-                + "\nSample: "
-                + item
-                + "\nClick to choose a hotbar sample, then Use filter to save it. The sample is not consumed.")));
+                + (s == null ? "" : "\nSaved: " + (editingReturn ? s.returnFilter() : s.filter()))
+                + "\nClick to step through the items in your hotbar, then Add sample. The sample is not consumed."
+                + "\nEdit or remove individual samples in the home landing's menu.")));
         var data = TransportCameraController.data();
         if (data != null && !data.notice().equals(lastServerNotice)) {
             lastServerNotice = data.notice();
@@ -362,13 +383,11 @@ public final class TransportHubScreen extends Screen {
             return "Finding routes from the landing entrances. Connections appear as soon as they are found.";
         if (data.candidates().isEmpty())
             return "No connected route found yet. Check both landing arrows face clear water at the same height, explore the river, then press R to refresh.";
-        var s = selectedSource();
-        if (s != null && s.hasDestination())
-            return Text.translatable("delivery.riversandroots.status." + s.status())
-                            .getString() + ". " + statusHint(s);
+        // A linked route's status and next step are in the side panel; the map stays clear.
+        if (data.landings().stream().anyMatch(TransportHubPayload.LandingView::hasDestination)) return "";
         if (!TransportWorldOverlay.hasVisibleRoutes())
             return "Routes are available outside this view. Use Home or Focus to find the landings, or explore any unloaded river terrain.";
-        return "Click a glowing route, choose A and B, then Link route. Set A → B cargo and optionally enable a separate B → A return load. Staff both landings.";
+        return "Click a blue route line to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both landings with a River Crew.";
     }
 
     private String shortLabel(String prefix, @Nullable TransportHubPayload.LandingView l) {
@@ -464,9 +483,16 @@ public final class TransportHubScreen extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         var data = TransportCameraController.data();
         if (data == null) return;
+        int noticeY = SurveyCameraInput.noticeY(sideX), noticeWidth = Math.max(60, sideX - 26);
+        String notice = overviewNotice(data);
+        var lines =
+                notice.isBlank() ? List.<OrderedText>of() : textRenderer.wrapLines(Text.literal(notice), noticeWidth);
+        int count = Math.min(3, lines.size());
+        // Without a notice, routes are selectable right up to the camera buttons.
+        int mapTop = count == 0 ? noticeY - 4 : noticeY + 2 + count * 10;
         if (choices.isEmpty()) {
             hoveredRoute = null;
-            if (inMap(mouseX, mouseY) && mouseY > SurveyCameraInput.noticeY(sideX) + 34) {
+            if (inMap(mouseX, mouseY) && mouseY > mapTop) {
                 var hits = TransportWorldOverlay.hits(mouseX, mouseY);
                 if (!hits.isEmpty()) hoveredRoute = hits.getFirst().key();
             }
@@ -475,38 +501,65 @@ public final class TransportHubScreen extends Screen {
         context.fill(8, 8, 11, 38, 0xFF79DAD4);
         context.drawText(textRenderer, "TRANSPORT HUB", 17, 14, 0xFFF2EDD9, false);
         var s = selectedSource();
+        // Counts only: the selected route's own status is in the side panel.
+        int linked = 0, attention = 0;
+        for (var landing : data.landings())
+            if (landing.hasDestination()) {
+                linked++;
+                if (statusColor(landing.status()) == SurveyBeaverSites.UNSUITABLE_COLOR) attention++;
+            }
         String status = data.routePlanning()
                 ? "Finding routes " + data.routesChecked() + "/" + data.routesTotal() + " · "
-                        + data.candidates().size() + " ready"
-                : data.landings().size() + " landings · " + data.candidates().size() + " possible routes";
-        if (s != null && s.hasDestination())
-            status += " · " + name(s) + ": "
-                    + Text.translatable("delivery.riversandroots.status." + s.status())
-                            .getString();
-        context.drawText(textRenderer, trim(status, width - 100), 17, 26, 0xFFB2D3C9, false);
+                        + count(data.candidates().size(), "route") + " ready"
+                : count(data.landings().size(), "landing") + " · "
+                        + count(data.candidates().size(), "possible route");
+        if (linked > 0) status += " · " + linked + " linked";
+        status = trim(status, width - 100);
+        context.drawText(textRenderer, status, 17, 26, 0xFFB2D3C9, false);
+        if (attention > 0)
+            context.drawText(
+                    textRenderer,
+                    trim(
+                            " · " + attention + (attention == 1 ? " needs" : " need") + " attention",
+                            width - 100 - textRenderer.getWidth(status)),
+                    17 + textRenderer.getWidth(status),
+                    26,
+                    SurveyBeaverSites.UNSUITABLE_COLOR,
+                    false);
         context.fill(sideX, 43, width - 8, height - 8, 0xEE142F32);
         context.fill(sideX, 43, sideX + 2, height - 8, 0xFF619496);
         var viewport = viewport();
         context.enableScissor(
                 (int) viewport.left(), (int) viewport.top(), (int) viewport.right(), (int) viewport.bottom());
-        TransportWorldOverlay.drawRoutes(context, highlightedRoute());
+        TransportWorldOverlay.drawRoutes(context, selectedRoute(), previewRoute());
         TransportWorldOverlay.Marker hoveredMarker = null;
         for (var marker : TransportWorldOverlay.markers()) {
             int x = (int) marker.x(), y = (int) marker.y();
-            int color = marker.pos().equals(source)
-                    ? 0xFFFFDF8C
-                    : marker.pos().equals(destination) ? 0xFFF4A06F : 0xFF79DAD4;
+            boolean home = marker.pos().equals(source),
+                    away = !home && marker.pos().equals(destination);
+            int color = SurveyHighlightPalette.alpha(
+                    home
+                            ? SurveyHighlightPalette.WARM_GLOW
+                            : away ? SurveyHighlightPalette.AMBER : SurveyHighlightPalette.BLUE,
+                    255);
             context.fill(x - 8, y - 7, x + 9, y + 8, 0xDD102829);
-            context.drawCenteredTextWithShadow(textRenderer, Integer.toString(marker.number()), x, y - 4, color);
+            if (home || away) {
+                // The same A and B as the side panel, tied to the map.
+                context.drawBorder(x - 8, y - 7, 17, 15, color);
+                context.fill(x - 5, y - 17, x + 6, y - 7, color);
+                context.drawText(textRenderer, home ? "A" : "B", x - 2, y - 16, 0xFF142F32, false);
+            }
+            context.drawCenteredTextWithShadow(textRenderer, Integer.toString(marker.number()), x, y - 3, color);
+            var landing = landing(marker.pos());
+            if (landing != null && landing.hasDestination())
+                context.fill(x + 5, y - 5, x + 8, y - 2, statusColor(landing.status()));
             if (Math.hypot(mouseX - x, mouseY - y) < 12) hoveredMarker = marker;
         }
-        int noticeY = SurveyCameraInput.noticeY(sideX), noticeWidth = Math.max(60, sideX - 26);
-        String notice = overviewNotice(data);
-        var lines = textRenderer.wrapLines(Text.literal(notice), noticeWidth);
-        int count = Math.min(3, lines.size());
-        context.fill(12, noticeY - 3, sideX - 9, noticeY + 1 + count * 10, 0xB8142D27);
-        for (int i = 0; i < count; i++)
-            context.drawText(textRenderer, lines.get(i), 16, noticeY + i * 10, 0xFFE3D096, false);
+        if (count > 0) {
+            context.fill(12, noticeY - 3, sideX - 9, noticeY + 1 + count * 10, 0xB8142D27);
+            for (int i = 0; i < count; i++)
+                context.drawText(textRenderer, lines.get(i), 16, noticeY + i * 10, 0xFFE3D096, false);
+        }
         context.disableScissor();
         if (fleet) {
             var b = selectedBoat();
@@ -519,22 +572,8 @@ public final class TransportHubScreen extends Screen {
             for (int i = 0; i < Math.min(3, details.size()); i++)
                 context.drawText(textRenderer, details.get(i), sideX + 10, 150 + i * 10, 0xFFE3D096, false);
         }
-        if (s != null) {
-            // Status first, then the cargo choices, using whatever height the panel has left.
-            List<String> panelLines = List.of(
-                    Text.translatable("delivery.riversandroots.status." + s.status())
-                            .getString(),
-                    "A → B: " + s.filter(),
-                    "B → A: " + (s.returnCargoEnabled() ? s.returnFilter() : "Off"));
-            for (int i = 0, y = 226; i < panelLines.size() && y + 9 <= height - 10; i++, y += 11)
-                context.drawText(
-                        textRenderer,
-                        trim(panelLines.get(i), sideWidth - 22),
-                        sideX + 10,
-                        y,
-                        i == 0 ? 0xFFB2D3C9 : 0xFFE3D096,
-                        false);
-        }
+        cargoLinesTop = cargoLinesBottom = -1;
+        if (s != null) renderRouteStatus(context, s, 226, height - 10);
         context.fill(8, height - 41, sideX - 5, height - 8, 0xCF142D27);
         context.drawText(
                 textRenderer, trim(SurveyCameraInput.HELP_PAN, sideX - 22), 12, height - 37, 0xFFF2EDD9, false);
@@ -547,8 +586,14 @@ public final class TransportHubScreen extends Screen {
             renderChoices(context, mouseX, mouseY);
             return;
         }
-        if (mouseX >= 12 && mouseX < sideX - 8 && mouseY >= noticeY - 3 && mouseY <= noticeY + 1 + count * 10)
+        if (count > 0
+                && mouseX >= 12
+                && mouseX < sideX - 8
+                && mouseY >= noticeY - 3
+                && mouseY <= noticeY + 1 + count * 10)
             context.drawTooltip(textRenderer, Text.literal(notice), mouseX, mouseY);
+        else if (s != null && mouseX > sideX && mouseY >= cargoLinesTop && mouseY < cargoLinesBottom)
+            context.drawTooltip(textRenderer, Text.literal(cargoSummary(s)), mouseX, mouseY);
         else if (hoveredMarker != null && inMap(mouseX, mouseY))
             context.drawTooltip(
                     textRenderer, Text.literal(landingDetails(landing(hoveredMarker.pos()))), mouseX, mouseY);
@@ -595,10 +640,16 @@ public final class TransportHubScreen extends Screen {
                         .orElse(null);
     }
 
+    /** The route under the cursor, or the one a direction chooser is pointing at. */
     @Nullable
-    public Key highlightedRoute() {
+    private Key previewRoute() {
         if (!choices.isEmpty()) return choices.get(choiceCursor).key();
-        if (hoveredRoute != null && currentRoute(hoveredRoute) != null) return hoveredRoute;
+        return hoveredRoute != null && currentRoute(hoveredRoute) != null ? hoveredRoute : null;
+    }
+
+    /** The physical line joining the selected A and B, in either direction. */
+    @Nullable
+    private Key selectedRoute() {
         var data = TransportCameraController.data();
         if (data == null) return null;
         return data.candidates().stream()
@@ -753,6 +804,68 @@ public final class TransportHubScreen extends Screen {
         choiceOffset = Math.clamp(choiceOffset + amount, 0, Math.max(0, choices.size() - popupRows));
         choiceCursor =
                 Math.clamp(choiceCursor, choiceOffset, Math.min(choices.size() - 1, choiceOffset + popupRows - 1));
+    }
+
+    private static String count(int amount, String noun) {
+        return amount + " " + noun + (amount == 1 ? "" : "s");
+    }
+
+    /** The Survey Table's suitability colours: working, waiting or needs setup, and needs attention. */
+    private static int statusColor(int status) {
+        return switch (status) {
+            case 6, 7, 8, 9, 10, 23 -> SurveyBeaverSites.SUITABLE_COLOR;
+            case 1, 4, 5, 11, 12, 14, 18, 19, 21, 22 -> SurveyBeaverSites.UNSUITABLE_COLOR;
+            case 3, 16, 25, 26 -> SurveyHighlightPalette.alpha(SurveyHighlightPalette.BLUE, 255);
+            default -> SurveyBeaverSites.NEEDS_RESTORATION_COLOR;
+        };
+    }
+
+    /**
+     * Saved cargo sits directly under the cargo buttons, then the route's status and what to do about it,
+     * wrapped into whatever height is left. A short panel keeps the status line first.
+     */
+    private void renderRouteStatus(DrawContext context, TransportHubPayload.LandingView s, int top, int bottom) {
+        int x = sideX + 10, textWidth = sideWidth - 22, room = Math.max(0, (bottom - top + 1) / 10);
+        List<String> cargo = fleet
+                ? List.of()
+                : List.of(
+                        "A → B: " + s.filter(),
+                        "B → A: " + (s.returnCargoEnabled() ? s.returnFilter() : "Off (" + s.returnFilter() + ")"));
+        String status = Text.translatable("delivery.riversandroots.status." + s.status())
+                .getString();
+        boolean cargoFirst = room >= cargo.size() + 2;
+        int y = top;
+        if (cargoFirst && !cargo.isEmpty()) {
+            cargoLinesTop = y;
+            for (int i = 0; i < cargo.size(); i++, y += 10)
+                context.drawText(
+                        textRenderer,
+                        trim(cargo.get(i), textWidth),
+                        x,
+                        y,
+                        (i == 1) == editingReturn ? 0xFFE3D096 : 0xFFB2D3C9,
+                        false);
+            cargoLinesBottom = y;
+            context.fill(x, y + 2, x + textWidth, y + 3, 0x66619496);
+            y += 6;
+        }
+        if (y + 9 > bottom) return;
+        int color = statusColor(s.status());
+        context.fill(x, y, x + 3, y + 8, color);
+        context.drawText(textRenderer, trim(status, textWidth - 6), x + 6, y, color, false);
+        y += 11;
+        int reserved = cargoFirst ? 0 : cargo.size() * 10;
+        for (var line : textRenderer.wrapLines(Text.literal(statusHint(s)), textWidth)) {
+            if (y + 9 + reserved > bottom) break;
+            context.drawText(textRenderer, line, x, y, 0xFFB2D3C9, false);
+            y += 10;
+        }
+        if (!cargoFirst && !cargo.isEmpty()) {
+            cargoLinesTop = y;
+            for (int i = 0; i < cargo.size() && y + 9 <= bottom; i++, y += 10)
+                context.drawText(textRenderer, trim(cargo.get(i), textWidth), x, y, 0xFFE3D096, false);
+            cargoLinesBottom = y;
+        }
     }
 
     private static String roman(int tier) {
