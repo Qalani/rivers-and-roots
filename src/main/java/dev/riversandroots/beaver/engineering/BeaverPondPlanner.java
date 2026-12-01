@@ -3,6 +3,7 @@ package dev.riversandroots.beaver.engineering;
 import dev.riversandroots.beaver.BeaverContent;
 import dev.riversandroots.beaver.BeaverTreeFelling;
 import dev.riversandroots.util.Columns;
+import it.unimi.dsi.fastutil.HashCommon;
 import java.util.*;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -1843,8 +1844,16 @@ final class BeaverPondPlanner {
     }
 
     private double width(double t) {
-        double phase = (colony.anchor.asLong() & 255) * .03125;
+        double phase = shapePhase(colony.anchor);
         return 18 + 3 * Math.sin(t * .19 + phase) + 2 * Math.sin(t * .43 + phase * .7);
+    }
+
+    /**
+     * Per-site phase in [0, 8) for the pond outline's wobble, from the anchor's horizontal position. It used the low
+     * bits of {@code BlockPos.asLong()}, which hold the Y coordinate, so every pond at one height had the same outline.
+     */
+    static double shapePhase(BlockPos anchor) {
+        return (HashCommon.mix(Columns.column(anchor)) & 255) * .03125;
     }
 
     private double edge(int x, int z) {
