@@ -116,6 +116,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     @Nullable
     private BlockPos destination, boundTable, transportHub;
+    /** The destination's last known name, so this landing's menu can show it while that landing is unloaded. */
+    private String destinationName = "";
     /** A relink or release waiting for every boat to be home and empty. */
     @Nullable
     private BlockPos pendingDestination;
@@ -280,6 +282,31 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         else changes.add(DataComponentTypes.CUSTOM_NAME, Text.literal(name));
         readComponents(ComponentMap.EMPTY, changes.build());
         markDirty();
+    }
+
+    /** Follows a rename at the destination whenever that landing is loaded. */
+    private void refreshDestinationName(ServerWorld server) {
+        if (destination == null) return;
+        var target = loaded(server, destination);
+        if (target == null || !target.generationId().equals(destinationGeneration)) return;
+        String name = target.getDisplayName().getString();
+        if (!name.equals(destinationName)) {
+            destinationName = name;
+            markDirty();
+        }
+    }
+
+    /** The linked destination's name, or empty when unlinked or never seen loaded. */
+    public String destinationName() {
+        return destination == null ? "" : destinationName;
+    }
+
+    /** A river-flavoured name that no other loaded landing near this one is using. */
+    public String generatedName(ServerWorld server) {
+        java.util.Set<String> taken = new java.util.HashSet<>();
+        for (var other : TransportHubManager.terminals(server, pos))
+            if (other != this) taken.add(other.getDisplayName().getString());
+        return LandingNames.pick(pos.asLong(), taken);
     }
 
     public UUID stationId() {
@@ -824,6 +851,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         pendingDestinationGeneration = null;
         releaseHomeReservations();
         destination = target.pos.toImmutable();
+        destinationName = target.getDisplayName().getString();
         destinationGeneration = target.generation;
         bindingSearch = null;
         boundTable = null;
@@ -901,6 +929,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         for (var boat : loadedBoats()) boat.releaseFromFishery();
         journeys.clear();
         destination = null;
+        destinationName = "";
         destinationGeneration = null;
         boundTable = null;
         bindingSearch = null;
@@ -958,10 +987,14 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     private void serverTick(ServerWorld server) {
         TransportHubManager.touch(server, this);
+        // New landings and unnamed ones from older saves take a distinct name, so the hub never lists
+        // several identical "Delivery Landing" labels. Earlier landings this tick are already indexed.
+        if (getCustomName() == null) setLandingName(generatedName(server));
         refreshLayout();
         if (Math.floorMod(server.getTime() + pos.asLong(), 20) == 0) {
             forgetDestroyed(server);
             cleanIncoming(server);
+            refreshDestinationName(server);
         }
         // Removed side docks release the existing hull where it actually is, with its real cargo.
         for (var iterator = journeys.values().iterator(); iterator.hasNext(); ) {
@@ -2389,6 +2422,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         if (destination != null && destinationGeneration != null) {
             nbt.putLong("Destination", destination.asLong());
             nbt.putUuid("DestinationGeneration", destinationGeneration);
+            if (!destinationName.isEmpty()) nbt.putString("DestinationName", destinationName);
         }
         if (boundTable != null) nbt.putLong("SurveyTable", boundTable.asLong());
         if (!filter.any()) {
@@ -2503,6 +2537,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             destination = null;
             destinationGeneration = null;
         }
+        destinationName = destination == null ? "" : nbt.getString("DestinationName");
+        if (destinationName.length() > 120) destinationName = destinationName.substring(0, 120);
         boundTable = nbt.contains("SurveyTable", NbtElement.LONG_TYPE)
                 ? BlockPos.fromLong(nbt.getLong("SurveyTable"))
                 : null;
@@ -2648,6 +2684,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             "DeliveryBoat",
             "Destination",
             "DestinationGeneration",
+            "DestinationName",
             "SurveyTable",
             "DeliveryFilter",
             "Paused",

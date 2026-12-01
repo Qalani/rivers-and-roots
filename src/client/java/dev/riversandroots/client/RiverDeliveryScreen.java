@@ -2,6 +2,7 @@ package dev.riversandroots.client;
 
 import dev.riversandroots.fishery.RiverDeliveryScreenHandler;
 import dev.riversandroots.network.LandingNamePayload;
+import dev.riversandroots.network.LandingRoutePayload;
 import dev.riversandroots.network.RenameLandingPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
@@ -24,8 +25,11 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
     private String savedName;
     private boolean pendingName;
     private int nameFeedbackTicks;
-    private String nameFeedback = "Clear the name and save to restore Delivery Landing.";
+    private String nameFeedback = "Clear the name and save to get a generated one.";
     private boolean lastNameAccepted = true;
+    private String destinationName = "";
+    // The name can arrive just before this screen exists; it is kept by menu sync ID until then.
+    private static LandingRoutePayload pendingRoute;
 
     public RiverDeliveryScreen(RiverDeliveryScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, inventory, title);
@@ -34,6 +38,8 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         playerInventoryTitleX = 35;
         playerInventoryTitleY = 142;
         savedName = title.getString();
+        if (pendingRoute != null && pendingRoute.syncId() == handler.syncId) destinationName = pendingRoute.destinationName();
+        pendingRoute = null;
     }
 
     @Override
@@ -43,9 +49,9 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         nameField = new TextFieldWidget(textRenderer, x + 14, y + 3, 157, 15, Text.literal("Landing name"));
         nameField.setMaxLength(RenameLandingPayload.MAX_NAME_LENGTH);
         nameField.setText(editing);
-        nameField.setPlaceholder(Text.literal("Delivery Landing"));
+        nameField.setPlaceholder(Text.literal("Save empty for a generated name"));
         nameField.setTooltip(Tooltip.of(
-                Text.literal("Landing name, up to 48 characters. Clear it and save to restore the default.")));
+                Text.literal("Landing name, up to 48 characters. Clear it and save to get a generated name.")));
         nameField.setChangedListener(value -> updateButtons());
         addDrawableChild(nameField);
         saveName = addDrawableChild(ButtonWidget.builder(Text.literal("Save"), button -> saveLandingName())
@@ -113,6 +119,14 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         pendingName = true;
         ClientPlayNetworking.send(new RenameLandingPayload(handler.syncId, nameField.getText()));
         updateButtons();
+    }
+
+    /** The linked destination's name, applied to the matching open menu only. */
+    public static void acceptRoute(LandingRoutePayload payload) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.currentScreen instanceof RiverDeliveryScreen screen && screen.handler.syncId == payload.syncId())
+            screen.destinationName = payload.destinationName();
+        else pendingRoute = payload;
     }
 
     /** Applied on the client thread; an acknowledgement cannot affect a different open menu. */
@@ -197,13 +211,16 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
                 .getString();
         context.drawText(textRenderer, textRenderer.trimToWidth(hint, 268), 16, 34, 0xAFCCBD, false);
         BlockPos destination = handler.destination();
+        // Name the destination the same way the hub does; coordinates remain for unnamed or unseen landings.
         Text target = destination == null
                 ? Text.translatable("delivery.riversandroots.destination_none")
-                : Text.translatable(
-                        "delivery.riversandroots.destination",
-                        destination.getX(),
-                        destination.getY(),
-                        destination.getZ());
+                : destinationName.isEmpty()
+                        ? Text.translatable(
+                                "delivery.riversandroots.destination",
+                                destination.getX(),
+                                destination.getY(),
+                                destination.getZ())
+                        : Text.translatable("delivery.riversandroots.destination_named", destinationName);
         String destinationLine = target.getString()
                 + (handler.routeChangePending()
                         ? " · "

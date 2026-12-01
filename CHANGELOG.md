@@ -19,7 +19,12 @@
   - Show each status once. The header now counts landings, possible routes and linked routes, and flags how many need attention; the selected route's status sits in the side panel, coloured like the survey's green/amber/red, with its next step written out instead of only in a tooltip. The map notice is kept for guidance and feedback, so a working route leaves the map clear. Fix "1 possible routes".
   - Label the map markers with the same A and B as the side panel, and give every landing with a route a small status dot.
   - Make Link route say what a click does: Link route, Change route, Keep route (cancels a pending change or release), or Linked when the pair is already saved.
-  - The hub's sample button is now Add sample: it adds the hotbar item to that direction's samples, like the landing menu, instead of replacing all six with one. It refuses duplicates and a seventh sample, and Any cargo still clears the direction.
+  - Choose cargo in one place: the home landing's menu (Send, Bring back, Return). The hub's sample controls are removed; its Routes tab shows the saved cargo read-only and says where to change it. The server still accepts the old hub filter commands, now adding a sample instead of replacing all six.
+  - Add a setup checklist to the Routes tab: route, worker at A, worker at B, crewed skiff, open water and cargo, each marked done, needed or not checked yet, with what to do on hover. It replaces discovering one blocker at a time.
+  - Turn the Fleet tab into a roster: A's skiffs and nearby hulls in a selectable, scrollable list showing crew, cargo and whether each is at A, at B or on the river, plus a count of boats crossing unloaded river. Assign skiff and Focus act on the selected row.
+- Give landings distinct names. A landing without a name, new or from an existing world, takes a river-flavoured one (Heron Wharf, Osier Staithe, …) that no loaded landing nearby is using; saving an empty name generates one again. Player-chosen names are never replaced.
+- Name the destination in the landing menu ("To: Willow Quay") instead of showing coordinates. The name follows renames at the destination and is saved for when it is unloaded.
+- Fix the Delivery Landing item tooltip, which described a removed sneak-use gesture and sent players to the hub for return cargo.
 - Fix beaver construction pausing permanently in long-lived worlds. Player build-protection records now forget blocks that no longer exist, whatever removed them; a full record prunes stale entries before pausing, logs a warning, and resumes once records free up. The records use about a fifth of the memory.
 - Write newly added options into existing `riversandroots.json` files while keeping players' values.
 - Log the real mod version at startup.
