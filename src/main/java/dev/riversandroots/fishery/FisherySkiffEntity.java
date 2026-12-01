@@ -1111,6 +1111,14 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                     return false;
         return true;
     }
+    /** Whether a restored hull fits at its current position: open water under it and no other hull there. */
+    boolean canAppearAt(ServerWorld world) {
+        return clearWaterFootprint(world, getPos())
+                && world.getEntitiesByClass(
+                                FisherySkiffEntity.class, getBoundingBox(), other -> other != this && other.isAlive())
+                        .isEmpty();
+    }
+
     /** Small assignment approach only; movement still happens through ordinary checked delivery ticks. */
     public boolean hasClearMooringApproach(Vec3d target) {
         if (!(getWorld() instanceof ServerWorld world) || !isAlive() || target == null) return false;

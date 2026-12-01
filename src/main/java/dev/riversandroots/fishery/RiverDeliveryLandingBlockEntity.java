@@ -1,5 +1,6 @@
 package dev.riversandroots.fishery;
 
+import dev.riversandroots.RiversAndRoots;
 import dev.riversandroots.performance.AiWorkBudget;
 import dev.riversandroots.restoration.RiverSurveyTableBlockEntity;
 import dev.riversandroots.restoration.survey.RiverSection;
@@ -123,6 +124,21 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     private UUID pendingDestinationGeneration;
 
     private boolean pendingClear;
+    /** Server time of the last tick with delivery work; chunks stay held for a short grace after it. */
+    private long lastWorkTick = -1_000_000L;
+
+    private static final long CHUNK_HOLD_GRACE = 1200;
+    private static final EnumSet<Status> IDLE_STATUSES = EnumSet.of(
+            Status.NO_CARGO,
+            Status.NO_MATCHING_CARGO,
+            Status.RECEIVED_CARGO_ONLY,
+            Status.DESTINATION_FULL,
+            Status.NO_ROUTE,
+            Status.NO_BOAT,
+            Status.NO_CREW,
+            Status.SOURCE_NO_CREW,
+            Status.DESTINATION_NO_CREW,
+            Status.PAUSED);
     private CargoFilter filter = CargoFilter.ANY;
     private CargoFilter returnFilter = CargoFilter.ANY;
     private boolean returnCargoEnabled;
@@ -166,6 +182,14 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         long searchRetryAt;
         boolean cyclePlanned, returnCargo, returnSnapshot, visitGreeted, outwardCargo, returnCargoAboard;
         CargoFilter cycleReturnFilter = CargoFilter.ANY;
+        /** The boat itself while it crosses river nobody is near: its complete saved entity data. */
+        @Nullable
+        NbtCompound stowedBoat;
+
+        float stowedSpeed = 1;
+        /** Where the boat was last seen, so a hull saved into an unloaded chunk can be fetched back. */
+        long lastBoatPos = Long.MIN_VALUE;
+
         DeliveryCargoBatch outboundBatch = new DeliveryCargoBatch(), returnBatch = new DeliveryCargoBatch();
 
         Journey(UUID boat, BlockPos home) {
@@ -198,7 +222,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 case 4 -> destination == null ? 0 : destination.getY();
                 case 5 -> destination == null ? 0 : destination.getZ() & 65535;
                 case 6 -> loadedWorker() != null ? 1 : 0;
-                case 7 -> loadedBoat() != null ? 1 : 0;
+                case 7 -> loadedBoat() != null
+                                || journeys.values().stream().anyMatch(stowed -> stowed.stowedBoat != null)
+                        ? 1
+                        : 0;
                 case 8 -> j == null ? 0 : Math.max(0, j.route.size() - 1);
                 case 9 -> j == null || j.trip == null
                         ? 0
@@ -939,7 +966,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         // Removed side docks release the existing hull where it actually is, with its real cargo.
         for (var iterator = journeys.values().iterator(); iterator.hasNext(); ) {
             Journey j = iterator.next();
-            if (liveBerths.contains(j.home) || !FisheryUpgrades.loaded(server, j.home)) continue;
+            if (liveBerths.contains(j.home) || !FisheryUpgrades.loaded(server, j.home) || j.stowedBoat != null)
+                continue;
             cancelTransfer(j);
             var boat = loadedBoat(j);
             if (boat != null) boat.releaseFromFishery();
@@ -947,6 +975,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             markDirty();
         }
         applyPendingChange(server);
+        if (Math.floorMod(server.getTime() + pos.asLong(), 20) == 0) refreshChunkHold(server);
         if (Math.floorMod(server.getTime() + pos.asLong(), 40) == 0) adoptNearbySkiffs(server);
         if (journeys.isEmpty()) {
             idleStatus = destination == null ? Status.NO_ROUTE : Status.NO_BOAT;
@@ -969,10 +998,21 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     private void tickJourney(ServerWorld server, Journey j) {
         FisherySkiffEntity boat = loadedBoat(j);
+        if (j.stowedBoat != null) {
+            if (boat == null) {
+                tickStowed(server, j);
+                return;
+            }
+            // A live hull wins over a stowed copy, so a boat can never exist twice.
+            RiversAndRoots.LOGGER.warn("Delivery boat {} was live while stowed; keeping the live hull", j.boat);
+            j.stowedBoat = null;
+            markDirty();
+        }
         if (boat == null) {
             j.status = Status.BOAT_UNAVAILABLE;
             return;
         }
+        j.lastBoatPos = boat.getBlockPos().asLong();
         if (!boat.hasCrew()) {
             j.status = Status.NO_CREW;
             return;
@@ -1084,7 +1124,9 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         }
         if (!arrival.equals(j.arrival)) {
             j.arrival = arrival;
-            j.route = List.of();
+            // Another berth at the same landing: extend or trim the known route locally, so a route keeps
+            // working while the hub and the river are unloaded.
+            j.route = rerouteToBerth(server, j.route, target.launchWater(arrival));
             j.search = null;
             j.trip = null;
             j.searchRetryAt = 0;
@@ -1397,6 +1439,16 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         FisheryAnimation.Pose pose = FisheryAnimation.transportPose(j.trip, next, FisheryFleet.yaw(launchFacing()));
         FisheryAnimation.Pose delivery = new FisheryAnimation.Pose(
                 pose.position(), pose.yaw(), pose.wheelAngle(), 18, false, returning, 0, pose.dockProgress());
+        // Leaving the terrain where entities tick (near players or a held landing), the boat travels as stowed
+        // data on the same voyage clock instead of stopping, or being saved into a chunk that then unloads.
+        if (!ticking(server, boat.getPos()) || !ticking(server, pose.position())) {
+            if (stow(j, boat)) {
+                j.progress = next;
+                j.status = returning ? Status.RETURNING : Status.OUTBOUND;
+                markDirty();
+                return;
+            }
+        }
         if (boat.drivePose(delivery, false)) {
             j.progress = next;
             j.status = returning ? Status.RETURNING : Status.OUTBOUND;
@@ -1407,6 +1459,155 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                             ChunkSectionPos.getSectionCoord(pose.position().z))
                     ? Status.ROUTE_BLOCKED
                     : Status.WAITING_FOR_TERRAIN;
+    }
+
+    /**
+     * Adapts a known route to another berth of the same destination: trims it if it already passes that berth's
+     * water, or extends it through at most a dozen loaded, navigable cells at the destination. Returns an empty
+     * route when neither works, so the hub plans it from scratch.
+     */
+    static List<BlockPos> rerouteToBerth(ServerWorld server, List<BlockPos> route, BlockPos end) {
+        if (route.size() < 2 || route.getLast().getY() != end.getY()) return List.of();
+        int passed = route.indexOf(end);
+        if (passed > 0) return List.copyOf(route.subList(0, passed + 1));
+        BlockPos from = route.getLast();
+        if (from.getManhattanDistance(end) > 12) return List.of();
+        Map<BlockPos, BlockPos> parents = new HashMap<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        parents.put(from, from);
+        queue.add(from);
+        while (!queue.isEmpty() && parents.size() < 512) {
+            BlockPos cell = queue.poll();
+            if (cell.equals(end)) {
+                List<BlockPos> extension = new ArrayList<>();
+                for (BlockPos at = end; !at.equals(from); at = parents.get(at)) extension.add(at);
+                List<BlockPos> next = new ArrayList<>(route);
+                next.addAll(extension.reversed());
+                return next.size() - 1 <= RiverDeliveryRoute.MAX_STEPS ? List.copyOf(next) : List.of();
+            }
+            if (cell.getManhattanDistance(from) >= 12) continue;
+            for (Direction direction : Direction.Type.HORIZONTAL) {
+                BlockPos next = cell.offset(direction);
+                if (!parents.containsKey(next) && FisheryManager.navigableSurface(server, next)) {
+                    parents.put(next, cell);
+                    queue.add(next);
+                }
+            }
+        }
+        return List.of();
+    }
+
+    /** GameTest areas are always force-loaded; tests mark river positions as unwatched through this. */
+    @Nullable
+    static java.util.function.Predicate<BlockPos> unwatchedForTests;
+
+    private static boolean ticking(ServerWorld server, Vec3d at) {
+        BlockPos pos = BlockPos.ofFloored(at);
+        if (unwatchedForTests != null && unwatchedForTests.test(pos)) return false;
+        return server.isChunkLoaded(
+                        ChunkSectionPos.getSectionCoord(pos.getX()), ChunkSectionPos.getSectionCoord(pos.getZ()))
+                && server.shouldTickEntity(pos);
+    }
+
+    /** Takes a travelling hull out of the world into this journey, keeping its whole saved state. */
+    private boolean stow(Journey j, FisherySkiffEntity boat) {
+        NbtCompound data = new NbtCompound();
+        if (boat.hasVehicle() || !boat.saveNbt(data)) return false;
+        j.stowedBoat = data;
+        j.stowedSpeed = boat.transportSpeedMultiplier();
+        j.lastBoatPos = boat.getBlockPos().asLong();
+        boat.socialState().interrupt();
+        // "Unloaded" rather than discarded: the hull is not destroyed, and nothing else saves it meanwhile.
+        boat.remove(net.minecraft.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK);
+        markDirty();
+        return true;
+    }
+
+    /** Puts a stowed hull back into the world at a voyage pose. Returns false, still stowed, if it cannot. */
+    private boolean materialize(ServerWorld server, Journey j, Vec3d at, float yaw, boolean force) {
+        if (j.stowedBoat == null) return true;
+        var created = net.minecraft.entity.EntityType.getEntityFromNbt(j.stowedBoat, server);
+        if (created.isEmpty() || !(created.get() instanceof FisherySkiffEntity boat)) {
+            RiversAndRoots.LOGGER.error("Could not restore stowed delivery boat {}; keeping its saved data", j.boat);
+            return false;
+        }
+        boat.refreshPositionAndAngles(at.x, at.y, at.z, yaw, 0);
+        if (!force && !boat.canAppearAt(server)) return false;
+        if (!server.spawnEntity(boat)) return false;
+        j.stowedBoat = null;
+        j.lastBoatPos = boat.getBlockPos().asLong();
+        markDirty();
+        return true;
+    }
+
+    /** A stowed voyage keeps the planned clock and reappears wherever its pose reaches ticking terrain. */
+    private void tickStowed(ServerWorld server, Journey j) {
+        boolean returning = j.phase == Phase.RETURNING;
+        if (j.trip == null || j.phase != Phase.OUTBOUND && !returning) {
+            // Stowing only happens under way; restore the hull at its home berth if that ever changes.
+            Vec3d home = mooringPosition(j.home);
+            if (ticking(server, home)) materialize(server, j, home, FisheryFleet.yaw(launchFacing()), true);
+            j.status = Status.BOAT_UNAVAILABLE;
+            return;
+        }
+        int end = returning ? j.trip.returnEnd() : j.trip.outwardEnd();
+        float next = Math.min(end, j.progress + j.stowedSpeed);
+        var pose = FisheryAnimation.transportPose(j.trip, next, FisheryFleet.yaw(launchFacing()));
+        if (ticking(server, pose.position())) {
+            if (materialize(server, j, pose.position(), pose.yaw(), false)) {
+                j.progress = next;
+                j.status = returning ? Status.RETURNING : Status.OUTBOUND;
+            } else j.status = Status.ROUTE_BLOCKED;
+            return;
+        }
+        if (j.progress >= end) {
+            // Arrived on the clock, but the berth is not loaded and ticking: wait there, stowed.
+            j.status = Status.WAITING_FOR_TERRAIN;
+            return;
+        }
+        j.progress = next;
+        j.status = returning ? Status.RETURNING : Status.OUTBOUND;
+        markDirty();
+    }
+
+    /** Boats currently crossing river nobody is near, stored as data rather than entities. */
+    public int stowedBoats() {
+        return (int)
+                journeys.values().stream().filter(j -> j.stowedBoat != null).count();
+    }
+
+    /** True while this route has something to do; idle routes let their chunks unload after a short grace. */
+    boolean hasWork() {
+        if (paused || destination == null) return false;
+        for (Journey j : journeys.values())
+            if (j.stowedBoat != null
+                    || j.phase != Phase.HOME
+                    || j.transfer != null
+                    || !IDLE_STATUSES.contains(j.status)) return true;
+        return false;
+    }
+
+    /** Holds both landings (and any hull saved into an unloaded chunk) while the route works. */
+    private void refreshChunkHold(ServerWorld server) {
+        var loader = DeliveryChunkLoader.get(server);
+        if (hasWork()) lastWorkTick = server.getTime();
+        if (!DeliveryChunkLoader.enabled()
+                || destination == null
+                || server.getTime() - lastWorkTick > CHUNK_HOLD_GRACE) {
+            loader.release(server, pos);
+            return;
+        }
+        var chunks = DeliveryChunkLoader.area(pos, new it.unimi.dsi.fastutil.longs.LongOpenHashSet());
+        DeliveryChunkLoader.area(destination, chunks);
+        for (Journey j : journeys.values())
+            if (j.stowedBoat == null
+                    && j.lastBoatPos != Long.MIN_VALUE
+                    && (j.phase == Phase.OUTBOUND || j.phase == Phase.RETURNING)
+                    && loadedBoat(j) == null) {
+                BlockPos last = BlockPos.fromLong(j.lastBoatPos);
+                chunks.add(net.minecraft.util.math.ChunkPos.toLong(last.getX() >> 4, last.getZ() >> 4));
+            }
+        loader.hold(server, pos, chunks);
     }
 
     private void unload(
@@ -2086,10 +2287,14 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         if (worker != null) worker.retireWithCargo();
         for (Journey j : journeys.values()) {
             cancelTransfer(j);
+            // A stowed hull comes back at this landing's water with its cargo rather than vanishing.
+            if (j.stowedBoat != null && world instanceof ServerWorld server)
+                materialize(server, j, mooringPosition(j.home), FisheryFleet.yaw(launchFacing()), true);
             var boat = loadedBoat(j);
             if (boat != null) boat.releaseFromFishery();
         }
         bindingSearch = null;
+        if (world instanceof ServerWorld server) DeliveryChunkLoader.get(server).release(server, pos);
     }
 
     @Override
@@ -2240,6 +2445,11 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         nbt.putBoolean("VisitGreeted", j.visitGreeted);
         nbt.putBoolean("OutwardCargo", j.outwardCargo);
         nbt.putBoolean("ReturnCargoAboard", j.returnCargoAboard);
+        if (j.stowedBoat != null) {
+            nbt.put("StowedBoat", j.stowedBoat.copy());
+            nbt.putFloat("StowedSpeed", j.stowedSpeed);
+        }
+        if (j.lastBoatPos != Long.MIN_VALUE) nbt.putLong("LastBoatPos", j.lastBoatPos);
         if (!j.cycleReturnFilter.any()) {
             nbt.put("CycleReturnFilters", j.cycleReturnFilter.write(lookup));
             nbt.put("CycleReturnFilter", j.cycleReturnFilter.first().encode(lookup));
@@ -2375,6 +2585,11 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 ? nbt.getBoolean("OutwardCargo")
                 : j.phase == Phase.OUTBOUND || j.phase == Phase.UNLOADING;
         j.cycleReturnFilter = CargoFilter.read(nbt, "CycleReturnFilters", "CycleReturnFilter", lookup);
+        if (nbt.contains("StowedBoat", NbtElement.COMPOUND_TYPE)) {
+            j.stowedBoat = nbt.getCompound("StowedBoat").copy();
+            j.stowedSpeed = Math.clamp(nbt.getFloat("StowedSpeed"), 1F, 2F);
+        }
+        j.lastBoatPos = nbt.contains("LastBoatPos", NbtElement.LONG_TYPE) ? nbt.getLong("LastBoatPos") : Long.MIN_VALUE;
         j.outboundBatch = DeliveryCargoBatch.read(nbt.getList("OutboundCargoBatch", NbtElement.COMPOUND_TYPE), lookup);
         j.returnBatch = DeliveryCargoBatch.read(nbt.getList("ReturnCargoBatch", NbtElement.COMPOUND_TYPE), lookup);
         long[] points = nbt.getLongArray("DeliveryRoute");

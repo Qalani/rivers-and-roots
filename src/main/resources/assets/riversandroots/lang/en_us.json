@@ -296,6 +296,6 @@
   "delivery.riversandroots.return_off": "Return: Off",
   "delivery.riversandroots.return_toggle_hint": "When on, the boat collects the Bring back goods at the destination after unloading and brings them here. Changes apply to the next round trip.",
   "delivery.riversandroots.route_change_pending": "Route change waiting for boats to come home",
-  "delivery.riversandroots.status.26": "Waiting for unloaded river ahead",
-  "delivery.riversandroots.status_hint.26": "The boat stops at the edge of loaded terrain and carries on when that stretch of river loads again, for example when a player is nearby. Its route is kept."
+  "delivery.riversandroots.status.26": "Waiting for the landing to load",
+  "delivery.riversandroots.status_hint.26": "The boat has reached this stretch on its voyage clock, but the terrain there is not active. It carries on as soon as it is, for example when a player is nearby. Delivery chunk loading may be turned off, or the world's delivery chunk limit reached."
 }
