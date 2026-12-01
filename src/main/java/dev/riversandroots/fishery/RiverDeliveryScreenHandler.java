@@ -39,7 +39,9 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
 
     @Nullable
     private final UUID landingGeneration;
+
     private final PlayerEntity viewer;
+
     @Nullable
     private String sentDestinationName;
 

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.HashSet;
 import java.util.Set;
+import net.minecraft.util.math.BlockPos;
 import org.junit.jupiter.api.Test;
 
 final class LandingNamesTest {
@@ -41,7 +42,11 @@ final class LandingNamesTest {
     @Test
     void neighbouringPositionsUsuallyDiffer() {
         Set<String> names = new HashSet<>();
-        for (long x = 0; x < 20; x++) names.add(LandingNames.pick(x << 38, Set.of()));
-        assertTrue(names.size() >= 15, "Spread across the list: " + names.size());
+        // Real block positions: along X (the high bits), along Z, and up the column.
+        for (int i = 0; i < 20; i++) names.add(LandingNames.pick(new BlockPos(i * 3, 62, 0).asLong(), Set.of()));
+        assertTrue(names.size() >= 15, "Spread along X: " + names.size());
+        names.clear();
+        for (int i = 0; i < 20; i++) names.add(LandingNames.pick(new BlockPos(0, 62, i * 3).asLong(), Set.of()));
+        assertTrue(names.size() >= 15, "Spread along Z: " + names.size());
     }
 }

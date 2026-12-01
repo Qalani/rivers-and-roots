@@ -379,12 +379,15 @@ public final class DeliveryLandingManagementGameTests implements FabricGameTest 
             var restored = new RiverDeliveryLandingBlockEntity(source.getPos(), source.getCachedState());
             restored.setWorld(test.getWorld());
             restored.read(
-                    source.createNbt(test.getWorld().getRegistryManager()), test.getWorld().getRegistryManager());
+                    source.createNbt(test.getWorld().getRegistryManager()),
+                    test.getWorld().getRegistryManager());
             test.assertTrue(
                     restored.destinationName().equals("Heron Steps"),
                     "The name is saved, for when the destination is not loaded");
             test.assertTrue(
-                    source.requestClear() && source.destination() == null && source.destinationName().isEmpty(),
+                    source.requestClear()
+                            && source.destination() == null
+                            && source.destinationName().isEmpty(),
                     "Clearing the route forgets the destination name");
             test.complete();
         });
