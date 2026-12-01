@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild the matching Blockbench project, pixel texture, Java mesh, and previews.
 
-Run with Python 3, Pillow, and NumPy. Source geometry is retained in the attributed JSON. This generator
-uses Blockbench's Modded Entity axis convention (X/Y flipped; Z unchanged).
+Run with Python 3, Pillow, and NumPy. The model and texture come from art/heron_design.py, which writes
+heron-geometry.json and heron-texture.png; run that first after editing the design. This generator uses
+Blockbench's Modded Entity axis convention (X/Y flipped; Z unchanged).
 """
 import base64
 import io
@@ -22,19 +23,20 @@ NS = uuid.UUID("85f1ea1d-0b7d-498f-914b-e3eeef1aff78")
 def uid(name):
     return str(uuid.uuid5(NS, name))
 
-# Original mesh/texture: Exotic Birds by Pavocado, supplied by the user.
-# Source assets remain All Rights Reserved; see THIRD_PARTY_NOTICES.txt.
-# Empty controls retarget our animations without altering any source cuboid/UV.
-SOURCE = json.loads((ART / "exotic-heron-original.json").read_text())
-SOURCE_TEXTURE = ART / "exotic-heron-original.png"
+# Original grey heron geometry and texture from art/heron_design.py. Empty
+# control bones carry the animations; mesh bones hang from them.
+SOURCE = json.loads((ART / "heron-geometry.json").read_text())
+SOURCE_TEXTURE = ART / SOURCE['texture']['path']
 TEXTURE_SIZE = tuple(SOURCE['texture']['size'])
-ADULT_SCALE = .8
-ADULT_OFFSET_Y = 4.48
+ADULT_SCALE = SOURCE['adult_scale']
+EYELIDS = SOURCE['eyelids']
+BEAK_CATCH = tuple(SOURCE['beak_catch'])
+HIP_Y = SOURCE['controls']['leftLeg'][1]
 
 # name, parent, Java pivot, rotation (radians), cubes (name, offset, size, UV, colour)
 def make_bones():
     bones = [
-        ('modelRoot', None, (0, ADULT_OFFSET_Y, 0), (0,0,0), []),
+        ('modelRoot', None, (0, 0, 0), (0,0,0), []),
         ('body', 'modelRoot', (0,2,-2), (0,0,0), []),
         ('tail', 'body', (0,0,0), (0,0,0), []),
         ('leftWing', 'body', (3,0,-2), (0,0,0), []),
@@ -45,35 +47,34 @@ def make_bones():
         ('leftLeg', 'modelRoot', (1,7,.6), (0,0,0), []),
         ('rightLeg', 'modelRoot', (-1,7,.6), (0,0,0), []),
     ]
-    absolute_controls = {'body':(0,2,-2), 'tail':(0,2,-2),
-                         'leftWing':(3,2,-4), 'rightWing':(-3,2,-4),
-                         'lowerNeck':(0,.8,-3.5), 'head':(0,-4,-4),
-                         'leftLeg':(1,7,.6), 'rightLeg':(-1,7,.6)}
-    controller = {'breast':'body','back':'body','body':'body','feathers':'body',
-                  'tailLeft':'tail','tailRight':'tail','leftWing':'leftWing','rightWing':'rightWing',
-                  'neck':'lowerNeck','head':'head','headQuiff':'head','upperBeak':'head','lowerBeak':'head',
-                  'leftThigh':'leftLeg','rightThigh':'rightLeg'}
+    absolute_controls = {k: tuple(v) for k, v in SOURCE['controls'].items()}
+    for name,parent,pivot,*_ in bones[1:]:
+        # The design file must build around the same joints the animations drive.
+        if name in absolute_controls:
+            chain=[];current=name
+            while current!='modelRoot':
+                entry=next(b for b in bones if b[0]==current);chain.append(entry[2]);current=entry[1]
+            assert all(abs(sum(p[i] for p in chain)-absolute_controls[name][i])<1e-9 for i in range(3)),name
     for bone in SOURCE['bones']:
         name='mesh_'+bone['name']
         if bone['parent']:
             parent='mesh_'+bone['parent'];pivot=bone['pivot']
         else:
-            parent=controller[bone['name']]
+            parent=bone['controller']
             pivot=tuple(x-y for x,y in zip(bone['pivot'],absolute_controls[parent]))
         cubes=[(c['name'],tuple(c['offset']),tuple(c['size']),tuple(c['uv']),(180,190,196)) for c in bone['cubes']]
         bones.append((name,parent,tuple(pivot),tuple(bone['rotation']),cubes))
-    # Tiny lids sample one existing pale pixel. Their local Z scale covers the
-    # eye strip without repainting any of Pavocado's original texture pixels.
-    for name,x in [('leftEyelid',1.515),('rightEyelid',-1.555)]:
-        bones.append((name,'mesh_head',(0,-2.025,-2.35),(0,0,0),[
-            (name,(x,0,0),(.04,.08,.08),(1,30),(227,229,230))]))
+    # Tiny lids sample one pale texel; the pose scales them over the eye to blink.
+    for name,x in [('leftEyelid',EYELIDS['x']+.015),('rightEyelid',-EYELIDS['x']-.015-EYELIDS['size'][0])]:
+        bones.append((name,'mesh_head',tuple(EYELIDS['pivot']),(0,0,0),[
+            (name,(x,0,0),tuple(EYELIDS['size']),tuple(EYELIDS['uv']),(227,229,230))]))
     return bones
 
 BONES = make_bones()
 
 def contact_points():
-    # All foot/talon corners expressed in the empty leg controller's frame.
-    # This retains the donor's bent thigh/ankle/toe joints exactly.
+    # All foot/talon corners expressed in the empty leg controller's frame,
+    # following the bent thigh, ankle and toe joints.
     by_name={b['name']:b for b in SOURCE['bones']}
     result=set()
     for name in ('leftFoot','leftTalon'):
@@ -93,7 +94,14 @@ def contact_points():
 
 FOOT_CONTACT_POINTS=contact_points()
 FOOT_REST_Y=max(y for y,z in FOOT_CONTACT_POINTS)
-FOOT_GROUND_Y=ADULT_OFFSET_Y+ADULT_SCALE*(7+FOOT_REST_Y)
+# Place the model so a planted foot rests exactly on the ground (model y 24).
+ADULT_OFFSET_Y=24-ADULT_SCALE*(HIP_Y+FOOT_REST_Y)
+BONES[0]=('modelRoot',None,(0,ADULT_OFFSET_Y,0),(0,0,0),[])
+FOOT_GROUND_Y=ADULT_OFFSET_Y+ADULT_SCALE*(HIP_Y+FOOT_REST_Y)
+WING_REST_PITCH=next(b for b in BONES if b[0]=='mesh_leftWing')[3][0]
+WING_REST_ROLL=next(b for b in BONES if b[0]=='mesh_leftWing')[3][2]
+EYELID_OPEN_Z=EYELIDS['closed_length']/EYELIDS['size'][2]
+EYELID_CLOSE_Y=EYELIDS['closed_height']/EYELIDS['size'][1]-1
 
 FOOT_LOCAL_POINTS = [(kind,dy,cube['offset'][2]+dz*cube['size'][2])
     for kind,name in enumerate(('leftFoot','leftTalon'))
@@ -327,7 +335,7 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
          limb_distance=0, head_yaw=0, head_pitch=0, struck=True, base=True):
     out=[[0.0]*6+[1.0]*3 for _ in BONES]
     out[INDEX['modelRoot']][6:9]=[ADULT_SCALE]*3
-    for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][8]=30.0
+    for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][8]=EYELID_OPEN_Z
     duration={1:56,2:14,3:24,4:64,5:56,6:24,7:20,8:24,9:20,10:160,11:160,12:160,13:40,14:60,15:60,16:44}.get(phase,1)
     p=clamp(phase_ticks/duration)
     action=action_weight(phase,p)
@@ -341,7 +349,7 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
         out[INDEX['head']][0]+=clamp(head_pitch,-.18,.22)*attention
     blink=sample(idle,BLINK) if base else 0
     if phase==11:blink=max(blink,action)
-    for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][7]+=12.125*blink
+    for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][7]+=EYELID_CLOSE_Y*blink
     phase_clip={1:'SCAN',2:'STRIKE',3:'RECOVER_STRIKE' if struck else 'RECOVER_SCAN',
                 4:'PREEN',5:'STRETCH',6:'SHAKE',13:'FEED',14:'BUILD',15:'WATCH',16:'BILL_WIPE'}.get(phase)
     if phase_clip:apply(out,CLIPS[phase_clip],p,side=side)
@@ -371,12 +379,12 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
         if phase==9:
             brake=level+.72*math.sin(phase_ticks*math.pi/3)
             roll+=(brake-roll)*smooth(p/.15)
-        for control,mesh,spread,rest_roll in [('leftWing','mesh_leftWing',roll*air,.0349066),('rightWing','mesh_rightWing',-roll*air,-.0349066)]:
+        for control,mesh,spread,rest_roll in [('leftWing','mesh_leftWing',roll*air,WING_REST_ROLL),('rightWing','mesh_rightWing',-roll*air,-WING_REST_ROLL)]:
             body=out[INDEX['body']][0];c=math.cos(body);ss=math.sin(body);cr=math.cos(spread);sr=math.sin(spread)
             out[INDEX[control]][0]=math.atan2(-ss*cr,c)
             out[INDEX[control]][1]=math.asin(max(-1,min(1,ss*sr)))
             out[INDEX[control]][2]=math.atan2(c*sr,cr)
-            out[INDEX[mesh]][0]-=.9075712*air
+            out[INDEX[mesh]][0]-=WING_REST_PITCH*air
             out[INDEX[mesh]][2]-=rest_roll*air
         if phase==7:
             crouch=sample(p,TAKEOFF_CROUCH)
@@ -444,6 +452,14 @@ def java_animation():
     constants+='\n'+'\n'.join(f'    public static final int {const(b[0])} = {i};' for i,b in enumerate(BONES))
     constants+='\n    public static final int PART_COUNT = '+str(len(BONES))+';'
     arrays=['    private static final float FOOT_REST_Y = '+f(FOOT_REST_Y)+';\n    private static final float[][] FOOT_CONTACT_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_CONTACT_POINTS)+'\n    };']
+    leg={b[0]:b for b in BONES}
+    assert leg['mesh_leftFoot'][2][2]==0 and leg['mesh_leftAnkle'][2][2]==0, 'the contact solver assumes in-line joints'
+    arrays.append('\n'.join(f'    private static final float {name} = {f(value)};' for name,value in [
+        ('THIGH_REST',leg['mesh_leftThigh'][3][0]),('ANKLE_REST',leg['mesh_leftAnkle'][3][0]),
+        ('TOE_REST',leg['mesh_leftFoot'][3][0]),('HIND_TOE_REST',leg['mesh_leftTalon'][3][0]),
+        ('ANKLE_PIVOT_Y',leg['mesh_leftAnkle'][2][1]),('FOOT_PIVOT_Y',leg['mesh_leftFoot'][2][1]),
+        ('HIND_TOE_PIVOT_Z',leg['mesh_leftTalon'][2][2])]))
+    assert leg['mesh_leftTalon'][2][1]==leg['mesh_leftFoot'][2][1], 'toes share the foot joint height'
     arrays.append('    private static final float[][] FOOT_LOCAL_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_LOCAL_POINTS)+'\n    };')
     for name,tracks in CLIPS.items():
         rows=[]
@@ -455,6 +471,9 @@ def java_animation():
         arrays.append('    private static final float[] '+name+' = {'+', '.join(f(v) for p in points for v in p)+'};')
     template=(ART/'heron_animation.java.in').read_text()
     java=template.replace('/* CONSTANTS */',constants).replace('/* KEYFRAMES */','\n'.join(arrays))
+    for name,value in [('EYELID_OPEN_Z',EYELID_OPEN_Z),('EYELID_CLOSE_Y',EYELID_CLOSE_Y),
+                       ('WING_REST_ROLL',WING_REST_ROLL),('WING_REST_PITCH',WING_REST_PITCH)]:
+        java=java.replace(f'/* {name} */',f(value))
     path=ROOT/'src/main/java/dev/riversandroots/animation/HeronAnimation.java'
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(java)
 
@@ -471,6 +490,8 @@ def java_model():
     for name,parent,*_ in BONES:paths[name]=(paths[parent] if parent else 'root')+f'.getChild("{name}")'
     template=(ART/'heron_model.java.in').read_text()
     java=template.replace('/* GEOMETRY */','\n'.join(lines)).replace('/* PARTS */',',\n                '.join(paths[b[0]] for b in BONES))
+    java=java.replace('/* TEXTURE_SIZE */',f'{TEXTURE_SIZE[0]}, {TEXTURE_SIZE[1]}')
+    java=java.replace('/* BEAK_CATCH */',', '.join(f(v)+' / 16.0' for v in BEAK_CATCH))
     path=ROOT/'src/client/java/dev/riversandroots/client/model/HeronEntityModel.java'
     path.write_text(java)
 
@@ -492,7 +513,7 @@ def blockbench(tex):
             elements.append(cube);group['children'].append(cube['uuid'])
     texture_bytes=SOURCE_TEXTURE.read_bytes()
     bb={'meta':{'format_version':'4.10','model_format':'modded_entity','box_uv':True},
-        'name':'Rivers and Roots Heron — Exotic Birds model adaptation','model_identifier':'HeronEntityModel','geometry_name':'HeronEntityModel',
+        'name':'Rivers and Roots grey heron','model_identifier':'HeronEntityModel','geometry_name':'HeronEntityModel',
         'visible_box':[3,3,1],'modded_entity_version':'1.17_yarn','modded_entity_flip_y':True,
         'resolution':{'width':64,'height':64},'elements':elements,
         'outliner':[groups[n] for n,parent,*_ in BONES if parent is None],
@@ -581,7 +602,7 @@ def growth_preview():
         data[INDEX['modelRoot']][4]+=(24.016-ADULT_OFFSET_Y)*(1-entity_scale)
         data[INDEX['modelRoot']][6:9]=[ADULT_SCALE*entity_scale]*3
         sheet.paste(preview(data,400,440,label),(i*400,105))
-    d.text((34,570),'Original model and texture: Pavocado / Exotic Birds · Textured model preview, not a game capture',font=font(13),fill=(92,116,109))
+    d.text((34,570),'Original Rivers and Roots grey heron · Textured model preview, not a game capture',font=font(13),fill=(92,116,109))
     sheet.save(ART/'heron-growth-preview.png')
 
 
@@ -632,7 +653,7 @@ def main(previews_only=False):
         shutil.copyfile(SOURCE_TEXTURE,ROOT/'src/main/resources/assets/riversandroots/textures/entity/heron.png')
     sheet=Image.new('RGB',(1200,1420),(239,243,234));d=ImageDraw.Draw(sheet)
     d.text((34,22),'RIVERS AND ROOTS · LIVING WETLANDS',font=font(28,True),fill=(28,64,60))
-    d.text((34,62),'Heron life · Model by Pavocado / Exotic Birds · Rivers and Roots animations',font=font(16),fill=(84,115,104))
+    d.text((34,62),'Heron life · Rivers and Roots grey heron model and animations',font=font(16),fill=(84,115,104))
     snapshots=[('CURIOUS IDLE',pose(time_ticks=40)),('FLIGHT',pose(8,40,time_ticks=110)),
                ('LANDING',pose(9,10,time_ticks=10)),('ONE LEG REST',pose(10,40)),
                ('SLEEPING',pose(11,60)),('NEST BUILDING',pose(14,30)),
@@ -641,7 +662,7 @@ def main(previews_only=False):
     for i,(label,data) in enumerate(snapshots):
         x=(i%3)*400;y=108+(i//3)*430
         sheet.paste(preview(data,400,415,label),(x,y))
-    d.text((34,1395),'Original model and texture: Pavocado / Exotic Birds · Animated model preview, not a game capture',font=font(13),fill=(92,116,109))
+    d.text((34,1395),'Original Rivers and Roots grey heron · Animated model preview, not a game capture',font=font(13),fill=(92,116,109))
     sheet.save(ART/'heron-model-preview.png')
     growth_preview()
     walking_preview()

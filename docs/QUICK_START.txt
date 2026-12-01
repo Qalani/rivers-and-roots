@@ -308,11 +308,10 @@ LIVING_WETLANDS_GUIDE.txt     Wildlife, plants, crafts and journal details.
 README.md                   Full installation and development guide.
 VALIDATION.md               Completed checks and current playtesting limits.
 
-Original code and original assets are MIT-licensed. The imported Exotic Birds
-heron model and texture, credited to Pavocado / ThePavoReality, retain their
-original All Rights Reserved status; see THIRD_PARTY_NOTICES.txt. Fabric API
-retains its own notices. The supplied Forge Exotic Birds JAR is not a
-dependency for this Fabric build.
+Original code and original assets, including the grey heron model and
+texture, are MIT-licensed. Audio and other separately licensed material is
+listed in AUDIO_CREDITS.txt and THIRD_PARTY_NOTICES.txt. Fabric API retains
+its own notices.
 
 BEAVER CONSTRUCTION
 

@@ -7,8 +7,15 @@ import org.junit.jupiter.api.Test;
 
 /** Regression checks for motion continuity and the foot contacts visible to players. */
 final class HeronAnimationTest {
-    // Original Exotic Birds adult transform: scale .8, then translate .35 blocks.
-    private static final double GROUND_Y = 23.922457451;
+    // The generated adult transform (scale .8) places a planted foot exactly on the ground.
+    private static final double GROUND_Y = 24.0;
+    // Leg geometry from art/heron_design.py, repeated here so the kinematics stay independent.
+    private static final double ADULT_OFFSET_Y = 3.8631697, HIP_Y = 7, THIGH_LENGTH = 6, ANKLE_LENGTH = 11;
+    private static final double THIGH_REST = .10, ANKLE_REST = -.22, TOE_REST = .12, HIND_TOE_REST = 0;
+    private static final double HIND_TOE_Z = .4;
+    // Folded wing rest rotation and the eyelid scale that covers the eye, from the same design.
+    private static final double WING_REST_PITCH = .95, WING_REST_ROLL = .05;
+    private static final float EYELID_CLOSED_SCALE = 13.25F;
 
     private static void assertPoseEquals(Pose a, Pose b) {
         for (int part = 0; part < PART_COUNT; part++) {
@@ -113,7 +120,8 @@ final class HeronAnimationTest {
             Pose pose = sample(IDLE, 0, time, 0, 0, 0, 0, 0, false);
             largestLidScale = Math.max(largestLidScale, pose.get(LEFT_EYELID, SCALE_Y));
             assertEquals(pose.get(LEFT_EYELID, SCALE_Y), pose.get(RIGHT_EYELID, SCALE_Y));
-            assertTrue(pose.get(LEFT_EYELID, SCALE_Y) >= 1 && pose.get(LEFT_EYELID, SCALE_Y) <= 13.1251);
+            assertTrue(pose.get(LEFT_EYELID, SCALE_Y) >= 1
+                    && pose.get(LEFT_EYELID, SCALE_Y) <= EYELID_CLOSED_SCALE + .0001);
             assertTrue(footBottom(pose, LEFT_LEG) <= GROUND_Y + .0001);
             assertTrue(footBottom(pose, RIGHT_LEG) <= GROUND_Y + .0001);
         }
@@ -312,8 +320,8 @@ final class HeronAnimationTest {
     void sleepClosesBothEyesAndLeavesExactlyOneFootSupportingTheBird() {
         for (int seed : new int[] {0, 1}) {
             Pose pose = sample(SLEEPING, 200, 80, seed, 1, .2F, .65F, .22F, false);
-            assertEquals(13.125F, pose.get(LEFT_EYELID, SCALE_Y), .0001F);
-            assertEquals(13.125F, pose.get(RIGHT_EYELID, SCALE_Y), .0001F);
+            assertEquals(EYELID_CLOSED_SCALE, pose.get(LEFT_EYELID, SCALE_Y), .0001F);
+            assertEquals(EYELID_CLOSED_SCALE, pose.get(RIGHT_EYELID, SCALE_Y), .0001F);
             int support = seed == 0 ? RIGHT_LEG : LEFT_LEG;
             int raised = seed == 0 ? LEFT_LEG : RIGHT_LEG;
             assertEquals(GROUND_Y, footBottom(pose, support), .00002);
@@ -380,10 +388,10 @@ final class HeronAnimationTest {
         Pose glide = sample(FLYING, 60, 104, 0, 0, 0, 0, 0, false);
         for (int wing : new int[] {LEFT_WING, RIGHT_WING}) {
             int mesh = wing == LEFT_WING ? MESH_LEFT_WING : MESH_RIGHT_WING;
-            double restRoll = wing == LEFT_WING ? .0349066 : -.0349066;
+            double restRoll = wing == LEFT_WING ? WING_REST_ROLL : -WING_REST_ROLL;
             double[] normal = rotate3(
                     new double[] {1, 0, 0},
-                    .9075712 + glide.get(mesh, PITCH),
+                    WING_REST_PITCH + glide.get(mesh, PITCH),
                     glide.get(mesh, YAW),
                     restRoll + glide.get(mesh, ROLL));
             normal = rotate3(normal, glide.get(wing, PITCH), glide.get(wing, YAW), glide.get(wing, ROLL));
@@ -427,36 +435,36 @@ final class HeronAnimationTest {
     }
 
     private static double footBottom(Pose pose, int leg) {
-        // Independent forward kinematics through the source thigh, ankle,
-        // foot and talon, rather than the old single straight-leg formula.
+        // Independent forward kinematics through the thigh, ankle, foot and
+        // hind toe, rather than a single straight-leg formula.
         double lowest = -Double.MAX_VALUE;
         for (int part = 0; part < 2; part++) {
             int toePart = part == 0
                     ? (leg == LEFT_LEG ? MESH_LEFT_FOOT : MESH_RIGHT_FOOT)
                     : (leg == LEFT_LEG ? MESH_LEFT_TALON : MESH_RIGHT_TALON);
-            double toePitch = (part == 0 ? .1745329 : -.0298132) + pose.get(toePart, PITCH);
-            double toeZ = part == 0 ? 0 : .5;
-            double minZ = part == 0 ? -3 : .5;
+            double toePitch = (part == 0 ? TOE_REST : HIND_TOE_REST) + pose.get(toePart, PITCH);
+            double toeZ = part == 0 ? 0 : HIND_TOE_Z;
+            double minZ = part == 0 ? -4 : 0;
             double sizeZ = part == 0 ? 4 : 2;
             for (int iy = 0; iy < 2; iy++)
                 for (int iz = 0; iz < 2; iz++) {
                     double[] point = rotate(iy, minZ + iz * sizeZ, toePitch);
-                    point[0] += 9;
+                    point[0] += ANKLE_LENGTH;
                     point[1] += toeZ;
                     point = rotate(
                             point[0],
                             point[1],
-                            -.2967059 + pose.get(leg == LEFT_LEG ? MESH_LEFT_ANKLE : MESH_RIGHT_ANKLE, PITCH));
-                    point[0] += 7;
+                            ANKLE_REST + pose.get(leg == LEFT_LEG ? MESH_LEFT_ANKLE : MESH_RIGHT_ANKLE, PITCH));
+                    point[0] += THIGH_LENGTH;
                     point = rotate(
                             point[0],
                             point[1],
-                            .1570796 + pose.get(leg == LEFT_LEG ? MESH_LEFT_THIGH : MESH_RIGHT_THIGH, PITCH));
+                            THIGH_REST + pose.get(leg == LEFT_LEG ? MESH_LEFT_THIGH : MESH_RIGHT_THIGH, PITCH));
                     point = rotate(point[0], point[1], pose.get(leg, PITCH));
                     lowest = Math.max(lowest, point[0]);
                 }
         }
-        return 4.48 + .8 * (7.0 + pose.get(leg, Y) + lowest);
+        return ADULT_OFFSET_Y + .8 * (HIP_Y + pose.get(leg, Y) + lowest);
     }
 
     private static double[] rotate(double y, double z, double angle) {

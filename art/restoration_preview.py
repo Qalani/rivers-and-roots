@@ -42,7 +42,7 @@ def takeoff():
                                     (9,'RECOVERY STROKE'),(11,'SECOND DOWNSTROKE'),(17,'THIRD DOWNSTROKE')]):
         data=g.pose(7,tick,time_ticks=104+tick,seed=0)
         sheet.paste(g.preview(data,400,360,label),(i%3*400,70+i//3*370))
-    ImageDraw.Draw(sheet).text((30,815),'Original model: Pavocado / Exotic Birds · New Rivers and Roots animation · Software preview',font=font(13),fill=(92,116,109))
+    ImageDraw.Draw(sheet).text((30,815),'Original Rivers and Roots grey heron and animation · Software preview',font=font(13),fill=(92,116,109))
     sheet.save(ROOT/'art/heron-takeoff-preview.png')
 
 if __name__=='__main__':

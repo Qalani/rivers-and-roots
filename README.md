@@ -93,7 +93,7 @@ Existing herons, journal discoveries and earned equipment remain saved. The craf
 
 In the standard Windows installation the mods folder is `%appdata%\.minecraft\mods`. A custom launcher/profile may use its own folder. See [Fabric's installation guide](https://docs.fabricmc.net/players/installing-mods).
 
-The adapted appearance is included directly. Exotic Birds and Forge are not dependencies; do not install the supplied Forge 1.20.1 JAR into this Fabric profile.
+All models and textures are included in the mod; no other mod is needed apart from Fabric API.
 
 The compiled mod targets exactly Minecraft **1.21.1**, not 1.21 generally and not 26.x. It is a normal Fabric Java `.jar`, not a Horizon `.hmod`.
 
@@ -119,7 +119,7 @@ For the new live camera, table recipes and restoration challenges, read `docs/RI
 
 ## The heron
 
-- Great blue heron model and texture adapted from Exotic Birds by Pavocado / ThePavoReality, with long articulated legs, layered wings, and a gold beak.
+- An original grey heron model and texture: white head and neck with a black eye stripe and nape plumes, grey wings with dark flight feathers, a yellow dagger bill and long articulated legs.
 - Passive behaviour; 10 health; slow walking with articulated thigh and hock flexion, raised swing feet and a hold-and-advance head/neck cycle. The bill stays level through the walking bob.
 - Normal pathfinding filters intermediate nodes as well as destinations. The bird stays in one-block shallows or on banks next to water and avoids cutting inland corners.
 - A displaced bird tries to return to suitable habitat. Deep-water rescue floating is separate from normal wading.
@@ -407,9 +407,9 @@ The source project contains common/server logic, separate client rendering, text
 
 `art/beaver.bbmodel` contains the original beaver geometry and embedded texture. `art/beaver_assets.py` regenerates the matching Java mesh, beaver block/item artwork and software model preview. The beaver model's swimming, walking, carrying, gnawing, grooming, resting, hauling, dragging and depositing poses are driven by synchronized entity states. Its maintained animation source is `art/beaver_model.java.template`; `art/gnawed_log_models.py` regenerates every physical gnaw stage and all Creative item parents, referencing the original vanilla textures. `art/gnawed_log_stage4.py` remains a compatibility entry point to that generator.
 
-The model uses built-in Minecraft rendering and code-driven animation. `HeronAnimation.java` calculates poses, and `HeronEntityModel.java` applies them to the rendered bird. Blockbench animation clips are editable references generated from the same curves. The imported geometry and provenance are in `art/exotic-heron-original.json`, with the supplied texture in `art/exotic-heron-original.png`.
+The model uses built-in Minecraft rendering and code-driven animation. `HeronAnimation.java` calculates poses, and `HeronEntityModel.java` applies them to the rendered bird. Blockbench animation clips are editable references generated from the same curves. `art/heron_design.py` defines the heron's cuboids and paints its texture texel by texel, writing `art/heron-geometry.json` and `art/heron-texture.png`.
 
-`art/generate_heron.py` regenerates the model, Java geometry and pose calculator, and textured previews from that imported geometry and the new animation definitions. It copies the original texture unchanged. Art regeneration requires Python, Pillow, and NumPy; those are development tools, not Minecraft runtime dependencies. Re-running the generator overwrites its outputs, so preserve any manual edits first.
+`art/generate_heron.py` regenerates the Blockbench project, Java geometry and pose calculator, and textured previews from that design and the animation definitions. Run `python3 art/heron_design.py` first after changing the design. Art regeneration requires Python, Pillow, and NumPy; those are development tools, not Minecraft runtime dependencies. Re-running the generator overwrites its outputs, so preserve any manual edits first.
 
 ### Build
 
@@ -430,4 +430,4 @@ See `VALIDATION.md` for the checks completed for this release and their practica
 
 ## License
 
-Original Rivers and Roots code and original assets: MIT. The imported Exotic Birds heron geometry and texture, adapted model, Blockbench export, and derived previews retain their original All Rights Reserved status and are excluded from that grant. See `THIRD_PARTY_NOTICES.txt` for provenance and the original author’s terms. This adaptation does not grant permission to publish or redistribute those borrowed assets. Fabric API is a separate dependency with its own retained notices. Minecraft, Fabric, and the Exotic Birds author do not endorse this adaptation. Minecraft game files are not included.
+Original Rivers and Roots code and original assets, including the grey heron model and texture: MIT. Audio recordings are CC0 1.0 or CC BY 4.0 (see `AUDIO_CREDITS.txt`), and other separately licensed material is listed in `THIRD_PARTY_NOTICES.txt`.

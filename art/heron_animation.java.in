@@ -88,8 +88,8 @@ public final class HeronAnimation {
         out.set(MODEL_ROOT, SCALE_X, 0.8F);
         out.set(MODEL_ROOT, SCALE_Y, 0.8F);
         out.set(MODEL_ROOT, SCALE_Z, 0.8F);
-        out.set(LEFT_EYELID, SCALE_Z, 30.0F);
-        out.set(RIGHT_EYELID, SCALE_Z, 30.0F);
+        out.set(LEFT_EYELID, SCALE_Z, /* EYELID_OPEN_Z */);
+        out.set(RIGHT_EYELID, SCALE_Z, /* EYELID_OPEN_Z */);
         float progress = clamp(phaseTicks / duration(phase));
         float action = actionWeight(phase, progress);
         float moving = clamp(limbDistance * 5.0F);
@@ -105,8 +105,8 @@ public final class HeronAnimation {
         }
         float blink = base ? sampleTrack(idle, BLINK, 0) : 0.0F;
         if (phase == SLEEPING) blink = Math.max(blink, action);
-        out.add(LEFT_EYELID, SCALE_Y, 12.125F * blink);
-        out.add(RIGHT_EYELID, SCALE_Y, 12.125F * blink);
+        out.add(LEFT_EYELID, SCALE_Y, /* EYELID_CLOSE_Y */ * blink);
+        out.add(RIGHT_EYELID, SCALE_Y, /* EYELID_CLOSE_Y */ * blink);
         float[][] clip = switch (phase) {
             case SCANNING -> SCAN;
             case STRIKING -> STRIKE;
@@ -155,8 +155,8 @@ public final class HeronAnimation {
                 float blend = smooth(progress / .15F);
                 roll += (brake - roll) * blend;
             }
-            orientFlightWing(out, LEFT_WING, MESH_LEFT_WING, roll * air, air, .0349066F);
-            orientFlightWing(out, RIGHT_WING, MESH_RIGHT_WING, -roll * air, air, -.0349066F);
+            orientFlightWing(out, LEFT_WING, MESH_LEFT_WING, roll * air, air, /* WING_REST_ROLL */);
+            orientFlightWing(out, RIGHT_WING, MESH_RIGHT_WING, -roll * air, air, -/* WING_REST_ROLL */);
             if (phase == TAKEOFF) {
                 float crouch = sampleTrack(progress, TAKEOFF_CROUCH, 0);
                 out.add(BODY, Y, crouch);
@@ -228,7 +228,7 @@ public final class HeronAnimation {
         out.set(control, PITCH, (float)Math.atan2(-s * cr, c));
         out.set(control, YAW, (float)Math.asin(Math.max(-1, Math.min(1, s * sr))));
         out.set(control, ROLL, (float)Math.atan2(c * sr, cr));
-        out.add(mesh, PITCH, -.9075712F * air);
+        out.add(mesh, PITCH, -/* WING_REST_PITCH */ * air);
         out.add(mesh, ROLL, -restRoll * air);
     }
 
@@ -247,16 +247,16 @@ public final class HeronAnimation {
 
     private static void keepFootPlanted(Pose out, int part, float weight) {
         boolean left=part==LEFT_LEG;
-        float thigh=.1570796F+out.get(left?MESH_LEFT_THIGH:MESH_RIGHT_THIGH,PITCH);
-        float ankle=-.2967059F+out.get(left?MESH_LEFT_ANKLE:MESH_RIGHT_ANKLE,PITCH);
+        float thigh=THIGH_REST+out.get(left?MESH_LEFT_THIGH:MESH_RIGHT_THIGH,PITCH);
+        float ankle=ANKLE_REST+out.get(left?MESH_LEFT_ANKLE:MESH_RIGHT_ANKLE,PITCH);
         float lowest = -Float.MAX_VALUE;
         for(float[] point:FOOT_LOCAL_POINTS){
             boolean talon=point[0]>0;
             int toePart=talon?(left?MESH_LEFT_TALON:MESH_RIGHT_TALON):(left?MESH_LEFT_FOOT:MESH_RIGHT_FOOT);
-            float toe=(talon?-.0298132F:.1745329F)+out.get(toePart,PITCH);
-            float y=point[1]*(float)Math.cos(toe)-point[2]*(float)Math.sin(toe)+9;
-            float z=point[1]*(float)Math.sin(toe)+point[2]*(float)Math.cos(toe)+(talon?.5F:0);
-            float nextY=y*(float)Math.cos(ankle)-z*(float)Math.sin(ankle)+7;
+            float toe=(talon?HIND_TOE_REST:TOE_REST)+out.get(toePart,PITCH);
+            float y=point[1]*(float)Math.cos(toe)-point[2]*(float)Math.sin(toe)+FOOT_PIVOT_Y;
+            float z=point[1]*(float)Math.sin(toe)+point[2]*(float)Math.cos(toe)+(talon?HIND_TOE_PIVOT_Z:0);
+            float nextY=y*(float)Math.cos(ankle)-z*(float)Math.sin(ankle)+ANKLE_PIVOT_Y;
             z=y*(float)Math.sin(ankle)+z*(float)Math.cos(ankle);y=nextY;
             nextY=y*(float)Math.cos(thigh)-z*(float)Math.sin(thigh);
             z=y*(float)Math.sin(thigh)+z*(float)Math.cos(thigh);y=nextY;
