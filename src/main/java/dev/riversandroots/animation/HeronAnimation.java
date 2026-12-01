@@ -96,6 +96,7 @@ public final class HeronAnimation {
     private static final float HAND_FOLD_DROOP = 0.7F;
     private static final float HAND_FLICK_LIFT = 0.22F;
     private static final float HAND_FOLD_SWEEP = 0.55F;
+    private static final float TAIL_FLIGHT_FOLD = -0.3926991F;
     private static final float SLEEP_LOWER_NECK_PITCH = -0.75F;
     private static final float SLEEP_LOWER_NECK_YAW = 0.8F;
     private static final float SLEEP_UPPER_NECK_PITCH = 2.2F;
@@ -509,6 +510,10 @@ public final class HeronAnimation {
             float rising = wingRoll(phase, phaseTicks - 0.5F, timeTicks - 0.5F, visualSeed, progress)
                     - wingRoll(phase, phaseTicks + 0.5F, timeTicks + 0.5F, visualSeed, progress);
             flexWingHands(out, rising, air);
+            // The tail fan folds in line with the tail: linearly over takeoff, held in flight and landing.
+            float fold = air * (phase == TAKEOFF ? progress : 1.0F);
+            out.add(MESH_TAIL_LEFT, PITCH, TAIL_FLIGHT_FOLD * fold);
+            out.add(MESH_TAIL_RIGHT, PITCH, TAIL_FLIGHT_FOLD * fold);
             if (phase == TAKEOFF) {
                 float crouch = sampleTrack(progress, TAKEOFF_CROUCH, 0);
                 out.add(BODY, Y, crouch);

@@ -345,6 +345,8 @@ def wing_roll(phase,phase_ticks,time_ticks,seed,p):
     return roll
 
 # Wrist flex in flight: rates are wing rising speeds in radians per tick.
+# Blockbench X +22.5 degrees on each tail fan plate (keyframes use -180/pi on pitch).
+TAIL_FLIGHT_FOLD = -math.radians(22.5)
 HAND = {'FOLD_RATE':.15,'FLICK_RATE':.25,'STILL_RATE':.06,'GLIDE_BOW':.16,
         'FOLD_DROOP':.70,'FLICK_LIFT':.22,'FOLD_SWEEP':.55}
 
@@ -400,6 +402,9 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
         # Only the clocks move; blend weights stay at this moment so phase handoffs match exactly.
         flex_wing_hands(out,wing_roll(phase,phase_ticks-.5,time_ticks-.5,seed,p)
                         -wing_roll(phase,phase_ticks+.5,time_ticks+.5,seed,p),air)
+        # The tail fan folds in line with the tail: linearly over takeoff, held in flight and landing.
+        fold=air*(p if phase==7 else 1)
+        for b in ('mesh_tailLeft','mesh_tailRight'):out[INDEX[b]][0]+=TAIL_FLIGHT_FOLD*fold
         for control,mesh,spread,rest_roll in [('leftWing','mesh_leftWing',roll*air,WING_REST_ROLL),('rightWing','mesh_rightWing',-roll*air,-WING_REST_ROLL)]:
             body=out[INDEX['body']][0];c=math.cos(body);ss=math.sin(body);cr=math.cos(spread);sr=math.sin(spread)
             out[INDEX[control]][0]=math.atan2(-ss*cr,c)
@@ -476,6 +481,7 @@ def java_animation():
     constants+='\n    public static final int PART_COUNT = '+str(len(BONES))+';'
     arrays=['    private static final float FOOT_REST_Y = '+f(FOOT_REST_Y)+';\n    private static final float[][] FOOT_CONTACT_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_CONTACT_POINTS)+'\n    };']
     arrays.append('\n'.join(f'    private static final float HAND_{k} = {f(v)};' for k,v in HAND.items()))
+    arrays.append('    private static final float TAIL_FLIGHT_FOLD = '+f(TAIL_FLIGHT_FOLD)+';')
     arrays.append('\n'.join(f'    private static final float SLEEP_{k} = {f(v)};' for k,v in SLEEP.items()))
     leg={b[0]:b for b in BONES}
     assert leg['mesh_leftFoot'][2][2]==0 and leg['mesh_leftAnkle'][2][2]==0, 'the contact solver assumes in-line joints'

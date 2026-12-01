@@ -4,6 +4,7 @@
 
 - Replace the heron with a grey heron model and original texture. The previous model and texture were adapted from Exotic Birds (All Rights Reserved) and could not be redistributed; they are removed. The heron is edited in Blockbench (`art/heron.bbmodel`), with layered wing feathers, breast plumes, a swept crest and a tapering bill, and stands exactly on the ground.
 - Give each wing a wrist joint halfway along it. In flight the hands fold back and droop on the upstroke, straighten through the downstroke and bow in a glide, so wings no longer move as flat boards; the feather shake flutters them too.
+- Fold the heron's tail fan in line with its tail as it takes off, and keep it folded through flight and landing.
 - Rework the heron animations for the two-joint neck: the strike now thrusts the neck forward and stabs the bill down and forward, and sleep draws the neck in with the head laid back over the shoulders.
 - Fix beaver construction pausing permanently in long-lived worlds. Player build-protection records now forget blocks that no longer exist, whatever removed them; a full record prunes stale entries before pausing, logs a warning, and resumes once records free up. The records use about a fifth of the memory.
 - Write newly added options into existing `riversandroots.json` files while keeping players' values.

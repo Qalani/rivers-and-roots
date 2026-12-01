@@ -9,18 +9,24 @@ layout, and paints an original texture texel by texel from what each cuboid is
 art/heron-texture.png, which art/generate_heron.py turns into the runtime model,
 animation clips and previews, and then writes back into art/heron.bbmodel.
 
-The file's own UVs and texture are not used: they are regenerated every time.
+The file's UVs are regenerated every time. Its texture is kept: every cuboid whose
+whole-pixel size is unchanged keeps the texels painted on it in Blockbench, moved
+to its new place in the layout. New or resized cuboids are painted procedurally.
 
 Run from the project root with Python 3, Pillow and NumPy:
 
-    python3 art/heron_design.py
+    python3 art/heron_design.py             # keep hand-painted texels
+    python3 art/heron_design.py --repaint   # discard them and paint everything
 
 Minecraft model space: +y is down, -z is the bird's front and +x is the bird's
 left. Blockbench's is y up with x mirrored, so (x, y, z) maps to (-x, 24 - y, z).
 """
+import base64
+import io
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -246,7 +252,44 @@ def paint(bones, size):
     return image
 
 
+def keep_hand_paint(image, cubes):
+    """Copy each cuboid's texels from the texture in the Blockbench file to its new place.
+
+    A cuboid matches by element UUID (eyelids by name) and is copied only if its face UVs
+    in the file still form the box-UV footprint of its current size; otherwise it keeps
+    the procedural paint. Returns the names of cuboids that were painted procedurally.
+    """
+    data = json.loads(SOURCE.read_text())
+    textures = [t for t in data.get('textures', []) if t.get('source', '').startswith('data:image/png;base64,')]
+    if not textures:
+        return [c['name'] for c in cubes]
+    old = Image.open(io.BytesIO(base64.b64decode(textures[0]['source'].split(',', 1)[1]))).convert('RGBA')
+    scale_u = old.width / textures[0].get('uv_width', data.get('resolution', {}).get('width', old.width))
+    scale_v = old.height / textures[0].get('uv_height', data.get('resolution', {}).get('height', old.height))
+    by_uuid = {e['uuid']: e for e in data['elements']}
+    by_name = {e['name']: e for e in data['elements'] if e['name'] in ('leftEyelid', 'rightEyelid')}
+    painted = []
+    for cube in cubes:
+        element = by_uuid.get(cube.get('uuid')) or by_name.get(cube['name'])
+        rects = [face['uv'] for face in (element or {}).get('faces', {}).values() if face.get('uv')]
+        if not rects:
+            painted.append(cube['name'])
+            continue
+        u0 = min(min(r[0], r[2]) for r in rects) * scale_u
+        v0 = min(min(r[1], r[3]) for r in rects) * scale_v
+        u1 = max(max(r[0], r[2]) for r in rects) * scale_u
+        v1 = max(max(r[1], r[3]) for r in rects) * scale_v
+        w, h = footprint(cube['size'])
+        if (round(u1 - u0, 3), round(v1 - v0, 3)) != (w, h) or u1 > old.width or v1 > old.height:
+            painted.append(cube['name'])
+            continue
+        region = old.crop((round(u0), round(v0), round(u0) + w, round(v0) + h))
+        image.paste(region, tuple(cube['uv']))
+    return painted
+
+
 def main():
+    repaint = '--repaint' in sys.argv[1:]
     _, controls, bones = load_source()
     head = next(b for b in bones if b['name'] == 'head')
     skull = next(c for c in head['cubes'] if c['name'] == 'head')
@@ -259,6 +302,10 @@ def main():
             break
     texture_size = (width, max(64, 2 ** math.ceil(math.log2(height))))
     image = paint(bones + [{'name': 'eyelids', 'cubes': eyelid_cubes}], texture_size)
+    if not repaint:
+        painted = keep_hand_paint(image, cubes)
+        print(f'Kept the painted texels of {len(cubes) - len(painted)} cuboids; painted {len(painted)} procedurally'
+              + (f': {", ".join(sorted(painted))}' if painted else ''))
     image.save(ART / 'heron-texture.png')
     data = {
         'schema': 'riversandroots-heron-geometry-2',
