@@ -71,6 +71,10 @@ public final class BeaverTimberHaulingGameTests implements FabricGameTest {
         worker.writeCustomDataToNbt(data);
         data.putInt("Materials", 0);
         data.putInt("TreeCooldown", 10000);
+        // Felled leaves drop sticks, saplings and apples, which are beaver food. Meals are covered by
+        // BeaverMealsGameTests; here a randomly chosen four-portion meal and nap (one meal in four) would
+        // otherwise stop the worker before it builds, failing these tests intermittently.
+        data.putInt("MealSearchDelay", 2400);
         worker.readCustomDataFromNbt(data);
         worker.refreshPositionAndAngles(tree.getX() - 1.1, tree.getY(), tree.getZ() + .5, 90, 0);
         worker.setColony(colony.id);
