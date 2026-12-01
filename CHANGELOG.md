@@ -6,6 +6,7 @@
 - Write newly added options into existing `riversandroots.json` files while keeping players' values.
 - Log the real mod version at startup.
 - Stop saving a duplicate fishery route copy in chunk data.
+- Vary the outline of large beaver ponds by location. Their wobble was derived from the bits of a block position that store its height, so every such pond at one height had the same shape.
 - Track block and bucket placement with MixinExtras `@WrapOperation` instead of `@Redirect`, so other mods can wrap the same calls without a startup conflict.
 - Name the Falling Timber entity, unlock the beaver access ramp in the recipe book, and accept any planks for the River Survey Table.
 - Development: restore the repository as a normal source tree, format all Java with palantir-java-format (verified bytecode-identical), share one column-key helper instead of 20 copies, and add CI that runs Spotless, JUnit tests and GameTests. Fix intermittent GameTest failures (about one full run in three failed): clear leftover animals and beaver colonies between batches, because beavers in later tests were joining colonies left by earlier ones; keep meals out of the timber hauling tests; and let the excavation test find a suitable terrain case at every test origin.
