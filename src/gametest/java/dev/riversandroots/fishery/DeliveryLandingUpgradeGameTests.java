@@ -187,7 +187,7 @@ public final class DeliveryLandingUpgradeGameTests implements FabricGameTest {
         var source = f.source;
         source.togglePaused();
         test.assertTrue(
-                source.maxRouteSteps() == 160 && source.handlingTicks() == 20,
+                source.maxRouteSteps() == RiverDeliveryRoute.BASE_STEPS && source.handlingTicks() == 20,
                 "An unupgraded landing has its original range and handling rate");
         BlockPos roof = source.getPos().up(),
                 rear = source.getPos().offset(source.launchFacing().getOpposite());
@@ -196,13 +196,16 @@ public final class DeliveryLandingUpgradeGameTests implements FabricGameTest {
                 DeliveryUpgrades.RANGE.getDefaultState().with(DeliveryUpgradeBlock.FACING, source.launchFacing()),
                 FLAGS);
         source.invalidateLayout();
-        test.assertTrue(source.maxRouteSteps() == 160, "An unconnected tower is decorative and cannot extend a route");
+        test.assertTrue(
+                source.maxRouteSteps() == RiverDeliveryRoute.BASE_STEPS,
+                "An unconnected tower is decorative and cannot extend a route");
         world.setBlockState(
                 roof,
                 DeliveryUpgrades.RANGE.getDefaultState().with(DeliveryUpgradeBlock.FACING, source.launchFacing()),
                 FLAGS);
         test.assertTrue(
-                source.maxRouteSteps() == 320 && source.upgrades().range(),
+                source.maxRouteSteps() == RiverDeliveryRoute.MAX_STEPS
+                        && source.upgrades().range(),
                 "The turret roof at the exact physical slot doubles route allowance");
         test.assertTrue(
                 world.isSpaceEmpty(source.loadedWorker()), "The roof preserves the same-sized worker's real headroom");
@@ -239,7 +242,9 @@ public final class DeliveryLandingUpgradeGameTests implements FabricGameTest {
                         && !source.upgrades().storage(),
                 "Removing the crate drops its exact inventory and disconnects the crane");
         world.setBlockState(roof, Blocks.AIR.getDefaultState(), FLAGS);
-        test.assertTrue(source.maxRouteSteps() == 160, "Removing the roof immediately removes its range benefit");
+        test.assertTrue(
+                source.maxRouteSteps() == RiverDeliveryRoute.BASE_STEPS,
+                "Removing the roof immediately removes its range benefit");
         test.complete();
     }
 
@@ -330,7 +335,7 @@ public final class DeliveryLandingUpgradeGameTests implements FabricGameTest {
     public void rangeAllowanceRequiresTheRoofAndRejectsOverlongDestinationBeforeSearching(TestContext test) {
         Fixture f = fixture(test, 1);
         f.source.togglePaused();
-        var far = new RiverDeliveryLandingBlockEntity(f.source.getPos().east(178), f.source.getCachedState());
+        var far = new RiverDeliveryLandingBlockEntity(f.source.getPos().east(338), f.source.getCachedState());
         far.setWorld(test.getWorld());
         test.assertFalse(
                 f.source.configureDestination(far),
@@ -344,8 +349,8 @@ public final class DeliveryLandingUpgradeGameTests implements FabricGameTest {
                         FLAGS);
         test.assertTrue(
                 f.source.configureDestination(far),
-                "The installed physical range tower permits a 178-block endpoint candidate");
-        var tooFar = new RiverDeliveryLandingBlockEntity(f.source.getPos().east(338), f.source.getCachedState());
+                "The installed physical range tower permits a 338-block endpoint candidate");
+        var tooFar = new RiverDeliveryLandingBlockEntity(f.source.getPos().east(658), f.source.getCachedState());
         tooFar.setWorld(test.getWorld());
         test.assertFalse(
                 f.source.configureDestination(tooFar),

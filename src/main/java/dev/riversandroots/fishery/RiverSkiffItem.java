@@ -56,10 +56,12 @@ public final class RiverSkiffItem extends Item {
         var hit = raycast(world, player, RaycastContext.FluidHandling.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK) return TypedActionResult.pass(held);
         BlockPos water = hit.getBlockPos();
-        if (!world.isChunkLoaded(water)
-                || !world.isChunkLoaded(water.up())
-                || !world.getFluidState(water).isIn(FluidTags.WATER)
-                || !player.canModifyAt(world, water)) return TypedActionResult.fail(held);
+        if (!world.isChunkLoaded(water) || !world.isChunkLoaded(water.up()) || !player.canModifyAt(world, water))
+            return TypedActionResult.fail(held);
+        if (!world.getFluidState(water).isIn(FluidTags.WATER)) {
+            tell(player, "Aim at the water surface to launch the skiff.");
+            return TypedActionResult.fail(held);
+        }
         Vec3d position = Vec3d.of(water).add(.5, .91, .5);
         double half = transport ? .45 : .36;
         Box footprint = new Box(
@@ -69,10 +71,20 @@ public final class RiverSkiffItem extends Item {
                 position.x + half,
                 position.y + (transport ? .66 : .60),
                 position.z + half);
-        if (!world.isSpaceEmpty(footprint)
-                || !world.getOtherEntities(null, footprint).isEmpty()) return TypedActionResult.fail(held);
+        if (!world.getOtherEntities(null, footprint).isEmpty()) {
+            tell(player, "Another boat or creature is in the way. Launch onto clear water.");
+            return TypedActionResult.fail(held);
+        }
+        if (!world.isSpaceEmpty(footprint)) {
+            tell(player, "The hull would hit a block here. Launch onto open water with room around it.");
+            return TypedActionResult.fail(held);
+        }
         if (world instanceof ServerWorld server) {
-            if (!FisheryManager.navigableSurface(server, water)) return TypedActionResult.fail(held);
+            String problem = FisheryManager.navigationProblem(server, water);
+            if (problem != null) {
+                tell(player, "Cannot launch here: " + problem + ".");
+                return TypedActionResult.fail(held);
+            }
             var skiff = (transport ? FisheryEntities.TRANSPORT_SKIFF : FisheryEntities.SKIFF).create(server);
             if (skiff == null) return TypedActionResult.fail(held);
             skiff.prepareUncrewed();
@@ -89,6 +101,10 @@ public final class RiverSkiffItem extends Item {
             server.playSound(null, water, SoundEvents.ENTITY_BOAT_PADDLE_WATER, SoundCategory.NEUTRAL, .4F, 1.1F);
         }
         return TypedActionResult.success(held, world.isClient);
+    }
+
+    private static void tell(PlayerEntity player, String message) {
+        if (!player.getWorld().isClient) player.sendMessage(net.minecraft.text.Text.literal(message), true);
     }
 
     static boolean loadedPlacementRay(World world, PlayerEntity player) {

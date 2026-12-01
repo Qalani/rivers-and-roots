@@ -175,7 +175,8 @@ public final class DeliveryLandingManagementGameTests implements FabricGameTest 
         Vec3d[] previous = {boat.getPos()};
         test.runAtEveryTick(() -> {
             test.assertTrue(
-                    boat.getPos().distanceTo(previous[0]) < .12,
+                    boat.getPos().distanceTo(previous[0])
+                            < FisherySkiffEntity.DELIVERY_CRUISE_STEP * boat.transportSpeedMultiplier() + .01,
                     "Approaching the berth uses ordinary speed-limited local movement");
             previous[0] = boat.getPos();
             test.assertTrue(

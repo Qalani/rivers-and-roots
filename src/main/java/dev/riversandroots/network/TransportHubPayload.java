@@ -30,11 +30,11 @@ public record TransportHubPayload(
     public static final int MAX_LANDINGS = 32,
             MAX_BOATS = 160,
             MAX_WATER = 2048,
-            MAX_ROUTE = 321,
+            MAX_ROUTE = 641,
             MAX_CANDIDATES = 496,
             MAX_REASONS = 1024;
     // Distinct capability: older clients receive update guidance, never a shifted packet layout.
-    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v2"));
+    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v3"));
 
     public record LandingView(
             BlockPos pos,
@@ -357,7 +357,7 @@ public record TransportHubPayload(
                     BlockPos pos = b.readBlockPos();
                     UUID id = b.readUuid();
                     String name = b.readString(120);
-                    int status = count(b, 64), range = count(b, 320), berths = count(b, 5), assigned = count(b, 5);
+                    int status = count(b, 64), range = count(b, 640), berths = count(b, 5), assigned = count(b, 5);
                     boolean worker = b.readBoolean(),
                             paused = b.readBoolean(),
                             clear = b.readBoolean(),

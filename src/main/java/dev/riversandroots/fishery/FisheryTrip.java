@@ -51,6 +51,20 @@ public record FisheryTrip(
         return route.size() < 2 || ticks < departure || ticks >= returnArrival();
     }
 
+    /** Planned delivery cruise in route-cost units per tick (about 2.8 blocks a second before speed modules). */
+    public static final double DELIVERY_CRUISE = .14;
+
+    /**
+     * A working cargo run: a short cast-off, no sightseeing pause, and a steady cruise that the hull's speed cap
+     * ({@link FisherySkiffEntity#DELIVERY_CRUISE_STEP}) can always follow, so the voyage clock never waits on it.
+     */
+    public static FisheryTrip delivery(List<BlockPos> route, long seed) {
+        Random random = new Random(seed);
+        double cost = Math.max(1, FisheryAnimation.travelCost(route, seed));
+        int legTicks = (int) Math.ceil(cost / DELIVERY_CRUISE);
+        return new FisheryTrip(route, seed, random.nextInt(21), legTicks, legTicks / 2, 0, 160, legTicks);
+    }
+
     public static FisheryTrip random(List<BlockPos> route, long seed) {
         Random random = new Random(seed);
         // Curve cost includes real arc length and extra turning time. Straight-water cruise is

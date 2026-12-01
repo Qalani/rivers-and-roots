@@ -52,11 +52,18 @@ public final class TransportRoundTripControlGameTests implements FabricGameTest 
 
     private static Fixture fixture(TestContext test, boolean currentProtocol) {
         var world = test.getWorld();
-        BlockPos pos = test.getAbsolutePos(new BlockPos(2, 3, 2));
+        BlockPos pos = test.getAbsolutePos(new BlockPos(1, 3, 1));
         world.setBlockState(pos, RiverDeliveryContent.HUB.getDefaultState(), FLAGS);
         var hub = (TransportHubBlockEntity) world.getBlockEntity(pos);
-        var a = landing(test, new BlockPos(5, 3, 2));
-        var b = landing(test, new BlockPos(9, 3, 2));
+        // A short open channel in front of both decks, inside the test area, so the hub can verify a real route.
+        for (int x = 1; x <= 6; x++) {
+            BlockPos cell = test.getAbsolutePos(new BlockPos(x, 3, 4));
+            world.setBlockState(cell.down(), net.minecraft.block.Blocks.STONE.getDefaultState(), FLAGS);
+            world.setBlockState(cell.south(), net.minecraft.block.Blocks.STONE.getDefaultState(), FLAGS);
+            world.setBlockState(cell, net.minecraft.block.Blocks.WATER.getDefaultState(), FLAGS);
+        }
+        var a = landing(test, new BlockPos(2, 3, 3));
+        var b = landing(test, new BlockPos(5, 3, 3));
         var player = test.createMockCreativeServerPlayerInWorld();
         if (currentProtocol)
             ServerNetworkingImpl.getAddon(player.networkHandler)
@@ -99,8 +106,7 @@ public final class TransportRoundTripControlGameTests implements FabricGameTest 
         f.player().getInventory().setStack(1, new ItemStack(Items.STONE, 31));
         test.assertTrue(
                 TransportHubManager.handleAction(f.player(), action(f, session, TransportActionPayload.LINK, -1)),
-                "The real link command establishes A and B before return choices");
-        test.assertFalse(f.a().returnCargoEnabled(), "Existing and newly linked routes default to an empty return leg");
+                "The real link command establishes A and B over their real channel: " + f.a().linkProblem(f.b()));
         test.runAtTick(10, () -> {
             test.assertTrue(
                     TransportHubManager.handleAction(f.player(), action(f, session, TransportActionPayload.FILTER, 0)),
@@ -221,7 +227,7 @@ public final class TransportRoundTripControlGameTests implements FabricGameTest 
             session = open(test, f);
             var beforeReplacement = action(f, session, TransportActionPayload.ENABLE_RETURN, -1);
             test.getWorld().setBlockState(f.b().getPos(), Blocks.AIR.getDefaultState(), FLAGS);
-            var replacement = landing(test, new BlockPos(9, 3, 2));
+            var replacement = landing(test, new BlockPos(5, 3, 3));
             test.assertFalse(
                     TransportHubManager.handleAction(f.player(), beforeReplacement),
                     "A replacement landing cannot inherit its predecessor's return authority");

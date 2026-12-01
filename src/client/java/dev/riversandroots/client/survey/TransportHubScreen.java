@@ -105,8 +105,8 @@ public final class TransportHubScreen extends Screen {
                         Text.literal(
                                 "Bring the source fleet home with cargo still aboard. Items already handed to a worker remain with that worker.")));
         clear = button("Clear route & release", x, 202, w, 18, () -> send(TransportActionPayload.CLEAR));
-        clear.setTooltip(Tooltip.of(
-                Text.literal("Available when every boat is empty and home. Releases them for another assignment.")));
+        clear.setTooltip(Tooltip.of(Text.literal(
+                "Releases the route and its boats. Boats that are away finish their trip and unload first.")));
         button("Close", width - 70, 14, 54, 18, this::close);
         TransportCameraController.begin(client, this, opening);
         if (TransportCameraController.view() != null)
@@ -243,16 +243,16 @@ public final class TransportHubScreen extends Screen {
         if (b != null)
             boatButton.setTooltip(Tooltip.of(Text.literal(b.name() + "\n" + fleetMessage(b) + "\nSpeed "
                     + roman(b.speedTier()) + " · Capacity " + roman(b.capacityTier()))));
-        link.active = cooldown == 0 && s != null && d != null && s.canClear();
+        link.active = cooldown == 0 && s != null && d != null;
         link.setTooltip(Tooltip.of(Text.literal(
                 s != null && !s.canClear()
-                        ? "Return the source fleet and finish unloading before changing its route."
+                        ? "Save the selected direction. Boats that are away finish their current trip first, then switch."
                         : "Save the selected direction. Route lines are previews until you click Link route.")));
         // Keep rejected candidates actionable so the server can explain the exact current obstacle.
         assign.active = cooldown == 0 && s != null && b != null;
         assign.setTooltip(Tooltip.of(Text.literal(
                 b == null
-                        ? "Place a skiff within four blocks of one of this landing's berths."
+                        ? "Launch a Transport Skiff in front of this landing and seat a River Crew. A landing with a route takes it on by itself."
                         : assignmentMessage(b))));
         focus.active = fleet ? b != null : d != null;
         boolean savedPair =
@@ -291,7 +291,7 @@ public final class TransportHubScreen extends Screen {
                                 + " on the next round trip. The other direction keeps its own filter.")));
         pause.active = cooldown == 0 && s != null;
         back.active = cooldown == 0 && s != null && s.assigned() > 0;
-        clear.active = cooldown == 0 && s != null && s.canClear();
+        clear.active = cooldown == 0 && s != null && (s.hasDestination() || s.assigned() > 0);
         pause.setMessage(Text.literal(s != null && s.paused() ? "Resume" : "Pause"));
         String item = hotbar < 0 || client.player == null
                 ? "Any item"
@@ -479,6 +479,10 @@ public final class TransportHubScreen extends Screen {
                 ? "Finding routes " + data.routesChecked() + "/" + data.routesTotal() + " · "
                         + data.candidates().size() + " ready"
                 : data.landings().size() + " landings · " + data.candidates().size() + " possible routes";
+        if (s != null && s.hasDestination())
+            status += " · " + name(s) + ": "
+                    + Text.translatable("delivery.riversandroots.status." + s.status())
+                            .getString();
         context.drawText(textRenderer, trim(status, width - 100), 17, 26, 0xFFB2D3C9, false);
         context.fill(sideX, 43, width - 8, height - 8, 0xEE142F32);
         context.fill(sideX, 43, sideX + 2, height - 8, 0xFF619496);
@@ -515,23 +519,21 @@ public final class TransportHubScreen extends Screen {
             for (int i = 0; i < Math.min(3, details.size()); i++)
                 context.drawText(textRenderer, details.get(i), sideX + 10, 150 + i * 10, 0xFFE3D096, false);
         }
-        if (height >= 247 && s != null) {
-            context.drawText(
-                    textRenderer, trim("A → B: " + s.filter(), sideWidth - 22), sideX + 10, 229, 0xFFE3D096, false);
-            if (height >= 259)
+        if (s != null) {
+            // Status first, then the cargo choices, using whatever height the panel has left.
+            List<String> panelLines = List.of(
+                    Text.translatable("delivery.riversandroots.status." + s.status())
+                            .getString(),
+                    "A → B: " + s.filter(),
+                    "B → A: " + (s.returnCargoEnabled() ? s.returnFilter() : "Off"));
+            for (int i = 0, y = 226; i < panelLines.size() && y + 9 <= height - 10; i++, y += 11)
                 context.drawText(
                         textRenderer,
-                        trim("B → A: " + (s.returnCargoEnabled() ? s.returnFilter() : "Off"), sideWidth - 22),
+                        trim(panelLines.get(i), sideWidth - 22),
                         sideX + 10,
-                        241,
-                        0xFFE3D096,
+                        y,
+                        i == 0 ? 0xFFB2D3C9 : 0xFFE3D096,
                         false);
-            String activity = Text.translatable("delivery.riversandroots.status." + s.status())
-                    .getString();
-            var statusLines = textRenderer.wrapLines(Text.literal(activity), sideWidth - 22);
-            int visibleLines = Math.clamp((height - 270) / 10 + 1, 0, 3);
-            for (int i = 0; i < Math.min(statusLines.size(), visibleLines); i++)
-                context.drawText(textRenderer, statusLines.get(i), sideX + 10, 253 + i * 10, 0xFFB2D3C9, false);
         }
         context.fill(8, height - 41, sideX - 5, height - 8, 0xCF142D27);
         context.drawText(

@@ -16,7 +16,9 @@ import org.jetbrains.annotations.Nullable;
 
 /** Direct cached route discovery runs alongside the table's optional background river survey. */
 public final class TransportHubBlockEntity extends BlockEntity {
-    public static final int SURVEY_RANGE = RiverDeliveryRoute.MAX_STEPS;
+    /** The hub's ecological context survey; route discovery itself reaches the full delivery range. */
+    public static final int SURVEY_RANGE = 320;
+
     private UUID generation = UUID.randomUUID();
 
     @Nullable

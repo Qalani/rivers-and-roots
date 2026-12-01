@@ -147,7 +147,8 @@ public final class RiverDeliveryGameTests implements FabricGameTest {
             test.assertTrue(
                     count(f.source, Items.COD) == 3, "The selected item filter leaves the source's cod untouched");
             test.assertTrue(
-                    f.boat.getPos().distanceTo(previous[0]) < .12,
+                    f.boat.getPos().distanceTo(previous[0])
+                            < FisherySkiffEntity.DELIVERY_CRUISE_STEP * f.boat.transportSpeedMultiplier() + .01,
                     "A delivery hull travels locally, including after reload");
             previous[0] = f.boat.getPos();
             if (f.sender.socialType() == FisherySocialState.HANDOFF && f.sender.handoverGiving()) {
@@ -445,7 +446,13 @@ public final class RiverDeliveryGameTests implements FabricGameTest {
         test.runAtEveryTick(() -> {
             test.assertTrue(
                     total(f, Items.OAK_LOG) == 16, "A changed riverbed cannot destroy or duplicate actual cargo");
-            if (!blocked[0] && f.source.phaseName().equals("OUTBOUND") && f.source.travelTicks() > 200) {
+            // Close the channel once the loaded hull is under way but still well short of the barrier.
+            if (!blocked[0]
+                    && f.source.phaseName().equals("OUTBOUND")
+                    && f.boat.getX()
+                            > test.getAbsolutePos(new BlockPos(16, 5, 18)).getX()
+                    && f.boat.getX()
+                            < test.getAbsolutePos(new BlockPos(20, 5, 18)).getX()) {
                 for (int z = 18; z <= 22; z++)
                     test.getWorld()
                             .setBlockState(

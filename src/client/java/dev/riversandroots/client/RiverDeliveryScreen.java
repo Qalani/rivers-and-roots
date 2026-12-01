@@ -18,7 +18,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Small cargo inventory with the route's current real-world status visible above it. */
 public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreenHandler> {
-    private ButtonWidget pause, returnHome, clearRoute, faceWater;
+    private ButtonWidget pause, returnHome, clearRoute, faceWater, returnCargo;
     private ButtonWidget saveName;
     private TextFieldWidget nameField;
     private String savedName;
@@ -29,7 +29,7 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
 
     public RiverDeliveryScreen(RiverDeliveryScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, inventory, title);
-        backgroundWidth = 230;
+        backgroundWidth = 300;
         backgroundHeight = 236;
         playerInventoryTitleX = 35;
         playerInventoryTitleY = 142;
@@ -55,6 +55,18 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         returnHome = button(1, 61, 45, "return_short");
         clearRoute = button(2, 109, 40, "clear_short");
         faceWater = button(3, 152, 64, "face_water");
+        returnCargo = ButtonWidget.builder(Text.translatable("delivery.riversandroots.return_off"), pressed -> {
+                    if (client != null && client.interactionManager != null)
+                        client.interactionManager.clickButton(handler.syncId, 4);
+                })
+                .dimensions(
+                        x + RiverDeliveryScreenHandler.FILTER_X - 3,
+                        y + RiverDeliveryScreenHandler.RETURN_FILTER_Y + 40,
+                        60,
+                        16)
+                .build();
+        returnCargo.setTooltip(Tooltip.of(Text.translatable("delivery.riversandroots.return_toggle_hint")));
+        addDrawableChild(returnCargo);
         updateButtons();
     }
 
@@ -81,7 +93,11 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         pause.setMessage(Text.translatable(
                 handler.paused() ? "delivery.riversandroots.resume" : "delivery.riversandroots.pause"));
         returnHome.active = handler.hasBoat() && handler.routeLength() > 0;
-        clearRoute.active = handler.canClearRoute();
+        clearRoute.active = handler.destination() != null || handler.boatCount() > 0;
+        returnCargo.setMessage(Text.translatable(
+                handler.returnCargoEnabled()
+                        ? "delivery.riversandroots.return_on"
+                        : "delivery.riversandroots.return_off"));
         faceWater.active = handler.canRotateLanding();
         faceWater.setTooltip(
                 Tooltip.of(Text.literal("Copper arrow: " + handler.facing().asString() + ". ")
@@ -134,18 +150,23 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
     @Override
     protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
         panel(context, x, y, backgroundWidth, backgroundHeight, 0xFF84734F, 0xFF304B3E);
-        panel(context, x + 12, y + 19, 206, 41, 0xFF66836B, 0xFF233D33);
+        panel(context, x + 12, y + 19, 276, 41, 0xFF66836B, 0xFF233D33);
+        panel(context, x + 226, y + 80, 62, 126, 0xFF66836B, 0xFF233D33);
         for (int row = 0; row < 3; row++)
             for (int column = 0; column < 9; column++) {
                 slot(context, 35 + column * 18, 82 + row * 18, false);
                 slot(context, 35 + column * 18, 154 + row * 18, false);
             }
         for (int column = 0; column < 9; column++) slot(context, 35 + column * 18, 212, false);
-        slot(context, 184, 43, true);
+        for (int i = 0; i < 6; i++) {
+            int left = RiverDeliveryScreenHandler.FILTER_X + (i % 3) * 18;
+            slot(context, left, RiverDeliveryScreenHandler.FILTER_Y + (i / 3) * 18, true);
+            slot(context, left, RiverDeliveryScreenHandler.RETURN_FILTER_Y + (i / 3) * 18, true);
+        }
         int length = handler.routeLength();
-        context.fill(x + 14, y + 58, x + 177, y + 60, 0xFF1D3028);
+        context.fill(x + 14, y + 58, x + 286, y + 60, 0xFF1D3028);
         if (length > 0) {
-            int width = MathHelper.clamp(Math.round(163F * handler.travelIndex() / length), 0, 163);
+            int width = MathHelper.clamp(Math.round(272F * handler.travelIndex() / length), 0, 272);
             context.fill(x + 14, y + 58, x + 14 + width, y + 60, handler.paused() ? 0xFFC7B177 : 0xFF9AC6AA);
         }
     }
@@ -166,11 +187,15 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         Text status = Text.translatable("delivery.riversandroots.status." + handler.statusId());
         context.drawText(
                 textRenderer,
-                textRenderer.trimToWidth(status.getString(), 198),
+                textRenderer.trimToWidth(status.getString(), 268),
                 16,
                 23,
                 handler.paused() ? 0xE7D195 : 0xD4E8D5,
                 false);
+        // The reason and next step stay visible, not only in a tooltip.
+        String hint = Text.translatable("delivery.riversandroots.status_hint." + handler.statusId())
+                .getString();
+        context.drawText(textRenderer, textRenderer.trimToWidth(hint, 268), 16, 34, 0xAFCCBD, false);
         BlockPos destination = handler.destination();
         Text target = destination == null
                 ? Text.translatable("delivery.riversandroots.destination_none")
@@ -179,12 +204,27 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
                         destination.getX(),
                         destination.getY(),
                         destination.getZ());
-        context.drawText(textRenderer, textRenderer.trimToWidth(target.getString(), 198), 16, 34, 0xAFCCBD, false);
-        Text filter = handler.filterStack().isEmpty()
-                ? Text.translatable("delivery.riversandroots.filter_any")
-                : Text.translatable(
-                        "delivery.riversandroots.filter", handler.filterStack().getName());
-        context.drawText(textRenderer, textRenderer.trimToWidth(filter.getString(), 161), 16, 47, 0xD6DCC1, false);
+        String destinationLine = target.getString()
+                + (handler.routeChangePending()
+                        ? " · "
+                                + Text.translatable("delivery.riversandroots.route_change_pending")
+                                        .getString()
+                        : "");
+        context.drawText(textRenderer, textRenderer.trimToWidth(destinationLine, 268), 16, 46, 0xD6DCC1, false);
+        context.drawText(
+                textRenderer,
+                Text.translatable("delivery.riversandroots.send_label"),
+                RiverDeliveryScreenHandler.FILTER_X - 2,
+                RiverDeliveryScreenHandler.FILTER_Y - 10,
+                0xD7E0C8,
+                false);
+        context.drawText(
+                textRenderer,
+                Text.translatable("delivery.riversandroots.return_label"),
+                RiverDeliveryScreenHandler.FILTER_X - 2,
+                RiverDeliveryScreenHandler.RETURN_FILTER_Y - 10,
+                0xD7E0C8,
+                false);
         context.drawText(
                 textRenderer, playerInventoryTitle, playerInventoryTitleX, playerInventoryTitleY, 0xD7E0C8, false);
     }
@@ -193,9 +233,20 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
         drawMouseoverTooltip(context, mouseX, mouseY);
-        if (mouseX >= x + 14 && mouseX < x + 179 && mouseY >= y + 44 && mouseY < y + 57)
-            context.drawTooltip(textRenderer, Text.translatable("delivery.riversandroots.filter_hint"), mouseX, mouseY);
-        if (mouseX >= x + 14 && mouseX < x + 216 && mouseY >= y + 21 && mouseY < y + 33)
+        int gridLeft = x + RiverDeliveryScreenHandler.FILTER_X, gridRight = gridLeft + 54;
+        boolean overSamples = mouseX >= gridLeft
+                && mouseX < gridRight
+                && (mouseY >= y + RiverDeliveryScreenHandler.FILTER_Y
+                                && mouseY < y + RiverDeliveryScreenHandler.FILTER_Y + 36
+                        || mouseY >= y + RiverDeliveryScreenHandler.RETURN_FILTER_Y
+                                && mouseY < y + RiverDeliveryScreenHandler.RETURN_FILTER_Y + 36);
+        if (overSamples && (focusedSlot == null || !focusedSlot.hasStack()))
+            context.drawOrderedTooltip(
+                    textRenderer,
+                    textRenderer.wrapLines(Text.translatable("delivery.riversandroots.filter_hint"), 220),
+                    mouseX,
+                    mouseY);
+        if (mouseX >= x + 14 && mouseX < x + 286 && mouseY >= y + 21 && mouseY < y + 44)
             context.drawTooltip(
                     textRenderer,
                     Text.translatable("delivery.riversandroots.status." + handler.statusId())

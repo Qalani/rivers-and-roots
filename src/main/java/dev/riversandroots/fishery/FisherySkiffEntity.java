@@ -491,6 +491,9 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     }
 
     /** Only a loaded server owner drives movement. Vanilla entity packets interpolate this position on clients. */
+    /** Per-tick speed cap of a working delivery hull; above the planned cruise's eased peak (1.09 x 0.14). */
+    static final double DELIVERY_CRUISE_STEP = .16;
+
     public boolean drivePose(FisheryAnimation.Pose pose, boolean docked) {
         if (!(getWorld() instanceof ServerWorld world) || !isAlive() || !hasCrew()) return false;
         Vec3d planned = pose.position();
@@ -526,7 +529,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         double length = delta.horizontalLength();
         // Normal owners provide one curve tick at a time. A restored/cancelled detour rejoins
         // at cruising speed; direct unbound entity poses retain their ordinary utility behavior.
-        double cruiseStep = .065 * (isDeliverySkiff() ? transportSpeedMultiplier() : 1);
+        double cruiseStep = isDeliverySkiff() ? DELIVERY_CRUISE_STEP * transportSpeedMultiplier() : .065;
         boolean reached = owner == null || length <= cruiseStep + .0001;
         Vec3d next = reached ? target : getPos().add(delta.multiply(cruiseStep / Math.max(cruiseStep, delta.length())));
         if (owner != null && !clearWaterFootprint(world, next)) {
