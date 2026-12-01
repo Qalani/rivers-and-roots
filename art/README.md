@@ -1,38 +1,48 @@
 # Heron model and animation source
 
-This 1.6.0 release retains the heron model and great blue heron texture from
-*****REMOVED*** by ***REMOVED*****, supplied in `***REMOVED***-1.20.1-1.0.1.jar`.
-Those source assets retain their original **All Rights Reserved** status. See
-`../THIRD_PARTY_NOTICES.txt` for provenance and licence scope.
+The heron is an original grey heron (*Ardea cinerea*) model and texture made for
+Rivers and Roots and covered by the project's MIT license. Releases 1.2.0 to
+1.29.0 used a model adapted from ***REMOVED***; nothing from it remains.
 
-## What is preserved
+## Design
 
-`***REMOVED***-heron-original.json` records the 21 source cuboids and their hierarchy,
-pivots, rotations, dimensions, UV coordinates, original renderer transforms,
-and SHA-256 provenance. `***REMOVED***-heron-original.png` is the original 64×64 texture,
-retained byte for byte. The runtime texture and `heron.png` are identical copies.
+`heron_design.py` defines the model as plain data and paints its texture:
 
-The adapted adult model preserves every original cuboid and its neutral world
-transform. Ten empty controls let the torso, neck, head, beaks, wings, legs and
-tail move together. Two thin eyelids sample an existing pale texture pixel;
-no source texture pixels were repainted. The result has **23 cuboids and 33
-bones**. The original adult scale of 0.8 and vertical rendering offset remain.
-The neck control inherits the torso transform so the extended flight poses
-remain connected. The neutral geometry is unchanged by that hierarchy change.
+- **Shape:** 32 cuboids hang from the animation rig's joints (torso, neck,
+  head, crest plumes, dagger bill, folded wings with separate primaries, tail,
+  feathered thighs, long tarsi and three forward toes plus a hind toe on each
+  foot). Two tiny eyelids are added by the generator, for 34 cuboids and 33
+  bones in all, the same bones the animations have always driven.
+- **Texture:** the 64×64 texture is laid out automatically from each cuboid's
+  box UV. Every texel is coloured from its position on the bird: white head
+  and neck with a dotted dark streak down the foreneck, a yellow eye with the
+  black stripe sweeping back into the nape plumes, black shoulder patches, grey
+  mantle and coverts, slate and black flight feathers, a yellow bill and
+  yellow-brown legs.
+
+It writes `heron-geometry.json` and `heron-texture.png`. The adult scale is 0.8,
+and the vertical offset is computed so a planted foot rests exactly on the ground.
 
 ## Editing and regeneration
 
-Open `heron.bbmodel` in Blockbench to inspect the model, embedded source texture,
-and **18 animation reference clips**. The original mesh is visible in the default
-pose; play a clip to apply the adult rendering scale and the animation controls.
+Open `heron.bbmodel` in Blockbench to inspect the model, embedded texture and
+**20 animation reference clips**. Play a clip to apply the adult rendering
+scale and the animation controls.
 
-`generate_heron.py` defines the rig and normalized animation keyframes. It reads
-the attributed source JSON and PNG. With Python 3, Pillow and NumPy installed,
-run this command from the project root:
+To change the heron, edit `heron_design.py`, then regenerate everything. With
+Python 3, Pillow and NumPy installed, run these from the project root:
 
 ```sh
+python3 art/heron_design.py
 python3 art/generate_heron.py
 ```
+
+`generate_heron.py` defines the rig and normalized animation keyframes and reads
+the design's JSON and PNG. Joint lengths, rest angles, eyelid sizes and the
+fish-holding point are all taken from the design, so the Java pose calculator
+and foot-planting solver follow any change to the legs or wings.
+`HeronAnimationTest` repeats the leg geometry in its independent foot
+kinematics; update those constants if you change the legs.
 
 It regenerates the Blockbench project, texture copies, model previews, runtime
 mesh and pure Java pose calculator. `heron_model.java.in` and
@@ -92,7 +102,7 @@ positions. Both are reproduced by the generator's `walking_preview()` helper.
 `heron-takeoff-preview.gif` isolates the faster one-second launch at 20 fps; `heron-takeoff-preview.png` shows six actual points on that curve. Neither adds fabricated world movement to the model render.
 
 These are textured software renders of the actual model and shared pose curves,
-**not Minecraft screenshots**. The renderer in `render_heron.py` uses the original
+**not Minecraft screenshots**. The renderer in `render_heron.py` uses the model's
 texture, vanilla box UVs, alpha cutout and a depth buffer. GIF playback timing
 is approximate. The software previews show the heron model; the separate vanilla
 salmon item feature, habitat particles, world movement, nest block and journal
@@ -102,15 +112,11 @@ Sixteen pose regression tests cover fishing and flight boundaries, return to idl
 large per-bird seeds, visible motion, stable gliding, eyelid closure, the bent
 thigh/ankle/foot/talon contact chain, continuous ankle folding without ground
 penetration, readable nest/feeding gestures, and long-running rest poses. The new checks also require three pronounced takeoff downstrokes, a planted anticipation pose and delayed leg tuck.
-Independent checks compared all **168 corners of the 21 source cuboids**, all
-source UVs and original texture pixels. The 1.6 validation compared **2,492 poses /
-740,124 channels** across all 15 phases, including dense walking and takeoff
-samples, and verified that Java runtime and Python poses agree within 0.0005
-model units/radians/scale units. The largest observed difference was below
-0.000041. Every saved Blockbench frame was also compared with the shared curves:
-**18 clips / 1,358 frames** matched. A further **6,408 foot samples** at four
-movement strengths had zero ground penetration; the representative swing-foot
-clearance was 1.835506 model units.
+For the grey heron, `HeronAnimationTest`'s independent leg kinematics agree with
+the generated foot-planting solver that planted feet rest exactly on the ground
+(model y 24) in every tested pose, and the generator's own checks confirm that
+the curves are finite, fishing boundaries are continuous and gestures return to
+neutral. Pose renders of every clip were reviewed by eye.
 
 ## Restoration workstation and materials
 
@@ -156,7 +162,7 @@ new functional rewards. If rebuilding those historical icons, run the current
 Riverkeeper generator afterward to restore the active preview and merge data.
 
 These reward assets are original code-native pixel art under the project's MIT
-license. They do not reuse or modify the imported ***REMOVED*** texture. Exact
+license. Exact
 functions, prices and migration rules are in `../docs/RESTORATION_REWARDS.md`;
 release verification is recorded separately in `../VALIDATION.md`.
 

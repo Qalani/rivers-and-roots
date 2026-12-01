@@ -7,9 +7,9 @@
   "authors": [
     "Ben"
   ],
-  "license": "MIT for original code; CC0-1.0 and CC-BY-4.0 for audio; All Rights Reserved for ***REMOVED*** heron assets",
+  "license": "MIT for original code and assets; CC0-1.0 and CC-BY-4.0 for audio; see THIRD_PARTY_NOTICES.txt",
   "custom": {
-    "riversandroots:credits": "Heron model and texture adapted from ***REMOVED*** by ***REMOVED*** / ***REMOVED***. See THIRD_PARTY_NOTICES.txt.",
+    "riversandroots:credits": "Original grey heron model and texture. Third-party material is listed in THIRD_PARTY_NOTICES.txt.",
     "riversandroots:audio_credits": "Edited CC0 and CC BY 4.0 recordings. Grey heron calls by dobroide. Full authors, source links, licences and modifications in AUDIO_CREDITS.txt."
   },
   "icon": "assets/riversandroots/icon.png",

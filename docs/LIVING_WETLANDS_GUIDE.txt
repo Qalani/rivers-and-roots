@@ -425,9 +425,8 @@ plaque claims remain. New functional tool claims have their own record.
 See UPDATING_TO_1.5.0.txt for the plan and reward migration details.
 
 Existing configuration files are preserved. Missing new settings use
-their defaults; add keys manually if you want to change them. The adapted
-heron appearance is included directly, so ***REMOVED*** is not a runtime
-dependency. Use the Fabric build for 1.21.1 with Java 21.
+their defaults and are written into the file. All models and textures are
+included in the mod. Use the Fabric build for 1.21.1 with Java 21.
 
 CONFIGURATION
 
@@ -463,8 +462,7 @@ checks and current playtesting limits.
 
 CREDITS
 
-The original heron model and texture are adapted from the supplied ***REMOVED***
-Birds file by ***REMOVED*** / ***REMOVED*** and retain their original All Rights
-Reserved status. Original code and original assets are MIT-licensed; see
-THIRD_PARTY_NOTICES.txt. Fabric API retains its own license and notices.
-The supplied Forge ***REMOVED*** JAR is not a dependency of this Fabric build.
+The grey heron model and texture are original Rivers and Roots work. Original
+code and original assets are MIT-licensed; audio and other separately licensed
+material is listed in AUDIO_CREDITS.txt and THIRD_PARTY_NOTICES.txt. Fabric
+API retains its own license and notices.

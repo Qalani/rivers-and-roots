@@ -1,10 +1,10 @@
 Licensing scope
 
 The MIT grant below applies to original Rivers and Roots code and original
-assets only. The heron model and texture adapted from ***REMOVED***, their
-geometry data, and their derived Blockbench models and previews retain their
-original All Rights Reserved status and are excluded from this MIT grant.
-See THIRD_PARTY_NOTICES.txt for provenance and the original author's terms.
+assets only, including the grey heron model and texture. Separately licensed
+or third-party material, such as the audio recordings and the user-supplied
+beaver log texture, is excluded from this MIT grant. See THIRD_PARTY_NOTICES.txt
+and AUDIO_CREDITS.txt for that material and its terms.
 
 MIT License
 

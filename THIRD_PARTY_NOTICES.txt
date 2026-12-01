@@ -1,31 +1,12 @@
 RIVERS AND ROOTS — THIRD-PARTY NOTICES
 
-***REMOVED*** HERON MODEL AND TEXTURE
+HERON MODEL AND TEXTURE
 
-Heron model and texture adapted from ***REMOVED*** by ***REMOVED*** / ***REMOVED***.
-Source supplied by the user: ***REMOVED***-1.20.1-1.0.1.jar
-Original target: Minecraft Java 1.20.1, Forge; mod version 1.0.1.
-Source archive SHA-256:
-bf17851898a6fb473c711f6c897f833823967af40dd6d32fde95c7de958e99aa
-
-Source components:
-- net/***REMOVED***/***REMOVED***/client/model/HeronModel.class (model geometry)
-- assets/***REMOVED***/textures/entity/heron/heron_great_blue.png (texture)
-
-Original license metadata: All Rights Reserved.
-Official project: https://www.curseforge.com/minecraft/mc-mods/***REMOVED***
-Official license: https://www.curseforge.com/minecraft/mc-mods/***REMOVED***/license
-Author's original post and compilation terms:
-https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1282698-***REMOVED***-herons-owls-pelicans-and-more
-
-This is a user-requested adaptation of their supplied material. The imported
-heron geometry and texture, adapted geometry, Blockbench export, and rendered
-previews are not covered by Rivers and Roots' MIT license. No permission or
-endorsement from the original author is claimed. This adaptation does not
-grant permission to publish or redistribute the borrowed assets in a new mod.
-
-The Fabric port, new animation system, gameplay logic, and other original
-Rivers and Roots contributions remain covered by the included MIT license.
+The grey heron model and texture are original Rivers and Roots work, generated
+by art/heron_design.py and covered by the included MIT license. Releases 1.2.0
+to 1.29.0 instead used a heron model and texture adapted from ***REMOVED*** by
+***REMOVED*** / ***REMOVED*** (All Rights Reserved). Those assets are not part of
+this release and are not included in its source.
 
 FABRIC API
 
