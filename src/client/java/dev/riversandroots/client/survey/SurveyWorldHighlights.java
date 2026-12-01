@@ -111,7 +111,7 @@ public final class SurveyWorldHighlights {
                                     p.getZ(),
                                     p.getX() + 1,
                                     p.getZ() + 1,
-                                    0xD078BDEB);
+                                    SurveyHighlightPalette.alpha(SurveyHighlightPalette.BLUE, 0xD0));
                     for (BlockPos p : colony.dam())
                         if (visible(context, p, camera, visibleRadius))
                             square(
@@ -123,7 +123,7 @@ public final class SurveyWorldHighlights {
                                     p.getZ() - .05,
                                     p.getX() + 1.05,
                                     p.getZ() + 1.05,
-                                    0xFFE7B66F);
+                                    SurveyHighlightPalette.alpha(SurveyHighlightPalette.AMBER, 255));
                     BlockPos p = colony.lodge();
                     if (visible(context, p, camera, visibleRadius)) {
                         square(
@@ -135,7 +135,7 @@ public final class SurveyWorldHighlights {
                                 p.getZ() - .15,
                                 p.getX() + 1.15,
                                 p.getZ() + 1.15,
-                                0xFFFFD98D);
+                                SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 255));
                         line(
                                 lines,
                                 matrix,
@@ -147,7 +147,7 @@ public final class SurveyWorldHighlights {
                                         p.getX() + .5,
                                         p.getY() + 3,
                                         p.getZ() + .5),
-                                0xFFFFD98D);
+                                SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 255));
                     }
                 }
                 draw(lines);
@@ -273,7 +273,16 @@ public final class SurveyWorldHighlights {
             square(lines, matrix, camera, x, y, z, x + 1, z + 1, color);
             line(lines, matrix, camera, new Edge(x + .5, y, z + .5, x + .5, y + 1.8, z + .5), color);
             if (site == selected) {
-                square(lines, matrix, camera, x - .25, y + .05, z - .25, x + 1.25, z + 1.25, 0xFFF7F0CD);
+                square(
+                        lines,
+                        matrix,
+                        camera,
+                        x - .25,
+                        y + .05,
+                        z - .25,
+                        x + 1.25,
+                        z + 1.25,
+                        SurveyHighlightPalette.alpha(SurveyHighlightPalette.FOCUS, 255));
                 square(lines, matrix, camera, x + .15, y + 1.8, z + .15, x + .85, z + .85, color);
             }
             if (site.suitability() == BeaverSitesPayload.UNSUITABLE) {
@@ -321,7 +330,7 @@ public final class SurveyWorldHighlights {
                             p.getZ(),
                             p.getX() + 1,
                             p.getZ() + 1,
-                            0xDE78BDEB);
+                            SurveyHighlightPalette.alpha(SurveyHighlightPalette.BLUE, 0xDE));
             for (BlockPos p : selected.dam())
                 if (visible(context, p, camera, radius))
                     square(
@@ -333,13 +342,36 @@ public final class SurveyWorldHighlights {
                             p.getZ() - .05,
                             p.getX() + 1.05,
                             p.getZ() + 1.05,
-                            0xFFE7B66F);
+                            SurveyHighlightPalette.alpha(SurveyHighlightPalette.AMBER, 255));
             BlockPos lodge = selected.lodge();
             if (visible(context, lodge, camera, radius)) {
                 double x = lodge.getX(), y = lodge.getY() + .12, z = lodge.getZ();
-                square(lines, matrix, camera, x - 1, y, z - 1, x + 2, z + 2, 0xFFFFD98D);
-                square(lines, matrix, camera, x, y + 1.5, z, x + 1, z + 1, 0xFFFFD98D);
-                line(lines, matrix, camera, new Edge(x + .5, y, z + .5, x + .5, y + 3, z + .5), 0xFFFFD98D);
+                square(
+                        lines,
+                        matrix,
+                        camera,
+                        x - 1,
+                        y,
+                        z - 1,
+                        x + 2,
+                        z + 2,
+                        SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 255));
+                square(
+                        lines,
+                        matrix,
+                        camera,
+                        x,
+                        y + 1.5,
+                        z,
+                        x + 1,
+                        z + 1,
+                        SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 255));
+                line(
+                        lines,
+                        matrix,
+                        camera,
+                        new Edge(x + .5, y, z + .5, x + .5, y + 3, z + .5),
+                        SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 255));
             }
         }
         draw(lines);
