@@ -21,8 +21,11 @@ every cuboid a whole-pixel box-UV layout and paints an original 128×64 texture
 texel by texel from what each cuboid is: white head and neck with a dotted dark
 streak down the foreneck, a yellow eye with the black stripe sweeping back to a
 black-sided crest, black shoulder patches, grey mantle and coverts, slate and
-black primaries, a yellow bill and yellow-brown legs. The UVs and texture in the
-`.bbmodel` are regenerated every run, so paint changes belong in that script.
+black primaries, a yellow bill and yellow-brown legs. The UVs are regenerated
+every run, but the texture you paint in Blockbench is kept: each cuboid whose
+whole-pixel size is unchanged keeps its texels, moved to its new place in the
+layout. Only new or resized cuboids are painted by the script; run
+`python3 art/heron_design.py --repaint` to discard hand painting and repaint all.
 Fractional cuboid sizes keep whole-pixel UVs: the Java model uses a negative
 `Dilation`, and the `.bbmodel` gets explicit per-face UVs, so Minecraft and
 Blockbench sample exactly the same texels.
@@ -42,8 +45,10 @@ python3 art/generate_heron.py
 
 `generate_heron.py` defines the animation curves. It writes the Java model and
 pose calculator, the previews, `src/test/resources/.../heron-pose-samples.json`,
-and the texture, UVs, eyelids and clips back into `heron.bbmodel` (your bones and
-cuboids are left as they are). Joint lengths, rest angles, eyelid sizes and the
+and the texture, UVs, eyelids and clips back into `heron.bbmodel` (your bones,
+cuboids and paint are left as they are). The clips in the `.bbmodel` are a view of
+those curves: keyframes edited in Blockbench are overwritten on the next run, so
+make animation changes in `generate_heron.py`. Joint lengths, rest angles, eyelid sizes and the
 fish-holding point are taken from the model, so the Java pose calculator and
 foot-planting solver follow any change to the legs or wings. Two tests guard
 the result: `HeronAnimationParityTest` requires the Java runtime to reproduce the
