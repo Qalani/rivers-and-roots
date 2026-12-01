@@ -1453,6 +1453,12 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.progress = next;
             j.status = returning ? Status.RETURNING : Status.OUTBOUND;
             markDirty();
+        } else if (boat.getPos().squaredDistanceTo(target.mooringPosition(berth)) < .6 * .6) {
+            // Beside its own mooring, a hull held off by a neighbour tied at the next berth can only make
+            // separating moves; the remaining docking curve may edge closer to that neighbour forever. Finish
+            // with the direct mooring approach, which moves away from it.
+            j.progress = end;
+            markDirty();
         } else
             j.status = server.isChunkLoaded(
                             ChunkSectionPos.getSectionCoord(pose.position().x),
