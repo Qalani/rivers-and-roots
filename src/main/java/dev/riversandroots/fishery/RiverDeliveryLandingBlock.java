@@ -168,26 +168,15 @@ public final class RiverDeliveryLandingBlock extends BlockWithEntity implements 
         if (stack.getItem() instanceof net.minecraft.item.BlockItem item
                 && (item.getBlock() instanceof DeliveryUpgradeBlock || item.getBlock() == FisheryContent.DOCK))
             return ItemActionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-        if (player.isSneaking() && !stack.isEmpty()) {
-            if (!player.canModifyAt(world, pos)) return ItemActionResult.FAIL;
-            if (!world.isClient && world.getBlockEntity(pos) instanceof RiverDeliveryLandingBlockEntity landing) {
-                landing.setFilter(stack);
-                player.sendMessage(Text.literal("Delivery filter: ").append(stack.getName()), true);
-            }
-            return ItemActionResult.success(world.isClient);
-        }
+        // Cargo filters are set with the sample slots in the landing menu. (Vanilla never routes a
+        // sneaking, item-holding click here, so a sneak gesture could not have set them anyway.)
         return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (!world.isClient && world.getBlockEntity(pos) instanceof RiverDeliveryLandingBlockEntity landing) {
-            if (player.isSneaking()) {
-                if (!player.canModifyAt(world, pos)) return ActionResult.FAIL;
-                landing.setFilter(ItemStack.EMPTY);
-                player.sendMessage(Text.literal("Delivery filter cleared: any cargo."), true);
-            } else player.openHandledScreen(landing);
-        }
+        if (!world.isClient && world.getBlockEntity(pos) instanceof RiverDeliveryLandingBlockEntity landing)
+            player.openHandledScreen(landing);
         return ActionResult.success(world.isClient);
     }
 

@@ -321,20 +321,40 @@ public final class TransportHubManager {
             case TransportActionPayload.LINK -> {
                 var destination =
                         selectedLanding(player, session, action.destination(), action.destinationGeneration());
-                accepted = destination != null && destination != source && source.configureDestination(destination);
+                String problem = destination == null
+                        ? "That destination landing is no longer available. Refresh the plan."
+                        : source.linkProblem(destination);
+                if (problem == null) {
+                    BlockPos start = source.launchWater(), end = destination.launchWater();
+                    int range = source.maxRouteSteps();
+                    if (session.hub.plannedRoute(start, end, range).isEmpty()
+                            && !session.hub.routePending(start, end, range))
+                        problem = "No connected water route between "
+                                + source.getDisplayName().getString() + " and "
+                                + destination.getDisplayName().getString() + " within " + range
+                                + " blocks. Check the route lines: water must be open, at one level and loaded.";
+                }
+                accepted = problem == null && source.configureDestination(destination);
                 if (accepted) source.bindTransportHub(session.hub.getPos(), session.hub.generationId());
-                session.feedback = accepted
-                        ? "Route linked. Assign empty crewed transport skiffs beside its berths."
-                        : "Bring the source fleet home and empty it before linking. Check range and water level.";
+                session.feedback = !accepted
+                        ? problem == null ? "That route could not be linked. Refresh the plan." : problem
+                        : source.routeChangePending()
+                                ? "Route change saved. Boats finish their current trip, then switch to the new destination."
+                                : "Route linked. Crewed transport skiffs at its berths join the route automatically.";
             }
             case TransportActionPayload.ASSIGN -> {
                 var boat = session.world.getEntity(action.boat()) instanceof FisherySkiffEntity skiff ? skiff : null;
                 var check = source.checkAssignment(boat);
+                boolean already =
+                        check.status() == RiverDeliveryLandingBlockEntity.AssignmentStatus.ALREADY_ASSIGNED_HERE;
                 if (check.eligible()) accepted = source.assignSkiff(boat);
+                else accepted = already;
                 if (accepted) source.bindTransportHub(session.hub.getPos(), session.hub.generationId());
-                session.feedback = accepted
-                        ? "Transport skiff assigned to the source landing."
-                        : source.checkAssignment(boat).message();
+                session.feedback = already
+                        ? "This skiff already works this route."
+                        : accepted
+                                ? "Transport skiff assigned to the source landing."
+                                : source.checkAssignment(boat).message();
             }
             case TransportActionPayload.PAUSE -> {
                 source.togglePaused();
@@ -349,10 +369,12 @@ public final class TransportHubManager {
                         : "This landing has no assigned transport skiff.";
             }
             case TransportActionPayload.CLEAR -> {
-                accepted = source.clearRoute();
-                session.feedback = accepted
-                        ? "Route cleared. Its empty home boats are released for reuse."
-                        : "Wait until every boat is empty and safely home.";
+                accepted = source.requestClear();
+                session.feedback = !accepted
+                        ? "This landing has no route or boats to release."
+                        : source.routeChangePending()
+                                ? "Release saved. Boats finish their current trip, then the route clears and they are released."
+                                : "Route cleared. Its empty home boats are released for reuse.";
             }
             case TransportActionPayload.FILTER -> {
                 var target = selectedLanding(player, session, action.destination(), action.destinationGeneration());
@@ -468,7 +490,6 @@ public final class TransportHubManager {
             for (var boat : landing.loadedBoats())
                 if (boats.size() < TransportHubPayload.MAX_BOATS) boats.put(boat.getUuid(), boat);
         for (var landing : loaded) {
-            var filter = landing.filterStack();
             var dest = landing.destination();
             var route = landing.route();
             if (route.isEmpty() && dest != null) {
@@ -489,12 +510,10 @@ public final class TransportHubManager {
                     landing.canClearRoute(),
                     dest != null,
                     dest == null ? BlockPos.ORIGIN : dest,
-                    filter.isEmpty() ? "Any item" : filter.getName().getString(),
+                    landing.cargoFilter().describe(),
                     route,
                     landing.returnCargoEnabled(),
-                    landing.returnFilterStack().isEmpty()
-                            ? "Any item"
-                            : landing.returnFilterStack().getName().getString()));
+                    landing.returnCargoFilter().describe()));
             for (var berth : landing.berthPositions()) {
                 Vec3d centre = Vec3d.of(berth.offset(landing.launchFacing())).add(.5, .91, .5);
                 for (var boat : world.getEntitiesByClass(

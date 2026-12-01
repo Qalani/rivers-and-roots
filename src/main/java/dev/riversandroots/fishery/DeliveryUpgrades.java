@@ -30,7 +30,7 @@ public final class DeliveryUpgrades {
         }
 
         public int maxRouteSteps() {
-            return range ? 320 : 160;
+            return range ? RiverDeliveryRoute.MAX_STEPS : RiverDeliveryRoute.BASE_STEPS;
         }
 
         public int handlingTicks() {

@@ -220,17 +220,39 @@ public final class FisheryManager {
 
     /** Each skiff position is an open, loaded water surface, including water created by beavers. */
     public static boolean navigableSurface(ServerWorld world, BlockPos pos) {
-        if (world.getChunkManager().getWorldChunk(pos.getX() >> 4, pos.getZ() >> 4) == null) return false;
-        var state = world.getBlockState(pos);
-        return (state.isOf(Blocks.WATER)
-                        || state.getBlock() instanceof dev.riversandroots.beaver.engineering.BeaverPoolWaterBlock)
-                && state.getFluidState().isIn(FluidTags.WATER)
-                && state.getCollisionShape(world, pos).isEmpty()
-                && world.getBlockState(pos.up()).isAir()
-                && world.getBlockState(pos.up(2))
-                        .getCollisionShape(world, pos.up(2))
-                        .isEmpty();
+        return navigationProblem(world, pos) == null;
     }
+
+    /** Why a skiff cannot float at this surface cell, in words for players, or null when it can. */
+    @Nullable
+    public static String navigationProblem(ServerWorld world, BlockPos pos) {
+        if (world.getChunkManager().getWorldChunk(pos.getX() >> 4, pos.getZ() >> 4) == null)
+            return "that water is not loaded";
+        var state = world.getBlockState(pos);
+        if (!state.getFluidState().isIn(FluidTags.WATER)) return "there is no water there";
+        // Hulls brush through soft underwater and floating plants (seagrass, kelp, rushes, iris, lily pads).
+        // Reed beds stay solid to boats, as they are to vanilla boats, and so do waterlogged solid blocks.
+        if (!passablePlant(world, pos, state))
+            return "the water holds " + state.getBlock().getName().getString();
+        var above = world.getBlockState(pos.up());
+        if (!above.isAir()
+                && (!above.getFluidState().isEmpty()
+                        || !above.isOf(Blocks.LILY_PAD) && !passablePlant(world, pos.up(), above)))
+            return above.getBlock().getName().getString() + " sits on the water";
+        var head = world.getBlockState(pos.up(2));
+        if (!head.getCollisionShape(world, pos.up(2)).isEmpty())
+            return head.getBlock().getName().getString() + " leaves too little headroom above the water";
+        return null;
+    }
+
+    private static boolean passablePlant(ServerWorld world, BlockPos pos, net.minecraft.block.BlockState state) {
+        if (state.isOf(Blocks.WATER)
+                || state.getBlock() instanceof dev.riversandroots.beaver.engineering.BeaverPoolWaterBlock) return true;
+        return !(state.getBlock() instanceof dev.riversandroots.block.ReedBedBlock)
+                && state.getCollisionShape(world, pos).isEmpty()
+                && !state.isOf(Blocks.BUBBLE_COLUMN);
+    }
+
     /** Distance is earned by measured connected water, never by selecting a larger radius alone. */
     static int excursionLimit(Evidence evidence) {
         int measured = (int) Math.floor(evidence.maxSpan * .85);

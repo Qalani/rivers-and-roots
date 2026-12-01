@@ -207,8 +207,8 @@ public final class TransportSkiffGameTests implements FabricGameTest {
         hull.drivePose(pose, false);
         double ordinary = hull.getPos().distanceTo(original);
         test.assertTrue(
-                ordinary > .064 && ordinary < .066,
-                "Base transport physically moves at the existing relaxed cruise cap");
+                Math.abs(ordinary - FisherySkiffEntity.DELIVERY_CRUISE_STEP) < .001,
+                "Base transport physically moves at the working delivery cruise cap");
         hull.setPosition(original);
         test.assertTrue(
                 hull.setTransportModule(0, new ItemStack(TransportSkiffModules.SPEED.getLast())),
@@ -218,6 +218,8 @@ public final class TransportSkiffGameTests implements FabricGameTest {
         test.assertTrue(
                 Math.abs(fast / ordinary - 1.8) < .001,
                 "The speed multiplier increases actual swept travel, not just the route clock");
+        // Start the bank check from the launch point: one fast stride would already reach the wall line.
+        hull.setPosition(original);
         BlockPos wall = start.east();
         for (int z = -2; z <= 2; z++) {
             test.getWorld()

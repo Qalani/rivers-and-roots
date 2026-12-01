@@ -324,11 +324,11 @@ final class TransportRoutePlanner {
             if (stamp != watch.revision || present != watch.loaded) {
                 watch.revision = stamp;
                 watch.loaded = present;
-                watch.epoch++;
-                queueCheck(watch);
-                if (!present) {
-                    withdrawChunk(ChunkPos.toLong(watch.representative.getX() >> 4, watch.representative.getZ() >> 4));
-                    geometryChanged = true;
+                // Water that unloads keeps its last verified state: nothing changes there while it is
+                // unloaded, and hulls stop at loaded terrain. Its cells are checked again once it loads.
+                if (present) {
+                    watch.epoch++;
+                    queueCheck(watch);
                 }
             }
         }
@@ -373,17 +373,6 @@ final class TransportRoutePlanner {
             watch.checkingEpoch = watch.epoch;
             rechecks.addLast(watch);
         }
-    }
-
-    private void withdrawChunk(long chunk) {
-        if (routes.values()
-                .removeIf(r -> r.path().stream().anyMatch(p -> ChunkPos.toLong(p.getX() >> 4, p.getZ() >> 4) == chunk)))
-            publishRoutes();
-        for (var query : exact.values())
-            if (query.path.stream().anyMatch(p -> ChunkPos.toLong(p.getX() >> 4, p.getZ() >> 4) == chunk)) {
-                query.path = List.of();
-                query.done = false;
-            }
     }
 
     private void withdrawCell(BlockPos pos) {
@@ -601,6 +590,8 @@ final class TransportRoutePlanner {
     private boolean walkable(ServerWorld world, int index) {
         Node node = nodes.get(index);
         var watch = chunks.get(node.chunk);
+        // Unloaded water counts only if it was seen navigable while loaded; it is never read or loaded here.
+        if (!loaded(world, node.pos)) return node.navigationEpoch != 0 && node.navigable;
         if (node.navigationEpoch != watch.epoch) {
             boolean next = navigable(world, node.pos);
             navigationChecks++;

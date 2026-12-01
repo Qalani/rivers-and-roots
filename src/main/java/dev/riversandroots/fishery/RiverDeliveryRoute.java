@@ -12,8 +12,8 @@ import net.minecraft.util.math.Direction;
 final class RiverDeliveryRoute {
     // A route shown by the shared hub planner must fit the dispatch search as well.
     // Traversal remains incremental; these are memory bounds, never work-per-tick limits.
-    static final int BASE_STEPS = 160,
-            MAX_STEPS = 320,
+    static final int BASE_STEPS = 320,
+            MAX_STEPS = 640,
             MAX_VISITED = ConnectedRiverScanner.MAX_WATER_CELLS,
             MAX_INDEXED = ConnectedRiverScanner.MAX_WATER_CELLS;
     private final RiverSurveyTableBlockEntity table;

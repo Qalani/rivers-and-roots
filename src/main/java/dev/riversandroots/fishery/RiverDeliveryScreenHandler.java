@@ -18,9 +18,18 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
-/** All controls are validated by the current nearby server-side menu. Filter slot is a read-only sample. */
+/**
+ * All controls are validated by the current nearby server-side menu. The sample slots are ghost slots: clicking one
+ * with an item copies that item into the cargo filter without taking it, and clicking with an empty hand clears it.
+ */
 public final class RiverDeliveryScreenHandler extends ScreenHandler {
-    public static final int PROPERTY_COUNT = 20, FILTER_SLOT = 63;
+    public static final int PROPERTY_COUNT = 22,
+            FILTER_SLOT = 63,
+            RETURN_FILTER_SLOT = FILTER_SLOT + CargoFilter.SLOTS,
+            FILTER_END = RETURN_FILTER_SLOT + CargoFilter.SLOTS;
+    /** Menu-local layout of the two sample grids, three columns by two rows each. */
+    public static final int FILTER_X = 232, FILTER_Y = 94, RETURN_FILTER_Y = 146;
+
     private final Inventory inventory;
     private final PropertyDelegate properties;
 
@@ -58,26 +67,61 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
             for (int col = 0; col < 9; col++)
                 addSlot(new Slot(player, col + row * 9 + 9, 35 + col * 18, 154 + row * 18));
         for (int col = 0; col < 9; col++) addSlot(new Slot(player, col, 35 + col * 18, 212));
-        Inventory sample = landing == null
-                ? new SimpleInventory(1)
-                : new SimpleInventory(1) {
+        addSamples(landing, false, FILTER_Y);
+        addSamples(landing, true, RETURN_FILTER_Y);
+        addProperties(properties);
+    }
+
+    private void addSamples(@Nullable RiverDeliveryLandingBlockEntity landing, boolean returning, int top) {
+        Inventory samples = landing == null
+                ? new SimpleInventory(CargoFilter.SLOTS)
+                : new SimpleInventory(CargoFilter.SLOTS) {
                     @Override
                     public ItemStack getStack(int slot) {
-                        return landing.filterStack();
+                        return (returning ? landing.returnCargoFilter() : landing.cargoFilter()).sample(slot);
                     }
                 };
-        addSlot(new Slot(sample, 0, 184, 43) {
-            @Override
-            public boolean canInsert(ItemStack stack) {
-                return false;
-            }
+        for (int i = 0; i < CargoFilter.SLOTS; i++)
+            addSlot(new Slot(samples, i, FILTER_X + (i % 3) * 18, top + (i / 3) * 18) {
+                @Override
+                public boolean canInsert(ItemStack stack) {
+                    return false;
+                }
 
-            @Override
-            public boolean canTakeItems(PlayerEntity player) {
-                return false;
-            }
-        });
-        addProperties(properties);
+                @Override
+                public boolean canTakeItems(PlayerEntity player) {
+                    return false;
+                }
+            });
+    }
+
+    public static boolean isSampleSlot(int index) {
+        return index >= FILTER_SLOT && index < FILTER_END;
+    }
+
+    /** Ghost-slot clicks edit the filter only; the cursor stack is never moved or consumed. */
+    @Override
+    public void onSlotClick(
+            int slotIndex, int button, net.minecraft.screen.slot.SlotActionType actionType, PlayerEntity player) {
+        if (!isSampleSlot(slotIndex)) {
+            super.onSlotClick(slotIndex, button, actionType, player);
+            return;
+        }
+        if (landing == null
+                || player.getWorld().isClient
+                || player.currentScreenHandler != this
+                || !canUse(player)
+                || !player.canModifyAt(player.getWorld(), landing.getPos())) return;
+        if (actionType != net.minecraft.screen.slot.SlotActionType.PICKUP
+                && actionType != net.minecraft.screen.slot.SlotActionType.QUICK_MOVE) return;
+        boolean returning = slotIndex >= RETURN_FILTER_SLOT;
+        int slot = slotIndex - (returning ? RETURN_FILTER_SLOT : FILTER_SLOT);
+        // Shift-click or right-click clears; a left click copies the carried item, or clears with an empty hand.
+        ItemStack sample = actionType == net.minecraft.screen.slot.SlotActionType.QUICK_MOVE || button == 1
+                ? ItemStack.EMPTY
+                : getCursorStack();
+        if (returning) landing.setReturnFilter(landing.returnCargoFilter().withSlot(slot, sample));
+        else landing.setFilter(landing.cargoFilter().withSlot(slot, sample));
     }
 
     public int statusId() {
@@ -116,6 +160,19 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
 
     public ItemStack filterStack() {
         return getSlot(FILTER_SLOT).getStack().copy();
+    }
+
+    public boolean hasFilter(boolean returning) {
+        return !getSlot(returning ? RETURN_FILTER_SLOT : FILTER_SLOT).getStack().isEmpty();
+    }
+
+    public boolean returnCargoEnabled() {
+        return properties.get(20) != 0;
+    }
+
+    /** A route change or release waits for the fleet to come home. */
+    public boolean routeChangePending() {
+        return properties.get(21) != 0;
     }
 
     public boolean canClearRoute() {
@@ -175,7 +232,7 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
                 yield true;
             }
             case 1 -> landing.requestReturn();
-            case 2 -> landing.clearRoute();
+            case 2 -> landing.clearRoute() || landing.requestClear();
             case 3 -> {
                 String blocker = landing.rotationBlocker();
                 if (!blocker.isEmpty()) {
@@ -190,6 +247,10 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
                                         : "No clear surface water found beside this landing. Clear the water beside its deck first."),
                         true);
                 yield rotated;
+            }
+            case 4 -> {
+                landing.setReturnCargoEnabled(!landing.returnCargoEnabled());
+                yield true;
             }
             default -> false;
         };

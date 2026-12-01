@@ -99,6 +99,7 @@
       "dev.riversandroots.fishery.TransportRoundTripControlGameTests",
       "dev.riversandroots.fishery.TransportRouteCacheGameTests",
       "dev.riversandroots.fishery.DeliveryRoundTripCapacityGameTests",
+      "dev.riversandroots.fishery.TransportUsabilityGameTests",
       "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests"
     ]
   },

@@ -238,7 +238,8 @@ public final class DeliveryLoadingRecoveryGameTests implements FabricGameTest {
                     boat.getUuid().equals(identity) && boat.getCrewNickname().equals(crew),
                     "Recovery preserves the actual boat and crew");
             test.assertTrue(
-                    boat.getPos().distanceTo(previous[0]) < .12,
+                    boat.getPos().distanceTo(previous[0])
+                            < FisherySkiffEntity.DELIVERY_CRUISE_STEP * boat.transportSpeedMultiplier() + .01,
                     "The craft approaches and travels at ordinary physical speed");
             previous[0] = boat.getPos();
             var worker = f.source.loadedWorker();
