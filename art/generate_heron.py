@@ -359,8 +359,13 @@ def flex_wing_hands(out,rising,air):
     out[INDEX['mesh_leftWingHand']][2]+=droop;out[INDEX['mesh_rightWingHand']][2]-=droop
     out[INDEX['mesh_leftWingHand']][0]+=sweep;out[INDEX['mesh_rightWingHand']][0]+=sweep
 
-# Sleep: neck drawn in, head turned to lie back over the shoulders (yaws mirror per bird).
-SLEEP={'LOWER_NECK_PITCH':-.75,'LOWER_NECK_YAW':.8,'UPPER_NECK_PITCH':2.2,'HEAD_PITCH':1.2,'HEAD_YAW':1.2}
+# Sleep: neck folded back into the shoulder feathers and the head laid along the flank with the bill pointing
+# back, tucked under that side's wing; the wing rolls out a little and stands slightly off the body to cover it.
+# Tuned against the cuboids (art/README.md, "Sleeping tuck"): no head volume inside the wing, at most ~15% of the
+# skull nestled into the flank on the side the wing hides, and the bill almost wholly under the wing.
+# Yaw, roll and the wing terms mirror per bird.
+SLEEP={'LOWER_NECK_PITCH':-2.01,'LOWER_NECK_YAW':.61,'UPPER_NECK_PITCH':-.78,'UPPER_NECK_YAW':-.78,
+       'HEAD_PITCH':-.37,'HEAD_YAW':1.17,'HEAD_ROLL':1.05,'WING_ROLL':-.35,'WING_OUT':.83}
 
 def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
          limb_distance=0, head_yaw=0, head_pitch=0, struck=True, base=True):
@@ -426,11 +431,20 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
         out[INDEX['body']][2]-=.025*side*action
         out[INDEX['body']][4]-=.06*math.sin(time_ticks*math.pi/40)*action
         if phase==11:
-            out[INDEX['lowerNeck']][0]+=SLEEP['LOWER_NECK_PITCH']*action
-            out[INDEX['lowerNeck']][1]+=SLEEP['LOWER_NECK_YAW']*side*action
-            out[INDEX['upperNeck']][0]+=SLEEP['UPPER_NECK_PITCH']*action
-            out[INDEX['head']][0]+=SLEEP['HEAD_PITCH']*action
-            out[INDEX['head']][1]+=SLEEP['HEAD_YAW']*side*action
+            # Staged so nothing passes through the wing or body on the way in: the neck folds back first, the
+            # head turns aside a little later, and the wing lifts early, briefly higher, then settles.
+            fold=min(1.0,action*1.1);turn=clamp((action-.2)/.8)
+            lift=min(1.0,action*2)+4*action*(1-action)
+            out[INDEX['lowerNeck']][0]+=SLEEP['LOWER_NECK_PITCH']*fold
+            out[INDEX['lowerNeck']][1]+=SLEEP['LOWER_NECK_YAW']*side*turn
+            out[INDEX['upperNeck']][0]+=SLEEP['UPPER_NECK_PITCH']*fold
+            out[INDEX['upperNeck']][1]+=SLEEP['UPPER_NECK_YAW']*side*turn
+            out[INDEX['head']][0]+=SLEEP['HEAD_PITCH']*fold
+            out[INDEX['head']][1]+=SLEEP['HEAD_YAW']*side*turn
+            out[INDEX['head']][2]+=SLEEP['HEAD_ROLL']*side*turn
+            wing='leftWing' if side>0 else 'rightWing'
+            out[INDEX[wing]][2]+=SLEEP['WING_ROLL']*side*lift
+            out[INDEX[wing]][3]+=SLEEP['WING_OUT']*side*lift
     if phase==12:
         clock=idle*math.pi*2;breathing=math.sin(clock*2)
         out[INDEX['body']][4]+=(.6+.08*breathing)*action

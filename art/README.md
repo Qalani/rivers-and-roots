@@ -107,6 +107,18 @@ Chicks use the entity's gradual 0.55-to-1.0 growth scale exactly once. The model
 adds a subtly broader torso, shorter neck and larger head, fading smoothly to
 the original adult proportions. It does not apply another baby half-scale.
 
+### Sleeping tuck
+
+Asleep, the heron folds its neck back into the shoulder feathers and lays its head
+along one flank with the bill pointing back, tucked under that side's wing. The
+wing rolls out about 20° and stands slightly off the body to cover it; which side
+is chosen per bird. The `SLEEP` constants in `generate_heron.py` were tuned
+against the actual cuboids: no head volume inside the wing, about 4% of the head
+nestled into the flank where the wing hides it, and roughly 87% of the head
+covered by the wing seen from that side. Settling in is staged so the head never
+passes through the wing on the way: the neck folds first, the head turns aside a
+little later, and the wing lifts early and briefly higher before settling.
+
 ## Previews and checks
 
 `heron-animation-showcase.gif` demonstrates the behaviour poses in a fixed

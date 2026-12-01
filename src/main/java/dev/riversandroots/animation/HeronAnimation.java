@@ -97,11 +97,15 @@ public final class HeronAnimation {
     private static final float HAND_FLICK_LIFT = 0.22F;
     private static final float HAND_FOLD_SWEEP = 0.55F;
     private static final float TAIL_FLIGHT_FOLD = -0.3926991F;
-    private static final float SLEEP_LOWER_NECK_PITCH = -0.75F;
-    private static final float SLEEP_LOWER_NECK_YAW = 0.8F;
-    private static final float SLEEP_UPPER_NECK_PITCH = 2.2F;
-    private static final float SLEEP_HEAD_PITCH = 1.2F;
-    private static final float SLEEP_HEAD_YAW = 1.2F;
+    private static final float SLEEP_LOWER_NECK_PITCH = -2.01F;
+    private static final float SLEEP_LOWER_NECK_YAW = 0.61F;
+    private static final float SLEEP_UPPER_NECK_PITCH = -0.78F;
+    private static final float SLEEP_UPPER_NECK_YAW = -0.78F;
+    private static final float SLEEP_HEAD_PITCH = -0.37F;
+    private static final float SLEEP_HEAD_YAW = 1.17F;
+    private static final float SLEEP_HEAD_ROLL = 1.05F;
+    private static final float SLEEP_WING_ROLL = -0.35F;
+    private static final float SLEEP_WING_OUT = 0.83F;
     private static final float THIGH_REST = 0.1570796F;
     private static final float ANKLE_REST = -0.296706F;
     private static final float TOE_REST = 0.1745329F;
@@ -530,12 +534,22 @@ public final class HeronAnimation {
             out.add(BODY, ROLL, -0.025F * side * action);
             out.add(BODY, Y, -0.06F * (float) Math.sin(timeTicks * Math.PI / 40.0F) * action);
             if (phase == SLEEPING) {
-                // Neck drawn in and the head turned to lie back over the shoulders.
-                out.add(LOWER_NECK, PITCH, SLEEP_LOWER_NECK_PITCH * action);
-                out.add(LOWER_NECK, YAW, SLEEP_LOWER_NECK_YAW * side * action);
-                out.add(UPPER_NECK, PITCH, SLEEP_UPPER_NECK_PITCH * action);
-                out.add(HEAD, PITCH, SLEEP_HEAD_PITCH * action);
-                out.add(HEAD, YAW, SLEEP_HEAD_YAW * side * action);
+                // Neck folded back into the shoulder feathers, head along the flank with the bill pointing back,
+                // tucked under that side's wing, which rolls out a little and stands slightly off the body.
+                // Staged so nothing passes through the wing or body on the way in: the neck folds back first, the
+                // head turns aside a little later, and the wing lifts early, briefly higher, then settles.
+                float fold = Math.min(1.0F, action * 1.1F), turn = clamp((action - 0.2F) / 0.8F);
+                float lift = Math.min(1.0F, action * 2.0F) + 4.0F * action * (1.0F - action);
+                out.add(LOWER_NECK, PITCH, SLEEP_LOWER_NECK_PITCH * fold);
+                out.add(LOWER_NECK, YAW, SLEEP_LOWER_NECK_YAW * side * turn);
+                out.add(UPPER_NECK, PITCH, SLEEP_UPPER_NECK_PITCH * fold);
+                out.add(UPPER_NECK, YAW, SLEEP_UPPER_NECK_YAW * side * turn);
+                out.add(HEAD, PITCH, SLEEP_HEAD_PITCH * fold);
+                out.add(HEAD, YAW, SLEEP_HEAD_YAW * side * turn);
+                out.add(HEAD, ROLL, SLEEP_HEAD_ROLL * side * turn);
+                int wing = side > 0.0F ? LEFT_WING : RIGHT_WING;
+                out.add(wing, ROLL, SLEEP_WING_ROLL * side * lift);
+                out.add(wing, X, SLEEP_WING_OUT * side * lift);
             }
         }
         if (phase == SHELTERING) {
