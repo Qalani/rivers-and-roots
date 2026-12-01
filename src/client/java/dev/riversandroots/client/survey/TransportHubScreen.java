@@ -43,16 +43,7 @@ public final class TransportHubScreen extends Screen {
     /** Landing status id: a route change or release is waiting for the fleet to come home. */
     private static final int SWITCHING_AFTER_TRIP = 25;
 
-    private ButtonWidget routesTab,
-            fleetTab,
-            sourceButton,
-            destinationButton,
-            link,
-            focus,
-            assign,
-            pause,
-            back,
-            clear;
+    private ButtonWidget routesTab, fleetTab, sourceButton, destinationButton, link, focus, assign, pause, back, clear;
 
     public TransportHubScreen(TransportHubPayload payload) {
         super(Text.literal("Transport Hub"));
@@ -243,7 +234,8 @@ public final class TransportHubScreen extends Screen {
                         ? "Launch a Transport Skiff in front of this landing and seat a River Crew. A landing with a route takes it on by itself."
                         : home(b) ? "This skiff already works " + name(s) + "'s route." : assignmentMessage(b))));
         focus.active = fleet ? b != null : d != null;
-        focus.setTooltip(Tooltip.of(Text.literal(fleet ? "Centre the view on the selected skiff." : "Centre the view on B.")));
+        focus.setTooltip(
+                Tooltip.of(Text.literal(fleet ? "Centre the view on the selected skiff." : "Centre the view on B.")));
         pause.active = cooldown == 0 && s != null;
         back.active = cooldown == 0 && s != null && s.assigned() > 0;
         clear.active = cooldown == 0 && s != null && (s.hasDestination() || s.assigned() > 0);
@@ -496,8 +488,7 @@ public final class TransportHubScreen extends Screen {
                             + (home(hovered) ? "" : "\nSelect it, then Assign skiff.")),
                     mouseX,
                     mouseY);
-        }
-        else if (hoveredMarker != null && inMap(mouseX, mouseY))
+        } else if (hoveredMarker != null && inMap(mouseX, mouseY))
             context.drawTooltip(
                     textRenderer, Text.literal(landingDetails(landing(hoveredMarker.pos()))), mouseX, mouseY);
         else if (hoveredRoute != null && inMap(mouseX, mouseY)) {
@@ -726,7 +717,12 @@ public final class TransportHubScreen extends Screen {
 
     /** Assigned boats not in the snapshot: stowed while they cross unloaded river. */
     private int away(@Nullable TransportHubPayload.LandingView s) {
-        return s == null ? 0 : Math.max(0, s.assigned() - (int) candidates().stream().filter(this::home).count());
+        return s == null
+                ? 0
+                : Math.max(
+                        0,
+                        s.assigned()
+                                - (int) candidates().stream().filter(this::home).count());
     }
 
     private String statusText(int status) {
@@ -794,8 +790,9 @@ public final class TransportHubScreen extends Screen {
                 false);
         if (rows.isEmpty()) {
             var lines = textRenderer.wrapLines(
-                    Text.literal("No skiff at " + s.name()
-                            + "'s berths. Launch a Transport Skiff in front of it and seat a River Crew; it joins by itself."),
+                    Text.literal(
+                            "No skiff at " + s.name()
+                                    + "'s berths. Launch a Transport Skiff in front of it and seat a River Crew; it joins by itself."),
                     w - 4);
             for (int i = 0; i < Math.min(2, lines.size()); i++)
                 context.drawText(textRenderer, lines.get(i), x + 2, ROSTER_TOP + 2 + i * 10, NOTE, false);
@@ -809,7 +806,8 @@ public final class TransportHubScreen extends Screen {
             context.fill(x, y, x + 3, y + ROW - 2, rosterColor(b));
             String tag = fleetBoat ? "Fleet" : "Nearby";
             int tagWidth = textRenderer.getWidth(tag);
-            context.drawText(textRenderer, trim(b.name(), w - tagWidth - 14), x + 6, y + 2, selected ? NOTE : INK, false);
+            context.drawText(
+                    textRenderer, trim(b.name(), w - tagWidth - 14), x + 6, y + 2, selected ? NOTE : INK, false);
             context.drawText(
                     textRenderer,
                     tag,
@@ -882,7 +880,9 @@ public final class TransportHubScreen extends Screen {
                         blocked ? NEEDED : s.hasDestination() ? DONE : UNKNOWN,
                         blocked
                                 ? statusText(status) + "."
-                                : s.hasDestination() ? "Open water joins A and B." : "Checked when the route is linked."),
+                                : s.hasDestination()
+                                        ? "Open water joins A and B."
+                                        : "Checked when the route is linked."),
                 new Check(
                         "Cargo",
                         noCargo ? NEEDED : moving ? DONE : UNKNOWN,
@@ -936,7 +936,12 @@ public final class TransportHubScreen extends Screen {
             long done = checks.stream().filter(c -> c.state() == DONE).count();
             checklistTop = y;
             context.drawText(
-                    textRenderer, trim("Setup · " + done + " of " + checks.size() + " done", textWidth), x, y, MUTED, false);
+                    textRenderer,
+                    trim("Setup · " + done + " of " + checks.size() + " done", textWidth),
+                    x,
+                    y,
+                    MUTED,
+                    false);
             y += 11;
             int column = textWidth / 2;
             for (int i = 0; i < checks.size(); i++) {
@@ -981,9 +986,8 @@ public final class TransportHubScreen extends Screen {
         // Status 0 tells the player to use a hub; here, say what to do in it.
         boolean linked = s.hasDestination();
         String status = linked ? statusText(s.status()) : "Not linked yet";
-        String hint = linked
-                ? statusHint(s)
-                : "Choose B with the button above or by clicking a route line, then Link route.";
+        String hint =
+                linked ? statusHint(s) : "Choose B with the button above or by clicking a route line, then Link route.";
         int color = linked ? statusColor(s.status()) : SurveyBeaverSites.NEEDS_RESTORATION_COLOR;
         context.fill(x, y, x + 3, y + 8, color);
         context.drawText(textRenderer, trim(status, textWidth - 6), x + 6, y, color, false);

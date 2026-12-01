@@ -9,9 +9,38 @@ import java.util.Set;
  */
 public final class LandingNames {
     static final List<String> PLACES = List.of(
-            "Reedbank", "Willow", "Alder", "Heron", "Kingfisher", "Otter", "Mill", "Ferry", "Osier", "Sedge",
-            "Bramble", "Hazel", "Birch", "Marsh", "Fen", "Brook", "Weir", "Ford", "Lily", "Iris", "Moss", "Pebble",
-            "Mallard", "Dipper", "Wagtail", "Vole", "Beaver", "Salmon", "Trout", "Bream", "Rush", "Cress");
+            "Reedbank",
+            "Willow",
+            "Alder",
+            "Heron",
+            "Kingfisher",
+            "Otter",
+            "Mill",
+            "Ferry",
+            "Osier",
+            "Sedge",
+            "Bramble",
+            "Hazel",
+            "Birch",
+            "Marsh",
+            "Fen",
+            "Brook",
+            "Weir",
+            "Ford",
+            "Lily",
+            "Iris",
+            "Moss",
+            "Pebble",
+            "Mallard",
+            "Dipper",
+            "Wagtail",
+            "Vole",
+            "Beaver",
+            "Salmon",
+            "Trout",
+            "Bream",
+            "Rush",
+            "Cress");
     static final List<String> KINDS = List.of("Landing", "Wharf", "Quay", "Staithe", "Jetty", "Moorings");
 
     /** Places and kinds both advance, so neighbours differ in both words; coprime with every list size. */
@@ -30,7 +59,11 @@ public final class LandingNames {
 
     /** The first free name for this seed. When every name is taken, a number keeps it unique. */
     public static String pick(long seed, Set<String> taken) {
-        int start = Math.floorMod(Long.hashCode(seed * 0x9E3779B97F4A7C15L), count());
+        // Block positions keep X in the high bits; a full 64-bit mix lets every coordinate change the choice.
+        long h = seed;
+        h = (h ^ (h >>> 33)) * 0xFF51AFD7ED558CCDL;
+        h = (h ^ (h >>> 33)) * 0xC4CEB9FE1A85EC53L;
+        int start = Math.floorMod(h ^ (h >>> 33), count());
         for (int n = 0; n < count(); n++) {
             String candidate = name(start + n * STRIDE);
             if (!taken.contains(candidate)) return candidate;

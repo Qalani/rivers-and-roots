@@ -38,7 +38,8 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         playerInventoryTitleX = 35;
         playerInventoryTitleY = 142;
         savedName = title.getString();
-        if (pendingRoute != null && pendingRoute.syncId() == handler.syncId) destinationName = pendingRoute.destinationName();
+        if (pendingRoute != null && pendingRoute.syncId() == handler.syncId)
+            destinationName = pendingRoute.destinationName();
         pendingRoute = null;
     }
 
