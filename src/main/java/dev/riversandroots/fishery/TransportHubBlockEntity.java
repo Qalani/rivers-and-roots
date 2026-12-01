@@ -81,7 +81,7 @@ public final class TransportHubBlockEntity extends BlockEntity {
                 return "No clear route found. Check the marked fronts, matching water levels and loaded water within range. Opening a passage automatically retries the cached search.";
             return planner.limited()
                     ? "Routes found in the checked area are cached. Some distant connections reached the safe search limit."
-                    : "Routes cached. Click a glowing river route to choose its direction and cargo.";
+                    : "Routes cached. Click a route line to choose its direction, then Link route.";
         }
         return notice;
     }

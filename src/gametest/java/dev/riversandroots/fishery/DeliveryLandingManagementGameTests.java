@@ -315,8 +315,10 @@ public final class DeliveryLandingManagementGameTests implements FabricGameTest 
                     "Hub labels read the actual persisted custom landing name");
             test.assertTrue(
                     RiverDeliveryScreenHandler.handleRename(player, new RenameLandingPayload(41, "   "))
-                            && source.getCustomName() == null,
-                    "Clearing the field restores the default container name");
+                            && source.getCustomName() != null
+                            && source.getDisplayName().getString().equals(source.generatedName(test.getWorld()))
+                            && !source.getDisplayName().getString().equals("Delivery Landing"),
+                    "Clearing the field restores a generated name rather than the shared default");
             test.assertTrue(
                     source.generationId().equals(generation)
                             && source.destinationMatches(target)
@@ -326,6 +328,66 @@ public final class DeliveryLandingManagementGameTests implements FabricGameTest 
             close(player);
         }
         test.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "landing_name_generation", tickLimit = 40)
+    public void unnamedLandingsTakeDistinctGeneratedNamesAndKeepPlayerNames(TestContext test) {
+        var named = landing(test, new BlockPos(1, 2, 1));
+        named.setLandingName("Otter's Reach");
+        List<RiverDeliveryLandingBlockEntity> fresh = List.of(
+                landing(test, new BlockPos(3, 2, 1)),
+                landing(test, new BlockPos(5, 2, 1)),
+                landing(test, new BlockPos(7, 2, 1)));
+        test.assertTrue(fresh.getFirst().getCustomName() == null, "A freshly placed landing starts unnamed");
+        test.runAtTick(5, () -> {
+            java.util.Set<String> names = new java.util.HashSet<>();
+            names.add(named.getDisplayName().getString());
+            for (var landing : fresh) names.add(landing.getDisplayName().getString());
+            test.assertTrue(
+                    names.size() == 4 && !names.contains("Delivery Landing"),
+                    "Each nearby landing reads differently in the hub: " + names);
+            test.assertTrue(
+                    named.getDisplayName().getString().equals("Otter's Reach"),
+                    "A name the player chose is never replaced");
+            var restored = new RiverDeliveryLandingBlockEntity(
+                    fresh.getFirst().getPos(), fresh.getFirst().getCachedState());
+            restored.setWorld(test.getWorld());
+            restored.read(
+                    fresh.getFirst().createNbt(test.getWorld().getRegistryManager()),
+                    test.getWorld().getRegistryManager());
+            test.assertTrue(
+                    restored.getDisplayName().equals(fresh.getFirst().getDisplayName()),
+                    "A generated name is saved like any other and does not change on reload");
+            test.complete();
+        });
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "landing_destination_name", tickLimit = 60)
+    public void aLandingMenuNamesItsDestinationAndFollowsARename(TestContext test) {
+        var source = landing(test, new BlockPos(3, 2, 3));
+        var target = landing(test, new BlockPos(7, 2, 3));
+        target.setLandingName("Willow Wharf");
+        test.assertTrue(source.destinationName().isEmpty(), "An unlinked landing has no destination name");
+        test.assertTrue(source.configureDestination(target), "The fixture links two landings");
+        test.assertTrue(
+                source.destinationName().equals("Willow Wharf"), "Linking records the destination's current name");
+        target.setLandingName("Heron Steps");
+        test.runAtTick(30, () -> {
+            test.assertTrue(
+                    source.destinationName().equals("Heron Steps"),
+                    "A rename at the loaded destination reaches the sending landing's menu");
+            var restored = new RiverDeliveryLandingBlockEntity(source.getPos(), source.getCachedState());
+            restored.setWorld(test.getWorld());
+            restored.read(
+                    source.createNbt(test.getWorld().getRegistryManager()), test.getWorld().getRegistryManager());
+            test.assertTrue(
+                    restored.destinationName().equals("Heron Steps"),
+                    "The name is saved, for when the destination is not loaded");
+            test.assertTrue(
+                    source.requestClear() && source.destination() == null && source.destinationName().isEmpty(),
+                    "Clearing the route forgets the destination name");
+            test.complete();
+        });
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "landing_name_authority")
