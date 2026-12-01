@@ -58,16 +58,12 @@ public final class BeaverAdaptiveEngineeringGameTests implements FabricGameTest 
         // Coordinate-dependent dam shoulders can already form a natural ascent at
         // some origins. Select a nearby real terrain case that still needs cuts;
         // keep every excavation, autonomous construction and entry assertion below.
+        // GameTests run at a random origin each time, and at some origins none of
+        // the original eight offsets needs cuts. Replaying three such recorded
+        // failures found a working offset at indices 9, 10 and 12 of this list;
+        // the extra offsets are only tried after the original eight.
         ExcavationFixture selected = null;
-        for (BlockPos offset : List.of(
-                BlockPos.ORIGIN,
-                new BlockPos(1, 0, 0),
-                new BlockPos(0, 0, 1),
-                new BlockPos(-1, 0, 0),
-                new BlockPos(0, 0, -1),
-                new BlockPos(1, 0, 1),
-                new BlockPos(-1, 0, -1),
-                new BlockPos(2, 0, -1))) {
+        for (BlockPos offset : excavationOffsets()) {
             BlockPos candidateOrigin = base.add(offset);
             prepare(world, candidateOrigin, Profile.ABRUPT_SOIL);
             List<BlockPos> candidateTrees = trees(world, candidateOrigin, Profile.ABRUPT_SOIL);
@@ -670,6 +666,25 @@ public final class BeaverAdaptiveEngineeringGameTests implements FabricGameTest 
                 + ",control="
                 + new Vec3d(control.getTargetX(), control.getTargetY(), control.getTargetZ()).subtract(Vec3d.of(anchor))
                 + "}";
+    }
+
+    /** The original eight offsets in their original order, then every other offset up to two blocks away. */
+    private static List<BlockPos> excavationOffsets() {
+        List<BlockPos> offsets = new ArrayList<>(List.of(
+                BlockPos.ORIGIN,
+                new BlockPos(1, 0, 0),
+                new BlockPos(0, 0, 1),
+                new BlockPos(-1, 0, 0),
+                new BlockPos(0, 0, -1),
+                new BlockPos(1, 0, 1),
+                new BlockPos(-1, 0, -1),
+                new BlockPos(2, 0, -1)));
+        for (int dx = -2; dx <= 2; dx++)
+            for (int dz = -2; dz <= 2; dz++) {
+                BlockPos offset = new BlockPos(dx, 0, dz);
+                if (!offsets.contains(offset)) offsets.add(offset);
+            }
+        return offsets;
     }
 
     private static BeaverPondPlanner finish(
