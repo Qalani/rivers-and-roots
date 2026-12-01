@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
  * beaver within 64 blocks of a leftover colony joins it, and once that colony starts building the beaver works
  * instead of doing what its own test expects. Those tests failed intermittently, depending on how far the leftover
  * colony's planning had progressed. Every test of the previous batch has finished when the next batch starts, so its
- * leftovers can be removed safely. {@code TestStructurePlacerMixin} also starts each batch on untouched ground.
+ * leftovers can be removed safely.
  */
 public final class GameTestIsolation {
     private static final Logger LOGGER = LoggerFactory.getLogger("riversandroots-test");
