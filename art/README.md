@@ -1,48 +1,60 @@
 # Heron model and animation source
 
-The heron is an original grey heron (*Ardea cinerea*) model and texture made for
-Rivers and Roots and covered by the project's MIT license. Releases 1.2.0 to
-1.29.0 used a model adapted from Exotic Birds; nothing from it remains.
+The heron is a grey heron (*Ardea cinerea*) model and texture made for Rivers
+and Roots and covered by the project's MIT license. Releases 1.2.0 to
+1.29.0 used a model adapted from Exotic Birds. Its texture and shapes are gone;
+the rig still uses that model's joint positions and rest angles, which the
+animations were built around.
 
 ## Design
 
-`heron_design.py` defines the model as plain data and paints its texture:
+The heron's shape lives in `heron.bbmodel`, a Blockbench Generic Model, and is
+edited there. It has 115 cuboids: layered covert and primary feathers on each
+wing, breast plumes, a swept crest, a three-part tapering bill, and toes with a
+hind toe. Each wing has a wrist bone (`mesh_leftWingHand`/`mesh_rightWingHand`)
+halfway along it, carrying the outer half of the wing so the hands can flex.
+Empty control bones (`body`, `lowerNeck`, `upperNeck` at mid-neck, `head`, the
+wings, legs and `tail`) carry the animation; the shapes hang from them.
 
-- **Shape:** 32 cuboids hang from the animation rig's joints (torso, neck,
-  head, crest plumes, dagger bill, folded wings with separate primaries, tail,
-  feathered thighs, long tarsi and three forward toes plus a hind toe on each
-  foot). Two tiny eyelids are added by the generator, for 34 cuboids and 33
-  bones in all, the same bones the animations have always driven.
-- **Texture:** the 64×64 texture is laid out automatically from each cuboid's
-  box UV. Every texel is coloured from its position on the bird: white head
-  and neck with a dotted dark streak down the foreneck, a yellow eye with the
-  black stripe sweeping back into the nape plumes, black shoulder patches, grey
-  mantle and coverts, slate and black flight feathers, a yellow bill and
-  yellow-brown legs.
-
-It writes `heron-geometry.json` and `heron-texture.png`. The adult scale is 0.8,
-and the vertical offset is computed so a planted foot rests exactly on the ground.
+`heron_design.py` reads the file, converts it to Minecraft model space, gives
+every cuboid a whole-pixel box-UV layout and paints an original 128×64 texture
+texel by texel from what each cuboid is: white head and neck with a dotted dark
+streak down the foreneck, a yellow eye with the black stripe sweeping back to a
+black-sided crest, black shoulder patches, grey mantle and coverts, slate and
+black primaries, a yellow bill and yellow-brown legs. The UVs and texture in the
+`.bbmodel` are regenerated every run, so paint changes belong in that script.
+Fractional cuboid sizes keep whole-pixel UVs: the Java model uses a negative
+`Dilation`, and the `.bbmodel` gets explicit per-face UVs, so Minecraft and
+Blockbench sample exactly the same texels.
 
 ## Editing and regeneration
 
-Open `heron.bbmodel` in Blockbench to inspect the model, embedded texture and
-**20 animation reference clips**. Play a clip to apply the adult rendering
-scale and the animation controls.
-
-To change the heron, edit `heron_design.py`, then regenerate everything. With
-Python 3, Pillow and NumPy installed, run these from the project root:
+Open `heron.bbmodel` in Blockbench to edit the shape or to play the **20
+animation clips**. Clips play with the adult rendering scale and the animation
+controls. Edit shapes and bones freely; keep the control bone names, and keep
+cuboids unrotated (rotate their bone instead). Then, with Python 3, Pillow and
+NumPy installed, run these from the project root:
 
 ```sh
 python3 art/heron_design.py
 python3 art/generate_heron.py
 ```
 
-`generate_heron.py` defines the rig and normalized animation keyframes and reads
-the design's JSON and PNG. Joint lengths, rest angles, eyelid sizes and the
-fish-holding point are all taken from the design, so the Java pose calculator
-and foot-planting solver follow any change to the legs or wings.
-`HeronAnimationTest` repeats the leg geometry in its independent foot
-kinematics; update those constants if you change the legs.
+`generate_heron.py` defines the animation curves. It writes the Java model and
+pose calculator, the previews, `src/test/resources/.../heron-pose-samples.json`,
+and the texture, UVs, eyelids and clips back into `heron.bbmodel` (your bones and
+cuboids are left as they are). Joint lengths, rest angles, eyelid sizes and the
+fish-holding point are taken from the model, so the Java pose calculator and
+foot-planting solver follow any change to the legs or wings. Two tests guard
+the result: `HeronAnimationParityTest` requires the Java runtime to reproduce the
+generator's poses, and `HeronAnimationTest` repeats the leg geometry in its
+independent foot kinematics (update those constants if you change the legs).
+
+Clip rotations use Blockbench's own convention: keyframes add to a bone's rest
+rotation in the same frame, so pitch and yaw are negated from Minecraft's, as
+the rest rotations are (Blockbench 5.2 `BoneAnimator.displayRotation`). A copy
+of the file whose pitch keyframes had been flipped played the strike upward and
+the wade backward; regenerate the file rather than editing clip keyframes.
 
 It regenerates the Blockbench project, texture copies, model previews, runtime
 mesh and pure Java pose calculator. `heron_model.java.in` and

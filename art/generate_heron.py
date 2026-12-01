@@ -23,38 +23,26 @@ NS = uuid.UUID("85f1ea1d-0b7d-498f-914b-e3eeef1aff78")
 def uid(name):
     return str(uuid.uuid5(NS, name))
 
-# Original grey heron geometry and texture from art/heron_design.py. Empty
-# control bones carry the animations; mesh bones hang from them.
+# Grey heron geometry imported from art/heron.bbmodel, with its original texture,
+# by art/heron_design.py. Empty control bones carry the animations; mesh bones
+# hang from them.
 SOURCE = json.loads((ART / "heron-geometry.json").read_text())
 SOURCE_TEXTURE = ART / SOURCE['texture']['path']
 TEXTURE_SIZE = tuple(SOURCE['texture']['size'])
 ADULT_SCALE = SOURCE['adult_scale']
 EYELIDS = SOURCE['eyelids']
 BEAK_CATCH = tuple(SOURCE['beak_catch'])
-HIP_Y = SOURCE['controls']['leftLeg'][1]
+CONTROLS = {c['name']: c for c in SOURCE['controls']}
+HIP_Y = CONTROLS['leftLeg']['pivot'][1]
 
 # name, parent, Java pivot, rotation (radians), cubes (name, offset, size, UV, colour)
 def make_bones():
-    bones = [
-        ('modelRoot', None, (0, 0, 0), (0,0,0), []),
-        ('body', 'modelRoot', (0,2,-2), (0,0,0), []),
-        ('tail', 'body', (0,0,0), (0,0,0), []),
-        ('leftWing', 'body', (3,0,-2), (0,0,0), []),
-        ('rightWing', 'body', (-3,0,-2), (0,0,0), []),
-        ('lowerNeck', 'body', (0,-1.2,-1.5), (0,0,0), []),
-        ('upperNeck', 'lowerNeck', (0,-4.8,-.5), (0,0,0), []),
-        ('head', 'upperNeck', (0,0,0), (0,0,0), []),
-        ('leftLeg', 'modelRoot', (1,7,.6), (0,0,0), []),
-        ('rightLeg', 'modelRoot', (-1,7,.6), (0,0,0), []),
-    ]
-    absolute_controls = {k: tuple(v) for k, v in SOURCE['controls'].items()}
-    for name,parent,pivot,*_ in bones[1:]:
-        # The design file must build around the same joints the animations drive.
-        if name in absolute_controls:
-            chain=[];current=name
-            while current!='modelRoot':
-                entry=next(b for b in bones if b[0]==current);chain.append(entry[2]);current=entry[1]
-            assert all(abs(sum(p[i] for p in chain)-absolute_controls[name][i])<1e-9 for i in range(3)),name
+    # Animation controls, with pivots relative to their parent control.
+    absolute_controls = {c['name']: tuple(c['pivot']) for c in SOURCE['controls']}
+    bones = [(c['name'], c['parent'],
+              tuple(a-b for a,b in zip(c['pivot'], absolute_controls[c['parent']])) if c['parent'] else (0,0,0),
+              (0,0,0), []) for c in SOURCE['controls']]
+    assert [b[0] for b in bones[:1]]==['modelRoot']
     for bone in SOURCE['bones']:
         name='mesh_'+bone['name']
         if bone['parent']:
@@ -67,7 +55,7 @@ def make_bones():
     # Tiny lids sample one pale texel; the pose scales them over the eye to blink.
     for name,x in [('leftEyelid',EYELIDS['x']+.015),('rightEyelid',-EYELIDS['x']-.015-EYELIDS['size'][0])]:
         bones.append((name,'mesh_head',tuple(EYELIDS['pivot']),(0,0,0),[
-            (name,(x,0,0),tuple(EYELIDS['size']),tuple(EYELIDS['uv']),(227,229,230))]))
+            (name,(x,0,0),tuple(EYELIDS['size']),tuple(EYELIDS['uvs'][name]),(227,229,230))]))
     return bones
 
 BONES = make_bones()
@@ -187,17 +175,18 @@ SCAN = [
     track('body','pitch',(0,0),(.28,.025),(1,.025)),
 ]
 STRIKE = [
-    track('lowerNeck','pitch',(0,.28),(.38,1.05),(.60,1.05),(1,.74)),
-    track('upperNeck','pitch',(0,-.20),(.38,.32),(.60,.32),(1,.18)),
-    track('head','pitch',(0,.30),(.38,.50),(.60,.50),(1,.42)),
+    # The whole neck straightens into a forward thrust; the bill stabs about 60 degrees down.
+    track('lowerNeck','pitch',(0,.28),(.38,2.0),(.60,2.0),(1,1.5)),
+    track('upperNeck','pitch',(0,-.20),(.38,-1.15),(.60,-1.15),(1,-.85)),
+    track('head','pitch',(0,.30),(.38,-.25),(.60,-.25),(1,-.10)),
     track('body','pitch',(0,.025),(.38,.13),(.60,.13),(1,.08)),
     track('body','y',(0,0),(.38,.75),(.60,.75),(1,.45)),
     track('lowerNeck','z',(0,0),(.38,-2.0),(.60,-2.0),(1,-1.2)),
 ]
 RECOVER_STRIKE = [
-    track('lowerNeck','pitch',(0,.74),(.45,.36),(.78,.05),(1,0)),
-    track('upperNeck','pitch',(0,.18),(.45,-.10),(.78,-.025),(1,0)),
-    track('head','pitch',(0,.42),(.26,.08),(.52,-.48),(.72,-.10),(.88,.08),(1,0)),
+    track('lowerNeck','pitch',(0,1.5),(.45,.62),(.78,.08),(1,0)),
+    track('upperNeck','pitch',(0,-.85),(.45,-.38),(.78,-.05),(1,0)),
+    track('head','pitch',(0,-.10),(.26,-.05),(.52,-.48),(.72,-.10),(.88,.08),(1,0)),
     track('mesh_lowerBeak','pitch',(0,0),(.38,.10),(.68,.12),(.85,0),(1,0)),
     track('body','pitch',(0,.08),(.45,.035),(1,0)),
     track('body','y',(0,.45),(.45,.18),(1,0)),
@@ -237,6 +226,9 @@ SHAKE = [
     track('lowerNeck','roll',(0,0),(.18,-.10),(.34,.10),(.50,-.08),(.66,.06),(.80,-.03),(1,0)),
     track('head','yaw',(0,0),(.18,.20),(.34,-.20),(.50,.17),(.66,-.12),(.80,.06),(1,0)),
     track('leftWing','roll',(0,0),(.18,-.38),(.34,-.12),(.50,-.32),(.66,-.10),(.80,-.18),(1,0)),
+    # Primaries flutter at the wrists as the plumage settles.
+    track('mesh_leftWingHand','roll',(0,0),(.18,.20),(.34,-.10),(.50,.18),(.66,-.08),(.80,.10),(1,0)),
+    track('mesh_rightWingHand','roll',(0,0),(.18,-.20),(.34,.10),(.50,-.18),(.66,.08),(.80,-.10),(1,0)),
     track('rightWing','roll',(0,0),(.18,.12),(.34,.38),(.50,.10),(.66,.32),(.80,.10),(1,0)),
     track('tail','yaw',(0,0),(.18,-.22),(.34,.22),(.50,-.18),(.66,.12),(.80,-.06),(1,0)),
     track('tail','pitch',(0,0),(.18,.12),(.34,-.10),(.50,.08),(.66,-.06),(.80,.03),(1,0)),
@@ -305,6 +297,9 @@ def add(a,b): return tuple(x+y for x,y in zip(a,b))
 def f(x):
     s=f'{float(x):.7f}'.rstrip('0').rstrip('.')
     return s+('.0F' if '.' not in s else 'F')
+def uv_size(value):
+    """Whole-pixel box-UV size of a cuboid edge (the painted texture's layout)."""
+    return max(1,math.ceil(value-1e-6))
 def const(name):
     import re
     return re.sub(r'(?<!^)(?=[A-Z])','_',name).upper()
@@ -331,12 +326,46 @@ def action_weight(phase,p):
     if phase in (10,11,12):return smooth(p/.125)
     return 0
 
+PHASE_DURATIONS={1:56,2:14,3:24,4:64,5:56,6:24,7:20,8:24,9:20,10:160,11:160,12:160,13:40,14:60,15:60,16:44}
+
+def wing_roll(phase,phase_ticks,time_ticks,seed,p):
+    """Wing elevation about the shoulder in flight; more negative is higher. ``p`` is the phase progress."""
+    cycle=(time_ticks+(seed%997))%160/160
+    glide=smooth((cycle-.45)/.10)*(1-smooth((cycle-.86)/.14))
+    flap=sample((time_ticks+(seed%997))%24/24,FLAP)
+    level=-math.pi/2
+    roll=level+(flap-level)*(1-glide)
+    if phase==7:
+        power=sample(max(0,phase_ticks-2)%6/6,TAKEOFF_FLAP)
+        handoff=smooth((p-.80)/.20)
+        roll=power+(roll-power)*handoff
+    if phase==9:
+        brake=level+.72*math.sin(phase_ticks*math.pi/3)
+        roll+=(brake-roll)*smooth(p/.15)
+    return roll
+
+# Wrist flex in flight: rates are wing rising speeds in radians per tick.
+HAND = {'FOLD_RATE':.15,'FLICK_RATE':.25,'STILL_RATE':.06,'GLIDE_BOW':.16,
+        'FOLD_DROOP':.70,'FLICK_LIFT':.22,'FOLD_SWEEP':.55}
+
+def flex_wing_hands(out,rising,air):
+    """Fold back and droop on the upstroke, flick the tips up after a downstroke, bow in a glide."""
+    fold=smooth(rising/HAND['FOLD_RATE']);flick=smooth(-rising/HAND['FLICK_RATE'])
+    bow=HAND['GLIDE_BOW']*(1-smooth(abs(rising)/HAND['STILL_RATE']))
+    droop=(HAND['FOLD_DROOP']*fold-HAND['FLICK_LIFT']*flick+bow)*air
+    sweep=HAND['FOLD_SWEEP']*fold*air
+    out[INDEX['mesh_leftWingHand']][2]+=droop;out[INDEX['mesh_rightWingHand']][2]-=droop
+    out[INDEX['mesh_leftWingHand']][0]+=sweep;out[INDEX['mesh_rightWingHand']][0]+=sweep
+
+# Sleep: neck drawn in, head turned to lie back over the shoulders (yaws mirror per bird).
+SLEEP={'LOWER_NECK_PITCH':-.75,'LOWER_NECK_YAW':.8,'UPPER_NECK_PITCH':2.2,'HEAD_PITCH':1.2,'HEAD_YAW':1.2}
+
 def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
          limb_distance=0, head_yaw=0, head_pitch=0, struck=True, base=True):
     out=[[0.0]*6+[1.0]*3 for _ in BONES]
     out[INDEX['modelRoot']][6:9]=[ADULT_SCALE]*3
     for b in ('leftEyelid','rightEyelid'):out[INDEX[b]][8]=EYELID_OPEN_Z
-    duration={1:56,2:14,3:24,4:64,5:56,6:24,7:20,8:24,9:20,10:160,11:160,12:160,13:40,14:60,15:60,16:44}.get(phase,1)
+    duration=PHASE_DURATIONS.get(phase,1)
     p=clamp(phase_ticks/duration)
     action=action_weight(phase,p)
     moving=clamp(limb_distance*5)
@@ -367,18 +396,10 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
                 weight=leg_air if b in ('leftLeg','rightLeg') else air if b in ('leftWing','rightWing') else stance
                 out[INDEX[b]][CHANNELS.index(c)]+=sample(0,ks)*weight
         else:apply(out,FLIGHT_STANCE,0,air)
-        cycle=(time_ticks+(seed%997))%160/160
-        glide=smooth((cycle-.45)/.10)*(1-smooth((cycle-.86)/.14))
-        flap=sample((time_ticks+(seed%997))%24/24,FLAP)
-        level=-math.pi/2
-        roll=level+(flap-level)*(1-glide)
-        if phase==7:
-            power=sample(max(0,phase_ticks-2)%6/6,TAKEOFF_FLAP)
-            handoff=smooth((p-.80)/.20)
-            roll=power+(roll-power)*handoff
-        if phase==9:
-            brake=level+.72*math.sin(phase_ticks*math.pi/3)
-            roll+=(brake-roll)*smooth(p/.15)
+        roll=wing_roll(phase,phase_ticks,time_ticks,seed,p)
+        # Only the clocks move; blend weights stay at this moment so phase handoffs match exactly.
+        flex_wing_hands(out,wing_roll(phase,phase_ticks-.5,time_ticks-.5,seed,p)
+                        -wing_roll(phase,phase_ticks+.5,time_ticks+.5,seed,p),air)
         for control,mesh,spread,rest_roll in [('leftWing','mesh_leftWing',roll*air,WING_REST_ROLL),('rightWing','mesh_rightWing',-roll*air,-WING_REST_ROLL)]:
             body=out[INDEX['body']][0];c=math.cos(body);ss=math.sin(body);cr=math.cos(spread);sr=math.sin(spread)
             out[INDEX[control]][0]=math.atan2(-ss*cr,c)
@@ -400,9 +421,11 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
         out[INDEX['body']][2]-=.025*side*action
         out[INDEX['body']][4]-=.06*math.sin(time_ticks*math.pi/40)*action
         if phase==11:
-            out[INDEX['lowerNeck']][1]-=1.65*side*action
-            out[INDEX['lowerNeck']][0]+=.30*action
-            out[INDEX['head']][0]+=.60*action
+            out[INDEX['lowerNeck']][0]+=SLEEP['LOWER_NECK_PITCH']*action
+            out[INDEX['lowerNeck']][1]+=SLEEP['LOWER_NECK_YAW']*side*action
+            out[INDEX['upperNeck']][0]+=SLEEP['UPPER_NECK_PITCH']*action
+            out[INDEX['head']][0]+=SLEEP['HEAD_PITCH']*action
+            out[INDEX['head']][1]+=SLEEP['HEAD_YAW']*side*action
     if phase==12:
         clock=idle*math.pi*2;breathing=math.sin(clock*2)
         out[INDEX['body']][4]+=(.6+.08*breathing)*action
@@ -452,6 +475,8 @@ def java_animation():
     constants+='\n'+'\n'.join(f'    public static final int {const(b[0])} = {i};' for i,b in enumerate(BONES))
     constants+='\n    public static final int PART_COUNT = '+str(len(BONES))+';'
     arrays=['    private static final float FOOT_REST_Y = '+f(FOOT_REST_Y)+';\n    private static final float[][] FOOT_CONTACT_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_CONTACT_POINTS)+'\n    };']
+    arrays.append('\n'.join(f'    private static final float HAND_{k} = {f(v)};' for k,v in HAND.items()))
+    arrays.append('\n'.join(f'    private static final float SLEEP_{k} = {f(v)};' for k,v in SLEEP.items()))
     leg={b[0]:b for b in BONES}
     assert leg['mesh_leftFoot'][2][2]==0 and leg['mesh_leftAnkle'][2][2]==0, 'the contact solver assumes in-line joints'
     arrays.append('\n'.join(f'    private static final float {name} = {f(value)};' for name,value in [
@@ -483,7 +508,16 @@ def java_model():
     for name,parent,pivot,rot,cubes in BONES:
         builder='ModelPartBuilder.create()'
         for _,offset,size,uv,_ in cubes:
-            builder+=f'\n                .uv({uv[0]}, {uv[1]}).cuboid({", ".join(f(x) for x in offset+size)})'
+            # Box UV follows whole-pixel sizes; a negative dilation trims the
+            # geometry back to its true size, so painted texels map exactly.
+            pixels=tuple(uv_size(s) for s in size)
+            trim=tuple((s-p)/2 for s,p in zip(size,pixels))
+            if any(abs(d)>1e-9 for d in trim):
+                corner=tuple(o+d for o,d in zip(offset,trim))
+                builder+=(f'\n                .uv({uv[0]}, {uv[1]}).cuboid({", ".join(f(x) for x in corner+pixels)}, '
+                          f'new Dilation({", ".join(f(d) for d in trim)}))')
+            else:
+                builder+=f'\n                .uv({uv[0]}, {uv[1]}).cuboid({", ".join(f(x) for x in offset+size)})'
         lines.append(f'        ModelPartData {name} = {parent or "root"}.addChild("{name}", {builder},\n'
                      f'                ModelTransform.of({", ".join(f(x) for x in pivot+rot)}));')
     paths={}
@@ -497,30 +531,77 @@ def java_model():
 
 
 def blockbench(tex):
-    elements=[];groups={};absolute={}
+    """Write the texture, per-face UVs, eyelids and animation clips back into art/heron.bbmodel.
+
+    The file's bones and cuboids are the editable source (read by heron_design.py)
+    and are left untouched; everything written here is regenerated each run.
+    """
+    path=ART/'heron.bbmodel'
+    bb=json.loads(path.read_text())
+    groups={g['uuid']:g for g in bb['groups']}
+    elements={e['uuid']:e for e in bb['elements']}
+    # Drop previously generated eyelids; they are rebuilt below.
+    eyelid_groups={u for u,g in groups.items() if g['name'] in ('leftEyelid','rightEyelid')}
+    def prune(nodes):
+        kept=[]
+        for node in nodes:
+            if isinstance(node,dict):
+                if node['uuid'] in eyelid_groups:
+                    for child in node['children']:
+                        if isinstance(child,str):elements.pop(child,None)
+                    continue
+                node['children']=prune(node['children'])
+            kept.append(node)
+        return kept
+    bb['outliner']=prune(bb['outliner'])
+    for u in eyelid_groups:groups.pop(u)
+    def face_uvs(uv,size):
+        """Explicit rectangles matching vanilla box UV at whole-pixel sizes."""
+        u,v=uv;w,h,d=(uv_size(s) for s in size)
+        return {'east':[u,v+d,u+d,v+d+h],'west':[u+d+w,v+d,u+2*d+w,v+d+h],'up':[u+d+w,v+d,u+d,v],
+                'down':[u+d+2*w,v,u+d+w,v+d],'south':[u+2*d+w,v+d,u+2*d+2*w,v+d+h],'north':[u+d,v+d,u+d+w,v+d+h]}
+    for bone in SOURCE['bones']:
+        for cube in bone['cubes']:
+            e=elements[cube['uuid']]
+            e.update(box_uv=False,uv_offset=list(cube['uv']))
+            e['faces']={side:{'uv':rect,'texture':0} for side,rect in face_uvs(cube['uv'],cube['size']).items()}
+    # Eyelids, positioned in the file's own (Blockbench) coordinates.
+    root=next(g for g in groups.values() if g['name']=='modelRoot')
+    root_java=(-root['origin'][0],24-root['origin'][1],root['origin'][2])
+    absolute={}
+    for name,parent,pivot,*_ in BONES:
+        absolute[name]=add(absolute[parent],pivot) if parent else (0,0,0)
+    def to_bb(p):
+        q=add(p,root_java);return [-q[0],24-q[1],q[2]]
+    head=next(g for g in groups.values() if g['name']=='mesh_head')
+    def find(nodes,uuid):
+        for node in nodes:
+            if isinstance(node,dict):
+                if node['uuid']==uuid:return node
+                found=find(node['children'],uuid)
+                if found:return found
+    head_node=find(bb['outliner'],head['uuid'])
     for name,parent,pivot,rotation,cubes in BONES:
-        p=add(absolute[parent],pivot) if parent else pivot;absolute[name]=p
-        bb_pivot=[-p[0],24-p[1],p[2]]
-        group={'name':name,'origin':bb_pivot,'rotation':[-math.degrees(rotation[0]),-math.degrees(rotation[1]),math.degrees(rotation[2])],
-               'uuid':uid(name),'export':True,'isOpen':True,'children':[]};groups[name]=group
-        if parent:groups[parent]['children'].append(group)
+        if parent!='mesh_head':continue
+        p=absolute[name];group={'name':name,'origin':to_bb(p),'rotation':[0,0,0],'uuid':uid(name),'export':True,
+                                'isOpen':True,'visibility':True,'color':0}
+        groups[group['uuid']]=group;children=[]
         for cname,offset,size,uv,_ in cubes:
-            pmin=add(p,offset);pmax=add(pmin,size)
-            cube={'name':cname,'type':'cube','box_uv':True,'from':[-pmax[0],24-pmax[1],pmin[2]],
-                  'to':[-pmin[0],24-pmin[1],pmax[2]],'origin':bb_pivot,'rotation':[0,0,0],
-                  'uv_offset':list(uv),'inflate':0,'shade':True,'color':0,'visibility':True,'export':True,
-                  'uuid':uid(cname+'-cube'),'faces':{d:{'uv':[0,0,1,1],'texture':0} for d in ['north','east','south','west','up','down']}}
-            elements.append(cube);group['children'].append(cube['uuid'])
-    texture_bytes=SOURCE_TEXTURE.read_bytes()
-    bb={'meta':{'format_version':'4.10','model_format':'modded_entity','box_uv':True},
-        'name':'Rivers and Roots grey heron','model_identifier':'HeronEntityModel','geometry_name':'HeronEntityModel',
-        'visible_box':[3,3,1],'modded_entity_version':'1.17_yarn','modded_entity_flip_y':True,
-        'resolution':{'width':64,'height':64},'elements':elements,
-        'outliner':[groups[n] for n,parent,*_ in BONES if parent is None],
-        'textures':[{'path':'heron.png','name':'heron.png','folder':'entity','namespace':'riversandroots','id':'0','uuid':uid('texture'),
-                     'width':64,'height':64,'uv_width':64,'uv_height':64,'mode':'bitmap','render_mode':'default','visible':True,'saved':True,
-                     'source':'data:image/png;base64,'+base64.b64encode(texture_bytes).decode()}],
-        'animations':[]}
+            lo=add(p,offset);hi=add(lo,size);a=to_bb(lo);b=to_bb(hi)
+            e={'name':cname,'type':'cube','box_uv':False,'from':[b[0],b[1],a[2]],'to':[a[0],a[1],b[2]],
+               'origin':group['origin'],'rotation':[0,0,0],'uv_offset':list(uv),'inflate':0,'color':0,'export':True,
+               'visibility':True,'uuid':uid(cname+'-cube'),
+               'faces':{side:{'uv':rect,'texture':0} for side,rect in face_uvs(uv,size).items()}}
+            elements[e['uuid']]=e;children.append(e['uuid'])
+        head_node['children'].append({'uuid':group['uuid'],'isOpen':True,'children':children})
+    bb['groups']=list(groups.values());bb['elements']=list(elements.values())
+    bb['resolution']={'width':TEXTURE_SIZE[0],'height':TEXTURE_SIZE[1]}
+    bb['textures']=[{'path':'','name':'heron.png','folder':'entity','namespace':'riversandroots','id':'0','uuid':uid('texture'),
+                     'width':TEXTURE_SIZE[0],'height':TEXTURE_SIZE[1],'uv_width':TEXTURE_SIZE[0],'uv_height':TEXTURE_SIZE[1],
+                     'mode':'bitmap','render_mode':'default','visible':True,'saved':True,
+                     'source':'data:image/png;base64,'+base64.b64encode(SOURCE_TEXTURE.read_bytes()).decode()}]
+    bb['animations']=[]
+    group_uuid={g['name']:u for u,g in groups.items()}
     clips=[('calm_idle',160,True,lambda t:pose(time_ticks=t)),
            ('slow_wade',44,True,lambda t:pose(time_ticks=0,limb_angle=t/44/.22,limb_distance=.2,base=False)),
            ('preen',64,False,lambda t:pose(4,t,base=False)),
@@ -553,10 +634,10 @@ def blockbench(tex):
                 for t,v in enumerate(values):
                     kfs.append({'channel':channel,'data_points':[dict(zip(('x','y','z'),v))],
                                 'uuid':uid(f'{name}-{bone}-{channel}-{t}'),'time':t/20,'color':-1,'interpolation':'linear'})
-            if kfs:animators[uid(bone)]={'name':bone,'type':'bone','keyframes':kfs}
+            if kfs:animators[group_uuid[bone]]={'name':bone,'type':'bone','keyframes':kfs}
         bb['animations'].append({'uuid':uid(name+'-animation'),'name':name,'loop':'loop' if loop else 'once',
                                  'override':False,'length':ticks/20,'snapping':20,'animators':animators})
-    (ART/'heron.bbmodel').write_text(json.dumps(bb,indent=2));shutil.copyfile(SOURCE_TEXTURE,ART/'heron.png')
+    path.write_text(json.dumps(bb,indent=2)+'\n');shutil.copyfile(SOURCE_TEXTURE,ART/'heron.png')
     return bb
 
 
@@ -644,12 +725,27 @@ def validate():
     print('Animation curves: finite; all fishing boundaries continuous; gestures return to neutral.')
 
 
+def pose_samples():
+    """Python poses that HeronAnimationParityTest requires the Java runtime to reproduce."""
+    rng=random.Random(4211);samples=[]
+    for phase in range(17):
+        duration=PHASE_DURATIONS.get(phase,40)
+        for _ in range(6):
+            args=dict(phase=phase,phase_ticks=round(rng.uniform(0,duration*1.1),2),time_ticks=round(rng.uniform(0,24000),2),
+                      seed=rng.choice([0,1,7,-3,2147483647,-2147483648,rng.randint(-10**9,10**9)]),
+                      limb_angle=round(rng.uniform(0,40),3),limb_distance=rng.choice([0,0,.05,.2]),
+                      head_yaw=round(rng.uniform(-.8,.8),3),head_pitch=round(rng.uniform(-.3,.3),3),struck=rng.random()<.5)
+            samples.append({'input':args,'pose':[[round(v,6) for v in row] for row in pose(**args)]})
+    path=ROOT/'src/test/resources/dev/riversandroots/animation/heron-pose-samples.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps({'parts':[b[0] for b in BONES],'samples':samples},separators=(',',':'))+'\n')
+
 def main(previews_only=False):
     ART.mkdir(exist_ok=True);validate()
     tex=texture()
     if previews_only:bb=json.loads((ART/'heron.bbmodel').read_text())
     else:
-        java_animation();java_model();bb=blockbench(tex)
+        java_animation();pose_samples();java_model();bb=blockbench(tex)
         shutil.copyfile(SOURCE_TEXTURE,ROOT/'src/main/resources/assets/riversandroots/textures/entity/heron.png')
     sheet=Image.new('RGB',(1200,1420),(239,243,234));d=ImageDraw.Draw(sheet)
     d.text((34,22),'RIVERS AND ROOTS · LIVING WETLANDS',font=font(28,True),fill=(28,64,60))

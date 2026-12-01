@@ -156,7 +156,8 @@ def render_preview(bones, pose_data, texture, width=640, height=540, label=None,
             screen = vertices.copy()
             screen[:, 0] = cx + screen[:, 0] * scale
             screen[:, 1] = cy + screen[:, 1] * scale
-            for indices, face_uv, normal in box_faces(uv, size):
+            # Box UV uses whole-pixel sizes, as in the generated Java model.
+            for indices, face_uv, normal in box_faces(uv, tuple(max(1, math.ceil(s - 1e-6)) for s in size)):
                 transformed_normal = normal_matrix @ normal
                 norm = np.linalg.norm(transformed_normal)
                 if norm < 1e-12:

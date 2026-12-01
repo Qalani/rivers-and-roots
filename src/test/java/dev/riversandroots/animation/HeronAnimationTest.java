@@ -9,13 +9,16 @@ import org.junit.jupiter.api.Test;
 final class HeronAnimationTest {
     // The generated adult transform (scale .8) places a planted foot exactly on the ground.
     private static final double GROUND_Y = 24.0;
-    // Leg geometry from art/heron_design.py, repeated here so the kinematics stay independent.
-    private static final double ADULT_OFFSET_Y = 3.8631697, HIP_Y = 7, THIGH_LENGTH = 6, ANKLE_LENGTH = 11;
-    private static final double THIGH_REST = .10, ANKLE_REST = -.22, TOE_REST = .12, HIND_TOE_REST = 0;
-    private static final double HIND_TOE_Z = .4;
+    // Leg geometry from art/heron.bbmodel, repeated here so the kinematics stay independent.
+    private static final double ADULT_OFFSET_Y = 4.5575424, HIP_Y = 7, THIGH_LENGTH = 7, ANKLE_LENGTH = 9;
+    private static final double THIGH_REST = .1570796,
+            ANKLE_REST = -.296706,
+            TOE_REST = .1745329,
+            HIND_TOE_REST = -.0298132;
+    private static final double HIND_TOE_Z = .5, TOE_MIN_Z = -3, HIND_TOE_MIN_Z = .5;
     // Folded wing rest rotation and the eyelid scale that covers the eye, from the same design.
-    private static final double WING_REST_PITCH = .95, WING_REST_ROLL = .05;
-    private static final float EYELID_CLOSED_SCALE = 13.25F;
+    private static final double WING_REST_PITCH = .9075712, WING_REST_ROLL = .0349066;
+    private static final float EYELID_CLOSED_SCALE = 12.5F;
 
     private static void assertPoseEquals(Pose a, Pose b) {
         for (int part = 0; part < PART_COUNT; part++) {
@@ -444,7 +447,7 @@ final class HeronAnimationTest {
                     : (leg == LEFT_LEG ? MESH_LEFT_TALON : MESH_RIGHT_TALON);
             double toePitch = (part == 0 ? TOE_REST : HIND_TOE_REST) + pose.get(toePart, PITCH);
             double toeZ = part == 0 ? 0 : HIND_TOE_Z;
-            double minZ = part == 0 ? -4 : 0;
+            double minZ = part == 0 ? TOE_MIN_Z : HIND_TOE_MIN_Z;
             double sizeZ = part == 0 ? 4 : 2;
             for (int iy = 0; iy < 2; iy++)
                 for (int iz = 0; iz < 2; iz++) {

@@ -49,59 +49,74 @@ public final class HeronAnimation {
     public static final int HEAD = 7;
     public static final int LEFT_LEG = 8;
     public static final int RIGHT_LEG = 9;
-    public static final int MESH_BODY = 10;
-    public static final int MESH_BREAST = 11;
-    public static final int MESH_BACK = 12;
-    public static final int MESH_FEATHERS = 13;
-    public static final int MESH_TAIL_LEFT = 14;
-    public static final int MESH_TAIL_RIGHT = 15;
-    public static final int MESH_LEFT_WING = 16;
-    public static final int MESH_RIGHT_WING = 17;
-    public static final int MESH_NECK = 18;
+    public static final int MESH_TAIL_LEFT = 10;
+    public static final int MESH_TAIL_RIGHT = 11;
+    public static final int MESH_LEFT_WING = 12;
+    public static final int MESH_LEFT_WING_HAND = 13;
+    public static final int MESH_RIGHT_WING = 14;
+    public static final int MESH_RIGHT_WING_HAND = 15;
+    public static final int MESH_HEAD_QUIFF = 16;
+    public static final int MESH_UPPER_BEAK = 17;
+    public static final int MESH_LOWER_BEAK = 18;
     public static final int MESH_HEAD = 19;
-    public static final int MESH_HEAD_QUIFF = 20;
-    public static final int MESH_UPPER_BEAK = 21;
-    public static final int MESH_LOWER_BEAK = 22;
-    public static final int MESH_LEFT_THIGH = 23;
-    public static final int MESH_LEFT_ANKLE = 24;
-    public static final int MESH_LEFT_FOOT = 25;
-    public static final int MESH_LEFT_TALON = 26;
-    public static final int MESH_RIGHT_THIGH = 27;
-    public static final int MESH_RIGHT_ANKLE = 28;
-    public static final int MESH_RIGHT_FOOT = 29;
-    public static final int MESH_RIGHT_TALON = 30;
-    public static final int LEFT_EYELID = 31;
-    public static final int RIGHT_EYELID = 32;
-    public static final int PART_COUNT = 33;
+    public static final int MESH_UPPER_NECK = 20;
+    public static final int MESH_NECK = 21;
+    public static final int MESH_BREAST = 22;
+    public static final int MESH_BACK = 23;
+    public static final int MESH_BODY = 24;
+    public static final int MESH_FEATHERS = 25;
+    public static final int MESH_LEFT_THIGH = 26;
+    public static final int MESH_LEFT_ANKLE = 27;
+    public static final int MESH_LEFT_FOOT = 28;
+    public static final int MESH_LEFT_TALON = 29;
+    public static final int MESH_RIGHT_THIGH = 30;
+    public static final int MESH_RIGHT_ANKLE = 31;
+    public static final int MESH_RIGHT_FOOT = 32;
+    public static final int MESH_RIGHT_TALON = 33;
+    public static final int LEFT_EYELID = 34;
+    public static final int RIGHT_EYELID = 35;
+    public static final int PART_COUNT = 36;
     public static final int PITCH = 0, YAW = 1, ROLL = 2, X = 3, Y = 4, Z = 5, SCALE_X = 6, SCALE_Y = 7, SCALE_Z = 8;
 
-    private static final float FOOT_REST_Y = 18.1710379F;
+    private static final float FOOT_REST_Y = 17.303072F;
     private static final float[][] FOOT_CONTACT_POINTS = {
-        {16.89092F, -0.7178338F},
-        {16.89092F, -4.7178338F},
-        {16.9388049F, -0.3207103F},
-        {17.1782293F, 1.6649069F},
-        {17.89092F, -0.7178338F},
-        {17.89092F, -4.7178338F},
-        {17.9316135F, -0.4404225F},
-        {18.1710379F, 1.5451947F}
+        {15.7913316F, 0.8418734F},
+        {15.9309292F, -3.1556899F},
+        {15.9801325F, 0.8304563F},
+        {16.3173925F, 2.8018152F},
+        {16.7907224F, 0.8767728F},
+        {16.93032F, -3.1207905F},
+        {16.965812F, 0.6618263F},
+        {17.303072F, 2.6331852F}
     };
-    private static final float THIGH_REST = 0.1F;
-    private static final float ANKLE_REST = -0.22F;
-    private static final float TOE_REST = 0.12F;
-    private static final float HIND_TOE_REST = 0.0F;
-    private static final float ANKLE_PIVOT_Y = 6.0F;
-    private static final float FOOT_PIVOT_Y = 11.0F;
-    private static final float HIND_TOE_PIVOT_Z = 0.4F;
+    private static final float HAND_FOLD_RATE = 0.15F;
+    private static final float HAND_FLICK_RATE = 0.25F;
+    private static final float HAND_STILL_RATE = 0.06F;
+    private static final float HAND_GLIDE_BOW = 0.16F;
+    private static final float HAND_FOLD_DROOP = 0.7F;
+    private static final float HAND_FLICK_LIFT = 0.22F;
+    private static final float HAND_FOLD_SWEEP = 0.55F;
+    private static final float SLEEP_LOWER_NECK_PITCH = -0.75F;
+    private static final float SLEEP_LOWER_NECK_YAW = 0.8F;
+    private static final float SLEEP_UPPER_NECK_PITCH = 2.2F;
+    private static final float SLEEP_HEAD_PITCH = 1.2F;
+    private static final float SLEEP_HEAD_YAW = 1.2F;
+    private static final float THIGH_REST = 0.1570796F;
+    private static final float ANKLE_REST = -0.296706F;
+    private static final float TOE_REST = 0.1745329F;
+    private static final float HIND_TOE_REST = -0.0298132F;
+    private static final float ANKLE_PIVOT_Y = 7.0F;
+    private static final float FOOT_PIVOT_Y = 9.0F;
+    private static final float HIND_TOE_PIVOT_Z = 0.5F;
     private static final float[][] FOOT_LOCAL_POINTS = {
-        {0.0F, 0.0F, -4.0F},
-        {0.0F, 0.0F, 0.0F},
-        {0.0F, 1.0F, -4.0F},
-        {0.0F, 1.0F, 0.0F},
-        {1.0F, 0.0F, 0.0F},
-        {1.0F, 0.0F, 2.0F},
-        {1.0F, 1.0F, 0.0F},
-        {1.0F, 1.0F, 2.0F}
+        {0.0F, 0.0F, -3.0F},
+        {0.0F, 0.0F, 1.0F},
+        {0.0F, 1.0F, -3.0F},
+        {0.0F, 1.0F, 1.0F},
+        {1.0F, 0.0F, 0.5F},
+        {1.0F, 0.0F, 2.5F},
+        {1.0F, 1.0F, 0.5F},
+        {1.0F, 1.0F, 2.5F}
     };
     private static final float[][] IDLE_POSE = {
         {1.0F, 4.0F, 0.0F, 0.0F, 0.0F, 0.25F, -0.17F, 0.5F, 0.0F, 0.75F, -0.17F, 1.0F, 0.0F},
@@ -150,18 +165,18 @@ public final class HeronAnimation {
         {1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.28F, 0.025F, 1.0F, 0.025F}
     };
     private static final float[][] STRIKE = {
-        {5.0F, 0.0F, 0.0F, 0.0F, 0.28F, 0.38F, 1.05F, 0.6F, 1.05F, 1.0F, 0.74F},
-        {6.0F, 0.0F, 0.0F, 0.0F, -0.2F, 0.38F, 0.32F, 0.6F, 0.32F, 1.0F, 0.18F},
-        {7.0F, 0.0F, 0.0F, 0.0F, 0.3F, 0.38F, 0.5F, 0.6F, 0.5F, 1.0F, 0.42F},
+        {5.0F, 0.0F, 0.0F, 0.0F, 0.28F, 0.38F, 2.0F, 0.6F, 2.0F, 1.0F, 1.5F},
+        {6.0F, 0.0F, 0.0F, 0.0F, -0.2F, 0.38F, -1.15F, 0.6F, -1.15F, 1.0F, -0.85F},
+        {7.0F, 0.0F, 0.0F, 0.0F, 0.3F, 0.38F, -0.25F, 0.6F, -0.25F, 1.0F, -0.1F},
         {1.0F, 0.0F, 0.0F, 0.0F, 0.025F, 0.38F, 0.13F, 0.6F, 0.13F, 1.0F, 0.08F},
         {1.0F, 4.0F, 0.0F, 0.0F, 0.0F, 0.38F, 0.75F, 0.6F, 0.75F, 1.0F, 0.45F},
         {5.0F, 5.0F, 0.0F, 0.0F, 0.0F, 0.38F, -2.0F, 0.6F, -2.0F, 1.0F, -1.2F}
     };
     private static final float[][] RECOVER_STRIKE = {
-        {5.0F, 0.0F, 0.0F, 0.0F, 0.74F, 0.45F, 0.36F, 0.78F, 0.05F, 1.0F, 0.0F},
-        {6.0F, 0.0F, 0.0F, 0.0F, 0.18F, 0.45F, -0.1F, 0.78F, -0.025F, 1.0F, 0.0F},
-        {7.0F, 0.0F, 0.0F, 0.0F, 0.42F, 0.26F, 0.08F, 0.52F, -0.48F, 0.72F, -0.1F, 0.88F, 0.08F, 1.0F, 0.0F},
-        {22.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.38F, 0.1F, 0.68F, 0.12F, 0.85F, 0.0F, 1.0F, 0.0F},
+        {5.0F, 0.0F, 0.0F, 0.0F, 1.5F, 0.45F, 0.62F, 0.78F, 0.08F, 1.0F, 0.0F},
+        {6.0F, 0.0F, 0.0F, 0.0F, -0.85F, 0.45F, -0.38F, 0.78F, -0.05F, 1.0F, 0.0F},
+        {7.0F, 0.0F, 0.0F, 0.0F, -0.1F, 0.26F, -0.05F, 0.52F, -0.48F, 0.72F, -0.1F, 0.88F, 0.08F, 1.0F, 0.0F},
+        {18.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.38F, 0.1F, 0.68F, 0.12F, 0.85F, 0.0F, 1.0F, 0.0F},
         {1.0F, 0.0F, 0.0F, 0.0F, 0.08F, 0.45F, 0.035F, 1.0F, 0.0F},
         {1.0F, 4.0F, 0.0F, 0.0F, 0.45F, 0.45F, 0.18F, 1.0F, 0.0F},
         {5.0F, 5.0F, 0.0F, 0.0F, -1.2F, 0.45F, -0.45F, 1.0F, 0.0F}
@@ -228,6 +243,8 @@ public final class HeronAnimation {
             3.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.18F, -0.38F, 0.34F, -0.12F, 0.5F, -0.32F, 0.66F, -0.1F, 0.8F, -0.18F, 1.0F,
             0.0F
         },
+        {13.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.18F, 0.2F, 0.34F, -0.1F, 0.5F, 0.18F, 0.66F, -0.08F, 0.8F, 0.1F, 1.0F, 0.0F},
+        {15.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.18F, -0.2F, 0.34F, 0.1F, 0.5F, -0.18F, 0.66F, 0.08F, 0.8F, -0.1F, 1.0F, 0.0F},
         {4.0F, 2.0F, 0.0F, 0.0F, 0.0F, 0.18F, 0.12F, 0.34F, 0.38F, 0.5F, 0.1F, 0.66F, 0.32F, 0.8F, 0.1F, 1.0F, 0.0F},
         {2.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.18F, -0.22F, 0.34F, 0.22F, 0.5F, -0.18F, 0.66F, 0.12F, 0.8F, -0.06F, 1.0F, 0.0F
         },
@@ -251,13 +268,13 @@ public final class HeronAnimation {
         {5.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.28F, 0.65F, 0.45F, 0.55F, 0.62F, 0.68F, 0.8F, 0.35F, 1.0F, 0.0F},
         {6.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.28F, 0.1F, 0.72F, 0.1F, 1.0F, 0.0F},
         {7.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.28F, 0.56F, 0.45F, 0.68F, 0.62F, 0.52F, 0.8F, 0.2F, 1.0F, 0.0F},
-        {22.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.24F, 0.12F, 0.64F, 0.12F, 0.82F, 0.0F, 1.0F, 0.0F}
+        {18.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.24F, 0.12F, 0.64F, 0.12F, 0.82F, 0.0F, 1.0F, 0.0F}
     };
     private static final float[][] BUILD = {
         {1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.18F, 0.06F, 0.82F, 0.06F, 1.0F, 0.0F},
         {5.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.22F, 0.62F, 0.36F, 0.28F, 0.52F, 0.66F, 0.66F, 0.28F, 0.8F, 0.62F, 1.0F, 0.0F},
         {7.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.22F, 0.4F, 0.36F, 0.12F, 0.52F, 0.42F, 0.66F, 0.12F, 0.8F, 0.4F, 1.0F, 0.0F},
-        {22.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.2F, 0.1F, 0.3F, 0.0F, 0.48F, 0.1F, 0.58F, 0.0F, 0.76F, 0.1F, 1.0F, 0.0F}
+        {18.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.2F, 0.1F, 0.3F, 0.0F, 0.48F, 0.1F, 0.58F, 0.0F, 0.76F, 0.1F, 1.0F, 0.0F}
     };
     private static final float[][] WATCH = {
         {5.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.22F, -0.14F, 0.72F, -0.14F, 1.0F, 0.0F},
@@ -431,8 +448,8 @@ public final class HeronAnimation {
         out.set(MODEL_ROOT, SCALE_X, 0.8F);
         out.set(MODEL_ROOT, SCALE_Y, 0.8F);
         out.set(MODEL_ROOT, SCALE_Z, 0.8F);
-        out.set(LEFT_EYELID, SCALE_Z, 13.25F);
-        out.set(RIGHT_EYELID, SCALE_Z, 13.25F);
+        out.set(LEFT_EYELID, SCALE_Z, 12.5F);
+        out.set(RIGHT_EYELID, SCALE_Z, 12.5F);
         float progress = clamp(phaseTicks / duration(phase));
         float action = actionWeight(phase, progress);
         float moving = clamp(limbDistance * 5.0F);
@@ -448,8 +465,8 @@ public final class HeronAnimation {
         }
         float blink = base ? sampleTrack(idle, BLINK, 0) : 0.0F;
         if (phase == SLEEPING) blink = Math.max(blink, action);
-        out.add(LEFT_EYELID, SCALE_Y, 12.25F * blink);
-        out.add(RIGHT_EYELID, SCALE_Y, 12.25F * blink);
+        out.add(LEFT_EYELID, SCALE_Y, 11.5F * blink);
+        out.add(RIGHT_EYELID, SCALE_Y, 11.5F * blink);
         float[][] clip =
                 switch (phase) {
                     case SCANNING -> SCAN;
@@ -484,28 +501,14 @@ public final class HeronAnimation {
                     out.add(part, (int) track[1], sampleTrack(0.0F, track, 3) * weight);
                 }
             } else apply(out, FLIGHT_STANCE, 0.0F, air, 1.0F);
-            float cycle = positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), 160.0F) / 160.0F;
-            float glide = smooth((cycle - 0.45F) / 0.10F) * (1.0F - smooth((cycle - 0.86F) / 0.14F));
-            float flap = sampleTrack(
-                    positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), FLIGHT_CYCLE_TICKS) / FLIGHT_CYCLE_TICKS,
-                    FLAP,
-                    0);
-            float level = -(float) Math.PI / 2;
-            float roll = level + (flap - level) * (1.0F - glide);
-            if (phase == TAKEOFF) {
-                float power =
-                        sampleTrack(positiveModulo(Math.max(0.0F, phaseTicks - 2.0F), 6.0F) / 6.0F, TAKEOFF_FLAP, 0);
-                float handoff = smooth((progress - 0.80F) / 0.20F);
-                roll = power + (roll - power) * handoff;
-            }
-            if (phase == LANDING) {
-                // Rapid braking strokes are tied to descent, never the cruise glide clock.
-                float brake = level + .72F * (float) Math.sin(phaseTicks * Math.PI / 3.0F);
-                float blend = smooth(progress / .15F);
-                roll += (brake - roll) * blend;
-            }
-            orientFlightWing(out, LEFT_WING, MESH_LEFT_WING, roll * air, air, 0.05F);
-            orientFlightWing(out, RIGHT_WING, MESH_RIGHT_WING, -roll * air, air, -0.05F);
+            float roll = wingRoll(phase, phaseTicks, timeTicks, visualSeed, progress);
+            orientFlightWing(out, LEFT_WING, MESH_LEFT_WING, roll * air, air, 0.0349066F);
+            orientFlightWing(out, RIGHT_WING, MESH_RIGHT_WING, -roll * air, air, -0.0349066F);
+            // Rising speed of the wings (radians per tick) drives the flex at the wrists.
+            // Only the clocks move; blend weights stay at this moment so phase handoffs match exactly.
+            float rising = wingRoll(phase, phaseTicks - 0.5F, timeTicks - 0.5F, visualSeed, progress)
+                    - wingRoll(phase, phaseTicks + 0.5F, timeTicks + 0.5F, visualSeed, progress);
+            flexWingHands(out, rising, air);
             if (phase == TAKEOFF) {
                 float crouch = sampleTrack(progress, TAKEOFF_CROUCH, 0);
                 out.add(BODY, Y, crouch);
@@ -522,9 +525,12 @@ public final class HeronAnimation {
             out.add(BODY, ROLL, -0.025F * side * action);
             out.add(BODY, Y, -0.06F * (float) Math.sin(timeTicks * Math.PI / 40.0F) * action);
             if (phase == SLEEPING) {
-                out.add(LOWER_NECK, YAW, -1.65F * side * action);
-                out.add(LOWER_NECK, PITCH, 0.30F * action);
-                out.add(HEAD, PITCH, 0.60F * action);
+                // Neck drawn in and the head turned to lie back over the shoulders.
+                out.add(LOWER_NECK, PITCH, SLEEP_LOWER_NECK_PITCH * action);
+                out.add(LOWER_NECK, YAW, SLEEP_LOWER_NECK_YAW * side * action);
+                out.add(UPPER_NECK, PITCH, SLEEP_UPPER_NECK_PITCH * action);
+                out.add(HEAD, PITCH, SLEEP_HEAD_PITCH * action);
+                out.add(HEAD, YAW, SLEEP_HEAD_YAW * side * action);
             }
         }
         if (phase == SHELTERING) {
@@ -580,6 +586,47 @@ public final class HeronAnimation {
     /** Compensate the torso rotation before spreading the wings in world-horizontal space.
      * Simply subtracting the mesh pitch on the rolled parent was wrong because rotations do not commute.
      */
+    /** Wing elevation about the shoulder in flight; more negative is higher. */
+    private static float wingRoll(int phase, float phaseTicks, float timeTicks, int visualSeed, float progress) {
+        float cycle = positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), 160.0F) / 160.0F;
+        float glide = smooth((cycle - 0.45F) / 0.10F) * (1.0F - smooth((cycle - 0.86F) / 0.14F));
+        float flap = sampleTrack(
+                positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), FLIGHT_CYCLE_TICKS) / FLIGHT_CYCLE_TICKS,
+                FLAP,
+                0);
+        float level = -(float) Math.PI / 2;
+        float roll = level + (flap - level) * (1.0F - glide);
+        if (phase == TAKEOFF) {
+            float power = sampleTrack(positiveModulo(Math.max(0.0F, phaseTicks - 2.0F), 6.0F) / 6.0F, TAKEOFF_FLAP, 0);
+            float handoff = smooth((progress - 0.80F) / 0.20F);
+            roll = power + (roll - power) * handoff;
+        }
+        if (phase == LANDING) {
+            // Rapid braking strokes are tied to descent, never the cruise glide clock.
+            float brake = level + .72F * (float) Math.sin(phaseTicks * Math.PI / 3.0F);
+            float blend = smooth(progress / .15F);
+            roll += (brake - roll) * blend;
+        }
+        return roll;
+    }
+
+    /**
+     * Bends each wing at the wrist: folded back and drooping while the wing rises,
+     * extended with the tips flicking up as a downstroke ends, and gently bowed
+     * when gliding, so the wings never move as flat boards.
+     */
+    private static void flexWingHands(Pose out, float rising, float air) {
+        float fold = smooth(rising / HAND_FOLD_RATE);
+        float flick = smooth(-rising / HAND_FLICK_RATE);
+        float bow = HAND_GLIDE_BOW * (1.0F - smooth(Math.abs(rising) / HAND_STILL_RATE));
+        float droop = (HAND_FOLD_DROOP * fold - HAND_FLICK_LIFT * flick + bow) * air;
+        float sweep = HAND_FOLD_SWEEP * fold * air;
+        out.add(MESH_LEFT_WING_HAND, ROLL, droop);
+        out.add(MESH_RIGHT_WING_HAND, ROLL, -droop);
+        out.add(MESH_LEFT_WING_HAND, PITCH, sweep);
+        out.add(MESH_RIGHT_WING_HAND, PITCH, sweep);
+    }
+
     private static void orientFlightWing(Pose out, int control, int mesh, float spread, float air, float restRoll) {
         double body = out.get(BODY, PITCH), c = Math.cos(body), s = Math.sin(body);
         double cr = Math.cos(spread), sr = Math.sin(spread);
@@ -587,7 +634,7 @@ public final class HeronAnimation {
         out.set(control, PITCH, (float) Math.atan2(-s * cr, c));
         out.set(control, YAW, (float) Math.asin(Math.max(-1, Math.min(1, s * sr))));
         out.set(control, ROLL, (float) Math.atan2(c * sr, cr));
-        out.add(mesh, PITCH, -0.95F * air);
+        out.add(mesh, PITCH, -0.9075712F * air);
         out.add(mesh, ROLL, -restRoll * air);
     }
 

@@ -139,24 +139,14 @@ public final class HeronAnimation {
                     out.add(part, (int) track[1], sampleTrack(0.0F, track, 3) * weight);
                 }
             } else apply(out, FLIGHT_STANCE, 0.0F, air, 1.0F);
-            float cycle = positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), 160.0F) / 160.0F;
-            float glide = smooth((cycle - 0.45F) / 0.10F) * (1.0F - smooth((cycle - 0.86F) / 0.14F));
-            float flap = sampleTrack(positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), FLIGHT_CYCLE_TICKS) / FLIGHT_CYCLE_TICKS, FLAP, 0);
-            float level = -(float)Math.PI / 2;
-            float roll = level + (flap - level) * (1.0F - glide);
-            if (phase == TAKEOFF) {
-                float power = sampleTrack(positiveModulo(Math.max(0.0F, phaseTicks - 2.0F), 6.0F) / 6.0F, TAKEOFF_FLAP, 0);
-                float handoff = smooth((progress - 0.80F) / 0.20F);
-                roll = power + (roll - power) * handoff;
-            }
-            if (phase == LANDING) {
-                // Rapid braking strokes are tied to descent, never the cruise glide clock.
-                float brake = level + .72F * (float)Math.sin(phaseTicks * Math.PI / 3.0F);
-                float blend = smooth(progress / .15F);
-                roll += (brake - roll) * blend;
-            }
+            float roll = wingRoll(phase, phaseTicks, timeTicks, visualSeed, progress);
             orientFlightWing(out, LEFT_WING, MESH_LEFT_WING, roll * air, air, /* WING_REST_ROLL */);
             orientFlightWing(out, RIGHT_WING, MESH_RIGHT_WING, -roll * air, air, -/* WING_REST_ROLL */);
+            // Rising speed of the wings (radians per tick) drives the flex at the wrists.
+            // Only the clocks move; blend weights stay at this moment so phase handoffs match exactly.
+            float rising = wingRoll(phase, phaseTicks - 0.5F, timeTicks - 0.5F, visualSeed, progress)
+                    - wingRoll(phase, phaseTicks + 0.5F, timeTicks + 0.5F, visualSeed, progress);
+            flexWingHands(out, rising, air);
             if (phase == TAKEOFF) {
                 float crouch = sampleTrack(progress, TAKEOFF_CROUCH, 0);
                 out.add(BODY, Y, crouch);
@@ -173,9 +163,12 @@ public final class HeronAnimation {
             out.add(BODY, ROLL, -0.025F * side * action);
             out.add(BODY, Y, -0.06F * (float) Math.sin(timeTicks * Math.PI / 40.0F) * action);
             if (phase == SLEEPING) {
-                out.add(LOWER_NECK, YAW, -1.65F * side * action);
-                out.add(LOWER_NECK, PITCH, 0.30F * action);
-                out.add(HEAD, PITCH, 0.60F * action);
+                // Neck drawn in and the head turned to lie back over the shoulders.
+                out.add(LOWER_NECK, PITCH, SLEEP_LOWER_NECK_PITCH * action);
+                out.add(LOWER_NECK, YAW, SLEEP_LOWER_NECK_YAW * side * action);
+                out.add(UPPER_NECK, PITCH, SLEEP_UPPER_NECK_PITCH * action);
+                out.add(HEAD, PITCH, SLEEP_HEAD_PITCH * action);
+                out.add(HEAD, YAW, SLEEP_HEAD_YAW * side * action);
             }
         }
         if (phase == SHELTERING) {
@@ -221,6 +214,44 @@ public final class HeronAnimation {
     /** Compensate the torso rotation before spreading the wings in world-horizontal space.
      * Simply subtracting the mesh pitch on the rolled parent was wrong because rotations do not commute.
      */
+    /** Wing elevation about the shoulder in flight; more negative is higher. */
+    private static float wingRoll(int phase, float phaseTicks, float timeTicks, int visualSeed, float progress) {
+        float cycle = positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), 160.0F) / 160.0F;
+        float glide = smooth((cycle - 0.45F) / 0.10F) * (1.0F - smooth((cycle - 0.86F) / 0.14F));
+        float flap = sampleTrack(positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), FLIGHT_CYCLE_TICKS) / FLIGHT_CYCLE_TICKS, FLAP, 0);
+        float level = -(float)Math.PI / 2;
+        float roll = level + (flap - level) * (1.0F - glide);
+        if (phase == TAKEOFF) {
+            float power = sampleTrack(positiveModulo(Math.max(0.0F, phaseTicks - 2.0F), 6.0F) / 6.0F, TAKEOFF_FLAP, 0);
+            float handoff = smooth((progress - 0.80F) / 0.20F);
+            roll = power + (roll - power) * handoff;
+        }
+        if (phase == LANDING) {
+            // Rapid braking strokes are tied to descent, never the cruise glide clock.
+            float brake = level + .72F * (float)Math.sin(phaseTicks * Math.PI / 3.0F);
+            float blend = smooth(progress / .15F);
+            roll += (brake - roll) * blend;
+        }
+        return roll;
+    }
+
+    /**
+     * Bends each wing at the wrist: folded back and drooping while the wing rises,
+     * extended with the tips flicking up as a downstroke ends, and gently bowed
+     * when gliding, so the wings never move as flat boards.
+     */
+    private static void flexWingHands(Pose out, float rising, float air) {
+        float fold = smooth(rising / HAND_FOLD_RATE);
+        float flick = smooth(-rising / HAND_FLICK_RATE);
+        float bow = HAND_GLIDE_BOW * (1.0F - smooth(Math.abs(rising) / HAND_STILL_RATE));
+        float droop = (HAND_FOLD_DROOP * fold - HAND_FLICK_LIFT * flick + bow) * air;
+        float sweep = HAND_FOLD_SWEEP * fold * air;
+        out.add(MESH_LEFT_WING_HAND, ROLL, droop);
+        out.add(MESH_RIGHT_WING_HAND, ROLL, -droop);
+        out.add(MESH_LEFT_WING_HAND, PITCH, sweep);
+        out.add(MESH_RIGHT_WING_HAND, PITCH, sweep);
+    }
+
     private static void orientFlightWing(Pose out, int control, int mesh, float spread, float air, float restRoll) {
         double body = out.get(BODY, PITCH), c = Math.cos(body), s = Math.sin(body);
         double cr = Math.cos(spread), sr = Math.sin(spread);
