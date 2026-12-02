@@ -314,9 +314,9 @@ public final class RiverDeliveryGameTests implements FabricGameTest {
     public void partialLoadingContactReplaysWithoutAnotherInsertOrAnotherWorkerDebit(TestContext test) {
         Fixture f = fixture(test);
         f.source.togglePaused();
-        int last = f.boat.availableCargoSlots() - 1;
-        for (int i = 0; i < last; i++) f.boat.setStack(i, new ItemStack(Items.STONE, 64));
-        f.boat.setStack(last, new ItemStack(Items.OAK_LOG, 63));
+        int last = f.boat.availableCargoSlots() - 1, slot = TransportSkiffModules.STACK_LIMIT;
+        for (int i = 0; i < last; i++) f.boat.setStack(i, new ItemStack(Items.STONE, slot));
+        f.boat.setStack(last, new ItemStack(Items.OAK_LOG, slot - 1));
         f.sender.setDeliveryCargo(new ItemStack(Items.OAK_LOG, 16));
         f.sender.setPosition(f.source.workerPosition(true));
         RiverDeliveryTransfer transfer = new RiverDeliveryTransfer(f.sender, f.boat, true);
@@ -325,21 +325,21 @@ public final class RiverDeliveryGameTests implements FabricGameTest {
         NbtCompound oldTransfer = transfer.write(test.getWorld().getRegistryManager());
         for (int i = 0; i < 220; i++) transfer.tick(f.sender, f.boat);
         test.assertTrue(
-                count(f.boat, Items.OAK_LOG) == 64 && carried(f.sender, Items.OAK_LOG) == 15,
+                count(f.boat, Items.OAK_LOG) == slot && carried(f.sender, Items.OAK_LOG) == 15,
                 "Exactly one item fits and fifteen remain in the sender's actual inventory");
         reload(f.boat);
         f.sender.readCustomDataFromNbt(oldWorker);
         var replay = RiverDeliveryTransfer.read(oldTransfer, test.getWorld().getRegistryManager());
         for (int i = 0; i < 220; i++) replay.tick(f.sender, f.boat);
         test.assertTrue(
-                count(f.boat, Items.OAK_LOG) == 64 && carried(f.sender, Items.OAK_LOG) == 15,
+                count(f.boat, Items.OAK_LOG) == slot && carried(f.sender, Items.OAK_LOG) == 15,
                 "A receiver ahead of the sender snapshot reconciles once without another insertion");
         reload(f.sender);
         var settledReplay =
                 RiverDeliveryTransfer.read(oldTransfer, test.getWorld().getRegistryManager());
         for (int i = 0; i < 220; i++) settledReplay.tick(f.sender, f.boat);
         test.assertTrue(
-                count(f.boat, Items.OAK_LOG) == 64 && carried(f.sender, Items.OAK_LOG) == 15,
+                count(f.boat, Items.OAK_LOG) == slot && carried(f.sender, Items.OAK_LOG) == 15,
                 "Replaying against the already settled worker cannot debit it again");
         UUID receipt = oldTransfer.getUuid("Receipt");
         test.assertTrue(

@@ -15,7 +15,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
 
-/** Direct, resumable multi-target BFS. Ecological surveying never gates production route discovery. */
+/**
+ * Direct, resumable multi-target BFS. Ecological surveying never gates production route discovery. Each found path
+ * is then shaped ({@link TransportRouteShaper}) into the most natural of the equally short paths before it is shown.
+ */
 final class TransportRoutePlanner {
     static final int MAX_NODES = ConnectedRiverScanner.MAX_WATER_CELLS,
             MAX_CHUNKS = 2048,
@@ -119,12 +122,12 @@ final class TransportRoutePlanner {
     private final Set<Integer> completedPairs = new HashSet<>();
     private final LinkedHashMap<ExactKey, ExactQuery> exact = new LinkedHashMap<>(16, .75F, true);
     private final Search main = new Search(), side = new Search();
-    private final ArrayList<BlockPos> reversePath = new ArrayList<>(), sideReversePath = new ArrayList<>();
     private final int[] sourceOrder;
     private List<TransportHubPayload.RouteView> published = List.of();
     private ServerWorld owner;
     private int indexed, source = -1, sourceCursor = -1, checked, remainingTargets, maxDistance;
-    private int reconstruct = -1, reconstructTarget = -1, pendingTargets, sideReconstruct = -1;
+    private int reconstructTarget = -1, pendingTargets;
+    private TransportRouteShaper shaping, sideShaping;
     private ExactQuery activeExact;
     private boolean indexComplete, done, limited, geometryChanged, reoptimizing;
     private long worldRevision = -1, revision, workUnits, expandedNodes, navigationChecks, firstRouteWork = -1;
@@ -391,14 +394,13 @@ final class TransportRoutePlanner {
         if (!reoptimizing) completedPairs.addAll(routes.keySet());
         remainingTargets = pendingTargets = 0;
         main.reset();
-        reconstruct = reconstructTarget = -1;
-        reversePath.clear();
+        reconstructTarget = -1;
+        shaping = null;
         targets.clear();
         done = endpoints.size() < 2 || !direct && survey == null;
         geometryChanged = false;
         activeExact = null;
-        sideReconstruct = -1;
-        sideReversePath.clear();
+        sideShaping = null;
         side.reset();
         for (var query : exact.values()) if (query.path.isEmpty()) query.done = false;
         ++revision;
@@ -446,21 +448,20 @@ final class TransportRoutePlanner {
                 used++;
                 continue;
             }
-            if (reconstruct >= 0) {
-                int node = reconstruct;
-                used++;
-                if (!walkable(world, node)) {
-                    invalidateSearch();
-                    continue;
-                }
-                reversePath.add(nodes.get(node).pos);
-                reconstruct = main.parents[node];
+            if (shaping != null) {
+                used += shaping.step(limit - used);
                 if (geometryChanged) {
                     invalidateSearch();
                     continue;
                 }
-                if (reconstruct < 0) {
-                    publishPath();
+                if (shaping.done()) {
+                    var path = shaping.result();
+                    shaping = null;
+                    if (path.isEmpty()) {
+                        invalidateSearch();
+                        continue;
+                    }
+                    publishPath(path);
                     if (firstRouteWork < 0 && !published.isEmpty()) firstRouteWork = workUnits + used;
                 }
                 continue;
@@ -468,9 +469,10 @@ final class TransportRoutePlanner {
             if (pendingTargets != 0) {
                 reconstructTarget = Integer.numberOfTrailingZeros(pendingTargets);
                 pendingTargets &= ~(1 << reconstructTarget);
-                reconstruct =
-                        nodeIndex.get(endpoints.get(reconstructTarget).water().asLong());
-                reversePath.clear();
+                shaping = new TransportRouteShaper(
+                        new SearchGraph(world, main),
+                        endpoints.get(source).water(),
+                        endpoints.get(reconstructTarget).water());
                 continue;
             }
             if (source < 0 || main.head >= main.tail || remainingTargets == 0) {
@@ -562,18 +564,23 @@ final class TransportRoutePlanner {
     }
 
     private int node(ServerWorld world, BlockPos pos) {
+        return node(world, pos, true);
+    }
+
+    /** Shaping looks at banks beside a found path; running out of room there limits the shape, not the search. */
+    private int node(ServerWorld world, BlockPos pos, boolean search) {
         int known = nodeIndex.get(pos.asLong());
         if (known >= 0) return known;
         if (!direct && !observed.contains(pos.asLong())) return -1;
         if (nodes.size() >= MAX_NODES) {
-            limited = true;
+            if (search) limited = true;
             return -1;
         }
         long chunk = ChunkPos.toLong(pos.getX() >> 4, pos.getZ() >> 4);
         int watch = chunkIndex.get(chunk);
         if (watch < 0) {
             if (chunks.size() >= MAX_CHUNKS) {
-                limited = true;
+                if (search) limited = true;
                 return -1;
             }
             watch = chunks.size();
@@ -585,6 +592,48 @@ final class TransportRoutePlanner {
         nodeIndex.put(pos.asLong(), index);
         chunks.get(watch).nodes.add(index);
         return index;
+    }
+
+    /** A search's step counts and the shared navigation cache, as the shaper sees them. */
+    private final class SearchGraph implements TransportRouteShaper.Graph {
+        private final ServerWorld world;
+        private final Search search;
+
+        SearchGraph(ServerWorld world, Search search) {
+            this.world = world;
+            this.search = search;
+        }
+
+        @Override
+        public int distance(BlockPos pos) {
+            int index = nodeIndex.get(pos.asLong());
+            return index >= 0 && search.seen(index) ? search.distances[index] : -1;
+        }
+
+        @Override
+        public BlockPos parent(BlockPos pos) {
+            int index = nodeIndex.get(pos.asLong());
+            return index >= 0 && search.seen(index) && search.parents[index] >= 0
+                    ? nodes.get(search.parents[index]).pos
+                    : null;
+        }
+
+        @Override
+        public boolean water(BlockPos pos) {
+            int index = node(world, pos, false);
+            return index >= 0 && walkable(world, index);
+        }
+    }
+
+    /**
+     * Whether this cache has seen the cell as navigable water, without reading the world. A voyage charts the
+     * water beside its route from this where that river is not loaded.
+     */
+    boolean knownWater(BlockPos pos) {
+        int index = nodeIndex.get(pos.asLong());
+        if (index < 0) return false;
+        Node node = nodes.get(index);
+        return node.navigationEpoch != 0 && node.navigable;
     }
 
     private boolean walkable(ServerWorld world, int index) {
@@ -616,29 +665,21 @@ final class TransportRoutePlanner {
         return !biome.isIn(BiomeTags.IS_OCEAN) && !biome.isIn(BiomeTags.IS_NETHER) && !biome.isIn(BiomeTags.IS_END);
     }
 
-    private void publishPath() {
+    private void publishPath(List<BlockPos> path) {
         checked++;
         completedPairs.add(source * TransportHubPayload.MAX_LANDINGS + reconstructTarget);
         Endpoint start = endpoints.get(source), end = endpoints.get(reconstructTarget);
-        int steps = reversePath.size() - 1;
+        int steps = path.size() - 1;
         boolean forward = steps <= start.range(), reverse = steps <= end.range();
         if (steps > 0 && (forward || reverse)) {
-            Collections.reverse(reversePath);
             int key = source * TransportHubPayload.MAX_LANDINGS + reconstructTarget;
             var next = new TransportHubPayload.RouteView(
-                    start.pos(),
-                    start.generation(),
-                    end.pos(),
-                    end.generation(),
-                    forward,
-                    reverse,
-                    List.copyOf(reversePath));
+                    start.pos(), start.generation(), end.pos(), end.generation(), forward, reverse, path);
             if (!next.equals(routes.get(key))) {
                 routes.put(key, next);
                 publishRoutes();
             }
         }
-        reversePath.clear();
         reconstructTarget = -1;
     }
 
@@ -659,8 +700,7 @@ final class TransportRoutePlanner {
                         exact.values().stream().filter(q -> !q.done).findFirst().orElse(null);
                 if (activeExact == null) break;
                 side.reset();
-                sideReversePath.clear();
-                sideReconstruct = -1;
+                sideShaping = null;
                 used++;
                 int first = node(world, activeExact.key.start());
                 if (first < 0 || !walkable(world, first)) {
@@ -671,25 +711,22 @@ final class TransportRoutePlanner {
                 side.visit(first, -1, 0);
                 continue;
             }
-            if (sideReconstruct >= 0) {
-                int current = sideReconstruct;
-                used++;
-                if (!walkable(world, current)) {
-                    invalidateSearch();
-                    continue;
-                }
-                sideReversePath.add(nodes.get(current).pos);
-                sideReconstruct = side.parents[current];
+            if (sideShaping != null) {
+                used += sideShaping.step(budget - used);
                 if (geometryChanged) {
                     invalidateSearch();
                     continue;
                 }
-                if (sideReconstruct < 0) {
-                    Collections.reverse(sideReversePath);
-                    activeExact.path = List.copyOf(sideReversePath);
+                if (sideShaping.done()) {
+                    var path = sideShaping.result();
+                    sideShaping = null;
+                    if (path.isEmpty()) {
+                        invalidateSearch();
+                        continue;
+                    }
+                    activeExact.path = path;
                     activeExact.done = true;
                     activeExact = null;
-                    sideReversePath.clear();
                 }
                 continue;
             }
@@ -707,7 +744,8 @@ final class TransportRoutePlanner {
                 continue;
             }
             if (node.pos.equals(activeExact.key.end())) {
-                sideReconstruct = current;
+                sideShaping = new TransportRouteShaper(
+                        new SearchGraph(world, side), activeExact.key.start(), activeExact.key.end());
                 continue;
             }
             int distance = side.distances[current];

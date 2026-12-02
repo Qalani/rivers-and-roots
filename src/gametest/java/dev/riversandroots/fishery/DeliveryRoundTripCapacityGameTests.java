@@ -115,9 +115,11 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
             tickLimit = 6500)
     public void multiplePhysicalParcelsFillOneFiniteVoyageAndKeepTheSavedLoadingSnapshot(TestContext test) {
         Fixture f = fixture(test);
-        f.source.setStack(0, new ItemStack(Items.OAK_LOG, 64));
-        f.source.setStack(1, new ItemStack(Items.OAK_LOG, 64));
-        f.source.setStack(2, new ItemStack(Items.OAK_LOG, 32));
+        // Three stacks fill three of the four base slots; the replenishment would fit in the fourth if the
+        // loading snapshot let it.
+        f.source.setStack(0, new ItemStack(Items.OAK_LOG, 16));
+        f.source.setStack(1, new ItemStack(Items.OAK_LOG, 16));
+        f.source.setStack(2, new ItemStack(Items.OAK_LOG, 16));
         f.source.setStack(3, new ItemStack(Items.COD, 3));
         f.source.setFilter(new ItemStack(Items.OAK_LOG));
         boolean[] added = {false}, outbound = {false}, loaded = {false};
@@ -125,7 +127,7 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
         boolean[] previousContact = {false};
         test.runAtEveryTick(() -> {
             test.assertTrue(
-                    total(f, Items.OAK_LOG) == (added[0] ? 192 : 160),
+                    total(f, Items.OAK_LOG) == (added[0] ? 64 : 48),
                     "Every log remains in exactly one real inventory: " + trace(f));
             test.assertTrue(count(f.source, Items.COD) == 3, "The outbound filter leaves unmatched supplies behind");
             boolean contact = f.sender.socialType() == FisherySocialState.HANDOFF
@@ -135,7 +137,7 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
             previousContact[0] = contact;
             if (!added[0] && contact) {
                 test.assertTrue(
-                        f.source.insertCargo(new ItemStack(Items.OAK_LOG, 32)).isEmpty(),
+                        f.source.insertCargo(new ItemStack(Items.OAK_LOG, 16)).isEmpty(),
                         "A hopper-like replenishment enters real storage during loading");
                 added[0] = true;
                 f.source.setFilter(new ItemStack(Items.STONE));
@@ -145,14 +147,14 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
             if (f.source.phaseName().equals("OUTBOUND")) {
                 outbound[0] = true;
                 test.assertTrue(
-                        count(f.boat, Items.OAK_LOG) == 160 && count(f.source, Items.OAK_LOG) == 32,
+                        count(f.boat, Items.OAK_LOG) == 48 && count(f.source, Items.OAK_LOG) == 16,
                         "Departure carries all three original stacks through repeated handovers, while later stock belongs to the next load: "
                                 + trace(f));
                 test.assertTrue(
-                        loadContacts[0] == 10,
-                        "The base worker loads ten visible sixteen-item parcels rather than minting a larger contact");
+                        loadContacts[0] == 3,
+                        "The base worker loads three visible sixteen-item parcels rather than minting a larger contact");
             }
-            if (outbound[0] && f.source.phaseName().equals("HOME") && count(f.target, Items.OAK_LOG) == 160) {
+            if (outbound[0] && f.source.phaseName().equals("HOME") && count(f.target, Items.OAK_LOG) == 48) {
                 test.assertTrue(
                         loaded[0] && f.boat.isEmpty() && f.source.completedDeliveries() == 1,
                         "The saved finite cycle unloads every real parcel and returns its empty hull");
@@ -168,19 +170,21 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
             test.assertTrue(
                     f.boat.setTransportModule(1, new ItemStack(TransportSkiffModules.CAPACITY.getLast())),
                     "The real capacity socket accepts Tier IV");
-        for (int i = 0; i < 19; i++) {
+        // One more distinct parcel than the base hold has slots.
+        int parcels = TransportSkiffModules.BASE_CARGO_SLOTS + 1;
+        for (int i = 0; i < parcels; i++) {
             ItemStack stack = new ItemStack(Items.OAK_LOG);
             stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal("Parcel " + i));
             f.source.setStack(i, stack);
         }
         test.runAtEveryTick(() -> {
             test.assertTrue(
-                    total(f, Items.OAK_LOG) == 19,
-                    "Distinct item components remain conserved while the worker fills cargo rows");
+                    total(f, Items.OAK_LOG) == parcels,
+                    "Distinct item components remain conserved while the worker fills cargo slots");
             if (!f.source.phaseName().equals("OUTBOUND")) return;
-            int expected = upgrade ? 19 : 18;
+            int expected = upgrade ? parcels : parcels - 1;
             test.assertTrue(
-                    count(f.boat, Items.OAK_LOG) == expected && count(f.source, Items.OAK_LOG) == 19 - expected,
+                    count(f.boat, Items.OAK_LOG) == expected && count(f.source, Items.OAK_LOG) == parcels - expected,
                     "The actual unlocked slot count determines the finite load: " + trace(f));
             for (int i = 0; i < expected; i++)
                 test.assertTrue(
@@ -189,9 +193,11 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
                         "Separate component-bearing parcels keep separate physical slots");
             test.assertTrue(
                     upgrade
-                            ? !f.boat.getStack(18).isEmpty()
-                            : f.boat.getStack(18).isEmpty(),
-                    "Locked rows remain empty until a capacity module unlocks them");
+                            ? !f.boat.getStack(TransportSkiffModules.BASE_CARGO_SLOTS)
+                                    .isEmpty()
+                            : f.boat.getStack(TransportSkiffModules.BASE_CARGO_SLOTS)
+                                    .isEmpty(),
+                    "Locked slots remain empty until a capacity module unlocks them");
             test.complete();
         });
         test.runAtTick(
@@ -203,7 +209,7 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
             batchId = "delivery_base_slot_capacity",
             skyAccess = true,
             tickLimit = 4500)
-    public void baseSkiffFillsAllEighteenRealSlotsAndLeavesOverflowAtSource(TestContext test) {
+    public void baseSkiffFillsAllFourRealSlotsAndLeavesOverflowAtSource(TestContext test) {
         distinctSlots(test, false);
     }
 
@@ -223,6 +229,10 @@ public final class DeliveryRoundTripCapacityGameTests implements FabricGameTest 
             tickLimit = 7500)
     public void oneSkiffTakesFishOutAndStoneHomeWithIndependentSavedDirectionChoices(TestContext test) {
         Fixture f = fixture(test);
+        // Eighty fish out and ninety-six stone back need the eight slots of a Capacity II hold.
+        test.assertTrue(
+                f.boat.setTransportModule(1, new ItemStack(TransportSkiffModules.CAPACITY.get(1))),
+                "The real capacity socket accepts Tier II");
         f.source.setStack(0, new ItemStack(Items.COD, 64));
         f.source.setStack(1, new ItemStack(Items.COD, 16));
         f.target.setStack(0, new ItemStack(Items.STONE, 64));

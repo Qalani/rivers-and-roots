@@ -491,8 +491,8 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     }
 
     /** Only a loaded server owner drives movement. Vanilla entity packets interpolate this position on clients. */
-    /** Per-tick speed cap of a working delivery hull; above the planned cruise's eased peak (1.09 x 0.14). */
-    static final double DELIVERY_CRUISE_STEP = .16;
+    /** Per-tick speed cap of a working delivery hull; above the planned cruise's eased peak (1.09 x 0.05). */
+    static final double DELIVERY_CRUISE_STEP = .065;
 
     public boolean drivePose(FisheryAnimation.Pose pose, boolean docked) {
         if (!(getWorld() instanceof ServerWorld world) || !isAlive() || !hasCrew()) return false;
@@ -1442,6 +1442,12 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     @Override
     public boolean isValid(int slot, ItemStack stack) {
         return slot >= 0 && slot < availableCargoSlots();
+    }
+
+    /** A transport hold packs at most sixteen of anything into each slot. */
+    @Override
+    public int getMaxCountPerStack() {
+        return isTransportSkiff() ? TransportSkiffModules.STACK_LIMIT : Inventory.super.getMaxCountPerStack();
     }
 
     @Override

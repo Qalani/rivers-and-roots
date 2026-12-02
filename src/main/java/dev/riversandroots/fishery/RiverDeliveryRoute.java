@@ -8,7 +8,10 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
-/** Resumable membership indexing and breadth-first traversal of a real surveyed, loaded water graph. */
+/**
+ * Resumable membership indexing and breadth-first traversal of a real surveyed, loaded water graph. The found path
+ * is shaped ({@link TransportRouteShaper}) into the most natural of the equally short paths.
+ */
 final class RiverDeliveryRoute {
     // A route shown by the shared hub planner must fit the dispatch search as well.
     // Traversal remains incremental; these are memory bounds, never work-per-tick limits.
@@ -25,6 +28,7 @@ final class RiverDeliveryRoute {
     private final ArrayDeque<BlockPos> queue = new ArrayDeque<>();
     private int index;
     private boolean indexed, done, overflow;
+    private TransportRouteShaper shaping;
     private List<BlockPos> result = List.of();
 
     RiverDeliveryRoute(RiverSurveyTableBlockEntity table, BlockPos start, BlockPos end) {
@@ -65,9 +69,38 @@ final class RiverDeliveryRoute {
         return result;
     }
 
+    /** Step counts of this search; water beside the path is read live, inside the surveyed, loaded river only. */
+    private TransportRouteShaper.Graph graph(ServerWorld world) {
+        return new TransportRouteShaper.Graph() {
+            @Override
+            public int distance(BlockPos pos) {
+                return distances.getOrDefault(pos.asLong(), -1);
+            }
+
+            @Override
+            public BlockPos parent(BlockPos pos) {
+                return parents.get(pos.asLong());
+            }
+
+            @Override
+            public boolean water(BlockPos pos) {
+                return surveyed.containsKey(pos.asLong()) && FisheryManager.navigableSurface(world, pos);
+            }
+        };
+    }
+
     int step(ServerWorld world, int budget) {
         int used = 0, limit = Math.clamp(budget, 0, 128);
         while (!done && used < limit) {
+            if (shaping != null) {
+                used += shaping.step(limit - used);
+                if (shaping.done()) {
+                    result = shaping.result();
+                    shaping = null;
+                    done = true;
+                }
+                continue;
+            }
             if (!indexed) {
                 if (index >= survey.water().size()) {
                     indexed = true;
@@ -101,12 +134,8 @@ final class RiverDeliveryRoute {
             BlockPos current = queue.removeFirst();
             used++;
             if (current.equals(end)) {
-                ArrayList<BlockPos> path = new ArrayList<>();
-                for (BlockPos p = end; p != null; p = parents.get(p.asLong())) path.add(p);
-                Collections.reverse(path);
-                result = List.copyOf(path);
-                done = true;
-                break;
+                shaping = new TransportRouteShaper(graph(world), start, end);
+                continue;
             }
             int distance = distances.get(current.asLong());
             if (distance >= maxSteps) continue;

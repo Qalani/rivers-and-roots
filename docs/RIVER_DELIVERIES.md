@@ -22,7 +22,7 @@ Each source has **one outbound destination and up to five assigned boats**. Its 
 
 ## Fill the available hold
 
-The source worker makes **repeated physical handovers across all unlocked cargo slots** before departure. With a **Loading Crane** fitted, the crew works the crane instead: it lifts up to **four whole stacks a second** straight between storage and hold, in both directions, so a full hold loads in seconds rather than minutes. A base skiff has 18 cargo slots. Its 16-item parcel limit describes what the worker carries at once; it does not limit the whole trip to 16 items. Capacity modules unlock 27, 36, 45 or 54 slots and increase individual handovers to 24, 32, 48 or 64 items. Normal item stack limits still apply.
+The source worker makes **repeated physical handovers across all unlocked cargo slots** before departure. With a **Loading Crane** fitted, the crew works the crane instead: it lifts up to **four whole stacks a second** straight between storage and hold, in both directions, so a full hold loads in seconds rather than minutes. A base skiff has 4 cargo slots, each holding up to 16 items. Its 16-item parcel limit describes what the worker carries at once; it does not limit the whole trip to 16 items. Capacity modules unlock 6, 8, 10 or 12 slots and increase individual handovers to 24, 32, 48 or 64 items. A slot never holds more than 16 items, or the item's own smaller stack limit.
 
 Loading takes a finite allowance from matching stock available at the beginning of that visit. The boat leaves when that allowance is handled, its hold is full, or the receiver cannot accept more. It does not wait indefinitely for a full hold, and new hopper deliveries cannot extend the same visit forever. Additional supplies can travel on a later visit. Cargo stays in the landing, store, worker or boat that currently holds it; the allowance itself contains no items.
 
@@ -94,15 +94,15 @@ Right-click a Transport Skiff to open its inventory. The **Speed** socket is abo
 
 | Installed tier | Speed multiplier from Speed module | Cargo slots from Capacity module | Maximum items per delivery parcel from Capacity module |
 | --- | ---: | ---: | ---: |
-| None | 1.0× | 18 | 16 |
-| I | 1.2× | 27 | 24 |
-| II | 1.4× | 36 | 32 |
-| III | 1.6× | 45 | 48 |
-| IV | 1.8× | 54 | 64 |
+| None | 1.0× | 4 | 16 |
+| I | 1.2× | 6 | 24 |
+| II | 1.4× | 8 | 32 |
+| III | 1.6× | 10 | 48 |
+| IV | 1.8× | 12 | 64 |
 
-The families work independently: a Speed II module and Capacity IV module give 1.4× cruise speed, 54 cargo slots and a 64-item parcel limit. Speed affects travel; turns, safe docking, worker walks and physical handovers retain their own pacing. The larger hold is also an ordinary accessible inventory. Automated loading makes repeated parcel handovers across those unlocked slots, using available stock and compatible receiving space. It can leave with a partial load when that visit's allowance is finished.
+Every cargo slot holds up to 16 items, so a base hold carries 64 items and a Capacity IV hold 192. The families work independently: a Speed II module and Capacity IV module give 1.4× cruise speed, 12 cargo slots and a 64-item parcel limit. Speed affects travel; turns, safe docking, worker walks and physical handovers retain their own pacing. The larger hold is also an ordinary accessible inventory. Automated loading makes repeated parcel handovers across those unlocked slots, using available stock and compatible receiving space. It can leave with a partial load when that visit's allowance is finished.
 
-Locked cargo rows are visible but cannot receive items. Before removing or lowering a Capacity module, empty every row that would become locked. You can exchange it directly for an equal or higher tier without temporarily losing the extra rows. Ordinary stack limits still apply to every slot and parcel. Fishing Skiffs retain their nine cargo slots and do not accept transport modules.
+Locked cargo slots are visible but cannot receive items. Before removing or lowering a Capacity module, empty every slot that would become locked. You can exchange it directly for an equal or higher tier without temporarily losing the extra slots. A hold saved when skiffs carried more keeps that cargo: slots beyond the new hold show while they still hold anything, and deliveries unload them. Fishing Skiffs retain their nine cargo slots and do not accept transport modules.
 
 ## Physical landing upgrades
 
@@ -137,7 +137,9 @@ The hub shows up to **32 loaded landings within 512 horizontal blocks**. Its dir
 
 Delivery paths follow suitable surface water on one level, with a maximum of **320 steps normally or 640 with a Range Tower on A, the fleet's home landing**. Meanders count toward this length. The same allowance covers that fleet's return journey, including return cargo; B does not need a tower for that leg. A tower on B alone does not extend an A-owned route. A separately assigned B-owned fleet uses B's allowance.
 
-Hulls brush through soft plants: seagrass, tall seagrass, kelp, rushes and marsh iris in the surface water, and lily pads on it. Reed beds stay solid to boats, as they are to vanilla boats, and so do waterlogged solid blocks, blocks sitting on the water and anything solid two blocks above it. Ocean biomes are not searched. Cargo boats cruise at about three blocks a second before Speed modules, with no stops mid-river.
+Hulls brush through soft plants: seagrass, tall seagrass, kelp, rushes and marsh iris in the surface water, and lily pads on it. Reed beds stay solid to boats, as they are to vanilla boats, and so do waterlogged solid blocks, blocks sitting on the water and anything solid two blocks above it. Ocean biomes are not searched. Cargo boats cruise at about one block a second before Speed modules, with no stops mid-river.
+
+Of the equally short routes through the water, the search keeps one with a cell of open water to either side where the river allows, leaning towards the direct line, and pulls it into straight runs. The boat follows a smooth curve along that route: open water is crossed in long sweeps and bends become rounded turns. Before it leaves, the boat records the water beside its route (from the live world, or from the hub's route cache where the river is not loaded) and only swings as wide as that water allows, so the whole hull stays afloat. One-block canals and narrow diagonal channels are followed cell by cell. The hub draws route lines as the same curves.
 
 **Deliveries keep running while you are away.** While a route has work to do, both of its landings stay loaded and ticking at the same level as `/forceload`, using the mod's own chunk tickets so a `/forceload remove` never cuts a route off (a few chunks around each landing). The river between them is not loaded. When a boat leaves terrain where entities are active (near a player, or at a held landing), it is stowed: the boat, its crew, cargo and modules are kept as saved data and the voyage carries on by its planned clock. The boat reappears where its route enters active terrain again, which is usually the destination berth, and then unloads normally. A stowed boat survives saves and restarts. While any route holds chunks, the world keeps ticking even with nobody online (vanilla otherwise pauses entities and block entities in an empty world after 15 seconds). A route that has run out of work releases its chunks after about a minute and picks up again when you return. Server owners can switch this off with `deliveryChunkLoading` or cap it with `deliveryMaxLoadedChunks` in `riversandroots.json`.
 

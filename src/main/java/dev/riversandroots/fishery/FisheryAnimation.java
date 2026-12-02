@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import org.jetbrains.annotations.Nullable;
 
 /** Interpolates independently randomized server plans, always within approved water columns. */
 public final class FisheryAnimation {
@@ -55,8 +56,11 @@ public final class FisheryAnimation {
         return new Pose(position.add(0, bob, 0), yaw, paddle, rod, fishing, returning, lift, (float) inbound);
     }
 
-    /** Cache contains only reproducible curve geometry, never animation clocks or mutable simulation state. */
-    private record CurveKey(FisheryTrip trip, boolean transport) {}
+    /**
+     * Cache contains only reproducible curve geometry, never animation clocks or mutable simulation state. A charted
+     * transport voyage follows its smooth {@link TransportCurve}; one saved without a chart keeps its original line.
+     */
+    private record CurveKey(FisheryTrip trip, boolean transport, @Nullable TransportRouteChart chart) {}
 
     private static final Map<CurveKey, SmoothRoute> CURVES = new LinkedHashMap<>(64, .75F, true) {
         @Override
@@ -65,18 +69,48 @@ public final class FisheryAnimation {
         }
     };
 
+    /**
+     * Verified delivery lines are kept separately and more of them: they are small, but checking a long line against
+     * its chart costs far more than resampling it, and fishing boats share the curve cache above.
+     */
+    private record PlanKey(List<BlockPos> route, TransportRouteChart chart) {}
+
+    private static final Map<PlanKey, List<TransportCurve.Cubic>> PLANS = new LinkedHashMap<>(256, .75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<PlanKey, List<TransportCurve.Cubic>> entry) {
+            return size() > 256;
+        }
+    };
+
+    private static synchronized List<TransportCurve.Cubic> plan(List<BlockPos> route, TransportRouteChart chart) {
+        return PLANS.computeIfAbsent(
+                new PlanKey(route, chart), key -> List.copyOf(TransportCurve.plan(key.route(), key.chart())));
+    }
+
     private static SmoothRoute curve(FisheryTrip trip) {
         return curve(trip, false);
     }
 
-    private static synchronized SmoothRoute curve(FisheryTrip trip, boolean transport) {
+    private static SmoothRoute curve(FisheryTrip trip, boolean transport) {
+        return curve(trip, transport, null);
+    }
+
+    private static synchronized SmoothRoute curve(
+            FisheryTrip trip, boolean transport, @Nullable TransportRouteChart chart) {
         return CURVES.computeIfAbsent(
-                new CurveKey(trip, transport),
-                key -> new SmoothRoute(key.trip().route(), key.trip().seed(), key.transport() ? .455 : .305));
+                new CurveKey(trip, transport, chart),
+                key -> key.chart() != null
+                        ? new SmoothRoute(plan(key.trip().route(), key.chart()))
+                        : new SmoothRoute(key.trip().route(), key.trip().seed(), key.transport() ? .455 : .305));
     }
 
     public static double travelCost(List<BlockPos> route, long seed) {
         return new SmoothRoute(route, seed).cost;
+    }
+
+    /** Travel cost of the smooth line a charted delivery voyage actually follows. */
+    public static double deliveryCost(List<BlockPos> route, TransportRouteChart chart) {
+        return route.size() < 2 ? 0 : new SmoothRoute(plan(List.copyOf(route), chart)).cost;
     }
 
     /** Begin a cancelled voyage's return at its actual position, without teleporting a real hull home. */
@@ -106,6 +140,12 @@ public final class FisheryAnimation {
     /** A larger cargo hull follows the same saved voyage with bends inset for its full footprint. */
     public static Pose transportPose(FisheryTrip trip, float ticks, float mooringYaw) {
         return pose(trip, ticks, mooringYaw, curve(trip, true));
+    }
+
+    /** A charted cargo voyage sweeps through the open water its chart recorded; without one it keeps the old line. */
+    public static Pose transportPose(
+            FisheryTrip trip, @Nullable TransportRouteChart chart, float ticks, float mooringYaw) {
+        return pose(trip, ticks, mooringYaw, curve(trip, true, chart));
     }
 
     private static Pose pose(FisheryTrip trip, float ticks, float mooringYaw, SmoothRoute path) {
@@ -193,6 +233,48 @@ public final class FisheryAnimation {
 
         SmoothRoute(List<BlockPos> route, long seed) {
             this(route, seed, .305);
+        }
+
+        /** Samples a delivery line: sixteen points per cell-by-cell piece, and at least eight a block on sweeps. */
+        SmoothRoute(List<TransportCurve.Cubic> pieces) {
+            if (pieces.isEmpty()) {
+                points = new Vec3d[] {Vec3d.ZERO};
+                tangents = new Vec3d[] {new Vec3d(0, 0, -1)};
+                costs = new double[] {0};
+                lengths = new double[] {0};
+                cost = length = 0;
+                return;
+            }
+            int[] subdivisions = new int[pieces.size()];
+            int samples = 1;
+            for (int i = 0; i < pieces.size(); i++) {
+                var piece = pieces.get(i);
+                subdivisions[i] =
+                        piece.dense() ? SUBDIVISIONS : Math.max(SUBDIVISIONS, (int) Math.ceil(piece.longestLeg() * 8));
+                samples += subdivisions[i];
+            }
+            points = new Vec3d[samples];
+            tangents = new Vec3d[samples];
+            costs = new double[samples];
+            lengths = new double[samples];
+            int cursor = 0;
+            for (int i = 0; i < pieces.size(); i++) {
+                var piece = pieces.get(i);
+                for (int n = i == 0 ? 0 : 1; n <= subdivisions[i]; n++) {
+                    double t = n / (double) subdivisions[i];
+                    points[cursor] = piece.at(t);
+                    tangents[cursor] = piece.tangent(t);
+                    if (cursor > 0) {
+                        double distance = points[cursor].distanceTo(points[cursor - 1]);
+                        double angle = Math.acos(Math.clamp(tangents[cursor].dotProduct(tangents[cursor - 1]), -1, 1));
+                        lengths[cursor] = lengths[cursor - 1] + distance;
+                        costs[cursor] = costs[cursor - 1] + distance + angle * .60;
+                    }
+                    cursor++;
+                }
+            }
+            length = lengths[samples - 1];
+            cost = costs[samples - 1];
         }
 
         SmoothRoute(List<BlockPos> route, long seed, double inset) {

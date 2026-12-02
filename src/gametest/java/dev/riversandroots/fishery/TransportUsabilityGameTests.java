@@ -246,24 +246,26 @@ public final class TransportUsabilityGameTests implements FabricGameTest {
         var boat = FisheryTestProvisioning.placeTransportCrewed(
                 test, f.source().launchWater(), f.source().launchFacing());
         test.assertTrue(f.source().assignSkiff(boat), "The boat belongs to the source");
-        for (int i = 0; i < 18; i++) f.source().setStack(i, new ItemStack(Items.COBBLESTONE, 64));
+        // Two full stacks: more than the four-slot base hold takes.
+        for (int i = 0; i < 2; i++) f.source().setStack(i, new ItemStack(Items.COBBLESTONE, 64));
+        int hold = TransportSkiffModules.BASE_CARGO_SLOTS * TransportSkiffModules.STACK_LIMIT;
         int[] loadingStarted = {-1}, departed = {-1};
         test.runAtEveryTick(() -> {
             int total = stored(test, f.source(), Items.COBBLESTONE)
                     + stored(test, f.target(), Items.COBBLESTONE)
                     + count(boat, Items.COBBLESTONE);
-            test.assertTrue(total == 1152, "Crane transfers conserve every item: " + total);
+            test.assertTrue(total == 128, "Crane transfers conserve every item: " + total);
             String phase = f.source().phaseName();
             if (loadingStarted[0] < 0 && phase.equals("LOADING")) loadingStarted[0] = (int) test.getTick();
             if (departed[0] < 0 && phase.equals("OUTBOUND")) {
                 departed[0] = (int) test.getTick();
-                test.assertTrue(count(boat, Items.COBBLESTONE) == 1152, "The whole base hold was loaded");
+                test.assertTrue(count(boat, Items.COBBLESTONE) == hold, "The whole base hold was loaded");
                 test.assertTrue(
                         departed[0] - loadingStarted[0] <= 160,
-                        "Eighteen stacks load in a few crane cycles, not 72 walks: " + (departed[0] - loadingStarted[0])
-                                + " ticks");
+                        "The hold loads in a crane cycle or two, not a walk per parcel: "
+                                + (departed[0] - loadingStarted[0]) + " ticks");
             }
-            if (departed[0] >= 0 && stored(test, f.target(), Items.COBBLESTONE) == 1152) {
+            if (departed[0] >= 0 && stored(test, f.target(), Items.COBBLESTONE) == hold) {
                 test.assertTrue(boat.isEmpty(), "The receiving crane emptied the hold into real storage");
                 test.complete();
             }
@@ -320,10 +322,12 @@ public final class TransportUsabilityGameTests implements FabricGameTest {
         test.assertTrue(trip.pauseTicks() == 0, "A delivery never stops mid-river to look around");
         test.assertTrue(trip.departure() <= 20, "Cast-off takes at most a second");
         test.assertTrue(
-                trip.outwardTicks() <= 100 / .12 && trip.returnTicks() <= 100 / .12,
-                "One hundred blocks take well under a minute: " + trip.outwardTicks() + " ticks");
-        var leisurely = FisheryTrip.random(route, 42L);
-        test.assertTrue(trip.outwardTicks() * 2 < leisurely.outwardTicks(), "Cargo runs are over twice as quick");
+                trip.outwardTicks() >= 100 / .055 && trip.outwardTicks() <= 100 / .045,
+                "One hundred blocks take about a hundred seconds: " + trip.outwardTicks() + " ticks");
+        var charted = FisheryTrip.delivery(route, TransportRouteChart.survey(route, cell -> true), 42L);
+        test.assertTrue(
+                Math.abs(charted.outwardTicks() - 2000) <= 2 && charted.returnTicks() == charted.outwardTicks(),
+                "A charted straight run cruises at one block a second each way: " + charted.outwardTicks() + " ticks");
         test.complete();
     }
 

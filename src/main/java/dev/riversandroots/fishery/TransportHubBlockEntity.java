@@ -205,6 +205,11 @@ public final class TransportHubBlockEntity extends BlockEntity {
         return planner == null ? List.of() : planner.exactRoute(server, start, end, range);
     }
 
+    /** Whether the route cache has seen this cell as navigable water; never reads or loads terrain. */
+    boolean knownWater(BlockPos cell) {
+        return planner != null && planner.knownWater(cell);
+    }
+
     boolean routePending(BlockPos start, BlockPos end, int range) {
         return planner == null
                 || !(world instanceof ServerWorld server)

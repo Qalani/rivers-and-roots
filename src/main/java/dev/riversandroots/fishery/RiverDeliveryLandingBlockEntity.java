@@ -172,6 +172,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         @Nullable
         FisheryTrip trip;
 
+        /** The open water beside the trip's route when it set off; the smooth line the hull follows keeps to it. */
+        @Nullable
+        TransportRouteChart chart;
+
         @Nullable
         RiverDeliveryTransfer transfer;
 
@@ -1394,7 +1398,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.status = Status.ROUTE_BLOCKED;
             return;
         }
-        j.trip = FisheryTrip.delivery(j.route, server.getRandom().nextLong());
+        j.chart = chartRoute(server, j.route);
+        j.trip = FisheryTrip.delivery(j.route, j.chart, server.getRandom().nextLong());
         j.progress = 0;
         j.phase = Phase.OUTBOUND;
         j.outwardCargo = !boat.isEmpty();
@@ -1402,6 +1407,32 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         j.visitGreeted = false;
         boat.bindDelivery(pos, j.arrival, generation);
         markDirty();
+    }
+
+    /**
+     * Records the water beside a departing route: live where it is loaded, and elsewhere what the linked hub's route
+     * cache last saw there, so the hull keeps one smooth line however far it travels unseen.
+     */
+    private TransportRouteChart chartRoute(ServerWorld server, List<BlockPos> route) {
+        var hub = transportHub == null || hubGeneration == null
+                ? null
+                : TransportHubManager.loadedHub(server, transportHub);
+        var cache = hub != null && hubGeneration.equals(hub.generationId()) ? hub : null;
+        return TransportRouteChart.survey(
+                route,
+                cell -> FisheryUpgrades.loaded(server, cell)
+                        ? FisheryManager.navigableSurface(server, cell)
+                        : cache != null && cache.knownWater(cell));
+    }
+
+    /** A trip saved before charts existed, or with a chart for another route, keeps its original line. */
+    @Nullable
+    private static TransportRouteChart chart(Journey j) {
+        return j.trip != null
+                        && j.chart != null
+                        && j.chart.size() == j.trip.route().size()
+                ? j.chart
+                : null;
     }
 
     private void beginReturn(Journey j, FisherySkiffEntity boat) {
@@ -1469,7 +1500,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             return;
         }
         float next = Math.min(end, j.progress + (float) boat.transportSpeedMultiplier());
-        FisheryAnimation.Pose pose = FisheryAnimation.transportPose(j.trip, next, FisheryFleet.yaw(launchFacing()));
+        FisheryAnimation.Pose pose =
+                FisheryAnimation.transportPose(j.trip, chart(j), next, FisheryFleet.yaw(launchFacing()));
         FisheryAnimation.Pose delivery = new FisheryAnimation.Pose(
                 pose.position(), pose.yaw(), pose.wheelAngle(), 18, false, returning, 0, pose.dockProgress());
         // Leaving the terrain where entities tick (near players or a held landing), the boat travels as stowed
@@ -1591,7 +1623,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         }
         int end = returning ? j.trip.returnEnd() : j.trip.outwardEnd();
         float next = Math.min(end, j.progress + j.stowedSpeed);
-        var pose = FisheryAnimation.transportPose(j.trip, next, FisheryFleet.yaw(launchFacing()));
+        var pose = FisheryAnimation.transportPose(j.trip, chart(j), next, FisheryFleet.yaw(launchFacing()));
         if (ticking(server, pose.position())) {
             if (materialize(server, j, pose.position(), pose.yaw(), false)) {
                 j.progress = next;
@@ -2510,6 +2542,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             t.putInt("Fishing", j.trip.fishingTicks());
             t.putInt("Return", j.trip.returnTicks());
             t.putFloat("Progress", j.progress);
+            var chart = chart(j);
+            if (chart != null) t.putByteArray("Chart", chart.toBytes());
             nbt.put("DeliveryTrip", t);
         }
         if (j.transfer != null) nbt.put("DeliveryTransfer", j.transfer.write(lookup));
@@ -2662,6 +2696,9 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                     t.getInt("Return"));
             float progress = t.getFloat("Progress");
             j.progress = Float.isFinite(progress) ? Math.clamp(progress, 0, j.trip.returnEnd()) : 0;
+            j.chart = t.contains("Chart", NbtElement.BYTE_ARRAY_TYPE)
+                    ? TransportRouteChart.fromBytes(t.getByteArray("Chart"), j.route.size())
+                    : null;
         }
         j.transfer = nbt.contains("DeliveryTransfer", NbtElement.COMPOUND_TYPE)
                 ? RiverDeliveryTransfer.read(nbt.getCompound("DeliveryTransfer"), lookup)

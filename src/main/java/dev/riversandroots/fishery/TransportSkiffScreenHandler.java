@@ -12,9 +12,13 @@ import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
 import org.jetbrains.annotations.Nullable;
 
-/** Fixed slot identities keep open menus synchronized when capacity is upgraded. */
+/**
+ * Fixed slot identities keep open menus synchronized when capacity is upgraded. The hold shows two rows: twelve slots
+ * can be unlocked, and a few more stay visible so cargo saved in them when holds were larger can still be taken out.
+ */
 public final class TransportSkiffScreenHandler extends ScreenHandler {
     public static final int CARGO = 54, SPEED_SLOT = 54, CAPACITY_SLOT = 55, PLAYER_START = 56, SLOT_COUNT = 92;
+    public static final int VISIBLE_CARGO = 18, CARGO_TOP = 24, PLAYER_TOP = 80, HOTBAR_TOP = 138;
     private final Inventory cargo, modules;
     private final PropertyDelegate properties;
 
@@ -22,7 +26,18 @@ public final class TransportSkiffScreenHandler extends ScreenHandler {
     private final FisherySkiffEntity boat;
 
     public TransportSkiffScreenHandler(int syncId, PlayerInventory player) {
-        this(syncId, player, new SimpleInventory(CARGO), new SimpleInventory(2), new ArrayPropertyDelegate(4), null);
+        this(
+                syncId,
+                player,
+                new SimpleInventory(CARGO) {
+                    @Override
+                    public int getMaxCountPerStack() {
+                        return TransportSkiffModules.STACK_LIMIT;
+                    }
+                },
+                new SimpleInventory(2),
+                new ArrayPropertyDelegate(4),
+                null);
     }
 
     public TransportSkiffScreenHandler(int syncId, PlayerInventory player, FisherySkiffEntity boat) {
@@ -70,21 +85,21 @@ public final class TransportSkiffScreenHandler extends ScreenHandler {
         this.properties = properties;
         this.boat = boat;
         cargo.onOpen(player.player);
-        for (int row = 0; row < 6; row++)
-            for (int col = 0; col < 9; col++) {
-                final int index = row * 9 + col;
-                addSlot(new Slot(cargo, index, 8 + col * 18, 24 + row * 18) {
-                    @Override
-                    public boolean canInsert(ItemStack stack) {
-                        return index < availableCargoSlots();
-                    }
-                    // A malformed/older save never hides or destroys an overflow stack: it remains removable.
-                    @Override
-                    public boolean isEnabled() {
-                        return index < availableCargoSlots() || hasStack();
-                    }
-                });
-            }
+        for (int index = 0; index < CARGO; index++) {
+            final int slot = index;
+            addSlot(new Slot(cargo, index, 8 + index % 9 * 18, CARGO_TOP + Math.min(index / 9, 1) * 18) {
+                @Override
+                public boolean canInsert(ItemStack stack) {
+                    return slot < availableCargoSlots();
+                }
+                // An older save's overflow stack in the shown rows stays removable rather than hidden. Storage
+                // beyond them is never shown; deliveries unload it and a broken hull drops it.
+                @Override
+                public boolean isEnabled() {
+                    return slot < VISIBLE_CARGO && (slot < availableCargoSlots() || hasStack());
+                }
+            });
+        }
         for (int socket = 0; socket < 2; socket++) {
             final int index = socket;
             addSlot(new Slot(modules, index, 202, index == 0 ? 42 : 96) {
@@ -112,13 +127,14 @@ public final class TransportSkiffScreenHandler extends ScreenHandler {
         }
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(player, col + row * 9 + 9, 8 + col * 18, 148 + row * 18));
-        for (int col = 0; col < 9; col++) addSlot(new Slot(player, col, 8 + col * 18, 206));
+                addSlot(new Slot(player, col + row * 9 + 9, 8 + col * 18, PLAYER_TOP + row * 18));
+        for (int col = 0; col < 9; col++) addSlot(new Slot(player, col, 8 + col * 18, HOTBAR_TOP));
         addProperties(properties);
     }
 
     public int availableCargoSlots() {
-        return Math.clamp(properties.get(0), 18, 54);
+        return Math.clamp(
+                properties.get(0), TransportSkiffModules.BASE_CARGO_SLOTS, TransportSkiffModules.MAX_UNLOCKED_SLOTS);
     }
 
     public int speedTier() {

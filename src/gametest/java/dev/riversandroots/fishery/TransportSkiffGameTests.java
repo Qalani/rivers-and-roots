@@ -52,16 +52,19 @@ public final class TransportSkiffGameTests implements FabricGameTest {
         var player = test.createMockPlayer(GameMode.SURVIVAL);
         player.setPosition(hull.getPos());
         test.assertTrue(
-                hull.availableCargoSlots() == 18 && hull.size() == 54 && hull.deliveryParcelLimit() == 16,
-                "Transport starts with eighteen working cells in stable fifty-four-cell backing storage");
+                hull.availableCargoSlots() == 4
+                        && hull.size() == 54
+                        && hull.deliveryParcelLimit() == 16
+                        && hull.getMaxCountPerStack() == 16,
+                "Transport starts with four sixteen-item cells in stable fifty-four-cell backing storage");
         test.assertFalse(
                 hull.setTransportModule(1, new ItemStack(TransportSkiffModules.SPEED.getFirst())),
                 "A speed module cannot enter the capacity socket");
         test.assertTrue(
                 hull.setTransportModule(1, new ItemStack(TransportSkiffModules.CAPACITY.getFirst())),
                 "Capacity I installs in its real socket");
-        ItemStack parcel = named(Items.OAK_LOG, 37, "Upstream timber");
-        hull.setStack(26, parcel.copy());
+        ItemStack parcel = named(Items.OAK_LOG, 13, "Upstream timber");
+        hull.setStack(5, parcel.copy());
         test.assertTrue(
                 hull.moduleInventory().removeStack(1).isEmpty() && hull.capacityTier() == 1,
                 "Occupied expansion rows prevent removing their capacity module");
@@ -77,26 +80,26 @@ public final class TransportSkiffGameTests implements FabricGameTest {
         menu.onSlotClick(TransportSkiffScreenHandler.CAPACITY_SLOT, 0, SlotActionType.PICKUP, player);
         test.assertTrue(
                 hull.capacityTier() == 2
-                        && hull.availableCargoSlots() == 36
+                        && hull.availableCargoSlots() == 8
                         && menu.getCursorStack().isOf(TransportSkiffModules.CAPACITY.getFirst()),
                 "A higher-tier cursor exchange returns the old module without shrinking the live cargo");
         test.assertTrue(
-                hull.getStack(26).getCount() == 37 && ItemStack.areItemsAndComponentsEqual(hull.getStack(26), parcel),
+                hull.getStack(5).getCount() == 13 && ItemStack.areItemsAndComponentsEqual(hull.getStack(5), parcel),
                 "The exact named cargo survives an open-screen capacity upgrade");
-        hull.setStack(35, new ItemStack(Items.DIAMOND, 2));
+        hull.setStack(7, new ItemStack(Items.DIAMOND, 2));
         test.assertFalse(
                 hull.setTransportModule(1, new ItemStack(TransportSkiffModules.CAPACITY.getFirst())),
                 "Downgrading cannot conceal occupied tier-II cells");
         menu.setCursorStack(ItemStack.EMPTY);
         menu.onSlotClick(55, 1, SlotActionType.THROW, player);
         test.assertTrue(
-                hull.capacityTier() == 2 && hull.getStack(35).getCount() == 2,
+                hull.capacityTier() == 2 && hull.getStack(7).getCount() == 2,
                 "Throwing a guarded module cannot bypass its cargo condition");
-        hull.removeStack(35);
-        hull.removeStack(26);
+        hull.removeStack(7);
+        hull.removeStack(5);
         test.assertTrue(
                 hull.moduleInventory().removeStack(1).isOf(TransportSkiffModules.CAPACITY.get(1))
-                        && hull.availableCargoSlots() == 18,
+                        && hull.availableCargoSlots() == 4,
                 "Once the extra rows are empty the exact module is recoverable");
         hull.discard();
         test.complete();
@@ -105,15 +108,19 @@ public final class TransportSkiffGameTests implements FabricGameTest {
     @GameTest(templateName = "riversandroots-test:habitat", batchId = "transport_inventory_capacity", tickLimit = 80)
     public void automaticInsertionRespectsUnlockedRowsAndModuleCargoComponentsSurviveReload(TestContext test) {
         var hull = boat(test, true, 20);
-        for (int i = 0; i < hull.availableCargoSlots(); i++) hull.setStack(i, new ItemStack(Items.STONE, 64));
+        test.assertTrue(
+                hull.insertCargo(new ItemStack(Items.STONE, 64)).isEmpty()
+                        && hull.getStack(0).getCount() == 16
+                        && hull.getStack(3).getCount() == 16,
+                "Sixty-four stone fill the four base slots, sixteen to a slot");
         ItemStack parcel = named(Items.OAK_LOG, 16, "Restoration supplies");
         test.assertTrue(
-                hull.insertCargo(parcel).getCount() == 16 && hull.getStack(18).isEmpty(),
-                "A nominally empty locked row is not usable capacity");
+                hull.insertCargo(parcel).getCount() == 16 && hull.getStack(4).isEmpty(),
+                "A nominally empty locked slot is not usable capacity");
         ItemStack module = named(TransportSkiffModules.CAPACITY.get(3), 1, "Harbour hold IV");
         test.assertTrue(hull.setTransportModule(1, module), "Tier IV unlocks all rows");
         test.assertTrue(
-                hull.insertCargo(parcel).isEmpty() && hull.getStack(18).getCount() == 16,
+                hull.insertCargo(parcel).isEmpty() && hull.getStack(4).getCount() == 16,
                 "Upgrading immediately creates real insertion capacity");
         test.assertTrue(hull.deliveryParcelLimit() == 64, "Tier IV permits sixty-four items in a carried parcel");
         NbtCompound save = new NbtCompound();
@@ -122,14 +129,27 @@ public final class TransportSkiffGameTests implements FabricGameTest {
         restored.readNbt(save);
         test.assertTrue(
                 restored.capacityTier() == 4
-                        && restored.availableCargoSlots() == 54
+                        && restored.availableCargoSlots() == 12
                         && ItemStack.areItemsAndComponentsEqual(
                                 restored.moduleInventory().getStack(1), module)
-                        && ItemStack.areItemsAndComponentsEqual(restored.getStack(18), parcel),
+                        && ItemStack.areItemsAndComponentsEqual(restored.getStack(4), parcel),
                 "Both the installed module and real cargo preserve their custom components through entity saving");
         test.assertTrue(
-                count(restored, Items.STONE) == 18 * 64 && count(restored, Items.OAK_LOG) == 16,
+                count(restored, Items.STONE) == 64 && count(restored, Items.OAK_LOG) == 16,
                 "Restoration neither deletes nor duplicates stored items");
+        // A hold saved when skiffs carried more: a full stack per slot, and cargo past the largest hold.
+        var items = save.getList("Items", net.minecraft.nbt.NbtElement.COMPOUND_TYPE);
+        items.getCompound(0).putInt("count", 64);
+        var deep = items.getCompound(0).copy();
+        deep.putByte("Slot", (byte) 40);
+        items.add(deep);
+        var legacy = FisheryEntities.TRANSPORT_SKIFF.create(test.getWorld());
+        legacy.readNbt(save);
+        test.assertTrue(
+                legacy.getStack(0).getCount() == 64
+                        && legacy.getStack(40).getCount() == 64
+                        && count(legacy, Items.STONE) == 64 + 48 + 64,
+                "An older, larger hold keeps every item it was saved with");
         // A missing module in an old/corrupt save keeps the actual stack extractable, rather than truncating its
         // inventory.
         save.remove("TransportModules");
@@ -138,10 +158,10 @@ public final class TransportSkiffGameTests implements FabricGameTest {
         player.setPosition(restored.getPos());
         var menu = new TransportSkiffScreenHandler(4, player.getInventory(), restored);
         test.assertTrue(
-                restored.availableCargoSlots() == 18
-                        && menu.getSlot(18).isEnabled()
-                        && !menu.getSlot(18).canInsert(parcel)
-                        && menu.getSlot(18).takeStack(16).getCount() == 16,
+                restored.availableCargoSlots() == 4
+                        && menu.getSlot(4).isEnabled()
+                        && !menu.getSlot(4).canInsert(parcel)
+                        && menu.getSlot(4).takeStack(16).getCount() == 16,
                 "Overflow from a missing module remains visible and removable, while new insertion stays locked");
         hull.discard();
         test.complete();

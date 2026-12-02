@@ -20,8 +20,15 @@ public final class TransportSkiffModules {
         CAPACITY
     }
 
+    /**
+     * Storage behind the hold. It stays larger than any unlocked hold, so a hold saved when skiffs carried more keeps
+     * those stacks; they unload at the next landing or drop if the hull is broken.
+     */
     public static final int MAX_CARGO_SLOTS = 54;
-    public static final int BASE_CARGO_SLOTS = 18;
+    /** Four slots of sixteen items, and two more slots for each Capacity tier: one to three times the base hold. */
+    public static final int BASE_CARGO_SLOTS = 4, SLOTS_PER_TIER = 2, STACK_LIMIT = 16;
+
+    public static final int MAX_UNLOCKED_SLOTS = BASE_CARGO_SLOTS + 4 * SLOTS_PER_TIER;
     private static final int[] PARCELS = {16, 24, 32, 48, 64};
     public static final List<Module> SPEED =
             List.of(module(Kind.SPEED, 1), module(Kind.SPEED, 2), module(Kind.SPEED, 3), module(Kind.SPEED, 4));
@@ -51,7 +58,7 @@ public final class TransportSkiffModules {
     }
 
     public static int cargoSlots(int tier) {
-        return BASE_CARGO_SLOTS + Math.clamp(tier, 0, 4) * 9;
+        return BASE_CARGO_SLOTS + Math.clamp(tier, 0, 4) * SLOTS_PER_TIER;
     }
 
     public static int parcelLimit(int tier) {
@@ -106,7 +113,8 @@ public final class TransportSkiffModules {
                             : Text.translatable(
                                             "transport.riversandroots.capacity_effect",
                                             cargoSlots(tier),
-                                            parcelLimit(tier))
+                                            parcelLimit(tier),
+                                            STACK_LIMIT)
                                     .formatted(Formatting.AQUA));
         }
     }

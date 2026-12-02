@@ -1,5 +1,6 @@
 package dev.riversandroots.client.survey;
 
+import dev.riversandroots.fishery.TransportCurve;
 import dev.riversandroots.fishery.TransportRoutePicker;
 import dev.riversandroots.fishery.TransportRoutePicker.Key;
 import dev.riversandroots.fishery.TransportRouteStrokes;
@@ -15,19 +16,32 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
-/** Unique river segments share geometry while retaining every selectable endpoint pair. */
+/**
+ * Unique river segments share geometry while retaining every selectable endpoint pair. Each run of edges used by the
+ * same routes is drawn once, as the smooth curve a skiff sweeps along rather than square steps along the grid.
+ */
 public final class TransportWorldOverlay {
     public record Marker(BlockPos pos, int number, double x, double y) {}
 
     private record BoatMarker(double x, double y, boolean assigned) {}
 
-    private record Edge(BlockPos lower, boolean alongX) {}
+    private record Edge(BlockPos lower, boolean alongX) {
+        BlockPos upper() {
+            return alongX ? lower.east() : lower.south();
+        }
 
-    private record Row(int y, int fixed, boolean alongX) {}
+        BlockPos other(BlockPos end) {
+            return end.equals(lower) ? upper() : lower;
+        }
+    }
 
-    private record Member(int coordinate, List<Key> routes) {}
+    /** A smoothed run of shared river edges, at the height lines are drawn. */
+    private record Line(List<Vec3d> points, List<Key> routes) {}
 
-    private record Span(BlockPos from, BlockPos to, List<Key> routes) {}
+    /** Lines are split at least this often, so a partly loaded stretch still shows its loaded part. */
+    private static final double MAX_PIECE = 4;
+
+    private static final double LINE_HEIGHT = 1.18 - TransportCurve.SURFACE_HEIGHT;
 
     /** A linked journey's own path, which can leave from a side berth rather than the landing entrance. */
     private record Saved(Key key, List<BlockPos> path) {}
@@ -69,7 +83,7 @@ public final class TransportWorldOverlay {
     private static List<Marker> markers = List.of();
     private static List<BoatMarker> boats = List.of();
     private static List<TransportRoutePicker.Segment> projected = List.of();
-    private static List<Span> spans = List.of();
+    private static List<Line> lines = List.of();
     private static Map<Key, TransportHubPayload.RouteView> routes = Map.of();
     private static List<Saved> saved = List.of();
     private static UUID session;
@@ -97,7 +111,7 @@ public final class TransportWorldOverlay {
         markers = List.of();
         boats = List.of();
         projected = List.of();
-        spans = List.of();
+        lines = List.of();
         routes = Map.of();
         saved = List.of();
         session = null;
@@ -135,37 +149,64 @@ public final class TransportWorldOverlay {
             addEdges(edges, key, route.path());
         }
         for (var path : saved) addEdges(edges, path.key(), path.path());
-        // Coalesce collinear edges only when every route using them is the same.
-        Map<Row, List<Member>> rows = new LinkedHashMap<>();
-        edges.forEach((edge, members) -> {
-            BlockPos p = edge.lower();
-            var row = new Row(p.getY(), edge.alongX() ? p.getZ() : p.getX(), edge.alongX());
-            rows.computeIfAbsent(row, unused -> new ArrayList<>())
-                    .add(new Member(edge.alongX() ? p.getX() : p.getZ(), List.copyOf(members)));
-        });
-        List<Span> nextSpans = new ArrayList<>();
-        rows.forEach((row, members) -> {
-            members.sort(Comparator.comparingInt(Member::coordinate));
-            for (int i = 0; i < members.size(); ) {
-                Member first = members.get(i++);
-                int start = first.coordinate(), end = start + 1;
-                while (i < members.size()
-                        && members.get(i).coordinate() == end
-                        && members.get(i).routes().equals(first.routes())) {
-                    end++;
-                    i++;
-                }
-                BlockPos a = row.alongX()
-                        ? new BlockPos(start, row.y(), row.fixed())
-                        : new BlockPos(row.fixed(), row.y(), start);
-                BlockPos b = row.alongX()
-                        ? new BlockPos(end, row.y(), row.fixed())
-                        : new BlockPos(row.fixed(), row.y(), end);
-                nextSpans.add(new Span(a, b, first.routes()));
-            }
-        });
         routes = Collections.unmodifiableMap(nextRoutes);
-        spans = List.copyOf(nextSpans);
+        lines = chains(edges);
+    }
+
+    /**
+     * Splits the edge graph into runs that every route along them shares: a run ends where the river forks or a
+     * route joins or leaves. Each run is smoothed on its own, so a shared stretch is still drawn exactly once.
+     */
+    private static List<Line> chains(Map<Edge, LinkedHashSet<Key>> edges) {
+        Map<BlockPos, List<Edge>> touching = new LinkedHashMap<>();
+        for (Edge edge : edges.keySet()) {
+            touching.computeIfAbsent(edge.lower(), unused -> new ArrayList<>(2)).add(edge);
+            touching.computeIfAbsent(edge.upper(), unused -> new ArrayList<>(2)).add(edge);
+        }
+        Set<Edge> drawn = new HashSet<>();
+        List<Line> result = new ArrayList<>();
+        // Runs start at forks and route changes; a closed loop with neither starts anywhere on it.
+        for (int pass = 0; pass < 2; pass++)
+            for (var entry : touching.entrySet()) {
+                if (pass == 0 && !joint(entry.getValue(), edges)) continue;
+                for (Edge first : entry.getValue()) {
+                    if (drawn.contains(first)) continue;
+                    List<BlockPos> cells = new ArrayList<>();
+                    BlockPos at = entry.getKey();
+                    cells.add(at);
+                    Edge edge = first;
+                    while (true) {
+                        drawn.add(edge);
+                        at = edge.other(at);
+                        cells.add(at);
+                        var around = touching.get(at);
+                        if (joint(around, edges)) break;
+                        Edge next = around.get(0).equals(edge) ? around.get(1) : around.get(0);
+                        if (drawn.contains(next)) break;
+                        edge = next;
+                    }
+                    result.add(new Line(points(cells), List.copyOf(edges.get(first))));
+                }
+            }
+        return List.copyOf(result);
+    }
+
+    private static boolean joint(List<Edge> around, Map<Edge, LinkedHashSet<Key>> edges) {
+        return around.size() != 2 || !edges.get(around.get(0)).equals(edges.get(around.get(1)));
+    }
+
+    private static List<Vec3d> points(List<BlockPos> cells) {
+        List<Vec3d> points = new ArrayList<>();
+        for (Vec3d point : TransportCurve.previewPoints(cells)) {
+            Vec3d next = point.add(0, LINE_HEIGHT, 0);
+            if (!points.isEmpty()) {
+                Vec3d last = points.getLast();
+                int pieces = (int) Math.ceil(last.distanceTo(next) / MAX_PIECE);
+                for (int n = 1; n < pieces; n++) points.add(last.lerp(next, n / (double) pieces));
+            }
+            points.add(next);
+        }
+        return List.copyOf(points);
     }
 
     private static void addEdges(Map<Edge, LinkedHashSet<Key>> edges, Key key, List<BlockPos> path) {
@@ -199,14 +240,19 @@ public final class TransportWorldOverlay {
         var v = screen.viewport();
         var viewport = new TransportRoutePicker.Viewport(
                 v.frameWidth(), v.frameHeight(), v.left(), v.top(), v.right(), v.bottom());
-        for (var span : spans)
-            for (var visible : loadedSpans(context, span)) {
-                Vec3d a = visible.from().toCenterPos().add(0, .68, 0),
-                        b = visible.to().toCenterPos().add(0, .68, 0);
+        for (var line : lines) {
+            var path = line.points();
+            boolean shown = loaded(context, BlockPos.ofFloored(path.getFirst()));
+            for (int i = 1; i < path.size(); i++) {
+                Vec3d a = path.get(i - 1), b = path.get(i);
+                boolean wasShown = shown;
+                shown = loaded(context, BlockPos.ofFloored(b));
+                if (!wasShown || !shown) continue;
                 var segment = TransportRoutePicker.project(
-                        clip(a, eye, view, projection), clip(b, eye, view, projection), viewport, visible.routes());
+                        clip(a, eye, view, projection), clip(b, eye, view, projection), viewport, line.routes());
                 if (segment != null) segments.add(segment);
             }
+        }
         int number = 0;
         for (var landing : data.landings()) {
             number++;
@@ -285,38 +331,6 @@ public final class TransportWorldOverlay {
 
     private static boolean loaded(WorldRenderContext context, BlockPos p) {
         return context.world().isChunkLoaded(p.getX() >> 4, p.getZ() >> 4);
-    }
-    /** Only chunk boundaries split long spans; there is no per-water-cell rendering scan. */
-    private static List<Span> loadedSpans(WorldRenderContext context, Span span) {
-        BlockPos from = span.from(), to = span.to();
-        boolean alongX = from.getX() != to.getX();
-        int at = alongX ? from.getX() : from.getZ(), end = alongX ? to.getX() : to.getZ(), start = Integer.MIN_VALUE;
-        int fixed = alongX ? from.getZ() : from.getX();
-        List<Span> visible = new ArrayList<>();
-        while (at < end) {
-            int boundary = ((at >> 4) + 1) * 16;
-            int next = Math.min(end, at == boundary - 1 ? at + 1 : boundary - 1);
-            boolean shown = alongX
-                    ? context.world().isChunkLoaded(at >> 4, fixed >> 4)
-                            && context.world().isChunkLoaded(next >> 4, fixed >> 4)
-                    : context.world().isChunkLoaded(fixed >> 4, at >> 4)
-                            && context.world().isChunkLoaded(fixed >> 4, next >> 4);
-            if (shown && start == Integer.MIN_VALUE) start = at;
-            if (!shown && start != Integer.MIN_VALUE) {
-                visible.add(span(from, alongX, start, at, span.routes()));
-                start = Integer.MIN_VALUE;
-            }
-            at = next;
-        }
-        if (start != Integer.MIN_VALUE) visible.add(span(from, alongX, start, end, span.routes()));
-        return visible;
-    }
-
-    private static Span span(BlockPos from, boolean alongX, int start, int end, List<Key> routes) {
-        return new Span(
-                alongX ? new BlockPos(start, from.getY(), from.getZ()) : new BlockPos(from.getX(), from.getY(), start),
-                alongX ? new BlockPos(end, from.getY(), from.getZ()) : new BlockPos(from.getX(), from.getY(), end),
-                routes);
     }
 
     private static TransportRoutePicker.ClipPoint clip(Vec3d p, Vec3d eye, Matrix4f view, Matrix4f projection) {
