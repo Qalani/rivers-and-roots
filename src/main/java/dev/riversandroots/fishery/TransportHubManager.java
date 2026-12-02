@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -384,12 +385,13 @@ public final class TransportHubManager {
                     var stack = action.hotbarSlot() < 0
                             ? net.minecraft.item.ItemStack.EMPTY
                             : player.getInventory().getStack(action.hotbarSlot());
-                    source.setFilter(stack);
-                    accepted = true;
-                    session.feedback = stack.isEmpty()
-                            ? "Next round trip: outward cargo can be any item."
-                            : "Next round trip, outward cargo: "
-                                    + stack.getName().getString() + ". The sample stays in your inventory.";
+                    var next = stack.isEmpty()
+                            ? CargoFilter.ANY
+                            : source.cargoFilter().with(stack);
+                    accepted = stack.isEmpty()
+                            || next.size() > source.cargoFilter().size();
+                    session.feedback = sampleFeedback("A → B", source.cargoFilter(), stack, accepted, "");
+                    if (accepted) source.setFilter(next);
                 }
             }
             case TransportActionPayload.RETURN_FILTER,
@@ -403,12 +405,18 @@ public final class TransportHubManager {
                         var stack = action.hotbarSlot() < 0
                                 ? net.minecraft.item.ItemStack.EMPTY
                                 : player.getInventory().getStack(action.hotbarSlot());
-                        source.setReturnFilter(stack);
-                        accepted = true;
-                        session.feedback = stack.isEmpty()
-                                ? "Next round trip: any return cargo. Enable return cargo to collect it."
-                                : "Next round trip, return cargo: "
-                                        + stack.getName().getString() + ". The sample stays in your inventory.";
+                        var next = stack.isEmpty()
+                                ? CargoFilter.ANY
+                                : source.returnCargoFilter().with(stack);
+                        accepted = stack.isEmpty()
+                                || next.size() > source.returnCargoFilter().size();
+                        session.feedback = sampleFeedback(
+                                "B → A",
+                                source.returnCargoFilter(),
+                                stack,
+                                accepted,
+                                source.returnCargoEnabled() ? "" : " Switch Return cargo on to collect it.");
+                        if (accepted) source.setReturnFilter(next);
                     }
                 } else {
                     boolean enabled = action.action() == TransportActionPayload.ENABLE_RETURN;
@@ -425,6 +433,26 @@ public final class TransportHubManager {
         }
         send(player, session, false, false);
         return accepted;
+    }
+
+    /**
+     * Hub samples add to a direction's list, matching the landing menu, so one click never discards the other
+     * samples saved there. An empty sample is the explicit Any cargo command.
+     */
+    private static String sampleFeedback(
+            String direction, CargoFilter before, ItemStack stack, boolean accepted, String suffix) {
+        if (stack.isEmpty()) return "Next round trip, " + direction + ": any cargo." + suffix;
+        String name = stack.getName().getString();
+        if (!accepted)
+            return before.size() >= CargoFilter.SLOTS
+                    ? direction + " already has " + CargoFilter.SLOTS
+                            + " samples. Choose Any cargo, or remove one in the home landing's menu."
+                    : name + " is already a " + direction + " sample.";
+        int count = before.size() + 1;
+        return (count == 1
+                        ? "Next round trip, " + direction + " takes " + name + "."
+                        : "Added " + name + ": next round trip, " + direction + " takes any of " + count + " samples.")
+                + " The sample stays in your inventory." + suffix;
     }
 
     @Nullable

@@ -96,6 +96,84 @@ public final class TransportRoundTripControlGameTests implements FabricGameTest 
         f.player().networkHandler.disconnect(Text.literal("Round-trip control fixture complete"));
     }
 
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "transport_roundtrip_controls", tickLimit = 100)
+    public void hubSamplesAddToTheLandingsSavedListInsteadOfReplacingIt(TestContext test) {
+        var f = fixture(test);
+        UUID session = open(test, f);
+        f.player().getInventory().setStack(0, new ItemStack(Items.STONE, 31));
+        f.player().getInventory().setStack(1, new ItemStack(Items.COD, 5));
+        f.player().getInventory().setStack(2, new ItemStack(Items.OAK_LOG, 9));
+        // Two samples chosen in the landing menu, before the hub is used.
+        f.a().setFilter(CargoFilter.of(new ItemStack(Items.COD), new ItemStack(Items.SALMON)));
+        test.assertTrue(
+                TransportHubManager.handleAction(f.player(), action(f, session, TransportActionPayload.LINK, -1)),
+                "The real link command establishes A and B: " + f.a().linkProblem(f.b()));
+        test.runAtTick(10, () -> {
+            test.assertTrue(
+                    TransportHubManager.handleAction(f.player(), action(f, session, TransportActionPayload.FILTER, 0)),
+                    "Adding a new hub sample is accepted");
+            var filter = f.a().cargoFilter();
+            test.assertTrue(
+                    filter.size() == 3
+                            && filter.sample(0).isOf(Items.COD)
+                            && filter.sample(1).isOf(Items.SALMON)
+                            && filter.sample(2).isOf(Items.STONE),
+                    "The hub sample joins the two the landing menu saved, in order");
+        });
+        test.runAtTick(20, () -> {
+            test.assertFalse(
+                    TransportHubManager.handleAction(f.player(), action(f, session, TransportActionPayload.FILTER, 1)),
+                    "A sample that is already listed is not added twice");
+            test.assertTrue(f.a().cargoFilter().size() == 3, "The duplicate leaves the list unchanged");
+            f.a().setFilter(CargoFilter.of(
+                    new ItemStack(Items.COD),
+                    new ItemStack(Items.SALMON),
+                    new ItemStack(Items.STONE),
+                    new ItemStack(Items.DIRT),
+                    new ItemStack(Items.SAND),
+                    new ItemStack(Items.GRAVEL)));
+        });
+        test.runAtTick(30, () -> {
+            test.assertFalse(
+                    TransportHubManager.handleAction(f.player(), action(f, session, TransportActionPayload.FILTER, 2)),
+                    "A full list refuses a seventh sample rather than dropping one");
+            test.assertTrue(
+                    f.a().cargoFilter().size() == CargoFilter.SLOTS
+                            && !f.a().cargoFilter().matches(new ItemStack(Items.OAK_LOG)),
+                    "All six saved samples survive the refused addition");
+        });
+        test.runAtTick(40, () -> {
+            test.assertTrue(
+                    TransportHubManager.handleAction(
+                            f.player(), action(f, session, TransportActionPayload.RETURN_FILTER, 2)),
+                    "The return direction has its own list");
+            test.assertTrue(
+                    f.a().returnCargoFilter().size() == 1
+                            && f.a().returnFilterStack().isOf(Items.OAK_LOG)
+                            && f.a().cargoFilter().size() == CargoFilter.SLOTS,
+                    "Adding a return sample leaves the outward list intact");
+        });
+        test.runAtTick(50, () -> {
+            try {
+                test.assertTrue(
+                        TransportHubManager.handleAction(
+                                f.player(), action(f, session, TransportActionPayload.FILTER, -1)),
+                        "Any cargo is an explicit clear");
+                test.assertTrue(
+                        f.a().cargoFilter().any() && f.a().returnFilterStack().isOf(Items.OAK_LOG),
+                        "Any cargo clears only the outward list");
+                test.assertTrue(
+                        f.player().getInventory().getStack(0).getCount() == 31
+                                && f.player().getInventory().getStack(1).getCount() == 5
+                                && f.player().getInventory().getStack(2).getCount() == 9,
+                        "No sample is consumed");
+                test.complete();
+            } finally {
+                close(f);
+            }
+        });
+    }
+
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "transport_roundtrip_controls", tickLimit = 80)
     public void separateDirectionCommandsPreserveSamplesAndPublishSavedReturnChoice(TestContext test) {
         var f = fixture(test);

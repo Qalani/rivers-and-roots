@@ -116,6 +116,9 @@ public final class RiversAndRootsClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(
                 dev.riversandroots.network.LandingNamePayload.ID,
                 (payload, context) -> context.client().execute(() -> RiverDeliveryScreen.acceptName(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(
+                dev.riversandroots.network.LandingRoutePayload.ID,
+                (payload, context) -> context.client().execute(() -> RiverDeliveryScreen.acceptRoute(payload)));
         ClientTickEvents.END_CLIENT_TICK.register(HabitatVisualEffects::tick);
         ClientTickEvents.END_CLIENT_TICK.register(SurveyCameraController::tick);
         ClientTickEvents.END_CLIENT_TICK.register(dev.riversandroots.client.survey.TransportCameraController::tick);

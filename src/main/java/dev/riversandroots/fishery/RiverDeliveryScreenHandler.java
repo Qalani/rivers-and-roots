@@ -1,6 +1,7 @@
 package dev.riversandroots.fishery;
 
 import dev.riversandroots.network.LandingNamePayload;
+import dev.riversandroots.network.LandingRoutePayload;
 import dev.riversandroots.network.RenameLandingPayload;
 import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -39,6 +40,11 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
     @Nullable
     private final UUID landingGeneration;
 
+    private final PlayerEntity viewer;
+
+    @Nullable
+    private String sentDestinationName;
+
     public RiverDeliveryScreenHandler(int syncId, PlayerInventory player) {
         this(syncId, player, new SimpleInventory(27), new ArrayPropertyDelegate(PROPERTY_COUNT), null);
     }
@@ -60,6 +66,7 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
         this.properties = properties;
         this.landing = landing;
         this.landingGeneration = landing == null ? null : landing.generationId();
+        this.viewer = player.player;
         inventory.onOpen(player.player);
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9, 35 + col * 18, 82 + row * 18));
@@ -122,6 +129,17 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
                 : getCursorStack();
         if (returning) landing.setReturnFilter(landing.returnCargoFilter().withSlot(slot, sample));
         else landing.setFilter(landing.cargoFilter().withSlot(slot, sample));
+    }
+
+    /** Sends the destination's name with the usual menu updates, only when it changes. */
+    @Override
+    public void sendContentUpdates() {
+        super.sendContentUpdates();
+        if (landing == null || !(viewer instanceof ServerPlayerEntity player)) return;
+        String name = landing.destinationName();
+        if (name.equals(sentDestinationName) || !ServerPlayNetworking.canSend(player, LandingRoutePayload.ID)) return;
+        sentDestinationName = name;
+        ServerPlayNetworking.send(player, new LandingRoutePayload(syncId, name));
     }
 
     public int statusId() {
@@ -275,13 +293,14 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
             confirmName(player, false, "Use up to 48 plain characters for the landing name.");
             return false;
         }
-        landing.setLandingName(name);
+        // An empty field restores a generated name, so the hub never shows two identical default labels.
+        landing.setLandingName(name.isEmpty() ? landing.generatedName(player.getServerWorld()) : name);
         for (ServerPlayerEntity viewer : player.getServerWorld().getPlayers()) {
             if (viewer.currentScreenHandler instanceof RiverDeliveryScreenHandler menu
                     && menu.landing == landing
                     && menu.canUse(viewer))
                 menu.confirmName(
-                        viewer, true, name.isEmpty() ? "Restored the default landing name." : "Landing name saved.");
+                        viewer, true, name.isEmpty() ? "Restored a generated landing name." : "Landing name saved.");
         }
         return true;
     }
