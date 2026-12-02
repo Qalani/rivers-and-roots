@@ -2,14 +2,16 @@ package dev.riversandroots.client.survey;
 
 import dev.riversandroots.fishery.TransportRoutePicker;
 import dev.riversandroots.fishery.TransportRoutePicker.Key;
+import dev.riversandroots.fishery.TransportRouteStrokes;
 import dev.riversandroots.network.TransportHubPayload;
 import java.util.*;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec3d;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
@@ -27,11 +29,49 @@ public final class TransportWorldOverlay {
 
     private record Span(BlockPos from, BlockPos to, List<Key> routes) {}
 
+    /** A linked journey's own path, which can leave from a side berth rather than the landing entrance. */
+    private record Saved(Key key, List<BlockPos> path) {}
+
+    /** One translucent pass of a stroke. Half widths are physical pixels, so lines stay fine at any GUI scale. */
+    private record Layer(double halfWidth, int color) {}
+
+    // Survey Table colours: its blue pool outlines for available routes, its gold highlights for the selection.
+    // Each glow is a few faint bands stacked towards the core, so it falls off smoothly rather than reading as
+    // an outline; the bands are about one framebuffer pixel apart.
+    private static final List<Layer> AVAILABLE =
+            glow(SurveyHighlightPalette.BLUE, new double[] {4.5, 3.5, 2.5, 1.75}, new int[] {12, 16, 22, 34}, 1, 235);
+    private static final List<Layer> HOVERED =
+            glow(SurveyHighlightPalette.BLUE, new double[] {5.5, 4.25, 3, 2}, new int[] {16, 24, 34, 50}, 1.1, 255);
+    private static final List<Layer> SELECTED = withCore(
+            glow(
+                    SurveyHighlightPalette.GOLD,
+                    new double[] {7.5, 6, 4.5, 3.25, 2.25},
+                    new int[] {12, 18, 26, 38, 60},
+                    0,
+                    0),
+            1.6,
+            SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 255));
+
+    private static List<Layer> glow(int rgb, double[] widths, int[] alphas, double core, int coreAlpha) {
+        List<Layer> layers = new ArrayList<>();
+        for (int i = 0; i < widths.length; i++)
+            layers.add(new Layer(widths[i], SurveyHighlightPalette.alpha(rgb, alphas[i])));
+        if (core > 0) layers.add(new Layer(core, SurveyHighlightPalette.alpha(rgb, coreAlpha)));
+        return List.copyOf(layers);
+    }
+
+    private static List<Layer> withCore(List<Layer> glow, double core, int color) {
+        List<Layer> layers = new ArrayList<>(glow);
+        layers.add(new Layer(core, color));
+        return List.copyOf(layers);
+    }
+
     private static List<Marker> markers = List.of();
     private static List<BoatMarker> boats = List.of();
     private static List<TransportRoutePicker.Segment> projected = List.of();
     private static List<Span> spans = List.of();
     private static Map<Key, TransportHubPayload.RouteView> routes = Map.of();
+    private static List<Saved> saved = List.of();
     private static UUID session;
     private static long revision = Long.MIN_VALUE;
 
@@ -59,29 +99,42 @@ public final class TransportWorldOverlay {
         projected = List.of();
         spans = List.of();
         routes = Map.of();
+        saved = List.of();
         session = null;
         revision = Long.MIN_VALUE;
     }
 
-    /** Boat, status and rename updates reuse geometry; only graph revisions rebuild it. */
+    /**
+     * Boat, status and rename updates reuse geometry; only graph revisions or a changed linked path rebuild it.
+     * Linked paths join the same edge graph as candidates, so a shared stretch is drawn once, not twice.
+     */
     private static void cache(TransportHubPayload data) {
-        if (data.session().equals(session) && data.routesRevision() == revision) return;
+        Set<Key> candidates = new HashSet<>();
+        for (var route : data.candidates()) candidates.add(key(route));
+        List<Saved> linked = new ArrayList<>();
+        for (var landing : data.landings()) {
+            if (!landing.hasDestination() || landing.route().size() < 2) continue;
+            // A saved side-berth connector selects the same feasible endpoint pair.
+            Key key = new Key(landing.pos().asLong(), landing.destination().asLong());
+            if (!candidates.contains(key))
+                key = new Key(landing.destination().asLong(), landing.pos().asLong());
+            if (candidates.contains(key)) linked.add(new Saved(key, landing.route()));
+        }
+        if (data.session().equals(session) && data.routesRevision() == revision && linked.equals(saved)) {
+            saved = linked;
+            return;
+        }
         session = data.session();
         revision = data.routesRevision();
+        saved = List.copyOf(linked);
         Map<Key, TransportHubPayload.RouteView> nextRoutes = new LinkedHashMap<>();
         Map<Edge, LinkedHashSet<Key>> edges = new LinkedHashMap<>();
         for (var route : data.candidates()) {
             Key key = key(route);
             nextRoutes.put(key, route);
-            for (int i = 1; i < route.path().size(); i++) {
-                BlockPos a = route.path().get(i - 1), b = route.path().get(i);
-                if (a.getY() != b.getY() || a.getManhattanDistance(b) != 1) continue;
-                boolean alongX = a.getX() != b.getX();
-                BlockPos lower = alongX ? (a.getX() < b.getX() ? a : b) : (a.getZ() < b.getZ() ? a : b);
-                edges.computeIfAbsent(new Edge(lower, alongX), unused -> new LinkedHashSet<>())
-                        .add(key);
-            }
+            addEdges(edges, key, route.path());
         }
+        for (var path : saved) addEdges(edges, path.key(), path.path());
         // Coalesce collinear edges only when every route using them is the same.
         Map<Row, List<Member>> rows = new LinkedHashMap<>();
         edges.forEach((edge, members) -> {
@@ -113,6 +166,17 @@ public final class TransportWorldOverlay {
         });
         routes = Collections.unmodifiableMap(nextRoutes);
         spans = List.copyOf(nextSpans);
+    }
+
+    private static void addEdges(Map<Edge, LinkedHashSet<Key>> edges, Key key, List<BlockPos> path) {
+        for (int i = 1; i < path.size(); i++) {
+            BlockPos a = path.get(i - 1), b = path.get(i);
+            if (a.getY() != b.getY() || a.getManhattanDistance(b) != 1) continue;
+            boolean alongX = a.getX() != b.getX();
+            BlockPos lower = alongX ? (a.getX() < b.getX() ? a : b) : (a.getZ() < b.getZ() ? a : b);
+            edges.computeIfAbsent(new Edge(lower, alongX), unused -> new LinkedHashSet<>())
+                    .add(key);
+        }
     }
     /** Capture geometry from the actual world pass, before a shader can replace its matrices. */
     public static void render(WorldRenderContext context) {
@@ -151,23 +215,6 @@ public final class TransportWorldOverlay {
             var point = screenPoint(
                     new Vec3d(p.getX() + .5, p.getY() + 1.6, p.getZ() + .5), eye, view, projection, viewport);
             if (point != null) points.add(new Marker(p, number, point[0], point[1]));
-            // A saved side-berth connector selects the same feasible endpoint pair.
-            Key journeyKey = new Key(p.asLong(), landing.destination().asLong());
-            if (!routes.containsKey(journeyKey))
-                journeyKey = new Key(landing.destination().asLong(), p.asLong());
-            boolean selectable = landing.hasDestination() && routes.containsKey(journeyKey);
-            var route = landing.route();
-            for (int i = 1; i < route.size(); i++) {
-                BlockPos a = route.get(i - 1), b = route.get(i);
-                if (selectable && loaded(context, a) && loaded(context, b)) {
-                    var segment = TransportRoutePicker.project(
-                            clip(a.toCenterPos().add(0, .69, 0), eye, view, projection),
-                            clip(b.toCenterPos().add(0, .69, 0), eye, view, projection),
-                            viewport,
-                            List.of(journeyKey));
-                    if (segment != null) segments.add(segment);
-                }
-            }
         }
         for (var boat : data.boats()) {
             if (!loaded(context, BlockPos.ofFloored(boat.pos()))) continue;
@@ -193,47 +240,47 @@ public final class TransportWorldOverlay {
     public static boolean hasVisibleRoutes() {
         return !projected.isEmpty();
     }
-    /** Draw after world post-processing, using the exact segments also used for mouse picking. */
-    public static void drawRoutes(DrawContext context, Key highlighted) {
-        // Match the survey's fine luminous annotations without relying on a shader's bloom.
-        // Geometry and the generous mouse target are unchanged: only the visible stroke narrows.
-        for (var segment : projected)
-            stroke(context, segment, 2.25, SurveyHighlightPalette.alpha(SurveyHighlightPalette.RIVER, 24));
-        for (var segment : projected)
-            stroke(context, segment, 1.05, SurveyHighlightPalette.alpha(SurveyHighlightPalette.RIVER, 64));
-        for (var segment : projected)
-            stroke(context, segment, .45, SurveyHighlightPalette.alpha(SurveyHighlightPalette.RIVER, 245));
-        if (highlighted != null) {
-            for (var segment : projected)
-                if (segment.routes().contains(highlighted))
-                    stroke(context, segment, 2.8, SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 30));
-            for (var segment : projected)
-                if (segment.routes().contains(highlighted))
-                    stroke(context, segment, 1.3, SurveyHighlightPalette.alpha(SurveyHighlightPalette.WARM_GLOW, 86));
-            for (var segment : projected)
-                if (segment.routes().contains(highlighted))
-                    stroke(context, segment, .6, SurveyHighlightPalette.alpha(SurveyHighlightPalette.FOCUS, 255));
+    /**
+     * Draw after world post-processing, using the exact segments also used for mouse picking. Available routes
+     * are thin pale blue, the hovered one brightens and the selected one turns a slightly wider gold.
+     */
+    public static void drawRoutes(DrawContext context, @Nullable Key selected, @Nullable Key hovered) {
+        List<TransportRoutePicker.Segment> available = new ArrayList<>(),
+                hover = new ArrayList<>(),
+                chosen = new ArrayList<>();
+        for (var segment : projected) {
+            if (selected != null && segment.routes().contains(selected)) chosen.add(segment);
+            else if (hovered != null && segment.routes().contains(hovered)) hover.add(segment);
+            else available.add(segment);
         }
+        // Widths are set in framebuffer pixels, like the Survey Table's world-space outlines.
+        double pixel = 1 / Math.max(1, MinecraftClient.getInstance().getWindow().getScaleFactor());
+        stroke(context, available, AVAILABLE, pixel);
+        stroke(context, hover, HOVERED, pixel);
+        stroke(context, chosen, SELECTED, pixel);
         for (var boat : boats) {
             int x = (int) Math.round(boat.x()), y = (int) Math.round(boat.y());
             context.fill(x - 3, y - 3, x + 4, y + 4, 0xE8102629);
-            int color = boat.assigned() ? 0xFFEEF2D5 : 0xFFE4B8FA;
+            int color = boat.assigned() ? SurveyHighlightPalette.alpha(SurveyHighlightPalette.FOCUS, 255) : 0xFFE4B8FA;
             context.fill(x - 2, y - 1, x + 3, y + 2, color);
             context.fill(x - 1, y - 2, x + 2, y + 3, color);
         }
     }
 
-    private static void stroke(DrawContext context, TransportRoutePicker.Segment line, double halfWidth, int color) {
-        double dx = line.bx() - line.ax(), dy = line.by() - line.ay(), length = Math.hypot(dx, dy);
-        if (!Double.isFinite(length)) return;
-        var matrix = context.getMatrices();
-        matrix.push();
-        matrix.translate(line.ax(), line.ay(), 0);
-        matrix.multiply(RotationAxis.POSITIVE_Z.rotation((float) Math.atan2(dy, dx)));
-        // Subpixel GUI quads retain their fine width regardless of zoom, fog or shader bloom.
-        matrix.scale(1, (float) halfWidth, 1);
-        context.fill(-1, -1, (int) Math.ceil(length) + 1, 1, color);
-        matrix.pop();
+    private static void stroke(
+            DrawContext context, List<TransportRoutePicker.Segment> segments, List<Layer> layers, double pixel) {
+        if (segments.isEmpty()) return;
+        var outline = TransportRouteStrokes.outline(segments);
+        Matrix4f matrix = context.getMatrices().peek().getPositionMatrix();
+        var buffer = context.getVertexConsumers().getBuffer(RenderLayer.getGui());
+        for (var layer : layers)
+            TransportRouteStrokes.quads(outline, layer.halfWidth() * pixel, (x0, y0, x1, y1, x2, y2, x3, y3) -> {
+                buffer.vertex(matrix, (float) x0, (float) y0, 0).color(layer.color());
+                buffer.vertex(matrix, (float) x1, (float) y1, 0).color(layer.color());
+                buffer.vertex(matrix, (float) x2, (float) y2, 0).color(layer.color());
+                buffer.vertex(matrix, (float) x3, (float) y3, 0).color(layer.color());
+            });
+        context.draw();
     }
 
     private static boolean loaded(WorldRenderContext context, BlockPos p) {

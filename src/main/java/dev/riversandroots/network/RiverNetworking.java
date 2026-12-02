@@ -23,6 +23,7 @@ public final class RiverNetworking {
         PayloadTypeRegistry.playC2S().register(TransportActionPayload.ID, TransportActionPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(RenameLandingPayload.ID, RenameLandingPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(LandingNamePayload.ID, LandingNamePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(LandingRoutePayload.ID, LandingRoutePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(RenameLandingPayload.ID, (payload, context) -> context.server()
                 .execute(() ->
                         dev.riversandroots.fishery.RiverDeliveryScreenHandler.handleRename(context.player(), payload)));
