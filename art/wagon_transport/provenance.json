@@ -1,0 +1,47 @@
+{
+  "generator": "art/wagon_transport_assets.py",
+  "authoring": "Original named cuboid geometry with exposed-union face clipping",
+  "license": "MIT",
+  "new_raster_assets": [],
+  "vanilla_texture_pixels_embedded": false,
+  "materials": {
+    "wood": "minecraft:block/dark_oak_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "iron": "minecraft:block/iron_block",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "particle": "minecraft:block/dark_oak_planks"
+  },
+  "models": [
+    "src/main/resources/assets/riversandroots/models/block/cargo_wagon.json",
+    "src/main/resources/assets/riversandroots/models/block/cargo_wagon_wheel.json",
+    "src/main/resources/assets/riversandroots/models/item/cargo_wagon.json",
+    "src/main/resources/assets/riversandroots/models/block/wagon_depot.json",
+    "src/main/resources/assets/riversandroots/models/block/hitching_post.json"
+  ],
+  "body_scale": 0.75,
+  "ride_height": 0.41,
+  "wheel_radius": 0.25,
+  "wheel_scale": 0.7407,
+  "wheel_centres": [
+    [
+      -0.42,
+      -0.16,
+      -0.234
+    ],
+    [
+      0.42,
+      -0.16,
+      0.234
+    ]
+  ],
+  "depot_deck_pixels": 10,
+  "hitching_ring_pixels": 14.6,
+  "crew_scale_unchanged": 0.6,
+  "preview": "art/wagon_transport/model-geometry-preview.png"
+}

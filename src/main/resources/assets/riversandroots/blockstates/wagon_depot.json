@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/wagon_depot",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/wagon_depot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/wagon_depot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/wagon_depot",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "WCW",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "W": {
+      "item": "minecraft:copper_ingot"
+    },
+    "L": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "id": "riversandroots:cargo_wagon",
+    "count": 1
+  }
+}

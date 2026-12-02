@@ -24,6 +24,7 @@ public final class FisheryContent {
     public static BlockEntityType<FisheryCatchStoreBlockEntity> CATCH_STORE_ENTITY;
     public static final RiverSkiffItem SKIFF_ITEM = new RiverSkiffItem(new Item.Settings().maxCount(1));
     public static final RiverSkiffItem TRANSPORT_SKIFF_ITEM = new RiverSkiffItem(new Item.Settings().maxCount(1), true);
+    public static final CargoWagonItem CARGO_WAGON_ITEM = new CargoWagonItem(new Item.Settings().maxCount(1));
     public static final RiverCrewItem CREW_ITEM = new RiverCrewItem(new Item.Settings().maxCount(16));
 
     private FisheryContent() {}
@@ -55,6 +56,7 @@ public final class FisheryContent {
     public static void register() {
         Registry.register(Registries.ITEM, RiversAndRoots.id("fishery_skiff"), SKIFF_ITEM);
         Registry.register(Registries.ITEM, RiversAndRoots.id("transport_skiff"), TRANSPORT_SKIFF_ITEM);
+        Registry.register(Registries.ITEM, RiversAndRoots.id("cargo_wagon"), CARGO_WAGON_ITEM);
         Registry.register(Registries.ITEM, RiversAndRoots.id("river_crew"), CREW_ITEM);
         for (var block : FISHERIES) {
             Registry.register(Registries.BLOCK, RiversAndRoots.id(id(block.tier())), block);

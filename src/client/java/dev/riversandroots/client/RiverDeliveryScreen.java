@@ -47,12 +47,13 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
     protected void init() {
         super.init();
         String editing = nameField == null ? savedName : nameField.getText();
-        nameField = new TextFieldWidget(textRenderer, x + 14, y + 3, 157, 15, Text.literal("Landing name"));
+        nameField = new TextFieldWidget(
+                textRenderer, x + 14, y + 3, 157, 15, Text.literal(handler.land() ? "Depot name" : "Landing name"));
         nameField.setMaxLength(RenameLandingPayload.MAX_NAME_LENGTH);
         nameField.setText(editing);
         nameField.setPlaceholder(Text.literal("Save empty for a generated name"));
-        nameField.setTooltip(Tooltip.of(
-                Text.literal("Landing name, up to 48 characters. Clear it and save to get a generated name.")));
+        nameField.setTooltip(Tooltip.of(Text.literal((handler.land() ? "Depot" : "Landing")
+                + " name, up to 48 characters. Clear it and save to get a generated name.")));
         nameField.setChangedListener(value -> updateButtons());
         addDrawableChild(nameField);
         saveName = addDrawableChild(ButtonWidget.builder(Text.literal("Save"), button -> saveLandingName())
@@ -106,9 +107,14 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
                         ? "delivery.riversandroots.return_on"
                         : "delivery.riversandroots.return_off"));
         faceWater.active = handler.canRotateLanding();
+        faceWater.setMessage(Text.translatable(
+                handler.land() ? "delivery.riversandroots.face_ground" : "delivery.riversandroots.face_water"));
         faceWater.setTooltip(
                 Tooltip.of(Text.literal("Copper arrow: " + handler.facing().asString() + ". ")
-                        .append(Text.translatable("delivery.riversandroots.face_water_hint"))));
+                        .append(Text.translatable(
+                                handler.land()
+                                        ? "delivery.riversandroots.face_ground_hint"
+                                        : "delivery.riversandroots.face_water_hint"))));
         saveName.active = !pendingName && !nameField.getText().equals(savedName);
         saveName.setMessage(Text.literal(
                 pendingName ? "..." : nameFeedbackTicks > 0 ? (lastNameAccepted ? "Saved" : "Retry") : "Save"));
@@ -199,7 +205,7 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
 
     @Override
     protected void drawForeground(DrawContext context, int mouseX, int mouseY) {
-        Text status = Text.translatable("delivery.riversandroots.status." + handler.statusId());
+        Text status = Text.translatable(DeliveryText.status(handler.statusId(), handler.land()));
         context.drawText(
                 textRenderer,
                 textRenderer.trimToWidth(status.getString(), 268),
@@ -208,7 +214,7 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
                 handler.paused() ? 0xE7D195 : 0xD4E8D5,
                 false);
         // The reason and next step stay visible, not only in a tooltip.
-        String hint = Text.translatable("delivery.riversandroots.status_hint." + handler.statusId())
+        String hint = Text.translatable(DeliveryText.hint(handler.statusId(), handler.land()))
                 .getString();
         context.drawText(textRenderer, textRenderer.trimToWidth(hint, 268), 16, 34, 0xAFCCBD, false);
         BlockPos destination = handler.destination();
@@ -267,9 +273,9 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         if (mouseX >= x + 14 && mouseX < x + 286 && mouseY >= y + 21 && mouseY < y + 44)
             context.drawTooltip(
                     textRenderer,
-                    Text.translatable("delivery.riversandroots.status." + handler.statusId())
+                    Text.translatable(DeliveryText.status(handler.statusId(), handler.land()))
                             .append("\n")
-                            .append(Text.translatable("delivery.riversandroots.status_hint." + handler.statusId()))
+                            .append(Text.translatable(DeliveryText.hint(handler.statusId(), handler.land())))
                             .append("\n")
                             .append(Text.translatable(
                                     "delivery.riversandroots.fleet_hint",

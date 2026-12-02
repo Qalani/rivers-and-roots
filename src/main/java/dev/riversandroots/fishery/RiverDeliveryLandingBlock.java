@@ -28,8 +28,11 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 
-/** A one-block waterlogged cargo deck. Its front must face an open surface-water column. */
-public final class RiverDeliveryLandingBlock extends BlockWithEntity implements Waterloggable {
+/**
+ * A one-block waterlogged cargo deck. Its front must face an open surface-water column. The Wagon Depot extends it
+ * with an overland front; both share one block entity and its fleet, cargo and crew rules.
+ */
+public class RiverDeliveryLandingBlock extends BlockWithEntity implements Waterloggable {
     public static final MapCodec<RiverDeliveryLandingBlock> CODEC = createCodec(RiverDeliveryLandingBlock::new);
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
@@ -63,16 +66,32 @@ public final class RiverDeliveryLandingBlock extends BlockWithEntity implements 
         for (Direction candidate :
                 new Direction[] {front, front.rotateYClockwise(), front.rotateYCounterclockwise(), front.getOpposite()
                 }) {
-            if (clearLaunch(context.getWorld(), context.getBlockPos().offset(candidate))) {
+            if (clearFront(context.getWorld(), context.getBlockPos().offset(candidate))) {
                 front = candidate;
                 break;
             }
         }
-        return getDefaultState()
-                .with(FACING, front)
-                .with(
-                        WATERLOGGED,
-                        context.getWorld().getFluidState(context.getBlockPos()).getFluid() == Fluids.WATER);
+        return getDefaultState().with(FACING, front).with(WATERLOGGED, waterlogged(context));
+    }
+
+    protected boolean waterlogged(ItemPlacementContext context) {
+        return context.getWorld().getFluidState(context.getBlockPos()).getFluid() == Fluids.WATER;
+    }
+
+    /** Whether a berth's open column in front of this stop can hold its hull. */
+    protected boolean clearFront(World world, BlockPos pos) {
+        return clearLaunch(world, pos);
+    }
+
+    protected String placedMessage(World world, BlockPos pos, BlockState state) {
+        String direction = state.get(FACING).asString();
+        return clearFront(world, pos.offset(state.get(FACING)))
+                ? "Landing ready: the copper arrow and teal edge face " + direction + ", towards the skiff berth."
+                : "The copper arrow points " + direction + ". Its teal front edge needs open surface water for skiffs.";
+    }
+
+    protected VoxelShape shape(BlockState state) {
+        return SHAPE;
     }
     /** Bounded placement hint shared by client prediction and server placement; never obtains missing chunks. */
     private static boolean clearLaunch(World world, BlockPos pos) {
@@ -91,17 +110,8 @@ public final class RiverDeliveryLandingBlock extends BlockWithEntity implements 
     @Override
     public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.onPlaced(world, pos, state, placer, stack);
-        if (!world.isClient && placer instanceof PlayerEntity player) {
-            String direction = state.get(FACING).asString();
-            player.sendMessage(
-                    Text.literal(
-                            clearLaunch(world, pos.offset(state.get(FACING)))
-                                    ? "Landing ready: the copper arrow and teal edge face " + direction
-                                            + ", towards the skiff berth."
-                                    : "The copper arrow points " + direction
-                                            + ". Its teal front edge needs open surface water for skiffs."),
-                    true);
-        }
+        if (!world.isClient && placer instanceof PlayerEntity player)
+            player.sendMessage(Text.literal(placedMessage(world, pos, state)), true);
     }
 
     @Override
@@ -111,7 +121,7 @@ public final class RiverDeliveryLandingBlock extends BlockWithEntity implements 
 
     @Override
     protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPE;
+        return shape(state);
     }
 
     @Override
@@ -163,10 +173,13 @@ public final class RiverDeliveryLandingBlock extends BlockWithEntity implements 
             PlayerEntity player,
             Hand hand,
             BlockHitResult hit) {
-        if (stack.isOf(RiverDeliveryContent.WAYBILL) || stack.getItem() instanceof RiverCrewItem)
-            return ItemActionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (stack.isOf(RiverDeliveryContent.WAYBILL)
+                || stack.getItem() instanceof RiverCrewItem
+                || stack.getItem() instanceof CargoWagonItem) return ItemActionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (stack.getItem() instanceof net.minecraft.item.BlockItem item
-                && (item.getBlock() instanceof DeliveryUpgradeBlock || item.getBlock() == FisheryContent.DOCK))
+                && (item.getBlock() instanceof DeliveryUpgradeBlock
+                        || item.getBlock() == FisheryContent.DOCK
+                        || item.getBlock() instanceof HitchingPostBlock))
             return ItemActionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         // Cargo filters are set with the sample slots in the landing menu. (Vanilla never routes a
         // sneaking, item-holding click here, so a sneak gesture could not have set them anyway.)
