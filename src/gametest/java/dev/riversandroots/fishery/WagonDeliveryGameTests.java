@@ -321,12 +321,19 @@ public final class WagonDeliveryGameTests implements FabricGameTest {
             TransportHubManager.touch(world, b);
             hub.planNetwork(TransportHubManager.terminals(world, hubPos));
             hub.stepPlanning(512);
-            var routes = hub.candidateRoutes();
-            if (routes.isEmpty()) return;
-            var route = routes.getFirst();
+            // Earlier batches leave landings and depots within the hub's radius, and the shared river cache can
+            // publish their routes first, so look for this pair's road among all the candidates.
+            var route = hub.candidateRoutes().stream()
+                    .filter(r -> r.start().equals(a.getPos()) && r.end().equals(b.getPos())
+                            || r.start().equals(b.getPos()) && r.end().equals(a.getPos()))
+                    .findFirst()
+                    .orElse(null);
+            if (route == null) return;
+            BlockPos from = route.start().equals(a.getPos()) ? a.launchWater() : b.launchWater(),
+                    to = route.start().equals(a.getPos()) ? b.launchWater() : a.launchWater();
             test.assertTrue(
-                    route.path().getFirst().equals(a.launchWater())
-                            && route.path().getLast().equals(b.launchWater()),
+                    route.path().getFirst().equals(from)
+                            && route.path().getLast().equals(to),
                     "The hub's road joins the two depot bays");
             test.assertTrue(
                     route.path().stream()
@@ -398,6 +405,12 @@ public final class WagonDeliveryGameTests implements FabricGameTest {
                     "A climbing road and the depot flag round-trip through the hub message");
             test.complete();
         });
+        test.runAtTick(
+                380,
+                () -> test.assertTrue(
+                        false,
+                        "The hub must find the road between this test's depots: "
+                                + hub.candidateRoutes().size() + " other candidates"));
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "wagon_placement")
