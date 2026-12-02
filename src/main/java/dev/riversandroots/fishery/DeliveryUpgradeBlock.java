@@ -161,15 +161,16 @@ public final class DeliveryUpgradeBlock extends BlockWithEntity implements Water
 
     private String placementText() {
         return switch (kind) {
-            case RANGE -> "Place this turret roof directly above a Delivery Landing.";
-            case STORAGE -> "Place the cargo store directly behind a Delivery Landing.";
+            case RANGE -> "Place this turret roof directly above a Delivery Landing or Wagon Depot.";
+            case STORAGE -> "Place the cargo store directly behind a Delivery Landing or Wagon Depot.";
             case CRANE -> "Place the loading crane above the attached rear cargo store.";
         };
     }
 
     private String connectedText() {
         return switch (kind) {
-            case RANGE -> "Range tower connected: outgoing routes may follow up to 320 water steps.";
+            case RANGE -> "Range tower connected: outgoing routes may follow up to " + RiverDeliveryRoute.MAX_STEPS
+                    + " route steps.";
             case STORAGE -> "Cargo store connected: 27 additional real cargo slots.";
             case CRANE -> "Loading crane connected: faster pickup and storage handling.";
         };

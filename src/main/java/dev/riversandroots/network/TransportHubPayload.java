@@ -34,7 +34,7 @@ public record TransportHubPayload(
             MAX_CANDIDATES = 496,
             MAX_REASONS = 1024;
     // Distinct capability: older clients receive update guidance, never a shifted packet layout.
-    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v3"));
+    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v4"));
 
     public record LandingView(
             BlockPos pos,
@@ -52,7 +52,8 @@ public record TransportHubPayload(
             String filter,
             List<BlockPos> route,
             boolean returnCargoEnabled,
-            String returnFilter) {
+            String returnFilter,
+            boolean land) {
         public LandingView {
             pos = pos.toImmutable();
             destination = destination.toImmutable();
@@ -94,6 +95,44 @@ public record TransportHubPayload(
                     route,
                     false,
                     "Any item");
+        }
+
+        /** A river Delivery Landing; Wagon Depots pass {@code land}. */
+        public LandingView(
+                BlockPos pos,
+                UUID generation,
+                String name,
+                int status,
+                int range,
+                int berths,
+                int assigned,
+                boolean worker,
+                boolean paused,
+                boolean canClear,
+                boolean hasDestination,
+                BlockPos destination,
+                String filter,
+                List<BlockPos> route,
+                boolean returnCargoEnabled,
+                String returnFilter) {
+            this(
+                    pos,
+                    generation,
+                    name,
+                    status,
+                    range,
+                    berths,
+                    assigned,
+                    worker,
+                    paused,
+                    canClear,
+                    hasDestination,
+                    destination,
+                    filter,
+                    route,
+                    returnCargoEnabled,
+                    returnFilter,
+                    false);
         }
     }
 
@@ -150,10 +189,13 @@ public record TransportHubPayload(
             path = List.copyOf(path);
             if (path.size() < 2 || path.size() > MAX_ROUTE || !forwardAllowed && !reverseAllowed)
                 throw new IllegalArgumentException("Invalid transport candidate");
-            for (int i = 1; i < path.size(); i++)
-                if (path.get(i).getY() != path.get(i - 1).getY()
-                        || path.get(i).getManhattanDistance(path.get(i - 1)) != 1)
+            // River routes stay on one water level; overland routes may climb or drop one block per step.
+            for (int i = 1; i < path.size(); i++) {
+                BlockPos a = path.get(i - 1), b = path.get(i);
+                if (Math.abs(a.getX() - b.getX()) + Math.abs(a.getZ() - b.getZ()) != 1
+                        || Math.abs(a.getY() - b.getY()) > 1)
                     throw new IllegalArgumentException("Non-contiguous transport candidate");
+            }
         }
 
         public int steps() {
@@ -236,17 +278,18 @@ public record TransportHubPayload(
         if (value < 0 || value >= size) throw new IllegalArgumentException("Invalid transport reference");
         return value;
     }
-    /** Cardinal unit steps need two bits each, avoiding a megabyte of repeated BlockPos values. */
+    /** Each step needs four bits: a cardinal direction and whether it climbs, drops or stays level. */
     private static void path(RegistryByteBuf b, List<BlockPos> path) {
         b.writeBlockPos(path.getFirst());
         b.writeVarInt(path.size() - 1);
-        for (int i = 1; i < path.size(); i += 4) {
+        for (int i = 1; i < path.size(); i += 2) {
             int packed = 0;
-            for (int j = 0; j < 4 && i + j < path.size(); j++) {
+            for (int j = 0; j < 2 && i + j < path.size(); j++) {
                 var a = path.get(i + j - 1);
                 var z = path.get(i + j);
                 int direction = z.getZ() < a.getZ() ? 0 : z.getX() > a.getX() ? 1 : z.getZ() > a.getZ() ? 2 : 3;
-                packed |= direction << (j * 2);
+                int vertical = z.getY() > a.getY() ? 1 : z.getY() < a.getY() ? 2 : 0;
+                packed |= (direction | vertical << 2) << (j * 4);
             }
             b.writeByte(packed);
         }
@@ -258,15 +301,20 @@ public record TransportHubPayload(
         if (steps < 1) throw new IllegalArgumentException("Empty transport candidate");
         List<BlockPos> path = new ArrayList<>(steps + 1);
         path.add(at);
-        for (int i = 0; i < steps; i += 4) {
+        for (int i = 0; i < steps; i += 2) {
             int packed = b.readUnsignedByte();
-            for (int j = 0; j < 4 && i + j < steps; j++) {
-                at = switch ((packed >> (j * 2)) & 3) {
+            for (int j = 0; j < 2 && i + j < steps; j++) {
+                int step = (packed >> (j * 4)) & 15;
+                at = switch (step & 3) {
                     case 0 -> at.north();
                     case 1 -> at.east();
                     case 2 -> at.south();
                     default -> at.west();
                 };
+                int vertical = step >> 2;
+                if (vertical == 3) throw new IllegalArgumentException("Invalid transport step");
+                if (vertical == 1) at = at.up();
+                else if (vertical == 2) at = at.down();
                 path.add(at);
             }
         }
@@ -302,6 +350,7 @@ public record TransportHubPayload(
                     positions(b, l.route);
                     b.writeBoolean(l.returnCargoEnabled);
                     b.writeString(l.returnFilter, 120);
+                    b.writeBoolean(l.land);
                 }
                 Map<String, Integer> reasons = new LinkedHashMap<>();
                 for (var v : p.boats)
@@ -367,6 +416,7 @@ public record TransportHubPayload(
                     List<BlockPos> route = positions(b, MAX_ROUTE);
                     boolean returnCargoEnabled = b.readBoolean();
                     String returnFilter = b.readString(120);
+                    boolean land = b.readBoolean();
                     landings.add(new LandingView(
                             pos,
                             id,
@@ -383,7 +433,8 @@ public record TransportHubPayload(
                             filter,
                             route,
                             returnCargoEnabled,
-                            returnFilter));
+                            returnFilter,
+                            land));
                 }
                 List<String> reasons = new ArrayList<>();
                 for (int n = count(b, MAX_REASONS); n > 0; n--) reasons.add(b.readString(120));

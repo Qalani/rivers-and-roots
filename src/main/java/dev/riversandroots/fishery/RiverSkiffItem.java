@@ -129,7 +129,9 @@ public final class RiverSkiffItem extends Item {
 
     static ItemStack recovered(FisherySkiffEntity skiff) {
         ItemStack stack = new ItemStack(
-                skiff.isTransportSkiff() ? FisheryContent.TRANSPORT_SKIFF_ITEM : FisheryContent.SKIFF_ITEM);
+                skiff.isWagon()
+                        ? FisheryContent.CARGO_WAGON_ITEM
+                        : skiff.isTransportSkiff() ? FisheryContent.TRANSPORT_SKIFF_ITEM : FisheryContent.SKIFF_ITEM);
         NbtCompound data = new NbtCompound();
         data.putFloat("SkiffHealth", skiff.getHealth());
         stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(data));

@@ -178,6 +178,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         @Nullable
         RiverDeliveryRoute search;
 
+        /** A wagon route searched directly when no Transport Hub is available to plan it. Not saved. */
+        @Nullable
+        LandRouteSearch landSearch;
+
         float progress;
         int pickupSlot = -1, pickupTicks;
         ItemStack pickupItem = ItemStack.EMPTY;
@@ -257,6 +261,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 case 19 -> launchFacing().getId();
                 case 20 -> returnCargoEnabled ? 1 : 0;
                 case 21 -> pendingDestination != null || pendingClear ? 1 : 0;
+                case 22 -> land() ? 1 : 0;
                 default -> 0;
             };
         }
@@ -306,7 +311,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         java.util.Set<String> taken = new java.util.HashSet<>();
         for (var other : TransportHubManager.terminals(server, pos))
             if (other != this) taken.add(other.getDisplayName().getString());
-        return LandingNames.pick(pos.asLong(), taken);
+        return LandingNames.pick(pos.asLong(), taken, land());
     }
 
     public UUID stationId() {
@@ -319,6 +324,34 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     public Direction facing() {
         return launchFacing();
+    }
+
+    /** A Wagon Depot runs the same fleet, cargo and crew rules over drivable ground instead of water. */
+    public boolean land() {
+        return getCachedState().getBlock() instanceof WagonDepotBlock;
+    }
+
+    /** Whether a hull can wait at or pass through this cell: open water for skiffs, firm ground for wagons. */
+    boolean passable(ServerWorld server, BlockPos cell) {
+        return land() ? LandRoutes.drivable(server, cell) : FisheryManager.navigableSurface(server, cell);
+    }
+
+    /** Only the matching kind of cargo hull works from this stop: Transport Skiffs at landings, wagons at depots. */
+    public boolean acceptsHull(FisherySkiffEntity boat) {
+        return boat.isTransportSkiff() && boat.isWagon() == land();
+    }
+
+    private String hull() {
+        return land() ? "wagon" : "skiff";
+    }
+
+    private String stop() {
+        return land() ? "depot" : "landing";
+    }
+
+    private FisheryAnimation.Pose voyagePose(FisheryTrip trip, float ticks) {
+        float yaw = FisheryFleet.yaw(launchFacing());
+        return land() ? FisheryAnimation.wagonPose(trip, ticks, yaw) : FisheryAnimation.transportPose(trip, ticks, yaw);
     }
 
     public BlockPos launchWater() {
@@ -334,7 +367,17 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     }
 
     public Vec3d mooringPosition(BlockPos berth) {
-        return Vec3d.of(launchWater(berth)).add(.5, .91, .5);
+        BlockPos lane = launchWater(berth);
+        if (!land()) return Vec3d.of(lane).add(.5, .91, .5);
+        // A wagon parks on the ground in front of its bay, whatever that ground is: grass, path or a slab.
+        double floor = world == null ? Double.NaN : LandRoutes.floor(world, lane);
+        return new Vec3d(
+                lane.getX() + .5, (Double.isNaN(floor) ? lane.getY() : floor) + LandRoutes.RIDE, lane.getZ() + .5);
+    }
+
+    /** Where a worker's feet rest on this stop's deck, above its own block. */
+    public double deckHeight() {
+        return land() ? LandRoutes.DEPOT_DECK + .001 : 1.126;
     }
 
     public Vec3d workerPosition(boolean edge) {
@@ -352,7 +395,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         }
         Direction front = launchFacing();
         return Vec3d.of(berth)
-                .add(.5 + (edge ? front.getOffsetX() * .40 : 0), 1.126, .5 + (edge ? front.getOffsetZ() * .40 : 0));
+                .add(
+                        .5 + (edge ? front.getOffsetX() * .40 : 0),
+                        deckHeight(),
+                        .5 + (edge ? front.getOffsetZ() * .40 : 0));
     }
 
     public boolean workerSupported(Vec3d at) {
@@ -505,21 +551,25 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     /** Reorient an idle bare deck without replacing its inventory, name or persistent identities. */
     public String rotationBlocker() {
         if (!(world instanceof ServerWorld server) || isRemoved())
-            return "This landing is unavailable. Reopen its menu beside the loaded deck.";
-        if (!journeys.isEmpty()) return "Return and release this landing's skiffs before turning its deck.";
+            return "This " + stop() + " is unavailable. Reopen its menu beside the loaded deck.";
+        if (!journeys.isEmpty())
+            return "Return and release this " + stop() + "'s " + hull() + "s before turning its deck.";
         if (!incoming.isEmpty())
-            return "An incoming skiff has reserved this landing. Finish or return that delivery before turning the deck.";
+            return "An incoming " + hull() + " has reserved this " + stop()
+                    + ". Finish or return that delivery before turning the deck.";
         refreshLayout();
         if (layout.docks() > 0 || layout.range() || layout.storage() || layout.crane())
-            return "Remove this landing's attached docks and upgrades before turning its deck.";
+            return "Remove this " + stop() + "'s attached " + (land() ? "hitching posts" : "docks")
+                    + " and upgrades before turning its deck.";
         var worker = loadedWorker();
         if (workerId != null && worker == null)
-            return "Wait for this landing's assigned worker to load before turning the deck.";
+            return "Wait for this " + stop() + "'s assigned worker to load before turning the deck.";
         if (worker != null && (worker.hasCargo() || worker.deliveryReserved() || !worker.deliveryAt(false)))
-            return "Wait until this landing's worker is empty-handed and back at the centre.";
-        return nextWaterFacing(server) == null
-                ? "No other side has clear surface water. Clear the river-facing approach first."
-                : "";
+            return "Wait until this " + stop() + "'s worker is empty-handed and back at the centre.";
+        if (nextWaterFacing(server) != null) return "";
+        return land()
+                ? "No other side has open ground a wagon can stand on. Clear the approach in front first."
+                : "No other side has clear surface water. Clear the river-facing approach first.";
     }
 
     public boolean canRotateLanding() {
@@ -531,7 +581,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         Direction front = launchFacing();
         for (Direction candidate :
                 new Direction[] {front.rotateYClockwise(), front.getOpposite(), front.rotateYCounterclockwise()})
-            if (FisheryManager.navigableSurface(server, pos.offset(candidate))) return candidate;
+            if (passable(server, pos.offset(candidate))) return candidate;
         return null;
     }
 
@@ -643,20 +693,21 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         forgetDestroyed(server);
         if (workerId != null) {
             player.sendMessage(
-                    Text.literal("This landing already has a worker; an unloaded worker is still assigned."), true);
+                    Text.literal("This " + stop() + " already has a worker; an unloaded worker is still assigned."),
+                    true);
             return false;
         }
         FisheryDockhandEntity worker = FisheryEntities.DOCKHAND.create(server);
         if (worker == null) return false;
-        worker.bindDelivery(pos, generation);
+        worker.bindDelivery(pos, generation, workerPosition(false));
         worker.applyCrewItem(player.getStackInHand(hand));
         worker.setYaw(launchFacing().asRotation());
         worker.setHeadYaw(worker.getYaw());
         worker.setBodyYaw(worker.getYaw());
         if (!server.isSpaceEmpty(worker)) {
             player.sendMessage(
-                    Text.literal(
-                            "Clear the centre of this landing and the space above its deck so a worker can stand there."),
+                    Text.literal("Clear the centre of this " + stop()
+                            + " and the space above its deck so a worker can stand there."),
                     true);
             return false;
         }
@@ -689,7 +740,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             var nearby = server.getEntitiesByClass(
                     FisherySkiffEntity.class,
                     new Box(mooring, mooring).expand(ASSIGNMENT_RADIUS, 1, ASSIGNMENT_RADIUS),
-                    boat -> boat.isTransportSkiff() && boat.ownerPos() == null && boat.hasCrew() && boat.isEmpty());
+                    boat -> acceptsHull(boat) && boat.ownerPos() == null && boat.hasCrew() && boat.isEmpty());
             for (FisherySkiffEntity boat : nearby) {
                 if (!checkAssignment(boat).eligible() || !assignSkiff(boat)) continue;
                 Text message = Text.literal(getDisplayName().getString() + " took on ")
@@ -713,22 +764,27 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             return assignment(
                     AssignmentStatus.BOAT_UNAVAILABLE,
                     null,
-                    "That skiff is no longer loaded. Return to it and refresh the fleet.");
-        if (!boat.isTransportSkiff())
+                    "That " + hull() + " is no longer loaded. Return to it and refresh the fleet.");
+        if (!acceptsHull(boat))
             return assignment(
                     AssignmentStatus.WRONG_HULL,
                     null,
-                    "This is a Fishing Skiff. Craft and launch a Transport Skiff for deliveries.");
+                    land()
+                            ? "Wagon Depots dispatch Cargo Wagons. Set a crewed Cargo Wagon down in front of this depot."
+                            : boat.isWagon()
+                                    ? "Cargo Wagons travel overland. Assign this wagon at a Wagon Depot."
+                                    : "This is a Fishing Skiff. Craft and launch a Transport Skiff for deliveries.");
+        String noun = boat.isWagon() ? "wagon" : "skiff";
         if (!boat.hasCrew())
             return assignment(
                     AssignmentStatus.NO_CREW,
                     null,
-                    "This skiff has an empty seat. Right-click it with a River Crew member.");
+                    "This " + noun + " has an empty seat. Right-click it with a River Crew member.");
         if (!boat.isEmpty())
             return assignment(
                     AssignmentStatus.HAS_CARGO,
                     null,
-                    "Empty the skiff's cargo before assigning it. Installed upgrade modules can stay fitted.");
+                    "Empty the " + noun + "'s cargo before assigning it. Installed upgrade modules can stay fitted.");
         if (boat.ownerPos() != null) {
             boolean here = pos.equals(boat.ownerPos())
                     && generation.equals(boat.fleetId())
@@ -737,8 +793,9 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                     here ? AssignmentStatus.ALREADY_ASSIGNED_HERE : AssignmentStatus.ALREADY_ASSIGNED_ELSEWHERE,
                     boat.berthPos(),
                     here
-                            ? "This skiff is already assigned to this landing."
-                            : "This skiff belongs to another landing. Return and release it there before assigning it here.");
+                            ? "This " + noun + " is already assigned to this " + stop() + "."
+                            : "This " + noun + " belongs to another " + stop()
+                                    + ". Return and release it there before assigning it here.");
         }
         var berths = berthPositions();
         var free = berths.stream()
@@ -752,41 +809,52 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                     AssignmentStatus.NO_FREE_BERTH,
                     null,
                     "All " + berths.size()
-                            + " connected berths are assigned or reserved for arrivals. Free a berth or add a side dock.");
+                            + " connected berths are assigned or reserved for arrivals. Free a berth or add a "
+                            + (land() ? "Hitching Post." : "side dock."));
         boolean near = false, level = false, open = false;
         for (BlockPos berth : free) {
             Vec3d mooring = mooringPosition(berth), delta = boat.getPos().subtract(mooring);
             if (delta.horizontalLengthSquared() > ASSIGNMENT_RADIUS * ASSIGNMENT_RADIUS) continue;
             near = true;
-            if (Math.abs(delta.y) > .35) continue;
+            if (Math.abs(delta.y) > (land() ? 2.5 : .35)) continue;
             level = true;
-            if (!FisheryManager.navigableSurface(server, launchWater(berth))) continue;
+            if (!passable(server, launchWater(berth))) continue;
             open = true;
             if (!boat.hasClearMooringApproach(mooring)) continue;
             return assignment(
                     AssignmentStatus.READY,
                     berth,
-                    "Ready to assign. The skiff will approach this free berth through clear water.");
+                    land()
+                            ? "Ready to assign. The wagon will roll to this free bay over open ground."
+                            : "Ready to assign. The skiff will approach this free berth through clear water.");
         }
         if (!near)
             return assignment(
                     AssignmentStatus.TOO_FAR,
                     null,
-                    "Move the skiff within 4 blocks of a free berth's mooring water, in front of this landing.");
+                    land()
+                            ? "Move the wagon within 4 blocks of a free bay, on the ground in front of this depot."
+                            : "Move the skiff within 4 blocks of a free berth's mooring water, in front of this landing.");
         if (!level)
             return assignment(
                     AssignmentStatus.WRONG_WATER_LEVEL,
                     null,
-                    "The skiff and landing are at different water heights. Place the landing in the river's surface-water block.");
+                    land()
+                            ? "The wagon is on much higher or lower ground than this depot. Set it down in front of a free bay."
+                            : "The skiff and landing are at different water heights. Place the landing in the river's surface-water block.");
         if (!open)
             return assignment(
                     AssignmentStatus.NO_OPEN_WATER,
                     null,
-                    "The free berth has no clear surface water immediately in front. Check the landing's facing and clear that approach.");
+                    land()
+                            ? "The free bay has no open ground immediately in front. Check the depot's facing and clear that approach."
+                            : "The free berth has no clear surface water immediately in front. Check the landing's facing and clear that approach.");
         return assignment(
                 AssignmentStatus.APPROACH_BLOCKED,
                 null,
-                "The skiff's approach crosses a bank, obstacle, another boat or unloaded water. Launch it directly in front of a free berth.");
+                land()
+                        ? "The wagon's approach crosses a wall, a drop, another wagon or unloaded ground. Set it down directly in front of a free bay."
+                        : "The skiff's approach crosses a bank, obstacle, another boat or unloaded water. Launch it directly in front of a free berth.");
     }
 
     private static AssignmentCheck assignment(AssignmentStatus status, @Nullable BlockPos berth, String message) {
@@ -809,14 +877,19 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     /** Why these landings cannot be linked, or null when they can. Boats being away is not a reason. */
     @Nullable
     public String linkProblem(RiverDeliveryLandingBlockEntity target) {
-        if (target == this || target.pos.equals(pos)) return "Choose two different landings.";
-        if (target.world != world) return "Both landings must be in the same dimension.";
-        if (target.pos.getY() != pos.getY())
+        if (target == this || target.pos.equals(pos)) return "Choose two different " + stop() + "s.";
+        if (target.world != world) return "Both " + stop() + "s must be in the same dimension.";
+        if (target.land() != land())
+            return land()
+                    ? "Wagons only travel between Wagon Depots. Choose another depot as the destination."
+                    : "Skiffs only travel between Delivery Landings. Choose another landing as the destination.";
+        if (!land() && target.pos.getY() != pos.getY())
             return "The landings sit in different water levels (Y " + pos.getY() + " and Y " + target.pos.getY()
                     + "). Boats cannot change level, so place both landings in the same water surface.";
         double straight = Math.sqrt(launchWater().getSquaredDistance(target.launchWater()));
         if (straight > maxRouteSteps())
-            return "The destination is " + (int) straight + " blocks away in a straight line, beyond this landing's "
+            return "The destination is " + (int) straight + " blocks away in a straight line, beyond this " + stop()
+                    + "'s "
                     + maxRouteSteps() + "-block route range"
                     + (maxRouteSteps() < RiverDeliveryRoute.MAX_STEPS
                             ? ". A Range Tower above it extends the range."
@@ -1159,13 +1232,15 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.arrival = arrival;
             // Another berth at the same landing: extend or trim the known route locally, so a route keeps
             // working while the hub and the river are unloaded.
-            j.route = rerouteToBerth(server, j.route, target.launchWater(arrival));
+            j.route = land()
+                    ? LandRoutes.extend(server, j.route, target.launchWater(arrival), maxRouteSteps())
+                    : rerouteToBerth(server, j.route, target.launchWater(arrival));
             j.search = null;
+            j.landSearch = null;
             j.trip = null;
             j.searchRetryAt = 0;
         }
-        if (!FisheryManager.navigableSurface(server, launchWater(j.home))
-                || !FisheryManager.navigableSurface(server, target.launchWater(j.arrival))) {
+        if (!passable(server, launchWater(j.home)) || !passable(server, target.launchWater(j.arrival))) {
             j.status = Status.NO_WATER;
             return;
         }
@@ -1379,10 +1454,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         // freshly changed channel. This one departure check is at most321 loaded cells.
         for (BlockPos cell : j.route)
             // Unloaded stretches keep their verified water; the hull waits at the edge of loaded terrain.
-            if (FisheryUpgrades.loaded(server, cell) && !FisheryManager.navigableSurface(server, cell)) {
+            if (FisheryUpgrades.loaded(server, cell) && !passable(server, cell)) {
                 var hub = transportHub == null ? null : TransportHubManager.loadedHub(server, transportHub);
                 if (hub != null && hubGeneration != null && hubGeneration.equals(hub.generationId()))
-                    hub.invalidateRoute(cell);
+                    hub.invalidateRoute(cell, land());
                 j.route = List.of();
                 j.search = null;
                 j.searchRetryAt = 0;
@@ -1469,7 +1544,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             return;
         }
         float next = Math.min(end, j.progress + (float) boat.transportSpeedMultiplier());
-        FisheryAnimation.Pose pose = FisheryAnimation.transportPose(j.trip, next, FisheryFleet.yaw(launchFacing()));
+        FisheryAnimation.Pose pose = voyagePose(j.trip, next);
         FisheryAnimation.Pose delivery = new FisheryAnimation.Pose(
                 pose.position(), pose.yaw(), pose.wheelAngle(), 18, false, returning, 0, pose.dockProgress());
         // Leaving the terrain where entities tick (near players or a held landing), the boat travels as stowed
@@ -1591,7 +1666,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         }
         int end = returning ? j.trip.returnEnd() : j.trip.outwardEnd();
         float next = Math.min(end, j.progress + j.stowedSpeed);
-        var pose = FisheryAnimation.transportPose(j.trip, next, FisheryFleet.yaw(launchFacing()));
+        var pose = voyagePose(j.trip, next);
         if (ticking(server, pose.position())) {
             if (materialize(server, j, pose.position(), pose.yaw(), false)) {
                 j.progress = next;
@@ -1932,7 +2007,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                         break;
                     }
                 }
-            if (homeOccupied || !FisheryManager.navigableSurface(server, launchWater(berth))) continue;
+            if (homeOccupied || !passable(server, launchWater(berth))) continue;
             // A loose player-placed hull still occupies real receiving water, even without an assignment.
             Vec3d mooring = mooringPosition(berth);
             var arriving = server.getEntity(boat);
@@ -2005,7 +2080,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 : TransportHubManager.loadedHub(server, transportHub);
         if (hub != null && hubGeneration.equals(hub.generationId())) {
             List<BlockPos> planned =
-                    hub.plannedRoute(launchWater(j.home), target.launchWater(j.arrival), maxRouteSteps());
+                    hub.plannedRoute(launchWater(j.home), target.launchWater(j.arrival), maxRouteSteps(), land());
             if (!planned.isEmpty()) {
                 j.route = planned;
                 j.search = null;
@@ -2013,11 +2088,29 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 markDirty();
                 return;
             }
-            if (!hub.routePending(launchWater(j.home), target.launchWater(j.arrival), maxRouteSteps())) {
+            if (!hub.routePending(launchWater(j.home), target.launchWater(j.arrival), maxRouteSteps(), land())) {
                 releaseUnusedReservation(j, target);
                 j.status = Status.NO_SURVEY;
                 j.searchRetryAt = server.getTime() + 100;
             }
+            return;
+        }
+        if (land()) {
+            // Without its hub a depot still finds its own road, with the same bounded search the hub uses.
+            BlockPos from = launchWater(j.home), to = target.launchWater(j.arrival);
+            if (j.landSearch == null
+                    || !j.landSearch.start().equals(from)
+                    || !j.landSearch.end().equals(to)) j.landSearch = new LandRouteSearch(from, to, maxRouteSteps());
+            j.landSearch.step(server, LandRoutePlanner.MAX_SLICE);
+            if (!j.landSearch.done()) return;
+            j.route = j.landSearch.result();
+            j.landSearch = null;
+            if (j.route.isEmpty()) {
+                releaseUnusedReservation(j, target);
+                j.status = Status.NO_SURVEY;
+                j.searchRetryAt = server.getTime() + 100;
+            } else j.status = Status.READY;
+            markDirty();
             return;
         }
         RiverSection hubSurvey = null;
@@ -2388,7 +2481,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     @Override
     protected Text getContainerName() {
-        return Text.translatable("block.riversandroots.delivery_landing");
+        return Text.translatable(land() ? "block.riversandroots.wagon_depot" : "block.riversandroots.delivery_landing");
     }
 
     @Override

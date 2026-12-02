@@ -108,6 +108,24 @@ public final class FisheryAnimation {
         return pose(trip, ticks, mooringYaw, curve(trip, true));
     }
 
+    /**
+     * A Cargo Wagon follows the same saved voyage clock and curve as a cargo skiff, with its height measured from
+     * the ground of each route cell instead of the water surface. The wagon itself settles onto the actual ground
+     * between cells, so this height is only the expected level near which it looks.
+     */
+    public static Pose wagonPose(FisheryTrip trip, float ticks, float mooringYaw) {
+        Pose pose = transportPose(trip, ticks, mooringYaw);
+        return new Pose(
+                pose.position().add(0, LandRoutes.RIDE - .91, 0),
+                pose.yaw(),
+                pose.wheelAngle(),
+                pose.rodAngle(),
+                false,
+                pose.returning(),
+                0,
+                pose.dockProgress());
+    }
+
     private static Pose pose(FisheryTrip trip, float ticks, float mooringYaw, SmoothRoute path) {
         if (trip.route().isEmpty()) return new Pose(Vec3d.ZERO, mooringYaw, 0, 18, false, false, 0, 0);
         double t = Math.clamp(Float.isFinite(ticks) ? ticks : 0, 0, FisheryTrip.MAX_DURATION);

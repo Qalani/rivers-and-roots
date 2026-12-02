@@ -29,6 +29,9 @@ public final class TransportWorldOverlay {
 
     private record Span(BlockPos from, BlockPos to, List<Key> routes) {}
 
+    /** One step of a wagon road that climbs or drops a block; drawn on its own, never merged into a row. */
+    private record Slope(BlockPos from, BlockPos to) {}
+
     /** A linked journey's own path, which can leave from a side berth rather than the landing entrance. */
     private record Saved(Key key, List<BlockPos> path) {}
 
@@ -42,6 +45,11 @@ public final class TransportWorldOverlay {
             glow(SurveyHighlightPalette.BLUE, new double[] {4.5, 3.5, 2.5, 1.75}, new int[] {12, 16, 22, 34}, 1, 235);
     private static final List<Layer> HOVERED =
             glow(SurveyHighlightPalette.BLUE, new double[] {5.5, 4.25, 3, 2}, new int[] {16, 24, 34, 50}, 1.1, 255);
+    // Overland wagon roads use the same glow in a deeper amber, so roads and rivers read apart at a glance.
+    private static final List<Layer> ROAD =
+            glow(SurveyHighlightPalette.ROAD, new double[] {4.5, 3.5, 2.5, 1.75}, new int[] {12, 16, 22, 34}, 1, 235);
+    private static final List<Layer> ROAD_HOVERED =
+            glow(SurveyHighlightPalette.ROAD, new double[] {5.5, 4.25, 3, 2}, new int[] {16, 24, 34, 50}, 1.1, 255);
     private static final List<Layer> SELECTED = withCore(
             glow(
                     SurveyHighlightPalette.GOLD,
@@ -72,6 +80,9 @@ public final class TransportWorldOverlay {
     private static List<Span> spans = List.of();
     private static Map<Key, TransportHubPayload.RouteView> routes = Map.of();
     private static List<Saved> saved = List.of();
+    /** Routes between Wagon Depots. */
+    private static Set<Key> roads = Set.of();
+
     private static UUID session;
     private static long revision = Long.MIN_VALUE;
 
@@ -87,6 +98,16 @@ public final class TransportWorldOverlay {
 
     public static TransportHubPayload.RouteView route(Key key) {
         return routes.get(key);
+    }
+
+    /** Whether this route joins two Wagon Depots rather than two river landings. */
+    public static boolean road(Key key) {
+        return roads.contains(key);
+    }
+
+    private static boolean road(List<Key> keys) {
+        for (Key key : keys) if (roads.contains(key)) return true;
+        return false;
     }
 
     public static List<TransportRoutePicker.Hit> hits(double x, double y) {
@@ -127,14 +148,20 @@ public final class TransportWorldOverlay {
         session = data.session();
         revision = data.routesRevision();
         saved = List.copyOf(linked);
+        Set<Long> depots = new HashSet<>();
+        for (var landing : data.landings())
+            if (landing.land()) depots.add(landing.pos().asLong());
+        Set<Key> nextRoads = new HashSet<>();
         Map<Key, TransportHubPayload.RouteView> nextRoutes = new LinkedHashMap<>();
         Map<Edge, LinkedHashSet<Key>> edges = new LinkedHashMap<>();
+        Map<Slope, LinkedHashSet<Key>> slopes = new LinkedHashMap<>();
         for (var route : data.candidates()) {
             Key key = key(route);
             nextRoutes.put(key, route);
-            addEdges(edges, key, route.path());
+            if (depots.contains(route.start().asLong())) nextRoads.add(key);
+            addEdges(edges, slopes, key, route.path());
         }
-        for (var path : saved) addEdges(edges, path.key(), path.path());
+        for (var path : saved) addEdges(edges, slopes, path.key(), path.path());
         // Coalesce collinear edges only when every route using them is the same.
         Map<Row, List<Member>> rows = new LinkedHashMap<>();
         edges.forEach((edge, members) -> {
@@ -164,14 +191,27 @@ public final class TransportWorldOverlay {
                 nextSpans.add(new Span(a, b, first.routes()));
             }
         });
+        slopes.forEach((slope, members) -> nextSpans.add(new Span(slope.from(), slope.to(), List.copyOf(members))));
+        roads = Set.copyOf(nextRoads);
         routes = Collections.unmodifiableMap(nextRoutes);
         spans = List.copyOf(nextSpans);
     }
 
-    private static void addEdges(Map<Edge, LinkedHashSet<Key>> edges, Key key, List<BlockPos> path) {
+    private static void addEdges(
+            Map<Edge, LinkedHashSet<Key>> edges, Map<Slope, LinkedHashSet<Key>> slopes, Key key, List<BlockPos> path) {
         for (int i = 1; i < path.size(); i++) {
             BlockPos a = path.get(i - 1), b = path.get(i);
-            if (a.getY() != b.getY() || a.getManhattanDistance(b) != 1) continue;
+            if (a.getY() != b.getY()) {
+                // A wagon road climbing or dropping one block; ordered so both directions share one slope.
+                if (Math.abs(a.getY() - b.getY()) == 1
+                        && Math.abs(a.getX() - b.getX()) + Math.abs(a.getZ() - b.getZ()) == 1)
+                    slopes.computeIfAbsent(
+                                    a.asLong() < b.asLong() ? new Slope(a, b) : new Slope(b, a),
+                                    unused -> new LinkedHashSet<>())
+                            .add(key);
+                continue;
+            }
+            if (a.getManhattanDistance(b) != 1) continue;
             boolean alongX = a.getX() != b.getX();
             BlockPos lower = alongX ? (a.getX() < b.getX() ? a : b) : (a.getZ() < b.getZ() ? a : b);
             edges.computeIfAbsent(new Edge(lower, alongX), unused -> new LinkedHashSet<>())
@@ -201,8 +241,10 @@ public final class TransportWorldOverlay {
                 v.frameWidth(), v.frameHeight(), v.left(), v.top(), v.right(), v.bottom());
         for (var span : spans)
             for (var visible : loadedSpans(context, span)) {
-                Vec3d a = visible.from().toCenterPos().add(0, .68, 0),
-                        b = visible.to().toCenterPos().add(0, .68, 0);
+                // River lines float just above the water; road lines run a little above the ground.
+                double lift = road(visible.routes()) ? -.2 : .68;
+                Vec3d a = visible.from().toCenterPos().add(0, lift, 0),
+                        b = visible.to().toCenterPos().add(0, lift, 0);
                 var segment = TransportRoutePicker.project(
                         clip(a, eye, view, projection), clip(b, eye, view, projection), viewport, visible.routes());
                 if (segment != null) segments.add(segment);
@@ -247,16 +289,21 @@ public final class TransportWorldOverlay {
     public static void drawRoutes(DrawContext context, @Nullable Key selected, @Nullable Key hovered) {
         List<TransportRoutePicker.Segment> available = new ArrayList<>(),
                 hover = new ArrayList<>(),
+                roadsAvailable = new ArrayList<>(),
+                roadsHover = new ArrayList<>(),
                 chosen = new ArrayList<>();
         for (var segment : projected) {
+            boolean road = road(segment.routes());
             if (selected != null && segment.routes().contains(selected)) chosen.add(segment);
-            else if (hovered != null && segment.routes().contains(hovered)) hover.add(segment);
-            else available.add(segment);
+            else if (hovered != null && segment.routes().contains(hovered)) (road ? roadsHover : hover).add(segment);
+            else (road ? roadsAvailable : available).add(segment);
         }
         // Widths are set in framebuffer pixels, like the Survey Table's world-space outlines.
         double pixel = 1 / Math.max(1, MinecraftClient.getInstance().getWindow().getScaleFactor());
         stroke(context, available, AVAILABLE, pixel);
+        stroke(context, roadsAvailable, ROAD, pixel);
         stroke(context, hover, HOVERED, pixel);
+        stroke(context, roadsHover, ROAD_HOVERED, pixel);
         stroke(context, chosen, SELECTED, pixel);
         for (var boat : boats) {
             int x = (int) Math.round(boat.x()), y = (int) Math.round(boat.y());
@@ -289,6 +336,7 @@ public final class TransportWorldOverlay {
     /** Only chunk boundaries split long spans; there is no per-water-cell rendering scan. */
     private static List<Span> loadedSpans(WorldRenderContext context, Span span) {
         BlockPos from = span.from(), to = span.to();
+        if (from.getY() != to.getY()) return loaded(context, from) && loaded(context, to) ? List.of(span) : List.of();
         boolean alongX = from.getX() != to.getX();
         int at = alongX ? from.getX() : from.getZ(), end = alongX ? to.getX() : to.getZ(), start = Integer.MIN_VALUE;
         int fixed = alongX ? from.getZ() : from.getX();

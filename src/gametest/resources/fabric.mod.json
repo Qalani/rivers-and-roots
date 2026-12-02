@@ -100,7 +100,8 @@
       "dev.riversandroots.fishery.TransportRouteCacheGameTests",
       "dev.riversandroots.fishery.DeliveryRoundTripCapacityGameTests",
       "dev.riversandroots.fishery.TransportUsabilityGameTests",
-      "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests"
+      "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests",
+      "dev.riversandroots.fishery.WagonDeliveryGameTests"
     ]
   },
   "mixins": [

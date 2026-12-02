@@ -76,9 +76,13 @@ public final class DeliveryUpgrades {
                 BlockPos p = core.offset(side, distance);
                 if (!FisheryUpgrades.loaded(world, p)) break;
                 BlockState s = world.getBlockState(p);
-                if (!(s.getBlock() instanceof FisheryUpgradeBlock block)
-                        || block.kind() != FisheryUpgradeBlock.Kind.DOCK
-                        || !core.equals(FisheryUpgrades.owner(world, p, s))) break;
+                // A Wagon Depot's side bays are Hitching Posts; a Delivery Landing's are Fishery Docks.
+                boolean bay = state.getBlock() instanceof WagonDepotBlock
+                        ? s.getBlock() instanceof HitchingPostBlock && core.equals(HitchingPostBlock.owner(world, p, s))
+                        : s.getBlock() instanceof FisheryUpgradeBlock block
+                                && block.kind() == FisheryUpgradeBlock.Kind.DOCK
+                                && core.equals(FisheryUpgrades.owner(world, p, s));
+                if (!bay) break;
                 result.add(p.toImmutable());
             }
         return List.copyOf(result);

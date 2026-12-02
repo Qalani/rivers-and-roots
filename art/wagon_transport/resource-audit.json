@@ -1,0 +1,87 @@
+{
+  "src/main/resources/assets/riversandroots/models/block/cargo_wagon.json": {
+    "elements": 430,
+    "bounds": [
+      [
+        -0.9,
+        -4.013333333333334,
+        -1.2
+      ],
+      [
+        16.9,
+        12.0,
+        17.8
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "37fc3d4ab8ec11c1b1ece6eb4ea7cd19ecf217068459c0c10fcf79bd0fec8cbf"
+  },
+  "src/main/resources/assets/riversandroots/models/block/cargo_wagon_wheel.json": {
+    "elements": 92,
+    "bounds": [
+      [
+        -1.6,
+        -5.4,
+        -5.4
+      ],
+      [
+        1.6,
+        5.4,
+        5.4
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "f526b1316a005fc0b69322db7690cd1672362e65f331c346da8e069545175f98"
+  },
+  "src/main/resources/assets/riversandroots/models/item/cargo_wagon.json": {
+    "elements": 770,
+    "bounds": [
+      [
+        -2.54016,
+        0.0003,
+        -2.32504
+      ],
+      [
+        18.54016,
+        20.74667,
+        18.32504
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "b0232445a602b647d758ca55f646befc842a1047f0d072c737d068d54e7f1e48"
+  },
+  "src/main/resources/assets/riversandroots/models/block/wagon_depot.json": {
+    "elements": 362,
+    "bounds": [
+      [
+        0,
+        0,
+        -0.2
+      ],
+      [
+        16,
+        16,
+        16.1
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "ca3c962c38b373e7e98651ed347b7daab93103c59d4f0d927d2a9818cc04a2dc"
+  },
+  "src/main/resources/assets/riversandroots/models/block/hitching_post.json": {
+    "elements": 281,
+    "bounds": [
+      [
+        0,
+        0,
+        -0.2
+      ],
+      [
+        16,
+        16,
+        16
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "a97e114c29f820f8ca81335da301bdf5e7fe01df09494bbd58d75b5a57851857"
+  }
+}
