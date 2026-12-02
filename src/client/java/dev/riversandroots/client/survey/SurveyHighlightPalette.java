@@ -14,6 +14,8 @@ public final class SurveyHighlightPalette {
     public static final int GOLD = 0xE6C879;
     /** Survey "Amber": beaver dams. */
     public static final int AMBER = 0xE7B66F;
+    /** Available overland wagon routes: a deeper road amber, clearly apart from the gold selection. */
+    public static final int ROAD = 0xE0904F;
 
     private SurveyHighlightPalette() {}
 

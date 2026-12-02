@@ -26,9 +26,17 @@ import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 
-/** Two physical craft share the same small crew and contact transforms, but have distinct hulls and livery. */
+/**
+ * Three physical craft share the same small crew and contact transforms, but have distinct hulls and livery: the
+ * fishing skiff, the Transport Skiff and the Cargo Wagon, which rolls on four spoked wheels instead of paddling.
+ */
 public final class FisherySkiffEntityRenderer extends EntityRenderer<FisherySkiffEntity> {
     private final BlockRenderManager blocks;
+
+    private static final float WAGON_WHEEL_X = .42F,
+            WAGON_WHEEL_Y = -.16F,
+            WAGON_WHEEL_Z = .234F,
+            WAGON_WHEEL_SCALE = .7407F;
 
     public FisherySkiffEntityRenderer(EntityRendererFactory.Context context) {
         super(context);
@@ -46,8 +54,8 @@ public final class FisherySkiffEntityRenderer extends EntityRenderer<FisherySkif
             VertexConsumerProvider consumers,
             int light) {
         int overlay = OverlayTexture.getUv(0, skiff.hurtTime > 0 || skiff.deathTime > 0);
-        boolean transport = skiff.isTransportSkiff();
-        shadowRadius = transport ? .39F : .30F;
+        boolean transport = skiff.isTransportSkiff(), wagon = skiff.isWagon();
+        shadowRadius = wagon ? .44F : transport ? .39F : .30F;
         float wheel = skiff.wheelAngle(delta), rod = skiff.rodAngle(delta), lift = skiff.catchLift(delta);
         float heading = MathHelper.lerpAngleDegrees(delta, skiff.prevYaw, skiff.getYaw());
         float roll = skiff.hullRock(delta);
@@ -63,11 +71,27 @@ public final class FisherySkiffEntityRenderer extends EntityRenderer<FisherySkif
         matrices.push();
         matrices.scale(hullScale, hullScale, hullScale);
         matrices.translate(-.5, 0, -.5);
-        model(transport ? FisheryModels.TRANSPORT_SKIFF : FisheryModels.SKIFF, matrices, consumers, light, overlay);
+        model(
+                wagon ? FisheryModels.WAGON : transport ? FisheryModels.TRANSPORT_SKIFF : FisheryModels.SKIFF,
+                matrices,
+                consumers,
+                light,
+                overlay);
         matrices.pop();
         pennant(skiff, delta, matrices, consumers, light, overlay);
         if (skiff.hasCrew()) crew(skiff, delta, heading, roll, handover, matrices, consumers, light, overlay);
-        for (int side : new int[] {-1, 1}) {
+        // Wagon wheels reach down to the ground below the entity's ride height (art/wagon_transport_assets.py).
+        if (wagon)
+            for (int side : new int[] {-1, 1})
+                for (int end : new int[] {-1, 1}) {
+                    matrices.push();
+                    matrices.translate(side * WAGON_WHEEL_X, WAGON_WHEEL_Y, end * WAGON_WHEEL_Z);
+                    matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(wheel));
+                    matrices.scale(WAGON_WHEEL_SCALE, WAGON_WHEEL_SCALE, WAGON_WHEEL_SCALE);
+                    model(FisheryModels.WAGON_WHEEL, matrices, consumers, light, overlay);
+                    matrices.pop();
+                }
+        for (int side : wagon ? new int[0] : new int[] {-1, 1}) {
             matrices.push();
             matrices.translate(side * (transport ? .405 : .28), transport ? .09 : .08, transport ? .05 : .035);
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(wheel));
@@ -252,7 +276,8 @@ public final class FisherySkiffEntityRenderer extends EntityRenderer<FisherySkif
         int color = skiff.pennantColor();
         matrices.push();
         // The cargo livery moves its pennant above the port stern barrel, clear of its jib and rope.
-        if (skiff.isTransportSkiff()) matrices.translate(-.26, .35, .35);
+        if (skiff.isWagon()) matrices.translate(-.211, .342, .248);
+        else if (skiff.isTransportSkiff()) matrices.translate(-.26, .35, .35);
         else
             matrices.translate(
                     RiverkeeperPennantAnimation.MAST_X,

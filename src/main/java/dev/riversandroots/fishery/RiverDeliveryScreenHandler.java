@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
  * with an item copies that item into the cargo filter without taking it, and clicking with an empty hand clears it.
  */
 public final class RiverDeliveryScreenHandler extends ScreenHandler {
-    public static final int PROPERTY_COUNT = 22,
+    public static final int PROPERTY_COUNT = 23,
             FILTER_SLOT = 63,
             RETURN_FILTER_SLOT = FILTER_SLOT + CargoFilter.SLOTS,
             FILTER_END = RETURN_FILTER_SLOT + CargoFilter.SLOTS;
@@ -223,6 +223,11 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
 
     public net.minecraft.util.math.Direction facing() {
         return net.minecraft.util.math.Direction.byId(properties.get(19));
+    }
+
+    /** True for a Wagon Depot's menu, so its wording speaks of wagons, bays and open ground. */
+    public boolean land() {
+        return properties.get(22) != 0;
     }
 
     @Override

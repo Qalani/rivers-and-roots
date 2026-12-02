@@ -10,6 +10,8 @@ public final class FisheryModels {
     public static final Identifier WHEEL = RiversAndRoots.id("block/fishery_paddlewheel");
     public static final Identifier TRANSPORT_SKIFF = RiversAndRoots.id("block/transport_skiff");
     public static final Identifier TRANSPORT_WHEEL = RiversAndRoots.id("block/transport_paddlewheel");
+    public static final Identifier WAGON = RiversAndRoots.id("block/cargo_wagon");
+    public static final Identifier WAGON_WHEEL = RiversAndRoots.id("block/cargo_wagon_wheel");
     public static final Identifier ROD = RiversAndRoots.id("block/fishery_rod");
     public static final Identifier BOBBER = RiversAndRoots.id("block/fishery_bobber");
     public static final Identifier CREW_BODY = RiversAndRoots.id("block/fishery_crew_body");
@@ -25,6 +27,8 @@ public final class FisheryModels {
                 WHEEL,
                 TRANSPORT_SKIFF,
                 TRANSPORT_WHEEL,
+                WAGON,
+                WAGON_WHEEL,
                 ROD,
                 BOBBER,
                 CREW_BODY,

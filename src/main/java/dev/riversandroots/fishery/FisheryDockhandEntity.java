@@ -277,6 +277,11 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
     }
 
     public void bindDelivery(BlockPos ownerPos, UUID generation) {
+        bindDelivery(ownerPos, generation, Vec3d.of(ownerPos).add(.5, 1.126, .5));
+    }
+
+    /** Binds a stop's worker, standing a newly hired one at the centre of that stop's own deck. */
+    public void bindDelivery(BlockPos ownerPos, UUID generation, Vec3d home) {
         boolean fresh = owner == null;
         owner = ownerPos.toImmutable();
         fleet = generation;
@@ -284,7 +289,7 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         setPersistent();
         setAiDisabled(true);
         setNoGravity(true);
-        if (fresh) setPosition(Vec3d.of(owner).add(.5, 1.126, .5));
+        if (fresh) setPosition(home);
     }
 
     boolean reserveDelivery(UUID boat) {

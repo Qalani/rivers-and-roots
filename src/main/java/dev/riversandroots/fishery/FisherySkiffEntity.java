@@ -55,7 +55,10 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-/** A persistent, damageable fishing boat. Its cargo is real inventory, never a render-only reward. */
+/**
+ * A persistent, damageable crewed hull: a fishing boat, a Transport Skiff, or a Cargo Wagon that rolls the same
+ * delivery routes overland. Its cargo is real inventory, never a render-only reward.
+ */
 public final class FisherySkiffEntity extends PathAwareEntity implements Inventory, NamedScreenHandlerFactory {
     public static final int CARGO_SLOTS = 9;
     private static final EntityDimensions TRANSPORT_DIMENSIONS =
@@ -281,14 +284,26 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         return dataTracker.get(DELIVERY);
     }
 
+    /** A cargo hull with module sockets and a large hold: a Transport Skiff or a Cargo Wagon. */
     public boolean isTransportSkiff() {
         return getType() == FisheryEntities.TRANSPORT_SKIFF
+                || isWagon()
                 || dataTracker != null && Boolean.TRUE.equals(dataTracker.get(TRANSPORT));
+    }
+
+    /** A Cargo Wagon: the same crewed cargo hull and rules, rolling over drivable ground instead of floating. */
+    public boolean isWagon() {
+        return getType() == FisheryEntities.CARGO_WAGON;
+    }
+
+    /** The word players see for this kind of hull. */
+    public String hullNoun() {
+        return isWagon() ? "wagon" : "skiff";
     }
 
     @Override
     protected EntityDimensions getBaseDimensions(EntityPose pose) {
-        return isTransportSkiff() ? TRANSPORT_DIMENSIONS : super.getBaseDimensions(pose);
+        return isTransportSkiff() && !isWagon() ? TRANSPORT_DIMENSIONS : super.getBaseDimensions(pose);
     }
 
     @Override
@@ -498,6 +513,8 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         if (!(getWorld() instanceof ServerWorld world) || !isAlive() || !hasCrew()) return false;
         Vec3d planned = pose.position();
         if (!Double.isFinite(planned.x) || !Double.isFinite(planned.y) || !Double.isFinite(planned.z)) return false;
+        // A wagon steers along the curve; the ground under it, not the curve, decides its height.
+        if (isWagon()) planned = new Vec3d(planned.x, getY(), planned.z);
         if (!world.isChunkLoaded(BlockPos.ofFloored(planned))) return false;
         if (collisionActive() || social.holdsMovement()) return false;
         if (recoveringBerth) {
@@ -559,13 +576,19 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
             return false;
         }
         if (delta.horizontalLengthSquared() > .000001) lastTravelDirection = new Vec3d(delta.x, 0, delta.z).normalize();
-        setPosition(next);
+        double rolled = next.subtract(getPos()).horizontalLength();
+        setPosition(settle(world, next));
         routeOffset = nextOffset;
         setYaw(pose.yaw());
         setBodyYaw(pose.yaw());
         setHeadYaw(pose.yaw());
         setVelocity(Vec3d.ZERO);
-        dataTracker.set(WHEEL, finite(pose.wheelAngle(), 0));
+        // A wagon's wheels turn with the ground actually covered; a skiff's paddles follow the voyage curve.
+        dataTracker.set(
+                WHEEL,
+                isWagon()
+                        ? MathHelper.wrapDegrees(dataTracker.get(WHEEL) - (float) (rolled * wheelDegrees()))
+                        : finite(pose.wheelAngle(), 0));
         dataTracker.set(ROD, finite(pose.rodAngle(), 18));
         dataTracker.set(CATCH_LIFT, MathHelper.clamp(finite(pose.catchLift(), 0), 0, 1));
         dataTracker.set(FISHING, pose.fishing());
@@ -631,14 +654,14 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
             return false;
         }
         Vec3d moved = next.subtract(getPos());
-        setPosition(next);
+        setPosition(settle(world, next));
         setVelocity(Vec3d.ZERO);
         routeOffset = new Vec3d(next.x - home.x, 0, next.z - home.z);
         if (moved.horizontalLengthSquared() > .000001) {
             lastTravelDirection = moved.normalize();
             float heading = (float) Math.toDegrees(Math.atan2(-moved.x, -moved.z));
             setYaw(MathHelper.lerpAngleDegrees(.12F, getYaw(), heading));
-            dataTracker.set(WHEEL, dataTracker.get(WHEEL) - (float) (moved.horizontalLength() * 430));
+            dataTracker.set(WHEEL, dataTracker.get(WHEEL) - (float) (moved.horizontalLength() * wheelDegrees()));
         }
         boolean arrived = distance <= step;
         if (arrived) {
@@ -763,7 +786,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
             return;
         }
         Vec3d moved = next.subtract(getPos());
-        setPosition(next);
+        setPosition(settle(world, next));
         routeOffset = new Vec3d(next.x - planned.x, 0, next.z - planned.z);
         if (moved.horizontalLengthSquared() > .000001) {
             lastTravelDirection = moved.normalize();
@@ -772,7 +795,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
             setBodyYaw(getYaw());
             setHeadYaw(getYaw());
         }
-        dataTracker.set(WHEEL, dataTracker.get(WHEEL) - (float) (moved.horizontalLength() * 430));
+        dataTracker.set(WHEEL, dataTracker.get(WHEEL) - (float) (moved.horizontalLength() * wheelDegrees()));
         dataTracker.set(DOCKED, false);
         dataTracker.set(MOORED, false);
         if (distance <= step) clearanceIndex++;
@@ -836,7 +859,9 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     protected Text getDefaultName() {
         return crew == null || !hasCrew()
                 ? super.getDefaultName()
-                : Text.translatable("crew.riversandroots.skiff_name", getCrewNickname());
+                : Text.translatable(
+                        isWagon() ? "crew.riversandroots.wagon_name" : "crew.riversandroots.skiff_name",
+                        getCrewNickname());
     }
 
     FisherySocialState socialState() {
@@ -1072,7 +1097,8 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         return Vec3d.of(dock)
                 .add(
                         .5 + front.getOffsetX() * .375 + side.getOffsetX() * .375 * sign,
-                        20.1 / 16.0,
+                        // A wagon is tied to the copper ring on its bay's front hitching post.
+                        isWagon() ? 14.6 / 16.0 : 20.1 / 16.0,
                         .5 + front.getOffsetZ() * .375 + side.getOffsetZ() * .375 * sign);
     }
 
@@ -1103,6 +1129,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     }
 
     private boolean clearWaterFootprint(ServerWorld world, Vec3d position) {
+        if (isWagon()) return clearGroundFootprint(world, position);
         double half = isTransportSkiff() ? getWidth() * .5 : .30;
         for (int x = -1; x <= 1; x += 2)
             for (int z = -1; z <= 1; z += 2)
@@ -1111,6 +1138,42 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                     return false;
         return true;
     }
+    /**
+     * Every wheel of a wagon at this position stands on drivable ground: level with its height, or one block up
+     * or down where it is part-way across a step.
+     */
+    private boolean clearGroundFootprint(World world, Vec3d position) {
+        double half = getWidth() * .5 - .02, floor = position.y - LandRoutes.RIDE + .1;
+        for (int x = -1; x <= 1; x += 2)
+            for (int z = -1; z <= 1; z += 2) {
+                BlockPos wheel = BlockPos.ofFloored(position.x + x * half, floor, position.z + z * half);
+                if (!LandRoutes.drivable(world, wheel)
+                        && !LandRoutes.drivable(world, wheel.up())
+                        && !LandRoutes.drivable(world, wheel.down())) return false;
+            }
+        return true;
+    }
+
+    /** Wheel or paddle turn per block travelled: a wagon wheel of radius {@link #WAGON_WHEEL_RADIUS} rolls. */
+    private float wheelDegrees() {
+        return isWagon() ? (float) (180 / (Math.PI * WAGON_WHEEL_RADIUS)) : 430;
+    }
+
+    /** Outer radius of a rendered Cargo Wagon wheel, in blocks. */
+    public static final double WAGON_WHEEL_RADIUS = .25;
+
+    /** Most per-tick height change a rolling wagon makes, so a one-block step becomes a short ramp. */
+    private static final double WAGON_CLIMB = .2;
+
+    /** A wagon's next position, settled towards the ground under it; other hulls keep their planned height. */
+    private Vec3d settle(World world, Vec3d next) {
+        if (!isWagon()) return next;
+        double ground = LandRoutes.groundNear(world, next.x, next.z, getY() - LandRoutes.RIDE);
+        if (Double.isNaN(ground)) return new Vec3d(next.x, getY(), next.z);
+        double change = Math.clamp(ground + LandRoutes.RIDE - getY(), -WAGON_CLIMB, WAGON_CLIMB);
+        return new Vec3d(next.x, getY() + change, next.z);
+    }
+
     /** Whether a restored hull fits at its current position: open water under it and no other hull there. */
     boolean canAppearAt(ServerWorld world) {
         return clearWaterFootprint(world, getPos())
@@ -1183,14 +1246,14 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
             if (routeOffset.add(step).horizontalLengthSquared() <= 2
                     && clearWaterFootprint(world, next)
                     && firstHullOnSegment(getPos(), next) == null) {
-                setPosition(next);
+                setPosition(settle(world, next));
                 routeOffset = routeOffset.add(step);
             } else {
                 // When a bank blocks the sideways nudge, preserve a small safe recoil.
                 Vec3d recoil = step.multiply(.4);
                 next = getPos().add(recoil);
                 if (clearWaterFootprint(world, next) && firstHullOnSegment(getPos(), next) == null) {
-                    setPosition(next);
+                    setPosition(settle(world, next));
                     routeOffset = routeOffset.add(recoil);
                 }
             }
@@ -1213,6 +1276,11 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         super.tick();
         setAir(getMaxAir());
         if (!getWorld().isClient && isAlive()) {
+            // A parked, unassigned wagon rests on the ground under it, even after that ground changes.
+            if (isWagon() && owner == null && !collisionActive()) {
+                Vec3d rest = settle(getWorld(), getPos());
+                if (rest.y != getY()) setPosition(rest);
+            }
             if (dataTracker.get(CATCH_PULSE) > 0) dataTracker.set(CATCH_PULSE, dataTracker.get(CATCH_PULSE) - 1);
             tickCollision((ServerWorld) getWorld());
             if (!collisionActive()) noticeOtherCrew((ServerWorld) getWorld());
@@ -1259,6 +1327,10 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         if (!(moving && paddleSoundDelay == 0) && !(!collisionActive() && (moving || docked()) && hullSoundDelay == 0))
             return;
         if (!FisheryUpgrades.loaded(world, owner)) return;
+        if (isWagon()) {
+            tickWheelAudio(world, moving);
+            return;
+        }
         BlockPos surface = BlockPos.ofFloored(getX(), getY() - .5, getZ());
         boolean water =
                 world.isChunkLoaded(surface) && world.getFluidState(surface).isIn(FluidTags.WATER);
@@ -1278,6 +1350,34 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                     RiverSounds.SKIFF_CREAK,
                     .12F,
                     .88F + FisheryCrewAudio.variation(getUuid(), age + 3L, 20) * .008F);
+        }
+    }
+
+    /** Wheels crunch on whatever they roll over, and the timber body creaks now and then. */
+    private void tickWheelAudio(ServerWorld world, boolean moving) {
+        if (moving && paddleSoundDelay == 0) {
+            paddleSoundDelay = 7 + FisheryCrewAudio.variation(getUuid(), age, 6);
+            BlockPos ground = BlockPos.ofFloored(getX(), getY() - LandRoutes.RIDE - .2, getZ());
+            if (world.isChunkLoaded(ground)) {
+                var group = world.getBlockState(ground).getSoundGroup();
+                world.playSound(
+                        null,
+                        getX(),
+                        getY() - LandRoutes.RIDE,
+                        getZ(),
+                        group.getStepSound(),
+                        SoundCategory.NEUTRAL,
+                        group.getVolume() * .16F,
+                        group.getPitch() * (1.15F + FisheryCrewAudio.variation(getUuid(), age + 1L, 9) * .02F));
+            }
+        }
+        if (!collisionActive() && hullSoundDelay == 0 && (moving || docked())) {
+            hullSoundDelay = 160 + FisheryCrewAudio.variation(getUuid(), age + 2L, 180);
+            RiverSounds.playSkiff(
+                    this,
+                    RiverSounds.SKIFF_CREAK,
+                    .10F,
+                    .80F + FisheryCrewAudio.variation(getUuid(), age + 3L, 20) * .008F);
         }
     }
 
@@ -1352,7 +1452,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         if (held.isOf(FisheryContent.CREW_ITEM)) {
             if (!getWorld().isClient) {
                 if (installCrew(held)) held.decrementUnlessCreative(1, player);
-                else player.sendMessage(Text.literal("This skiff already has its worker."), true);
+                else player.sendMessage(Text.literal("This " + hullNoun() + " already has its worker."), true);
             }
             return ActionResult.success(getWorld().isClient);
         }
@@ -1361,7 +1461,9 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
             if (!getWorld().isClient) {
                 if (!isEmpty() || collisionActive() || social.active()) {
                     player.sendMessage(
-                            Text.literal("Empty the skiff and let its worker finish before packing it up."), true);
+                            Text.literal(
+                                    "Empty the " + hullNoun() + " and let its worker finish before packing it up."),
+                            true);
                 } else {
                     ItemStack hull = RiverSkiffItem.recovered(this);
                     ItemStack worker = hasCrew() ? RiverCrewItem.createFor(this) : ItemStack.EMPTY;
@@ -1404,8 +1506,8 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                 heal(4);
                 playSound(SoundEvents.BLOCK_WOOD_PLACE, .6F, 1.2F);
                 player.sendMessage(
-                        Text.literal("Skiff repaired · " + Math.round(getHealth()) + "/" + Math.round(getMaxHealth())
-                                + " health"),
+                        Text.literal((isWagon() ? "Wagon" : "Skiff") + " repaired · " + Math.round(getHealth()) + "/"
+                                + Math.round(getMaxHealth()) + " health"),
                         true);
             }
             return ActionResult.success(getWorld().isClient);
@@ -1415,7 +1517,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                 player.sendMessage(
                         hasCrew()
                                 ? crew.description()
-                                : Text.literal("Empty skiff · use a River Crew to seat its worker."),
+                                : Text.literal("Empty " + hullNoun() + " · use a River Crew to seat its worker."),
                         true);
                 if (hasCrew()) social.audio().play(FisheryCrewAudio.Cue.GREETING, .22F, false);
             }

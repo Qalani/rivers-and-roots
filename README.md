@@ -22,6 +22,10 @@ Craft **Fishing Skiffs** for fisheries and **Transport Skiffs** for deliveries, 
 
 Each **Delivery Landing** supplies 27 cargo slots and a central berth. Add up to two shared Fishery Docks on each side for five berths. Routes reach 320 water steps; a turret-style **Range Tower** above the home landing extends that to 640, including the fleet's return journey. The receiving landing does not need its own tower for this return leg. A rear **Cargo Store** adds 27 slots, and a **Loading Crane** above that store lets the crew swing up to four whole stacks a second between storage and a moored hold, so a full hold loads in seconds. Source loading, travel and receipt use actual inventories and physical handovers. See [the transport guide](docs/RIVER_DELIVERIES.md) for the full workflow, exact recipes, placement and migration.
 
+## Overland wagon deliveries
+
+**Cargo Wagons carry the same delivery system over land.** Place two **Wagon Depots** on open ground, hire a River Crew worker at each, set a Cargo Wagon down in a depot's bay and seat its driver, then link the road at the Transport Hub, where roads are drawn in amber beside the blue rivers. Wagons roll over any drivable ground, climbing or dropping one block at a time; they do not ford water. Depots take the Range Tower, Cargo Store and Loading Crane, and **Hitching Posts** beside a depot add bays for a fleet of five. The wagon has the Transport Skiff's hold and module sockets. See [the wagon guide](docs/WAGON_DELIVERIES.md) for the ground rules, recipes and layout.
+
 ## Animation audio
 
 All named wildlife states and crew/skiff animation families now have timed sound cues, including pitched vanilla villager reactions for the small workers. The release retains 64 custom audio clips and 26 vanilla event aliases, for 53 sound events with subtitles. Detailed coverage is in docs/WILDLIFE_ANIMATION_AUDIO.md and docs/FISHERY_ANIMATION_AUDIO.md. See CHANGELOG.md for crowded-dock and saved-fleet recovery fixes and VALIDATION.md for executed checks.

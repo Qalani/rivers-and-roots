@@ -33,6 +33,19 @@ public final class FisheryEntities {
                     .trackedUpdateRate(2)
                     .defaultAttributes(FisherySkiffEntity::createAttributes)
                     .build());
+    /** A Transport Skiff's overland sibling: the same crewed hull class, its own size, model and footprint. */
+    public static final EntityType<FisherySkiffEntity> CARGO_WAGON = Registry.register(
+            Registries.ENTITY_TYPE,
+            RiversAndRoots.id("cargo_wagon"),
+            FabricEntityTypeBuilder.<FisherySkiffEntity>createMob()
+                    .spawnGroup(SpawnGroup.MISC)
+                    .entityFactory(FisherySkiffEntity::new)
+                    .dimensions(EntityDimensions.fixed(.90F, .72F).withEyeHeight(.45F))
+                    .trackRangeBlocks(256)
+                    .trackedUpdateRate(2)
+                    .defaultAttributes(FisherySkiffEntity::createAttributes)
+                    .build());
+
     public static final EntityType<FisheryDockhandEntity> DOCKHAND = Registry.register(
             Registries.ENTITY_TYPE,
             RiversAndRoots.id("fishery_dockhand"),
