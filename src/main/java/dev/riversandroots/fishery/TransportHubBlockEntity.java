@@ -39,7 +39,16 @@ public final class TransportHubBlockEntity extends BlockEntity {
     @Nullable
     private TransportRoutePlanner planner;
 
-    private long routesRevision, plannerRevision = -1;
+    /** Wagon Depots are planned by this hub alone; their roads are not shared with other hubs' river caches. */
+    private List<TransportRoutePlanner.Endpoint> depots = List.of();
+
+    @Nullable
+    private LandRoutePlanner landPlanner;
+
+    private long routesRevision, plannerRevision = -1, landRevision = -1;
+    private List<TransportHubPayload.RouteView> combined = List.of(),
+            combinedRivers = List.of(),
+            combinedRoads = List.of();
     private String notice = "Open the chart desk to survey connected water and plan deliveries.";
 
     public TransportHubBlockEntity(BlockPos pos, BlockState state) {
@@ -62,7 +71,8 @@ public final class TransportHubBlockEntity extends BlockEntity {
     boolean hasPlanningWork() {
         return scanning()
                 || queuedNetwork
-                || planner != null && world instanceof ServerWorld server && planner.hasWork(server);
+                || planner != null && world instanceof ServerWorld server && planner.hasWork(server)
+                || landPlanner != null && world instanceof ServerWorld landWorld && landPlanner.hasWork(landWorld);
     }
 
     public int progress() {
@@ -70,8 +80,15 @@ public final class TransportHubBlockEntity extends BlockEntity {
     }
 
     public String notice() {
-        if (terminals.size() < 2)
-            return "The Transport Hub is a planning desk. Routes connect two Delivery Landings placed in the river; supply a worker at each landing to handle cargo.";
+        if (terminals.size() < 2 && depots.size() < 2)
+            return "The Transport Hub is a planning desk. Routes connect two Delivery Landings placed in the river, or two Wagon Depots on open ground; supply a worker at each stop to handle cargo.";
+        if (terminals.size() < 2 && landPlanner != null && world instanceof ServerWorld landWorld) {
+            if (landPlanner.searching(landWorld))
+                return "Tracing open ground between the Wagon Depots. Found roads appear immediately and are cached.";
+            if (landPlanner.candidates(landWorld).isEmpty())
+                return "No clear overland route found. Check each depot's marked front, the ground between them and that it is loaded and within range. Wagons climb or drop one block at a time and cannot ford water.";
+            return "Roads cached. Click a route line to choose its direction, then Link route.";
+        }
         if (queuedNetwork)
             return "Waiting for another river search to finish. This area is queued and will continue automatically.";
         if (planner != null && world instanceof ServerWorld server) {
@@ -90,6 +107,12 @@ public final class TransportHubBlockEntity extends BlockEntity {
         if (!(world instanceof ServerWorld server) || isRemoved() || scanner != null) return;
         planNetwork(TransportHubManager.terminals(server, pos));
         if (force && planner != null) planner.refreshAll(server);
+        if (force && landPlanner != null) landPlanner.refreshAll(server);
+        // A desk planning only Wagon Depots has no river to survey.
+        if (terminals.isEmpty() && !depots.isEmpty()) {
+            progress = 100;
+            return;
+        }
         // Terrain changes are watched by the route graph. Reopening a desk does not resurvey the basin.
         if (!force && !resurveyRequested && section != null) return;
         long now = server.getTime();
@@ -134,9 +157,22 @@ public final class TransportHubBlockEntity extends BlockEntity {
         return used;
     }
     /** Names and cargo do not invalidate geometry; identities, facing and installed range do. */
-    void planNetwork(List<RiverDeliveryLandingBlockEntity> landings) {
+    void planNetwork(List<RiverDeliveryLandingBlockEntity> all) {
+        var stops = all.stream().limit(TransportHubPayload.MAX_LANDINGS).toList();
+        var nextDepots = stops.stream()
+                .filter(RiverDeliveryLandingBlockEntity::land)
+                .map(l -> new TransportRoutePlanner.Endpoint(
+                        l.getPos(), l.generationId(), l.launchWater(), l.maxRouteSteps()))
+                .sorted(Comparator.comparingLong(e -> e.pos().asLong()))
+                .toList();
+        if (!nextDepots.equals(depots) || landPlanner == null && nextDepots.size() >= 2) {
+            depots = nextDepots;
+            landPlanner = depots.size() >= 2 ? new LandRoutePlanner(depots) : null;
+            landRevision = -1;
+            ++routesRevision;
+        }
+        var landings = stops.stream().filter(l -> !l.land()).toList();
         var next = landings.stream()
-                .limit(TransportHubPayload.MAX_LANDINGS)
                 .map(l -> new TransportRoutePlanner.Endpoint(
                         l.getPos(), l.generationId(), l.launchWater(), l.maxRouteSteps()))
                 .sorted(Comparator.comparingLong(e -> e.pos().asLong()))
@@ -168,23 +204,37 @@ public final class TransportHubBlockEntity extends BlockEntity {
         return planner;
     }
 
+    /** River and road candidates together; the same list is returned until either planner publishes again. */
     List<TransportHubPayload.RouteView> candidateRoutes() {
-        if (planner == null || !(world instanceof ServerWorld server)) return List.of();
-        var result = planner.candidates(server);
+        if (!(world instanceof ServerWorld server)) return List.of();
+        var rivers = planner == null ? List.<TransportHubPayload.RouteView>of() : planner.candidates(server);
+        var roads = landPlanner == null ? List.<TransportHubPayload.RouteView>of() : landPlanner.candidates(server);
         syncRouteRevision();
-        return result;
+        if (roads.isEmpty()) return rivers;
+        if (rivers.isEmpty()) return roads;
+        if (rivers != combinedRivers || roads != combinedRoads) {
+            List<TransportHubPayload.RouteView> both = new ArrayList<>(rivers);
+            both.addAll(roads);
+            combined = List.copyOf(both);
+            combinedRivers = rivers;
+            combinedRoads = roads;
+        }
+        return combined;
     }
 
     int routesChecked() {
-        return planner == null ? 0 : planner.checked();
+        return (planner == null ? 0 : planner.checked()) + (landPlanner == null ? 0 : landPlanner.checked());
     }
 
     int routesTotal() {
-        return terminals.size() * (terminals.size() - 1) / 2;
+        return terminals.size() * (terminals.size() - 1) / 2 + depots.size() * (depots.size() - 1) / 2;
     }
 
     boolean routePlanning() {
-        return queuedNetwork || planner != null && world instanceof ServerWorld server && planner.searching(server);
+        if (!(world instanceof ServerWorld server)) return false;
+        return queuedNetwork
+                || planner != null && planner.searching(server)
+                || landPlanner != null && landPlanner.searching(server);
     }
 
     long routesRevision() {
@@ -197,25 +247,50 @@ public final class TransportHubBlockEntity extends BlockEntity {
             plannerRevision = planner.revision();
             ++routesRevision;
         }
+        if (landPlanner != null && landPlanner.revision() != landRevision) {
+            landRevision = landPlanner.revision();
+            ++routesRevision;
+        }
     }
     /** Existing linked-route overlays can reuse the same graph result instead of starting another search. */
-    List<BlockPos> plannedRoute(BlockPos start, BlockPos end, int range) {
+    List<BlockPos> plannedRoute(BlockPos start, BlockPos end, int range, boolean land) {
         if (!(world instanceof ServerWorld server)) return List.of();
+        if (land) {
+            if (landPlanner == null) planNetwork(TransportHubManager.terminals(server, pos));
+            return landPlanner == null ? List.of() : landPlanner.exactRoute(server, start, end, range);
+        }
         if (planner == null) planNetwork(TransportHubManager.terminals(server, pos));
         return planner == null ? List.of() : planner.exactRoute(server, start, end, range);
     }
 
+    List<BlockPos> plannedRoute(BlockPos start, BlockPos end, int range) {
+        return plannedRoute(start, end, range, false);
+    }
+
+    boolean routePending(BlockPos start, BlockPos end, int range, boolean land) {
+        if (!(world instanceof ServerWorld server)) return true;
+        if (land) return landPlanner == null || landPlanner.routePending(server, start, end, range);
+        return planner == null || planner.routePending(server, start, end, range);
+    }
+
     boolean routePending(BlockPos start, BlockPos end, int range) {
-        return planner == null
-                || !(world instanceof ServerWorld server)
-                || planner.routePending(server, start, end, range);
+        return routePending(start, end, range, false);
+    }
+
+    void invalidateRoute(BlockPos changedCell, boolean land) {
+        if (!(world instanceof ServerWorld server)) return;
+        if (land && landPlanner != null) landPlanner.recheckCell(server, changedCell);
+        else if (!land && planner != null) planner.recheckCell(server, changedCell);
+        syncRouteRevision();
     }
 
     void invalidateRoute(BlockPos changedCell) {
-        if (planner != null && world instanceof ServerWorld server) {
-            planner.recheckCell(server, changedCell);
-            syncRouteRevision();
-        }
+        invalidateRoute(changedCell, false);
+    }
+
+    @Nullable
+    LandRoutePlanner landPlanner() {
+        return landPlanner;
     }
 
     int stepPlanning(int budget) {
@@ -229,9 +304,16 @@ public final class TransportHubBlockEntity extends BlockEntity {
                 ++routesRevision;
             }
         }
+        boolean roads = landPlanner != null && landPlanner.hasWork(server);
         if (planner != null && planner.hasWork(server)) {
             int allowance = scanning() ? Math.max(1, limit - limit / 4) : limit;
+            // River and road searches share the hub's slice when both have work.
+            if (roads) allowance = Math.max(1, allowance / 2);
             used = planner.step(server, Math.min(limit, allowance));
+            syncRouteRevision();
+        }
+        if (roads && used < limit) {
+            used += landPlanner.step(server, limit - used);
             syncRouteRevision();
         }
         if (scanning() && used < limit) used += stepSurvey(limit - used);
@@ -265,6 +347,9 @@ public final class TransportHubBlockEntity extends BlockEntity {
         terminals = List.of();
         planner = null;
         plannerRevision = -1;
+        depots = List.of();
+        landPlanner = null;
+        landRevision = -1;
         resurveyRequested = false;
         queuedNetwork = false;
         ++routesRevision;

@@ -1,5 +1,7 @@
 # Transport Hub and river deliveries — 1.29.0
 
+> Overland deliveries with Cargo Wagons and Wagon Depots use this same system; see [the wagon guide](WAGON_DELIVERIES.md) for what differs on land.
+
 The **Transport Hub is a planning desk; Delivery Landings are the route endpoints.** The hub gives you a bird's-eye view of the real river for linking those landings and assigning their boats. It shares the River Survey Table's actual camera and input implementation, including tilt. Opening the hub starts a direct search for connected water between nearby landings; the search does not wait for the ecological survey. Your character stays beside the hub while you plan.
 
 Craft a **Transport Skiff** for deliveries and a **Fishing Skiff** for a sustainable fishery. Both need a separately crafted **River Crew** operator. The transport hull is larger, with dark timber, teal trim, copper fittings, visible storage and a small jib crane; its worker remains the same size as a fishing operator. Transport skiffs have two upgrade sockets to the right of their cargo inventory.

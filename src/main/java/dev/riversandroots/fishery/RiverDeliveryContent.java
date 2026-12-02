@@ -26,6 +26,18 @@ public final class RiverDeliveryContent {
                     .strength(2.5F, 6)
                     .sounds(BlockSoundGroup.WOOD)
                     .nonOpaque());
+    /** The overland stop: a timber loading deck on open ground, sharing the landing's block entity. */
+    public static final WagonDepotBlock DEPOT = new WagonDepotBlock(AbstractBlock.Settings.create()
+            .mapColor(MapColor.SPRUCE_BROWN)
+            .strength(2.5F, 6)
+            .sounds(BlockSoundGroup.WOOD)
+            .nonOpaque());
+
+    public static final HitchingPostBlock HITCHING_POST = new HitchingPostBlock(AbstractBlock.Settings.create()
+            .mapColor(MapColor.SPRUCE_BROWN)
+            .strength(2.5F, 6)
+            .sounds(BlockSoundGroup.WOOD)
+            .nonOpaque());
     public static final RiverWaybillItem WAYBILL = new RiverWaybillItem(new Item.Settings().maxCount(1));
     public static final TransportHubBlock HUB = new TransportHubBlock(AbstractBlock.Settings.create()
             .mapColor(MapColor.SPRUCE_BROWN)
@@ -62,6 +74,11 @@ public final class RiverDeliveryContent {
                                         .formatted(net.minecraft.util.Formatting.GRAY));
                     }
                 });
+        Registry.register(Registries.BLOCK, RiversAndRoots.id("wagon_depot"), DEPOT);
+        Registry.register(Registries.ITEM, RiversAndRoots.id("wagon_depot"), hinted(DEPOT, "wagon_depot", 4));
+        Registry.register(Registries.BLOCK, RiversAndRoots.id("hitching_post"), HITCHING_POST);
+        Registry.register(
+                Registries.ITEM, RiversAndRoots.id("hitching_post"), hinted(HITCHING_POST, "hitching_post", 1));
         Registry.register(Registries.ITEM, RiversAndRoots.id("river_waybill"), WAYBILL);
         Registry.register(Registries.BLOCK, RiversAndRoots.id("transport_hub"), HUB);
         Registry.register(Registries.ITEM, RiversAndRoots.id("transport_hub"), new BlockItem(HUB, new Item.Settings()) {
@@ -83,12 +100,31 @@ public final class RiverDeliveryContent {
         LANDING_ENTITY = Registry.register(
                 Registries.BLOCK_ENTITY_TYPE,
                 RiversAndRoots.id("delivery_landing"),
-                FabricBlockEntityTypeBuilder.create(RiverDeliveryLandingBlockEntity::new, LANDING)
+                FabricBlockEntityTypeBuilder.create(RiverDeliveryLandingBlockEntity::new, LANDING, DEPOT)
                         .build());
         SCREEN_HANDLER = Registry.register(
                 Registries.SCREEN_HANDLER,
                 RiversAndRoots.id("river_delivery"),
                 new ScreenHandlerType<>(RiverDeliveryScreenHandler::new, FeatureFlags.VANILLA_FEATURES));
+    }
+
+    /** A block item whose tooltip lists numbered hint lines, {@code block.riversandroots.<id>.hint_<n>}. */
+    private static BlockItem hinted(net.minecraft.block.Block block, String id, int lines) {
+        return new BlockItem(block, new Item.Settings()) {
+            @Override
+            public void appendTooltip(
+                    net.minecraft.item.ItemStack stack,
+                    TooltipContext context,
+                    java.util.List<net.minecraft.text.Text> tooltip,
+                    net.minecraft.item.tooltip.TooltipType type) {
+                for (int line = 1; line <= lines; line++)
+                    tooltip.add(net.minecraft.text.Text.translatable("block.riversandroots." + id + ".hint_" + line)
+                            .formatted(
+                                    line == 1
+                                            ? net.minecraft.util.Formatting.GOLD
+                                            : net.minecraft.util.Formatting.GRAY));
+            }
+        };
     }
 
     public static ActionResult installCrew(World world, BlockPos pos, PlayerEntity player, Hand hand) {

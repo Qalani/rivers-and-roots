@@ -195,9 +195,10 @@ public final class TransportHubScreen extends Screen {
                 + (s == null
                         ? ""
                         : "\n" + cargoSummary(s) + "\n"
-                                + Text.translatable("delivery.riversandroots.status." + s.status())
-                                        .getString() + "\n" + statusHint(s))
-                + "\nA is the fleet's home landing. Click to cycle; click a map marker to choose it.")));
+                                + Text.translatable(dev.riversandroots.client.DeliveryText.status(s.status(), s.land()))
+                                        .getString()
+                                + "\n" + statusHint(s))
+                + "\nA is the fleet's home " + stop(s) + ". Click to cycle; click a map marker to choose it.")));
         destinationButton.setTooltip(
                 Tooltip.of(
                         Text.literal(
@@ -229,13 +230,18 @@ public final class TransportHubScreen extends Screen {
                                                         : "Save the selected direction. Route lines are previews until you link one.")));
         // Keep rejected candidates actionable so the server can explain the exact current obstacle.
         assign.active = cooldown == 0 && s != null && b != null && !home(b);
+        assign.setMessage(Text.literal(land(s) ? "Assign wagon" : "Assign skiff"));
         assign.setTooltip(Tooltip.of(Text.literal(
                 b == null
-                        ? "Launch a Transport Skiff in front of this landing and seat a River Crew. A landing with a route takes it on by itself."
-                        : home(b) ? "This skiff already works " + name(s) + "'s route." : assignmentMessage(b))));
+                        ? land(s)
+                                ? "Set a Cargo Wagon down in front of this depot and seat a River Crew. A depot with a route takes it on by itself."
+                                : "Launch a Transport Skiff in front of this landing and seat a River Crew. A landing with a route takes it on by itself."
+                        : home(b)
+                                ? "This " + hull(s) + " already works " + name(s) + "'s route."
+                                : assignmentMessage(b))));
         focus.active = fleet ? b != null : d != null;
-        focus.setTooltip(
-                Tooltip.of(Text.literal(fleet ? "Centre the view on the selected skiff." : "Centre the view on B.")));
+        focus.setTooltip(Tooltip.of(
+                Text.literal(fleet ? "Centre the view on the selected " + hull(s) + "." : "Centre the view on B.")));
         pause.active = cooldown == 0 && s != null;
         back.active = cooldown == 0 && s != null && s.assigned() > 0;
         clear.active = cooldown == 0 && s != null && (s.hasDestination() || s.assigned() > 0);
@@ -257,12 +263,12 @@ public final class TransportHubScreen extends Screen {
         return a != null
                 ? a.message()
                 : b.assigned()
-                        ? "Already assigned to this landing."
-                        : "Move the skiff within four blocks of a free berth.";
+                        ? "Already assigned to this " + stop(selectedSource()) + "."
+                        : "Move the " + hull(selectedSource()) + " within four blocks of a free berth.";
     }
 
     private String statusHint(TransportHubPayload.LandingView landing) {
-        return Text.translatable("delivery.riversandroots.status_hint." + landing.status())
+        return Text.translatable(dev.riversandroots.client.DeliveryText.hint(landing.status(), landing.land()))
                 .getString();
     }
 
@@ -274,8 +280,9 @@ public final class TransportHubScreen extends Screen {
     private String fleetMessage(TransportHubPayload.BoatView boat) {
         var source = selectedSource();
         if (source != null && boat.assigned() && boat.owner().equals(source.pos()))
-            return Text.translatable("delivery.riversandroots.status." + source.status())
-                            .getString() + ". " + statusHint(source);
+            return Text.translatable(dev.riversandroots.client.DeliveryText.status(source.status(), source.land()))
+                            .getString()
+                    + ". " + statusHint(source);
         return assignmentMessage(boat);
     }
 
@@ -283,17 +290,22 @@ public final class TransportHubScreen extends Screen {
         if (!TransportCameraController.viewNotice().isBlank()) return TransportCameraController.viewNotice();
         if (!selectionNotice.isBlank()) return selectionNotice;
         if (serverNoticeTicks > 0 && !data.notice().isBlank()) return data.notice();
+        boolean roads = data.landings().stream().anyMatch(TransportHubPayload.LandingView::land);
         if (data.landings().size() < 2)
-            return "Routes join Delivery Landings. Place two landings in the river with their copper arrows facing open water. The Transport Hub is their planning desk.";
+            return "Routes join two Delivery Landings in the river, or two Wagon Depots on open ground, with their copper arrows facing the hull's berth. The Transport Hub is their planning desk.";
         if (data.candidates().isEmpty() && data.routePlanning())
-            return "Finding routes from the landing entrances. Connections appear as soon as they are found.";
+            return "Finding routes from the stops' entrances. Connections appear as soon as they are found.";
         if (data.candidates().isEmpty())
-            return "No connected route found yet. Check both landing arrows face clear water at the same height, explore the river, then press R to refresh.";
+            return roads
+                    ? "No route found yet. Landings need clear water at the same height; depots need open ground between them that wagons can climb. Explore, then press R to refresh."
+                    : "No connected route found yet. Check both landing arrows face clear water at the same height, explore the river, then press R to refresh.";
         // A linked route's status and next step are in the side panel; the map stays clear.
         if (data.landings().stream().anyMatch(TransportHubPayload.LandingView::hasDestination)) return "";
         if (!TransportWorldOverlay.hasVisibleRoutes())
             return "Routes are available outside this view. Use Home or Focus to find the landings, or explore any unloaded river terrain.";
-        return "Click a blue route line to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both landings with a River Crew.";
+        return roads
+                ? "Click a blue river line or an amber road to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both stops with a River Crew."
+                : "Click a blue route line to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both landings with a River Crew.";
     }
 
     private String shortLabel(String prefix, @Nullable TransportHubPayload.LandingView l) {
@@ -335,7 +347,11 @@ public final class TransportHubScreen extends Screen {
     }
 
     private void cycleDestination() {
-        var list = landings().stream().filter(l -> !l.pos().equals(source)).toList();
+        // Skiffs only sail to landings and wagons only roll to depots.
+        boolean road = land(selectedSource());
+        var list = landings().stream()
+                .filter(l -> !l.pos().equals(source) && l.land() == road)
+                .toList();
         if (list.isEmpty()) return;
         int i = list.indexOf(selectedDestination());
         destination = list.get((i + 1) % list.size()).pos();
@@ -485,7 +501,7 @@ public final class TransportHubScreen extends Screen {
                     textRenderer,
                     Text.literal(hovered.name() + "\n" + fleetMessage(hovered) + "\nSpeed " + roman(hovered.speedTier())
                             + " · Capacity " + roman(hovered.capacityTier())
-                            + (home(hovered) ? "" : "\nSelect it, then Assign skiff.")),
+                            + (home(hovered) ? "" : "\nSelect it, then Assign.")),
                     mouseX,
                     mouseY);
         } else if (hoveredMarker != null && inMap(mouseX, mouseY))
@@ -501,21 +517,27 @@ public final class TransportHubScreen extends Screen {
                                 hits.size() > 1
                                         ? "Click to choose from " + hits.size() + " routes on this stretch"
                                         : name(landing(route.start())) + " ↔ " + name(landing(route.end())) + "\n"
-                                                + route.steps() + " water blocks · click to choose direction"),
+                                                + route.steps()
+                                                + (TransportWorldOverlay.road(hoveredRoute)
+                                                        ? " road steps"
+                                                        : " water blocks")
+                                                + " · click to choose direction"),
                         mouseX,
                         mouseY);
         }
         if (mouseX >= 12 && mouseX < width - 78 && mouseY >= 24 && mouseY <= 38)
             context.drawTooltip(
                     textRenderer,
-                    Text.literal(data.routesChecked() + " / " + data.routesTotal() + " landing pairs checked\n"
+                    Text.literal(data.routesChecked() + " / " + data.routesTotal() + " pairs checked\n"
                             + data.candidates().size() + " feasible routes · "
-                            + data.boats().size() + " nearby skiffs"
+                            + data.boats().size() + " nearby hulls"
                             + (s == null
                                     ? ""
-                                    : "\n" + name(s) + " · " + s.assigned() + "/" + s.berths() + " boats · " + s.range()
-                                            + " water steps\n" + cargoSummary(s) + "\n"
-                                            + Text.translatable("delivery.riversandroots.status." + s.status())
+                                    : "\n" + name(s) + " · " + s.assigned() + "/" + s.berths() + " " + hull(s) + "s · "
+                                            + s.range() + (land(s) ? " road steps\n" : " water steps\n")
+                                            + cargoSummary(s) + "\n"
+                                            + Text.translatable(dev.riversandroots.client.DeliveryText.status(
+                                                            s.status(), s.land()))
                                                     .getString())),
                     mouseX,
                     mouseY);
@@ -661,7 +683,12 @@ public final class TransportHubScreen extends Screen {
             context.drawTooltip(
                     textRenderer,
                     Text.literal(name(landing(choiceFrom(c))) + " → " + name(landing(choiceTo(c)))
-                            + (r == null ? "" : "\n" + r.steps() + " connected water blocks")
+                            + (r == null
+                                    ? ""
+                                    : "\n" + r.steps()
+                                            + (TransportWorldOverlay.road(c.key())
+                                                    ? " road steps over open ground"
+                                                    : " connected water blocks"))
                             + "\nSelect, then click Link route to save."),
                     mouseX,
                     mouseY);
@@ -725,8 +752,22 @@ public final class TransportHubScreen extends Screen {
                                 - (int) candidates().stream().filter(this::home).count());
     }
 
-    private String statusText(int status) {
-        return Text.translatable("delivery.riversandroots.status." + status).getString();
+    private String statusText(int status, boolean land) {
+        return Text.translatable(dev.riversandroots.client.DeliveryText.status(status, land))
+                .getString();
+    }
+
+    private static boolean land(@Nullable TransportHubPayload.LandingView l) {
+        return l != null && l.land();
+    }
+
+    /** The hull and stop words for the selected source: skiff and landing, or wagon and depot. */
+    private static String hull(@Nullable TransportHubPayload.LandingView l) {
+        return land(l) ? "wagon" : "skiff";
+    }
+
+    private static String stop(@Nullable TransportHubPayload.LandingView l) {
+        return land(l) ? "depot" : "landing";
     }
 
     /** The Fleet roster grows with its boats, and the fleet buttons sit directly beneath it. */
@@ -769,7 +810,7 @@ public final class TransportHubScreen extends Screen {
     private String whereIs(TransportHubPayload.BoatView b, TransportHubPayload.LandingView s) {
         if (near(b, s.pos())) return "at A";
         var to = s.hasDestination() ? landing(s.destination()) : null;
-        return to != null && near(b, to.pos()) ? "at B" : "on the river";
+        return to != null && near(b, to.pos()) ? "at B" : s.land() ? "on the road" : "on the river";
     }
 
     private static boolean near(TransportHubPayload.BoatView b, BlockPos p) {
@@ -783,7 +824,9 @@ public final class TransportHubScreen extends Screen {
         var rows = candidates();
         context.drawText(
                 textRenderer,
-                trim("Skiffs · " + s.assigned() + " of " + s.berths() + " berths in use", w - 4),
+                trim(
+                        (s.land() ? "Wagons · " : "Skiffs · ") + s.assigned() + " of " + s.berths() + " berths in use",
+                        w - 4),
                 x + 2,
                 93,
                 MUTED,
@@ -791,8 +834,11 @@ public final class TransportHubScreen extends Screen {
         if (rows.isEmpty()) {
             var lines = textRenderer.wrapLines(
                     Text.literal(
-                            "No skiff at " + s.name()
-                                    + "'s berths. Launch a Transport Skiff in front of it and seat a River Crew; it joins by itself."),
+                            s.land()
+                                    ? "No wagon at " + s.name()
+                                            + "'s bays. Set a Cargo Wagon down in front of it and seat a River Crew; it joins by itself."
+                                    : "No skiff at " + s.name()
+                                            + "'s berths. Launch a Transport Skiff in front of it and seat a River Crew; it joins by itself."),
                     w - 4);
             for (int i = 0; i < Math.min(2, lines.size()); i++)
                 context.drawText(textRenderer, lines.get(i), x + 2, ROSTER_TOP + 2 + i * 10, NOTE, false);
@@ -834,7 +880,7 @@ public final class TransportHubScreen extends Screen {
         if (away > 0)
             context.drawText(
                     textRenderer,
-                    trim("+" + away + " more crossing unloaded river", w - 4),
+                    trim("+" + away + (s.land() ? " more on unloaded roads" : " more crossing unloaded river"), w - 4),
                     x + 2,
                     ROSTER_TOP + listed * ROW + 1,
                     DIM,
@@ -867,28 +913,31 @@ public final class TransportHubScreen extends Screen {
                                 to.worker() ? DONE : NEEDED,
                                 to.worker() ? b + " has a dockhand." : "Right-click " + b + " with a River Crew."),
                 new Check(
-                        "Skiff",
+                        s.land() ? "Wagon" : "Skiff",
                         s.assigned() == 0 || uncrewed ? NEEDED : DONE,
                         s.assigned() == 0
-                                ? "Launch a Transport Skiff in front of " + a
-                                        + " and seat a River Crew. It joins the route by itself."
+                                ? s.land()
+                                        ? "Set a Cargo Wagon down in front of " + a
+                                                + " and seat a River Crew. It joins the route by itself."
+                                        : "Launch a Transport Skiff in front of " + a
+                                                + " and seat a River Crew. It joins the route by itself."
                                 : uncrewed
-                                        ? "A skiff in this fleet has no River Crew aboard."
-                                        : count(s.assigned(), "skiff") + " in the fleet."),
+                                        ? "A " + hull(s) + " in this fleet has no River Crew aboard."
+                                        : count(s.assigned(), hull(s)) + " in the fleet."),
                 new Check(
-                        "Water",
+                        s.land() ? "Road" : "Water",
                         blocked ? NEEDED : s.hasDestination() ? DONE : UNKNOWN,
                         blocked
-                                ? statusText(status) + "."
+                                ? statusText(status, s.land()) + "."
                                 : s.hasDestination()
-                                        ? "Open water joins A and B."
+                                        ? s.land() ? "Open ground joins A and B." : "Open water joins A and B."
                                         : "Checked when the route is linked."),
                 new Check(
                         "Cargo",
                         noCargo ? NEEDED : moving ? DONE : UNKNOWN,
                         noCargo
-                                ? statusText(status) + ". Stock " + a + " or change its samples."
-                                : moving ? "Cargo is moving." : "Checked when a skiff is ready to load."));
+                                ? statusText(status, s.land()) + ". Stock " + a + " or change its samples."
+                                : moving ? "Cargo is moving." : "Checked when a " + hull(s) + " is ready to load."));
     }
 
     private String checklistHelp(TransportHubPayload.LandingView s) {
@@ -985,7 +1034,7 @@ public final class TransportHubScreen extends Screen {
         if (y + 9 > bottom) return y;
         // Status 0 tells the player to use a hub; here, say what to do in it.
         boolean linked = s.hasDestination();
-        String status = linked ? statusText(s.status()) : "Not linked yet";
+        String status = linked ? statusText(s.status(), s.land()) : "Not linked yet";
         String hint =
                 linked ? statusHint(s) : "Choose B with the button above or by clicking a route line, then Link route.";
         int color = linked ? statusColor(s.status()) : SurveyBeaverSites.NEEDS_RESTORATION_COLOR;

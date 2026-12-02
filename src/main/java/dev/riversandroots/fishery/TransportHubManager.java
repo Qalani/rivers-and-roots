@@ -328,12 +328,18 @@ public final class TransportHubManager {
                 if (problem == null) {
                     BlockPos start = source.launchWater(), end = destination.launchWater();
                     int range = source.maxRouteSteps();
-                    if (session.hub.plannedRoute(start, end, range).isEmpty()
-                            && !session.hub.routePending(start, end, range))
-                        problem = "No connected water route between "
-                                + source.getDisplayName().getString() + " and "
-                                + destination.getDisplayName().getString() + " within " + range
-                                + " blocks. Check the route lines: water must be open, at one level and loaded.";
+                    boolean land = source.land();
+                    if (session.hub.plannedRoute(start, end, range, land).isEmpty()
+                            && !session.hub.routePending(start, end, range, land))
+                        problem = land
+                                ? "No overland route between "
+                                        + source.getDisplayName().getString() + " and "
+                                        + destination.getDisplayName().getString() + " within " + range
+                                        + " steps. Check the route lines: wagons need loaded open ground, climb or drop one block at a time and cannot ford water."
+                                : "No connected water route between "
+                                        + source.getDisplayName().getString() + " and "
+                                        + destination.getDisplayName().getString() + " within " + range
+                                        + " blocks. Check the route lines: water must be open, at one level and loaded.";
                 }
                 accepted = problem == null && source.configureDestination(destination);
                 if (accepted) source.bindTransportHub(session.hub.getPos(), session.hub.generationId());
@@ -341,7 +347,9 @@ public final class TransportHubManager {
                         ? problem == null ? "That route could not be linked. Refresh the plan." : problem
                         : source.routeChangePending()
                                 ? "Route change saved. Boats finish their current trip, then switch to the new destination."
-                                : "Route linked. Crewed transport skiffs at its berths join the route automatically.";
+                                : source.land()
+                                        ? "Road linked. Crewed Cargo Wagons at its bays join the route automatically."
+                                        : "Route linked. Crewed transport skiffs at its berths join the route automatically.";
             }
             case TransportActionPayload.ASSIGN -> {
                 var boat = session.world.getEntity(action.boat()) instanceof FisherySkiffEntity skiff ? skiff : null;
@@ -351,10 +359,13 @@ public final class TransportHubManager {
                 if (check.eligible()) accepted = source.assignSkiff(boat);
                 else accepted = already;
                 if (accepted) source.bindTransportHub(session.hub.getPos(), session.hub.generationId());
+                String noun = source.land() ? "wagon" : "skiff";
                 session.feedback = already
-                        ? "This skiff already works this route."
+                        ? "This " + noun + " already works this route."
                         : accepted
-                                ? "Transport skiff assigned to the source landing."
+                                ? (source.land()
+                                        ? "Cargo Wagon assigned to the source depot."
+                                        : "Transport skiff assigned to the source landing.")
                                 : source.checkAssignment(boat).message();
             }
             case TransportActionPayload.PAUSE -> {
@@ -367,7 +378,9 @@ public final class TransportHubManager {
                 accepted = source.requestReturn();
                 session.feedback = accepted
                         ? "The fleet is returning with its remaining cargo."
-                        : "This landing has no assigned transport skiff.";
+                        : source.land()
+                                ? "This depot has no assigned Cargo Wagon."
+                                : "This landing has no assigned transport skiff.";
             }
             case TransportActionPayload.CLEAR -> {
                 accepted = source.requestClear();
@@ -523,7 +536,8 @@ public final class TransportHubManager {
             if (route.isEmpty() && dest != null) {
                 var target = RiverDeliveryLandingBlockEntity.loaded(world, dest);
                 if (target != null && landing.destinationMatches(target))
-                    route = hub.plannedRoute(landing.launchWater(), target.launchWater(), landing.maxRouteSteps());
+                    route = hub.plannedRoute(
+                            landing.launchWater(), target.launchWater(), landing.maxRouteSteps(), landing.land());
             }
             terminals.add(new TransportHubPayload.LandingView(
                     landing.getPos(),
@@ -541,9 +555,10 @@ public final class TransportHubManager {
                     landing.cargoFilter().describe(),
                     route,
                     landing.returnCargoEnabled(),
-                    landing.returnCargoFilter().describe()));
+                    landing.returnCargoFilter().describe(),
+                    landing.land()));
             for (var berth : landing.berthPositions()) {
-                Vec3d centre = Vec3d.of(berth.offset(landing.launchFacing())).add(.5, .91, .5);
+                Vec3d centre = landing.mooringPosition(berth);
                 for (var boat : world.getEntitiesByClass(
                         FisherySkiffEntity.class,
                         new Box(centre, centre)

@@ -60,6 +60,9 @@ public final class RiversAndRootsClient implements ClientModInitializer {
                 dev.riversandroots.fishery.FisheryEntities.TRANSPORT_SKIFF,
                 dev.riversandroots.client.render.FisherySkiffEntityRenderer::new);
         EntityRendererRegistry.register(
+                dev.riversandroots.fishery.FisheryEntities.CARGO_WAGON,
+                dev.riversandroots.client.render.FisherySkiffEntityRenderer::new);
+        EntityRendererRegistry.register(
                 dev.riversandroots.fishery.FisheryEntities.DOCKHAND,
                 dev.riversandroots.client.render.FisheryDockhandEntityRenderer::new);
         net.minecraft.client.gui.screen.ingame.HandledScreens.register(
