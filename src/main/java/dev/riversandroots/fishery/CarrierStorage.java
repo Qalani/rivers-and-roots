@@ -1,6 +1,11 @@
 package dev.riversandroots.fishery;
 
 import java.util.function.Predicate;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.ChestBlock;
+import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.ChestBlockEntity;
+import net.minecraft.block.enums.ChestType;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
@@ -11,17 +16,20 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The storage a Carrier's Hut is attached to, used exactly as a hopper on that side would use it: a fishery core
- * lets fish out and nothing in, its Catch Store takes fish only, and a Wagon Depot or its Cargo Store take
- * anything. Removal happens only after the receiving side is known to have room.
+ * lets fish out and nothing in, its Catch Store takes fish only, and a chest, a Delivery Landing, a Wagon Depot or
+ * either's Cargo Store take anything. A double chest is one store, as it is to a hopper. Removal happens only after the receiving side is known to have room.
  */
 public final class CarrierStorage {
-    /** What a hut's back is touching. Only fisheries and overland depots are eligible for now. */
+    /** What a hut's back is touching: chests, fisheries, Delivery Landings and Wagon Depots, and their stores. */
     public enum Kind {
         NONE("nothing"),
         FISHERY("a fishery"),
         CATCH_STORE("a fishery's Catch Store"),
         DEPOT("a Wagon Depot"),
-        DEPOT_STORE("a Wagon Depot's Cargo Store");
+        DEPOT_STORE("a Wagon Depot's Cargo Store"),
+        LANDING("a Delivery Landing"),
+        LANDING_STORE("a Delivery Landing's Cargo Store"),
+        CHEST("a chest");
 
         private final String description;
 
@@ -34,7 +42,10 @@ public final class CarrierStorage {
         }
     }
 
-    /** One attached inventory, seen from the face that touches the hut. */
+    /**
+     * One attached inventory, seen from the face that touches the hut. {@code pos} identifies the store: for a
+     * double chest it is the same half whichever half the hut touches.
+     */
     public record Attached(Kind kind, BlockPos pos, Inventory inventory, Direction side) {}
 
     private CarrierStorage() {}
@@ -50,14 +61,34 @@ public final class CarrierStorage {
         if (entity instanceof SustainableFisheryBlockEntity) kind = Kind.FISHERY;
         else if (entity instanceof FisheryCatchStoreBlockEntity && FisheryUpgrades.owner(world, target, state) != null)
             kind = Kind.CATCH_STORE;
-        else if (entity instanceof RiverDeliveryLandingBlockEntity landing && landing.land()) kind = Kind.DEPOT;
+        else if (entity instanceof RiverDeliveryLandingBlockEntity landing)
+            kind = landing.land() ? Kind.DEPOT : Kind.LANDING;
         else if (entity instanceof DeliveryCargoStoreBlockEntity) {
+            // A Cargo Store counts only while it is attached to the landing or depot behind it.
             BlockPos core = DeliveryUpgrades.owner(world, target, state);
-            if (core != null && world.getBlockState(core).getBlock() instanceof WagonDepotBlock)
-                kind = Kind.DEPOT_STORE;
-        }
+            if (core != null && world.getBlockState(core).getBlock() instanceof RiverDeliveryLandingBlock block)
+                kind = block instanceof WagonDepotBlock ? Kind.DEPOT_STORE : Kind.LANDING_STORE;
+        } else if (entity instanceof ChestBlockEntity && state.getBlock() instanceof ChestBlock chest)
+            return chest(world, target, state, chest, entity, facing);
         if (kind == Kind.NONE || !(entity instanceof Inventory inventory) || entity.isRemoved()) return null;
         return new Attached(kind, target.toImmutable(), inventory, facing);
+    }
+
+    /** A chest or trapped chest, both halves of a double chest together; never the ender chest. */
+    @Nullable
+    private static Attached chest(
+            World world, BlockPos target, BlockState state, ChestBlock chest, BlockEntity entity, Direction facing) {
+        if (entity.isRemoved()) return null;
+        BlockPos key = target.toImmutable();
+        if (state.get(ChestBlock.CHEST_TYPE) != ChestType.SINGLE) {
+            BlockPos other = target.offset(ChestBlock.getFacing(state));
+            // The other half may sit in a neighbouring chunk: never load it just to look.
+            if (!FisheryUpgrades.loaded(world, other)) return null;
+            if (other.compareTo(key) < 0) key = other.toImmutable();
+        }
+        // The same lookup a hopper uses, so a cat sitting on the lid does not stop the Coglings either.
+        Inventory inventory = ChestBlock.getInventory(chest, state, world, target, true);
+        return inventory == null ? null : new Attached(Kind.CHEST, key, inventory, facing);
     }
 
     private static int[] slots(Attached a) {

@@ -10,6 +10,8 @@ import net.fabricmc.fabric.impl.networking.server.ServerNetworkingImpl;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.ChestBlock;
+import net.minecraft.block.enums.ChestType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.Item;
@@ -267,7 +269,8 @@ public final class CarrierHutGameTests implements FabricGameTest {
         var loose = hut(test, 4, 5, Direction.NORTH);
         test.assertTrue(a.linkProblem(a) != null, "A hut cannot link to itself");
         test.assertTrue(
-                a.linkProblem(loose) != null && a.linkProblem(loose).contains("no fishery, depot or storage"),
+                a.linkProblem(loose) != null
+                        && a.linkProblem(loose).contains("no chest, fishery, landing, depot or storage"),
                 "A hut with nothing behind it cannot receive");
         test.assertTrue(loose.storage() == null, "An unattached hut serves nothing");
         test.assertTrue(
@@ -285,6 +288,102 @@ public final class CarrierHutGameTests implements FabricGameTest {
         test.assertTrue(blocked != null && blocked.contains("doorway is blocked"), "A blocked doorway refuses a link");
         test.assertTrue(a.destination() == null, "A refused link leaves the hut unlinked");
         test.complete();
+    }
+
+    private static Inventory chestHalf(TestContext test, int x, int z, ChestType type) {
+        set(
+                test,
+                x,
+                2,
+                z,
+                Blocks.CHEST
+                        .getDefaultState()
+                        .with(ChestBlock.FACING, Direction.SOUTH)
+                        .with(ChestBlock.CHEST_TYPE, type));
+        return (Inventory) test.getWorld().getBlockEntity(test.getAbsolutePos(new BlockPos(x, 2, z)));
+    }
+
+    @GameTest(
+            templateName = FabricGameTest.EMPTY_STRUCTURE,
+            batchId = "carrier_hut_chest_landing",
+            skyAccess = true,
+            tickLimit = 2000)
+    public void aDoubleChestAndADeliveryLandingTradeBreadForStoneOnFoot(TestContext test) {
+        var world = test.getWorld();
+        arena(test);
+        // A double chest facing south: its right half at x 1, its left half at x 2.
+        var right = chestHalf(test, 1, 1, ChestType.RIGHT);
+        var left = chestHalf(test, 2, 1, ChestType.LEFT);
+        // A waterlogged Delivery Landing at the far end, boxed in so its water cannot spread, with its Cargo Store.
+        BlockPos landingPos = test.getAbsolutePos(new BlockPos(6, 2, 1));
+        world.setBlockState(
+                landingPos,
+                RiverDeliveryContent.LANDING
+                        .getDefaultState()
+                        .with(RiverDeliveryLandingBlock.FACING, Direction.EAST)
+                        .with(RiverDeliveryLandingBlock.WATERLOGGED, true),
+                FLAGS);
+        var landing = (RiverDeliveryLandingBlockEntity) world.getBlockEntity(landingPos);
+        set(
+                test,
+                5,
+                2,
+                1,
+                DeliveryUpgrades.STORAGE.getDefaultState().with(DeliveryUpgradeBlock.FACING, Direction.EAST));
+        var a = hut(test, 1, 2, Direction.SOUTH);
+        var twin = hut(test, 2, 2, Direction.SOUTH);
+        var b = hut(test, 6, 2, Direction.SOUTH);
+        var store = hut(test, 5, 2, Direction.SOUTH);
+        test.assertTrue(
+                a.storage() != null
+                        && a.storage().kind() == CarrierStorage.Kind.CHEST
+                        && a.storage().inventory().size() == 54,
+                "A hut against a double chest uses the whole double chest");
+        test.assertTrue(
+                twin.storage() != null
+                        && twin.storage().pos().equals(a.storage().pos()),
+                "Both halves of a double chest are one store");
+        String same = a.linkProblem(twin);
+        test.assertTrue(
+                same != null && same.contains("same storage"),
+                "Two huts on one double chest cannot carry to each other");
+        test.assertTrue(
+                b.storage() != null && b.storage().kind() == CarrierStorage.Kind.LANDING,
+                "A hut beside a Delivery Landing serves the landing");
+        test.assertTrue(
+                store.storage() != null && store.storage().kind() == CarrierStorage.Kind.LANDING_STORE,
+                "A hut beside a landing's Cargo Store serves that store");
+        test.assertTrue(
+                world.getFluidState(test.getAbsolutePos(new BlockPos(6, 2, 3))).isEmpty(),
+                "The landing's water stays put, so B's doorway is dry");
+        test.assertTrue(a.link(world, b) == null, "A chest hut links to a landing hut");
+        a.setFilter(CargoFilter.of(new ItemStack(Items.BREAD)));
+        a.setReturnFilter(CargoFilter.of(new ItemStack(Items.COBBLESTONE)));
+        right.setStack(0, new ItemStack(Items.BREAD, 12));
+        left.setStack(3, new ItemStack(Items.BREAD, 8));
+        landing.setStack(0, new ItemStack(Items.COBBLESTONE, 5));
+        var hiring = hirer(test, a, 2);
+        test.assertTrue(
+                a.installCrew(hiring, Hand.MAIN_HAND) && a.installCrew(hiring, Hand.MAIN_HAND),
+                "The chest hut hires two Coglings");
+        test.runAtEveryTick(() -> {
+            var crew = a.loadedPorters(world);
+            int bread = count(right, Items.BREAD)
+                    + count(left, Items.BREAD)
+                    + count(landing, Items.BREAD)
+                    + carried(crew, Items.BREAD);
+            int stone = count(right, Items.COBBLESTONE)
+                    + count(left, Items.COBBLESTONE)
+                    + count(landing, Items.COBBLESTONE)
+                    + carried(crew, Items.COBBLESTONE);
+            test.assertTrue(bread == 20, "Every loaf is in the chest, the landing or a Cogling's basket");
+            test.assertTrue(stone == 5, "Every cobblestone is in the landing, the chest or on a Cogling's head");
+            if (count(landing, Items.BREAD) == 20
+                    && count(right, Items.COBBLESTONE) + count(left, Items.COBBLESTONE) == 5
+                    && crew.size() == 2
+                    && crew.stream().allMatch(w -> w.porter().atHome() && !w.hasCargo())
+                    && a.status() == CarrierHutBlockEntity.Status.WAITING) test.complete();
+        });
     }
 
     private static ServerPlayerEntity hubPlayer(TestContext test, TransportHubBlockEntity hub) {
