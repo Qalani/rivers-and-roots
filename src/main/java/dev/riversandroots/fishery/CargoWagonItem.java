@@ -25,7 +25,7 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * An empty Cargo Wagon, set down on drivable ground; its River Crew driver is seated separately. Used on a Wagon
+ * An empty Cargo Wagon, set down on drivable ground; its Cogling driver is seated separately. Used on a Wagon
  * Depot or Hitching Post, it parks in that bay's lane in front.
  */
 public final class CargoWagonItem extends Item {
