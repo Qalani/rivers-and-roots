@@ -65,6 +65,11 @@ public final class ModConfig {
     public boolean deliveryChunkLoading = true;
     /** Most chunks all delivery routes may keep loaded in one world at once. */
     public int deliveryMaxLoadedChunks = 64;
+    /**
+     * Let regular wagon and porter traffic wear ruts and footprints into grass, dirt, sand and gravel. The marks are
+     * a thin overlay that grows back once the traffic stops; the ground block itself never changes.
+     */
+    public boolean pathWear = true;
 
     public static ModConfig load() {
         return load(FabricLoader.getInstance().getConfigDir().resolve("riversandroots.json"));

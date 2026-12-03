@@ -358,6 +358,8 @@
   "delivery.riversandroots.land_status_hint.25": "A route change or release is waiting for every wagon to come home and unload. Wagons finish the trip they are on first; a wagon still loading puts its cargo back.",
   "delivery.riversandroots.land_status_hint.26": "The wagon has reached this stretch on its voyage clock, but the terrain there is not active. It carries on as soon as it is, for example when a player is nearby. Delivery chunk loading may be turned off, or the world's delivery chunk limit reached.",
   "block.riversandroots.carrier_hut": "Porter Hut",
+  "block.riversandroots.wagon_ruts": "Wagon Ruts",
+  "block.riversandroots.footprints": "Cogling Footprints",
   "block.riversandroots.carrier_hut.hint_1": "Set its back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store.",
   "block.riversandroots.carrier_hut.hint_2": "Right-click with Coglings to hire up to three porters.",
   "block.riversandroots.carrier_hut.hint_3": "Link up to three routes to other huts within 32 blocks, in its menu or at a Transport Hub. Each route needs a Cogling of its own.",

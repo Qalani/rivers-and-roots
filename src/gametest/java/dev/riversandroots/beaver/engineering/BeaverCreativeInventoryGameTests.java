@@ -68,6 +68,8 @@ public final class BeaverCreativeInventoryGameTests implements FabricGameTest {
                         "The retired Boardwalk Corner is not offered in the creative catalogue");
                 continue;
             }
+            // Worn ruts and footprints are traces traffic leaves in the ground, never items.
+            if (block instanceof dev.riversandroots.fishery.PathWearBlock) continue;
             blockCount++;
             Item item = RiverCreativeInventory.itemFor(block);
             context.assertTrue(

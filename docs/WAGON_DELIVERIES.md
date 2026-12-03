@@ -52,6 +52,17 @@ The road is saved with the trip, so a wagon stowed while away from players, or a
 
 A wagon also never swings its heading round in a single tick. Turning to face out of a bay on arrival, or round for home, it turns at up to 12° a tick, about 0.75 seconds for a full about-turn. While driving, the road alone steers it.
 
+## Worn roads
+
+Wagons that keep driving the same road wear it into the ground. Each time a working wagon rolls into a new block of grass, dirt, sand, gravel or clay, there is a chance it leaves faint wheel ruts there, or deepens the ruts already there. Ruts deepen through four stages, from a pair of faint lines to deep, dark ruts with raised edges, turned-up stones and a strip of bare soil, with grass hanging on between the wheels. A road driven a few dozen times is fully worn.
+
+- **The ground stays as it is.** Ruts are a thin overlay lying on top, so the grass, sand or gravel shows through and nothing is dug up. Short grass and ferns on the road are flattened; flowers, crops, snow, carpets, slabs and paved or farmed ground are never marked.
+- **Ruts follow the road.** They run the way the wagon was heading, straight or on the diagonal, and once worn they keep their line when another road crosses.
+- **They grow back.** A road no longer used fades one step every quarter of an hour or so while players are nearby, until the grass is whole again. Regular trips easily outpace that.
+- **They never get in the way.** Ruts have no collision, give way to any block you build there, vanish if the ground under them goes, drop nothing, and can be cleared by hand. Wagons, Coglings and mobs pass over them.
+
+Server owners can switch wear off with `pathWear` in `riversandroots.json`. Which blocks wear is the `riversandroots:wears_into_path` block tag, so a datapack can change it.
+
 ## Hitching Posts
 
 The **depot itself is the central bay**. Hitching Posts add side bays exactly like Fishery Docks beside a landing:

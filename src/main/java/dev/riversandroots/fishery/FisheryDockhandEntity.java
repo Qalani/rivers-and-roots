@@ -96,6 +96,8 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
     @Nullable
     private CarrierPorter porter;
 
+    private final PathWear.Tracker wear = new PathWear.Tracker();
+
     public FisheryDockhandEntity(EntityType<? extends PathAwareEntity> type, World world) {
         super(type, world);
         setPersistent();
@@ -719,6 +721,9 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         }
         missingOwnerTicks = 0;
         porter.tick(world, this, hut);
+        // Out on a trip, a porter's feet wear footprints into the footpath; doorstep shuffling does not count.
+        if (porter.atHome()) wear.reset();
+        else wear.moved(world, getPos(), .05, PathWearBlock.Kind.FOOTPRINTS);
         social.audio().idle(activity() == IDLE && !hasCargo() && !social.active() && hurtTime == 0);
     }
 

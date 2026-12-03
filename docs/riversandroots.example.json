@@ -28,5 +28,6 @@
   "beaverLocalPopulationCap": 12,
   "beaverSiteCandidates": 96,
   "deliveryChunkLoading": true,
-  "deliveryMaxLoadedChunks": 64
+  "deliveryMaxLoadedChunks": 64,
+  "pathWear": true
 }
