@@ -19,7 +19,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Small cargo inventory with the route's current real-world status visible above it. */
 public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreenHandler> {
-    private ButtonWidget pause, returnHome, clearRoute, faceWater, returnCargo;
+    private ButtonWidget pause, returnHome, clearRoute, faceWater, returnCargo, nextRoute;
     private ButtonWidget saveName;
     private TextFieldWidget nameField;
     private String savedName;
@@ -63,6 +63,7 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         returnHome = button(1, 61, 45, "return_short");
         clearRoute = button(2, 109, 40, "clear_short");
         faceWater = button(3, 152, 64, "face_water");
+        nextRoute = button(RiverDeliveryScreenHandler.NEXT_ROUTE, 220, 66, "next_route");
         returnCargo = ButtonWidget.builder(Text.translatable("delivery.riversandroots.return_off"), pressed -> {
                     if (client != null && client.interactionManager != null)
                         client.interactionManager.clickButton(handler.syncId, 4);
@@ -107,6 +108,18 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
                         ? "delivery.riversandroots.return_on"
                         : "delivery.riversandroots.return_off"));
         faceWater.active = handler.canRotateLanding();
+        nextRoute.setMessage(Text.literal("Route " + (handler.route() + 1) + " of " + handler.routeSlots() + " ▸"));
+        nextRoute.active = handler.routeSlots() > 1;
+        nextRoute.setTooltip(Tooltip.of(Text.literal("This " + (handler.land() ? "depot" : "landing")
+                + " runs one route per berth: "
+                + handler.routeSlots() + " now, up to "
+                + dev.riversandroots.fishery.RiverDeliveryLandingBlockEntity.MAX_ROUTES
+                + ". Each " + (handler.land() ? "Hitching Post" : "Fishery Dock")
+                + " opens another. Every route has its own "
+                + "destination, samples and " + (handler.land() ? "wagons" : "skiffs")
+                + "; link them at a Transport Hub. "
+                + handler.linkedRoutes() + " linked, " + handler.allBoats() + " " + (handler.land() ? "wagon" : "skiff")
+                + (handler.allBoats() == 1 ? "" : "s") + " in all. Click to show the next route.")));
         faceWater.setMessage(Text.translatable(
                 handler.land() ? "delivery.riversandroots.face_ground" : "delivery.riversandroots.face_water"));
         faceWater.setTooltip(
@@ -208,7 +221,9 @@ public final class RiverDeliveryScreen extends HandledScreen<RiverDeliveryScreen
         Text status = Text.translatable(DeliveryText.status(handler.statusId(), handler.land()));
         context.drawText(
                 textRenderer,
-                textRenderer.trimToWidth(status.getString(), 268),
+                textRenderer.trimToWidth(
+                        (handler.routeSlots() > 1 ? "Route " + (handler.route() + 1) + " · " : "") + status.getString(),
+                        268),
                 16,
                 23,
                 handler.paused() ? 0xE7D195 : 0xD4E8D5,

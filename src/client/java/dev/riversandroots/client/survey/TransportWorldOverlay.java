@@ -50,7 +50,7 @@ public final class TransportWorldOverlay {
             glow(SurveyHighlightPalette.ROAD, new double[] {4.5, 3.5, 2.5, 1.75}, new int[] {12, 16, 22, 34}, 1, 235);
     private static final List<Layer> ROAD_HOVERED =
             glow(SurveyHighlightPalette.ROAD, new double[] {5.5, 4.25, 3, 2}, new int[] {16, 24, 34, 50}, 1.1, 255);
-    // Carrier's Hut footpaths: a short, pale moss line, only ever drawn once linked.
+    // Porter Hut footpaths: a short, pale moss line, only ever drawn once linked.
     private static final List<Layer> FOOTPATH =
             glow(SurveyHighlightPalette.FOOTPATH, new double[] {3.5, 2.5, 1.75}, new int[] {14, 22, 34}, 1, 235);
     private static final List<Layer> SELECTED = withCore(
@@ -85,7 +85,7 @@ public final class TransportWorldOverlay {
     private static List<Saved> saved = List.of();
     /** Routes between Wagon Depots. */
     private static Set<Key> roads = Set.of();
-    /** Linked Carrier's Hut footpaths; huts have no candidate routes, only their own planned path. */
+    /** Linked Porter Hut footpaths; huts have no candidate routes, only their own planned path. */
     private static Set<Key> footpaths = Set.of();
 
     private static UUID session;
@@ -110,7 +110,7 @@ public final class TransportWorldOverlay {
         return roads.contains(key);
     }
 
-    /** Whether this line is a linked Carrier's Hut footpath, keyed from its hut to the hut it carries to. */
+    /** Whether this line is a linked Porter Hut footpath, keyed from its hut to the hut it carries to. */
     public static boolean footpath(Key key) {
         return footpaths.contains(key);
     }
@@ -150,18 +150,11 @@ public final class TransportWorldOverlay {
         List<Saved> linked = new ArrayList<>();
         Set<Key> nextFootpaths = new HashSet<>();
         for (var landing : data.landings()) {
-            if (!landing.hasDestination() || landing.route().size() < 2) continue;
-            if (landing.walk()) {
-                Key key = new Key(landing.pos().asLong(), landing.destination().asLong());
-                nextFootpaths.add(key);
-                linked.add(new Saved(key, landing.route()));
-                continue;
-            }
-            // A saved side-berth connector selects the same feasible endpoint pair.
-            Key key = new Key(landing.pos().asLong(), landing.destination().asLong());
-            if (!candidates.contains(key))
-                key = new Key(landing.destination().asLong(), landing.pos().asLong());
-            if (candidates.contains(key)) linked.add(new Saved(key, landing.route()));
+            if (landing.hasDestination())
+                save(landing, landing.destination(), landing.route(), candidates, linked, nextFootpaths);
+            // A stop's other routes draw the same way as the one its panel shows.
+            for (var other : landing.otherRoutes())
+                save(landing, other.destination(), other.path(), candidates, linked, nextFootpaths);
         }
         if (data.session().equals(session) && data.routesRevision() == revision && linked.equals(saved)) {
             saved = linked;
@@ -218,6 +211,26 @@ public final class TransportWorldOverlay {
         roads = Set.copyOf(nextRoads);
         routes = Collections.unmodifiableMap(nextRoutes);
         spans = List.copyOf(nextSpans);
+    }
+
+    private static void save(
+            TransportHubPayload.LandingView landing,
+            BlockPos destination,
+            List<BlockPos> path,
+            Set<Key> candidates,
+            List<Saved> linked,
+            Set<Key> footpaths) {
+        if (path.size() < 2) return;
+        Key key = new Key(landing.pos().asLong(), destination.asLong());
+        if (landing.walk()) {
+            footpaths.add(key);
+            linked.add(new Saved(key, path));
+            return;
+        }
+        // A saved side-berth connector selects the same feasible endpoint pair.
+        if (!candidates.contains(key))
+            key = new Key(destination.asLong(), landing.pos().asLong());
+        if (candidates.contains(key)) linked.add(new Saved(key, path));
     }
 
     private static void addEdges(

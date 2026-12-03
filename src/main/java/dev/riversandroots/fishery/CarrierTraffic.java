@@ -17,7 +17,7 @@ import net.minecraft.util.math.Vec3d;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Who a walking Carrier's Hut Cogling must not walk through, and where a Cogling standing in the doorway can step
+ * Who a walking Porter Hut Cogling must not walk through, and where a Cogling standing in the doorway can step
  * aside to. Everything here is a plain question about the world as it is this tick; the porters decide what to do.
  */
 final class CarrierTraffic {

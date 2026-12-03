@@ -22,7 +22,7 @@ import net.minecraft.util.math.random.Random;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * One Carrier's Hut Cogling's round trip: out along the footpath with Send cargo, unload into the other hut's
+ * One Porter Hut Cogling's round trip: out along the footpath with Send cargo, unload into the other hut's
  * storage, pick up Bring back cargo, walk home and unload. The Cogling holds the one real stack the whole way;
  * storage is debited only when the stack is in its arms and credited only by what actually fits. Nothing is ever
  * discarded: a Cogling that cannot unload waits, and players can take the stack from it at any time.
@@ -158,6 +158,17 @@ public final class CarrierPorter {
 
     public int slot() {
         return slot;
+    }
+
+    /** The hut this Cogling is carrying to, or last carried to; null before its first trip. */
+    @Nullable
+    BlockPos target() {
+        return target;
+    }
+
+    @Nullable
+    UUID targetGeneration() {
+        return targetGeneration;
     }
 
     public boolean atHome() {
@@ -1165,9 +1176,14 @@ public final class CarrierPorter {
         }
         waitingForRoom = false;
         var mine = home.storage();
-        if (mine != null && home.returnCargoEnabled() && !home.paused())
+        // What comes back is the route's own business: the one this Cogling walked out along.
+        int route = home.routeTo(target, targetGeneration);
+        if (mine != null && route >= 0 && home.returnCargoEnabled(route) && !home.paused(route))
             worker.carry(CarrierStorage.extract(
-                    theirs, home::wantsBack, CarrierHutBlockEntity.CARRY, s -> CarrierStorage.room(mine, s, 64)));
+                    theirs,
+                    s -> home.wantsBack(route, s),
+                    CarrierHutBlockEntity.CARRY,
+                    s -> CarrierStorage.room(mine, s, 64)));
         homeward(worker);
     }
 

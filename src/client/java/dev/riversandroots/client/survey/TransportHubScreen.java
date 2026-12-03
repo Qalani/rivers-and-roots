@@ -48,6 +48,7 @@ public final class TransportHubScreen extends Screen {
             cargoTab,
             fleetTab,
             sourceButton,
+            routeButton,
             destinationButton,
             link,
             focus,
@@ -100,6 +101,7 @@ public final class TransportHubScreen extends Screen {
             updated();
         });
         sourceButton = button("Source", x, 70, w, 18, () -> toggleDropdown(false));
+        routeButton = button("Route", x + w - 56, 70, 56, 18, this::nextRoute);
         destinationButton = button("Destination", x, 92, w, 18, () -> toggleDropdown(true));
         link = button("Link route", x, 114, half, 18, () -> send(TransportActionPayload.LINK));
         assign = button("Assign skiff", x, 114, half, 18, () -> send(TransportActionPayload.ASSIGN));
@@ -238,13 +240,27 @@ public final class TransportHubScreen extends Screen {
                         Text.literal(
                                 landingDetails(d) + "\n"
                                         + (s != null && s.walk()
-                                                ? "Coglings only carry to other Carrier's Huts within "
+                                                ? "Coglings only carry to other Porter Huts within "
                                                         + CarrierHutBlockEntity.RANGE + " blocks."
                                                 : land(s)
                                                         ? "Wagons only drive to other Wagon Depots."
                                                         : "Skiffs only sail to other Delivery Landings.")
                                         + "\nClick to pick from a searchable list, or Shift-click a marker. Click a route line to choose both.")));
         sourceButton.active = !list.isEmpty();
+        boolean routes = s != null && s.routeSlots() > 1;
+        routeButton.visible = routes;
+        routeButton.active = cooldown == 0 && routes;
+        sourceButton.setWidth(routes ? destinationButton.getWidth() - 60 : destinationButton.getWidth());
+        if (routes) {
+            routeButton.setMessage(Text.literal("Route " + (s.routeIndex() + 1) + "/" + s.routeSlots() + " ▸"));
+            routeButton.setTooltip(Tooltip.of(Text.literal(name(s) + " runs up to " + s.routeSlots() + " routes"
+                    + (s.walk()
+                            ? ", each needing a Cogling of its own."
+                            : ": one per berth, so each " + (land(s) ? "Hitching Post" : "Fishery Dock")
+                                    + " opens another.")
+                    + " Each has its own destination, cargo samples and switches; the panel shows route "
+                    + (s.routeIndex() + 1) + ". Click to show the next.")));
+        }
         destinationButton.active = !destinationOptions(s).isEmpty();
         destinationButton.visible = link.visible = !fleet && !cargo;
         pause.visible = back.visible = clear.visible = assign.visible = fleet;
@@ -257,21 +273,26 @@ public final class TransportHubScreen extends Screen {
         returnToggle.setTooltip(Tooltip.of(Text.literal(
                 "On: after unloading at B, the " + carrier(s) + " collect B's matching goods and bring them home to A."
                         + " Off: they come back empty. Applies from the next round trip.")));
-        boolean savedPair =
-                s != null && d != null && s.hasDestination() && s.destination().equals(d.pos());
+        int linkInto = s != null && d != null ? linkRoute(s, d) : -1;
+        boolean savedPair = s != null && d != null && s.routeTo(d.pos()) >= 0;
         // The button says what a click would do: nothing, keep the saved route, change it, or link one.
-        boolean switching = s != null && s.status() == SWITCHING_AFTER_TRIP;
+        boolean switching = s != null
+                && s.status() == SWITCHING_AFTER_TRIP
+                && s.routeTo(d == null ? null : d.pos()) == s.routeIndex();
+        String which = s != null && s.routeSlots() > 1 && linkInto >= 0 ? " " + (linkInto + 1) : "";
         link.setMessage(Text.literal(
                 savedPair
-                        ? switching ? "Keep route" : "Linked"
-                        : s != null && s.hasDestination() ? "Change route" : "Link route"));
+                        ? switching ? "Keep route" : "Linked" + which
+                        : s != null && linkInto == s.routeIndex() && s.hasDestination()
+                                ? "Change route" + which
+                                : "Link route" + which));
         link.active = cooldown == 0 && pairable(s, d) && (!savedPair || switching);
         link.setTooltip(
                 Tooltip.of(
                         Text.literal(
                                 savedPair && !switching
-                                        ? "This is " + name(s)
-                                                + "'s saved route. Choose another destination to change it."
+                                        ? "This is " + name(s) + "'s route" + which
+                                                + ". Choose another destination to add or change a route."
                                         : savedPair
                                                 ? "Cancel the pending change or release and keep this route."
                                                 : s != null && !s.canClear()
@@ -454,7 +475,7 @@ public final class TransportHubScreen extends Screen {
 
     private static String keywords(TransportHubPayload.LandingView l) {
         return (l.walk()
-                        ? "hut carrier cogling footpath walk"
+                        ? "hut porter carrier cogling footpath walk"
                         : l.land() ? "depot wagon road overland" : "landing skiff river water")
                 + (l.worker() ? " staffed" : " unstaffed")
                 + (l.hasDestination() ? " linked" : " unlinked")
@@ -465,8 +486,12 @@ public final class TransportHubScreen extends Screen {
         List<StopDropdown.Entry> entries = new ArrayList<>();
         for (var l : landings()) {
             var to = l.hasDestination() ? landing(l.destination()) : null;
+            int more = l.otherRoutes().size();
             String detail = (l.walk() ? "Hut · " : l.land() ? "Depot · " : "Landing · ")
-                    + (!l.hasDestination() ? "not linked" : "→ " + (to == null ? "a stop out of view" : to.name()));
+                    + (!l.hasDestination()
+                            ? more > 0 ? more + (more == 1 ? " route" : " routes") + " elsewhere" : "not linked"
+                            : "→ " + (to == null ? "a stop out of view" : to.name()))
+                    + (l.hasDestination() && more > 0 ? " +" + more + " more" : "");
             entries.add(new StopDropdown.Entry(
                     l.pos(),
                     name(l),
@@ -488,9 +513,11 @@ public final class TransportHubScreen extends Screen {
         for (var l : destinationOptions(s)) {
             int steps = routeSteps(s, l);
             int away = (int) Math.round(Math.sqrt(l.pos().getSquaredDistance(s.pos())));
-            boolean savedWalk =
-                    s.walk() && s.hasDestination() && s.destination().equals(l.pos());
-            if (s.walk()) steps = savedWalk ? Math.max(0, s.route().size() - 1) : -1;
+            boolean shown = s.hasDestination() && s.destination().equals(l.pos());
+            int savedRoute = s.routeTo(l.pos());
+            boolean savedWalk = s.walk() && savedRoute >= 0;
+            if (s.walk())
+                steps = savedWalk ? Math.max(0, walkPath(s, savedRoute).size() - 1) : -1;
             String detail = s.walk()
                     ? savedWalk
                             ? "Footpath · " + steps + " steps"
@@ -501,7 +528,7 @@ public final class TransportHubScreen extends Screen {
                                     ? "Beyond A's range · " + away + " blocks away"
                                     : (data.routePlanning() ? "Still searching · " : "No route yet · ") + away
                                             + " blocks away";
-            boolean saved = s.hasDestination() && s.destination().equals(l.pos());
+            boolean saved = savedRoute >= 0;
             entries.add(new StopDropdown.Entry(
                     l.pos(),
                     name(l),
@@ -512,7 +539,7 @@ public final class TransportHubScreen extends Screen {
                                     ? SurveyBeaverSites.UNSUITABLE_COLOR
                                     : SurveyBeaverSites.NEEDS_RESTORATION_COLOR,
                     steps >= 0 ? MUTED : DIM,
-                    saved ? "Linked" : "",
+                    saved ? s.routeSlots() > 1 && !shown ? "Route " + (savedRoute + 1) : "Linked" : "",
                     SurveyBeaverSites.SUITABLE_COLOR,
                     keywords(l)));
         }
@@ -558,6 +585,32 @@ public final class TransportHubScreen extends Screen {
                         TransportCameraController.focus(pos);
                     }
                 });
+    }
+
+    /** Shows the selected stop's next route; the server answers with that route's details. */
+    private void nextRoute() {
+        var s = selectedSource();
+        if (cooldown > 0 || s == null || s.routeSlots() < 2) return;
+        selectionNotice = "";
+        closeChoices();
+        TransportCameraController.sendRoute(s, (s.routeIndex() + 1) % s.routeSlots());
+        cooldown = 10;
+        updated();
+    }
+
+    /** The saved path of one of a stop's routes, whichever the panel shows. */
+    private static List<BlockPos> walkPath(TransportHubPayload.LandingView s, int route) {
+        if (route == s.routeIndex()) return s.route();
+        for (var other : s.otherRoutes()) if (other.index() == route) return other.path();
+        return List.of();
+    }
+
+    /** The route a Link click would save into: the one already going to B, a free one, or the one shown. */
+    private static int linkRoute(TransportHubPayload.LandingView s, TransportHubPayload.LandingView d) {
+        int existing = s.routeTo(d.pos());
+        if (existing >= 0) return existing;
+        int free = s.freeRoute();
+        return s.hasDestination() && free >= 0 ? free : s.routeIndex();
     }
 
     private void send(int action) {

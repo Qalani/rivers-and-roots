@@ -53,7 +53,7 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private static final TrackedData<Boolean> HANDOVER_GIVING =
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-    /** Set for a Carrier's Hut Cogling, so the client draws its walking carry poses. */
+    /** Set for a Porter Hut Cogling, so the client draws its walking carry poses. */
     private static final TrackedData<Boolean> PORTER =
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
@@ -267,18 +267,18 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         return deliveryWorker;
     }
 
-    /** True for a Carrier's Hut Cogling, on both sides. */
+    /** True for a Porter Hut Cogling, on both sides. */
     public boolean isPorter() {
         return dataTracker.get(PORTER);
     }
 
-    /** The server-side trip of a Carrier's Hut Cogling, or null for any other Cogling. */
+    /** The server-side trip of a Porter Hut Cogling, or null for any other Cogling. */
     @Nullable
     public CarrierPorter porter() {
         return porter;
     }
 
-    /** Binds a newly hired Carrier's Hut Cogling and stands it on the doorstep. */
+    /** Binds a newly hired Porter Hut Cogling and stands it on the doorstep. */
     public void bindPorter(BlockPos hut, UUID generation, int slot, Vec3d home) {
         owner = hut.toImmutable();
         fleet = generation;

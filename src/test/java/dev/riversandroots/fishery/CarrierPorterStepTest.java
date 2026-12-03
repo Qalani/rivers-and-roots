@@ -6,7 +6,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import org.junit.jupiter.api.Test;
 
-/** The walking curve a Carrier's Hut Cogling follows across one footpath step. */
+/** The walking curve a Porter Hut Cogling follows across one footpath step. */
 class CarrierPorterStepTest {
     /** Dockhand half-width: the entity is 0.30 blocks wide. */
     private static final double HALF_WIDTH = .15;

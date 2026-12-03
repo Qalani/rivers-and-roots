@@ -16,7 +16,7 @@ import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
-/** The Carrier's Hut: Coglings walking cargo between nearby fisheries and Wagon Depots. */
+/** The Porter Hut: Coglings walking cargo between nearby fisheries and Wagon Depots. */
 public final class CarrierContent {
     public static final CarrierHutBlock HUT = new CarrierHutBlock(AbstractBlock.Settings.create()
             .mapColor(MapColor.SPRUCE_BROWN)

@@ -20,7 +20,17 @@ A landing worker takes parcels from real storage, walks to the skiff and hands t
 8. **Choose and supply outward cargo.** Right-click A. Its menu has two grids of six sample slots on the right. Click a **Send** slot while holding an item to add that item as a sample; the item is copied, never taken. Right-click a sample, or click it with an empty hand, to remove it. No samples means any cargo. Put supplies in A's 27 slots, its attached Cargo Store, or feed it with a hopper. If the route is paused, press **Resume**. The hub's **Cargo** tab edits the same samples: click a slot, then pick an item from your inventory in the list beside it.
 9. **Optionally choose return cargo.** In A's menu or the hub's **Cargo** tab, add samples to the **Bring back** grid and switch **Return: On** (the hub's **Bring back: On/Off** does the same). Put those goods in B's landing or rear store. The same A-owned boat brings them home after delivering the outward load. Return loading starts off on new and existing routes.
 
-Each source has **one outbound destination and up to five assigned boats**. Its boats share the route's outward filter, return filter and return-loading setting while keeping their own cargo, travel and handover state. A return leg does not need a second boat or a separate B-owned route. Use another source for a different outbound destination, and add receiving docks when several boats or routes need access to the same landing.
+A landing starts with **one route** and can run **one route per berth**: the landing itself plus each connected Fishery Dock, so up to five routes, each to a different destination. A landing has at most five boats in all, shared between its routes. Each route has its own destination, Send and Bring back samples, Return setting, Pause, Return home and Clear, and its boats keep their own cargo, travel and handover state. A return leg does not need a second boat or a separate B-owned route. Add receiving docks when several boats or routes need access to the same landing. See [Several routes from one landing](#several-routes-from-one-landing).
+
+## Several routes from one landing
+
+Each **Fishery Dock** beside a landing (each **Hitching Post** beside a depot) opens one more route, up to five.
+
+- **The landing menu's Route 1 of 2 ▸ button** steps through the routes. Every control in the menu, Send and Bring back samples, Return, Pause, Return home and Clear, edits the route shown, and the status line starts with its number. The button is greyed out until a second berth exists.
+- **The hub's Route 1/2 ▸ button**, beside Source, does the same; the Routes, Cargo and Fleet tabs follow the route shown, and every route's line is drawn. **Link route** picks the route for you: the route that already goes to B, otherwise a free route when the shown one is already linked (the button then reads **Link route 2**), otherwise it changes the shown route (**Change route**).
+- **Two routes never share a destination.** Linking a second route to a stop the landing already serves is refused and names the route that goes there.
+- **New boats go where they are needed.** A crewed, empty boat placed at a berth joins the linked route with the fewest boats, so every route gets a boat before any gets two. Changing or clearing one route never disturbs the boats on another.
+- **Removing a dock** releases the boat at that berth, as before. A route beyond the remaining berths keeps its link and any boats still on it, and stays in the menus so you can clear it, but no new boats join it.
 
 ## Fill the available hold
 
@@ -50,7 +60,7 @@ Harmless bank or plant changes preserve usable searches and existing lines. Obst
 
 Routes use the River Survey Table's overlay colours. Available routes are **thin glowing pale blue lines**, the route under the cursor brightens, and the **selected route turns a slightly thicker gold**. Drawing and selection use the same camera projection. The clickable area is wider than the thin visible core, so selecting a route does not require aiming at a single pixel.
 
-Click a line to select a route. Shared stretches can belong to several pairs of landings, and a pair may support either delivery direction; the chooser shows named source → destination options when a click is ambiguous. Choose the intended direction, then press **Link route**. The button names what it will do: **Link route** for a landing without a route, **Change route** when A already has another destination, **Keep route** to cancel a pending change or release, and **Linked** (inactive) when the selected pair is already A's saved route. Selecting a preview does not assign a skiff or change cargo. Dragging the map, even back to the original point, remains a camera gesture.
+Click a line to select a route. Shared stretches can belong to several pairs of landings, and a pair may support either delivery direction; the chooser shows named source → destination options when a click is ambiguous. Choose the intended direction, then press **Link route**. The button names what it will do: **Link route** for a landing without a route, or to add another route when a berth is free, **Change route** when every route A has berths for is in use, **Keep route** to cancel a pending change or release, and **Linked** (inactive) when the selected pair is already A's saved route. Selecting a preview does not assign a skiff or change cargo. Dragging the map, even back to the original point, remains a camera gesture.
 
 A Range Tower extends its own fleet's route allowance, so a long preview can be available for A-owned departures only. That same fleet can carry return cargo without a second tower at B. B would need its own tower to originate a separate long-distance route. The side panel shows the selected route's saved cargo, then its status and next step; hover the cargo lines for the full sample lists. Hover the header for the route allowance, assigned boat count and total berths. The same information remains available at a compact GUI scale.
 
@@ -177,7 +187,7 @@ Both berth approaches and the complete route must be suitable when they are chec
 
 ## Route controls, recovery and ownership
 
-The hub's **Fleet** tab and the local landing inventory provide **Pause/Resume**, **Return** and **Clear route** controls. **Link route** and **Clear** work at any time: if boats are away, the change waits until every boat is home and unloaded, then applies by itself. **Return: On/Off** in the landing menu is a separate setting for ordinary collection at B; **Return home** in Fleet recalls the boats and pauses the route.
+The hub's **Fleet** tab and the local landing inventory provide **Pause/Resume**, **Return** and **Clear route** controls, each for the route shown. **Link route** and **Clear** work at any time: if boats are away, the change waits until every boat is home and unloaded, then applies by itself. **Return: On/Off** in the landing menu is a separate setting for ordinary collection at B; **Return home** in Fleet recalls the boats and pauses the route.
 
 | Control | Result |
 | --- | --- |
