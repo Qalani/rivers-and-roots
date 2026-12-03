@@ -1,0 +1,299 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "yoke_pole",
+      "from": [
+        -8.2,
+        0,
+        -0.5
+      ],
+      "to": [
+        8.2,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#pole",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.9
+          ]
+        },
+        "east": {
+          "texture": "#pole",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.9
+          ]
+        },
+        "down": {
+          "texture": "#pole",
+          "uv": [
+            0,
+            0,
+            16,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#pole",
+          "uv": [
+            0,
+            0,
+            16,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            0,
+            0,
+            16,
+            0.9
+          ]
+        },
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            0,
+            0,
+            16,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.1
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.1
+          ]
+        },
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.2
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.2
+          ]
+        },
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.1
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.1
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.1
+          ]
+        },
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.2
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.2
+          ]
+        },
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.1
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            0.5999999999999996,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            1.4,
+            0.4
+          ]
+        },
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            1.4,
+            0.4
+          ]
+        },
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            4.8,
+            1.4
+          ]
+        },
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            4.8,
+            1.4
+          ]
+        },
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            4.8,
+            0.4
+          ]
+        },
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            4.8,
+            0.4
+          ]
+        }
+      }
+    }
+  ]
+}

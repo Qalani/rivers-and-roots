@@ -1,0 +1,1127 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "sack_body_west_0",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            4.4,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_east_0",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            4.4,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_down_0",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            5.2,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_up_0",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        -2.2,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            0.3999999999999999,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_up_1",
+      "from": [
+        2.2,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            4.800000000000001,
+            0.0,
+            5.2,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_up_2",
+      "from": [
+        -2.2,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.2,
+        4.6,
+        -1.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.3999999999999999,
+            0.0,
+            4.800000000000001,
+            0.4000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_up_3",
+      "from": [
+        -2.2,
+        0,
+        1.8
+      ],
+      "to": [
+        2.2,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.3999999999999999,
+            4.0,
+            4.800000000000001,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_north_0",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            5.2,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_body_south_0",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            5.2,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_west_0",
+      "from": [
+        -2.2,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        2.2,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            3.6,
+            0.8000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_east_0",
+      "from": [
+        -2.2,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        2.2,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            3.6,
+            0.8000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_up_0",
+      "from": [
+        -2.2,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        -1.0,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.2000000000000002,
+            3.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_up_1",
+      "from": [
+        1.0,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        2.2,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            3.2,
+            0.0,
+            4.4,
+            3.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_up_2",
+      "from": [
+        -1.0,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        1.0,
+        5.4,
+        -0.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            1.2000000000000002,
+            0.0,
+            3.2,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_up_3",
+      "from": [
+        -1.0,
+        4.6,
+        0.9
+      ],
+      "to": [
+        1.0,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            1.2000000000000002,
+            2.7,
+            3.2,
+            3.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_north_0",
+      "from": [
+        -2.2,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        2.2,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            4.4,
+            0.8000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder_south_0",
+      "from": [
+        -2.2,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        2.2,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            4.4,
+            0.8000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_west_0",
+      "from": [
+        -1.0,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        5.6,
+        0.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.6000000000000005,
+            1.8,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_west_1",
+      "from": [
+        -1.0,
+        6.0,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.8,
+            0.20000000000000023
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_east_0",
+      "from": [
+        -1.0,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        5.6,
+        0.9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.6000000000000005,
+            1.8,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_east_1",
+      "from": [
+        -1.0,
+        6.0,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.8,
+            0.20000000000000023
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_up_0",
+      "from": [
+        -1.0,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        -0.8,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            0.19999999999999996,
+            1.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_up_1",
+      "from": [
+        0.8,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            1.8,
+            0.0,
+            2.0,
+            1.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_up_2",
+      "from": [
+        -0.8,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        0.8,
+        6.2,
+        -0.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.19999999999999996,
+            0.0,
+            1.8,
+            0.20000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_up_3",
+      "from": [
+        -0.8,
+        5.4,
+        0.7
+      ],
+      "to": [
+        0.8,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.19999999999999996,
+            1.6,
+            1.8,
+            1.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_north_0",
+      "from": [
+        -1.0,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        5.6,
+        0.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.6000000000000005,
+            2.0,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_north_1",
+      "from": [
+        -1.0,
+        6.0,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            0.20000000000000023
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_south_0",
+      "from": [
+        -1.0,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        5.6,
+        0.9
+      ],
+      "faces": {
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.6000000000000005,
+            2.0,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck_south_1",
+      "from": [
+        -1.0,
+        6.0,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            0.20000000000000023
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_west_0",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.2,
+            0.40000000000000036
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_east_0",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.2,
+            0.40000000000000036
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_down_0",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        -1.0,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.19999999999999996,
+            2.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_down_1",
+      "from": [
+        1.0,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            2.2,
+            0.0,
+            2.4,
+            2.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_down_2",
+      "from": [
+        -1.0,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.0,
+        6.0,
+        -0.9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.19999999999999996,
+            2.0,
+            2.2,
+            2.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_down_3",
+      "from": [
+        -1.0,
+        5.6,
+        0.9
+      ],
+      "to": [
+        1.0,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.19999999999999996,
+            0.0,
+            2.2,
+            0.2000000000000001
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_up_0",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        -1.0,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.19999999999999996,
+            2.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_up_1",
+      "from": [
+        1.0,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            2.2,
+            0.0,
+            2.4,
+            2.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_up_2",
+      "from": [
+        -1.0,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.0,
+        6.0,
+        -0.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.19999999999999996,
+            0.0,
+            2.2,
+            0.20000000000000004
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_up_3",
+      "from": [
+        -1.0,
+        5.6,
+        0.9
+      ],
+      "to": [
+        1.0,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.19999999999999996,
+            2.0,
+            2.2,
+            2.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_north_0",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.4,
+            0.40000000000000036
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie_south_0",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            2.4,
+            0.40000000000000036
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tuft_west_0",
+      "from": [
+        -0.8,
+        6.2,
+        -0.7
+      ],
+      "to": [
+        0.8,
+        6.8,
+        0.7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.4,
+            0.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tuft_east_0",
+      "from": [
+        -0.8,
+        6.2,
+        -0.7
+      ],
+      "to": [
+        0.8,
+        6.8,
+        0.7
+      ],
+      "faces": {
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.4,
+            0.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tuft_up_0",
+      "from": [
+        -0.8,
+        6.2,
+        -0.7
+      ],
+      "to": [
+        0.8,
+        6.8,
+        0.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tuft_north_0",
+      "from": [
+        -0.8,
+        6.2,
+        -0.7
+      ],
+      "to": [
+        0.8,
+        6.8,
+        0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            0.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tuft_south_0",
+      "from": [
+        -0.8,
+        6.2,
+        -0.7
+      ],
+      "to": [
+        0.8,
+        6.8,
+        0.7
+      ],
+      "faces": {
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0.0,
+            0.0,
+            1.6,
+            0.5999999999999996
+          ]
+        }
+      }
+    }
+  ]
+}

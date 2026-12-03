@@ -50,6 +50,9 @@ public final class TransportWorldOverlay {
             glow(SurveyHighlightPalette.ROAD, new double[] {4.5, 3.5, 2.5, 1.75}, new int[] {12, 16, 22, 34}, 1, 235);
     private static final List<Layer> ROAD_HOVERED =
             glow(SurveyHighlightPalette.ROAD, new double[] {5.5, 4.25, 3, 2}, new int[] {16, 24, 34, 50}, 1.1, 255);
+    // Carrier's Hut footpaths: a short, pale moss line, only ever drawn once linked.
+    private static final List<Layer> FOOTPATH =
+            glow(SurveyHighlightPalette.FOOTPATH, new double[] {3.5, 2.5, 1.75}, new int[] {14, 22, 34}, 1, 235);
     private static final List<Layer> SELECTED = withCore(
             glow(
                     SurveyHighlightPalette.GOLD,
@@ -82,6 +85,8 @@ public final class TransportWorldOverlay {
     private static List<Saved> saved = List.of();
     /** Routes between Wagon Depots. */
     private static Set<Key> roads = Set.of();
+    /** Linked Carrier's Hut footpaths; huts have no candidate routes, only their own planned path. */
+    private static Set<Key> footpaths = Set.of();
 
     private static UUID session;
     private static long revision = Long.MIN_VALUE;
@@ -103,6 +108,16 @@ public final class TransportWorldOverlay {
     /** Whether this route joins two Wagon Depots rather than two river landings. */
     public static boolean road(Key key) {
         return roads.contains(key);
+    }
+
+    /** Whether this line is a linked Carrier's Hut footpath, keyed from its hut to the hut it carries to. */
+    public static boolean footpath(Key key) {
+        return footpaths.contains(key);
+    }
+
+    private static boolean footpath(List<Key> keys) {
+        for (Key key : keys) if (footpaths.contains(key)) return true;
+        return false;
     }
 
     private static boolean road(List<Key> keys) {
@@ -133,8 +148,15 @@ public final class TransportWorldOverlay {
         Set<Key> candidates = new HashSet<>();
         for (var route : data.candidates()) candidates.add(key(route));
         List<Saved> linked = new ArrayList<>();
+        Set<Key> nextFootpaths = new HashSet<>();
         for (var landing : data.landings()) {
             if (!landing.hasDestination() || landing.route().size() < 2) continue;
+            if (landing.walk()) {
+                Key key = new Key(landing.pos().asLong(), landing.destination().asLong());
+                nextFootpaths.add(key);
+                linked.add(new Saved(key, landing.route()));
+                continue;
+            }
             // A saved side-berth connector selects the same feasible endpoint pair.
             Key key = new Key(landing.pos().asLong(), landing.destination().asLong());
             if (!candidates.contains(key))
@@ -148,6 +170,7 @@ public final class TransportWorldOverlay {
         session = data.session();
         revision = data.routesRevision();
         saved = List.copyOf(linked);
+        footpaths = Set.copyOf(nextFootpaths);
         Set<Long> depots = new HashSet<>();
         for (var landing : data.landings())
             if (landing.land()) depots.add(landing.pos().asLong());
@@ -242,7 +265,7 @@ public final class TransportWorldOverlay {
         for (var span : spans)
             for (var visible : loadedSpans(context, span)) {
                 // River lines float just above the water; road lines run a little above the ground.
-                double lift = road(visible.routes()) ? -.2 : .68;
+                double lift = road(visible.routes()) || footpath(visible.routes()) ? -.2 : .68;
                 Vec3d a = visible.from().toCenterPos().add(0, lift, 0),
                         b = visible.to().toCenterPos().add(0, lift, 0);
                 var segment = TransportRoutePicker.project(
@@ -291,10 +314,12 @@ public final class TransportWorldOverlay {
                 hover = new ArrayList<>(),
                 roadsAvailable = new ArrayList<>(),
                 roadsHover = new ArrayList<>(),
+                paths = new ArrayList<>(),
                 chosen = new ArrayList<>();
         for (var segment : projected) {
             boolean road = road(segment.routes());
             if (selected != null && segment.routes().contains(selected)) chosen.add(segment);
+            else if (footpath(segment.routes())) paths.add(segment);
             else if (hovered != null && segment.routes().contains(hovered)) (road ? roadsHover : hover).add(segment);
             else (road ? roadsAvailable : available).add(segment);
         }
@@ -304,6 +329,7 @@ public final class TransportWorldOverlay {
         stroke(context, roadsAvailable, ROAD, pixel);
         stroke(context, hover, HOVERED, pixel);
         stroke(context, roadsHover, ROAD_HOVERED, pixel);
+        stroke(context, paths, FOOTPATH, pixel);
         stroke(context, chosen, SELECTED, pixel);
         for (var boat : boats) {
             int x = (int) Math.round(boat.x()), y = (int) Math.round(boat.y());

@@ -26,6 +26,7 @@
     "riversandroots:delivery_cargo_store",
     "riversandroots:delivery_loading_crane",
     "riversandroots:wagon_depot",
-    "riversandroots:hitching_post"
+    "riversandroots:hitching_post",
+    "riversandroots:carrier_hut"
   ]
 }

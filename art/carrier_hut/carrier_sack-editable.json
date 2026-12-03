@@ -1,0 +1,368 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "sack_body",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        4.6,
+        2.2
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            4.4,
+            4.6
+          ]
+        },
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            4.4,
+            4.6
+          ]
+        },
+        "down": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            5.2,
+            4.4
+          ]
+        },
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            5.2,
+            4.4
+          ]
+        },
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            5.2,
+            4.6
+          ]
+        },
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            5.2,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_shoulder",
+      "from": [
+        -2.2,
+        4.6,
+        -1.8
+      ],
+      "to": [
+        2.2,
+        5.4,
+        1.8
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            3.6,
+            0.8000000000000007
+          ]
+        },
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            3.6,
+            0.8000000000000007
+          ]
+        },
+        "down": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            4.4,
+            3.6
+          ]
+        },
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            4.4,
+            3.6
+          ]
+        },
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            4.4,
+            0.8000000000000007
+          ]
+        },
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            4.4,
+            0.8000000000000007
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_neck",
+      "from": [
+        -1.0,
+        5.4,
+        -0.9
+      ],
+      "to": [
+        1.0,
+        6.2,
+        0.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.8,
+            0.7999999999999998
+          ]
+        },
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.8,
+            0.7999999999999998
+          ]
+        },
+        "down": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.8
+          ]
+        },
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.8
+          ]
+        },
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.7999999999999998
+          ]
+        },
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.7999999999999998
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tie",
+      "from": [
+        -1.2,
+        5.6,
+        -1.1
+      ],
+      "to": [
+        1.2,
+        6.0,
+        1.1
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.40000000000000036
+          ]
+        },
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.40000000000000036
+          ]
+        },
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            2.4,
+            2.2
+          ]
+        },
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            2.4,
+            2.2
+          ]
+        },
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            2.4,
+            0.40000000000000036
+          ]
+        },
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            2.4,
+            0.40000000000000036
+          ]
+        }
+      }
+    },
+    {
+      "name": "sack_tuft",
+      "from": [
+        -0.8,
+        6.2,
+        -0.7
+      ],
+      "to": [
+        0.8,
+        6.8,
+        0.7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.4,
+            0.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.4,
+            0.5999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.4
+          ]
+        },
+        "up": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.4
+          ]
+        },
+        "north": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.6,
+            0.5999999999999996
+          ]
+        },
+        "south": {
+          "texture": "#sack",
+          "uv": [
+            0,
+            0,
+            1.6,
+            0.5999999999999996
+          ]
+        }
+      }
+    }
+  ]
+}

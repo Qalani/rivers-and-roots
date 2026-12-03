@@ -2,6 +2,7 @@ package dev.riversandroots.client.render;
 
 import dev.riversandroots.client.model.FisheryDockhandModels;
 import dev.riversandroots.client.model.FisheryModels;
+import dev.riversandroots.fishery.CarrierPose;
 import dev.riversandroots.fishery.FisheryDockhandEntity;
 import dev.riversandroots.fishery.FisheryHandoverGeometry;
 import dev.riversandroots.fishery.FisheryIdleAnimation;
@@ -58,6 +59,16 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
             float lift = social.heightPixels() + idle.heightPixels() * k;
             boolean folded = idle.folded() && k > .9F;
             var handover = FisherySocialRender.handover(worker, delta);
+            // A Carrier's Hut Cogling walks with its load in one of its carrying poses instead of at arm's length.
+            ItemStack load = worker.carriedStack();
+            CarrierPose carry = handover == null && worker.isPorter() && !worker.socialActive()
+                    ? CarrierPose.of(load, worker.getCrewPersonality(), worker.getUuid())
+                    : null;
+            CarrierPoseRender.Frame carryFrame = carry == null ? null : CarrierPoseRender.frame(carry, age, step);
+            if (carryFrame != null) {
+                bodyPitch += carryFrame.bodyPitch();
+                bodyRoll += carryFrame.bodyRoll();
+            }
             Vec3d position = FisherySocialRender.position(worker, delta);
             Vec3d bodyShift = handover == null ? Vec3d.ZERO : handover.frame().workerShift();
             Matrix4f root =
@@ -73,7 +84,7 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                     .rotateX((float) Math.toRadians(bodyPitch));
             Vec3d heldWorld = handover != null
                     ? handover.frame().fish()
-                    : worker.hasCargo()
+                    : worker.hasCargo() && carry == null
                             ? FisheryHandoverGeometry.carriedFishPosition(position, baseHeading + turn)
                             : null;
             Vec3d fishLocal =
@@ -112,7 +123,27 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                     consumers,
                     light,
                     overlay);
-            if (folded) {
+            if (carry != null)
+                CarrierPoseRender.load(carry, carryFrame, load, age, matrices, consumers, light, overlay, worker);
+            if (carry != null)
+                for (int side : new int[] {-1, 1}) {
+                    var arm = side < 0 ? carryFrame.left() : carryFrame.right();
+                    Vec3d hand = arm.hand();
+                    FisherySocialRender.arm(
+                            matrices,
+                            consumers,
+                            light,
+                            overlay,
+                            CarrierPoseRender.shoulder(side),
+                            1,
+                            1,
+                            arm.pitch(),
+                            arm.roll(),
+                            hand == null ? null : hand.subtract(side * .065, 0, 0),
+                            hand == null ? 0 : 1,
+                            side);
+                }
+            else if (folded) {
                 // The folded part hangs from the shoulder line and swings up to the arms' approach angle.
                 matrices.push();
                 matrices.translate(0, 7.4 / 16, 0);
@@ -148,9 +179,12 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
             matrices.translate(0, 8.0 / 16, 0);
             float quietLook = (float) Math.sin(age * .025 + (worker.getUuid().getLeastSignificantBits() & 255)) * 5;
             quietLook *= (1 - social.attention()) * (1 - idle.weight() * k);
+            float carryYaw = carryFrame == null ? 0 : carryFrame.headYaw();
+            float carryPitch = carryFrame == null ? 0 : carryFrame.headPitch();
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(
+                    social.headYaw() + quietLook + idle.headYaw() * k + carryYaw));
             matrices.multiply(
-                    RotationAxis.POSITIVE_Y.rotationDegrees(social.headYaw() + quietLook + idle.headYaw() * k));
-            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(social.headPitch() + idle.headPitch() * k));
+                    RotationAxis.POSITIVE_X.rotationDegrees(social.headPitch() + idle.headPitch() * k + carryPitch));
             matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(social.headRoll() + idle.headRoll() * k));
             FisherySocialRender.model(FisheryDockhandModels.HEAD, matrices, consumers, light, overlay);
             // A blink every few seconds; sleepy or unimpressed gestures droop the lid part-way.

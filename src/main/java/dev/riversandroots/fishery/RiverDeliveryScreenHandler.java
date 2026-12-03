@@ -311,7 +311,7 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
     }
 
     @Nullable
-    private static String validName(@Nullable String supplied) {
+    static String validName(@Nullable String supplied) {
         if (supplied == null || supplied.length() > RenameLandingPayload.MAX_NAME_LENGTH) return null;
         for (int i = 0; i < supplied.length(); ) {
             int codePoint = supplied.codePointAt(i);
