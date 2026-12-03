@@ -24,7 +24,8 @@ jobs:
         with:
           name: gametest-log
           path: build/run/gameTest/logs/latest.log
+      # The jar's version carries this run number too (see build.gradle), e.g. rivers-and-roots-1.29.0+build.42.jar.
       - uses: actions/upload-artifact@v4
         with:
-          name: rivers-and-roots
+          name: rivers-and-roots-build-${{ github.run_number }}
           path: build/libs/*.jar
