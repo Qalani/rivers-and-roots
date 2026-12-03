@@ -15,7 +15,7 @@ import net.minecraft.util.math.Vec3d;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The twelve ways a Carrier's Hut Cogling carries its load. Everything here is in the Cogling's own body space,
+ * The twelve ways a Porter Hut Cogling carries its load. Everything here is in the Cogling's own body space,
  * where one unit is a block of the unscaled model and the front is -Z; positions below are written in model
  * pixels. Arms either swing free at a pitch and roll, or reach for an exact hand point.
  */

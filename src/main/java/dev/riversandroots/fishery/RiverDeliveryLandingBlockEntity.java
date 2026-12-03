@@ -111,23 +111,13 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     private final DeliveryCargoLedger cargoLedger = new DeliveryCargoLedger(27);
     private UUID generation = UUID.randomUUID();
     @Nullable
-    private UUID workerId, destinationGeneration, hubGeneration;
+    private UUID workerId, hubGeneration;
 
     @Nullable
     private UUID lastServedBoat;
 
     @Nullable
-    private BlockPos destination, boundTable, transportHub;
-    /** The destination's last known name, so this landing's menu can show it while that landing is unloaded. */
-    private String destinationName = "";
-    /** A relink or release waiting for every boat to be home and empty. */
-    @Nullable
-    private BlockPos pendingDestination;
-
-    @Nullable
-    private UUID pendingDestinationGeneration;
-
-    private boolean pendingClear;
+    private BlockPos boundTable, transportHub;
     /** Server time of the last tick with delivery work; chunks stay held for a short grace after it. */
     private long lastWorkTick = -1_000_000L;
 
@@ -143,12 +133,112 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             Status.SOURCE_NO_CREW,
             Status.DESTINATION_NO_CREW,
             Status.PAUSED);
-    private CargoFilter filter = CargoFilter.ANY;
-    private CargoFilter returnFilter = CargoFilter.ANY;
-    private boolean returnCargoEnabled;
-    private boolean paused, returnAllRequested;
+    /** A stop runs one route per berth: the central one, plus one for each Fishery Dock or Hitching Post. */
+    public static final int MAX_ROUTES = 5;
+
+    /**
+     * One route from this stop: where it goes, what it sends and brings back, and whether it is paused. Each route
+     * has boats of its own, so a stop with docks can serve several destinations at once.
+     */
+    private static final class Line {
+        @Nullable
+        BlockPos destination;
+
+        @Nullable
+        UUID destinationGeneration;
+        /** The destination's last known name, so this stop's menu can show it while that stop is unloaded. */
+        String destinationName = "";
+        /** A relink or release waiting for every boat on this route to be home and empty. */
+        @Nullable
+        BlockPos pendingDestination;
+
+        @Nullable
+        UUID pendingDestinationGeneration;
+
+        boolean pendingClear;
+        CargoFilter filter = CargoFilter.ANY;
+        CargoFilter returnFilter = CargoFilter.ANY;
+        boolean returnCargoEnabled, paused, returnAllRequested;
+        Status idleStatus = Status.NO_ROUTE;
+
+        boolean matches(@Nullable BlockPos candidate, @Nullable UUID id) {
+            return candidate != null && candidate.equals(destination) && id != null && id.equals(destinationGeneration);
+        }
+
+        boolean pending() {
+            return pendingDestination != null || pendingClear;
+        }
+
+        void unlink() {
+            pendingClear = false;
+            pendingDestination = null;
+            pendingDestinationGeneration = null;
+            destination = null;
+            destinationName = "";
+            destinationGeneration = null;
+            idleStatus = Status.NO_ROUTE;
+            returnAllRequested = false;
+        }
+
+        /** The first route keeps the keys a stop has always used, so older saves load and newer ones stay readable. */
+        void write(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
+            if (destination != null && destinationGeneration != null) {
+                nbt.putLong("Destination", destination.asLong());
+                nbt.putUuid("DestinationGeneration", destinationGeneration);
+                if (!destinationName.isEmpty()) nbt.putString("DestinationName", destinationName);
+            }
+            if (!filter.any()) {
+                nbt.put("DeliveryFilters", filter.write(lookup));
+                // The first sample keeps the pre-1.30 tag readable by older versions.
+                nbt.put("DeliveryFilter", filter.first().encode(lookup));
+            }
+            nbt.putBoolean("DeliveryReturnEnabled", returnCargoEnabled);
+            if (!returnFilter.any()) {
+                nbt.put("DeliveryReturnFilters", returnFilter.write(lookup));
+                nbt.put("DeliveryReturnFilter", returnFilter.first().encode(lookup));
+            }
+            if (pendingDestination != null && pendingDestinationGeneration != null) {
+                nbt.putLong("PendingDestination", pendingDestination.asLong());
+                nbt.putUuid("PendingDestinationGeneration", pendingDestinationGeneration);
+            }
+            nbt.putBoolean("PendingClear", pendingClear);
+            nbt.putBoolean("Paused", paused);
+            nbt.putBoolean("ReturnAllRequested", returnAllRequested);
+        }
+
+        void read(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup, BlockPos pos, boolean land) {
+            destination = nbt.contains("Destination", NbtElement.LONG_TYPE) && nbt.containsUuid("DestinationGeneration")
+                    ? BlockPos.fromLong(nbt.getLong("Destination"))
+                    : null;
+            destinationGeneration = destination == null ? null : nbt.getUuid("DestinationGeneration");
+            if (destination != null
+                    && ((!land && destination.getY() != pos.getY())
+                            || Math.abs((long) destination.getX() - pos.getX())
+                                            + Math.abs((long) destination.getZ() - pos.getZ())
+                                    > 324)) {
+                destination = null;
+                destinationGeneration = null;
+            }
+            destinationName = destination == null ? "" : nbt.getString("DestinationName");
+            if (destinationName.length() > 120) destinationName = destinationName.substring(0, 120);
+            filter = CargoFilter.read(nbt, "DeliveryFilters", "DeliveryFilter", lookup);
+            returnCargoEnabled = nbt.getBoolean("DeliveryReturnEnabled");
+            returnFilter = CargoFilter.read(nbt, "DeliveryReturnFilters", "DeliveryReturnFilter", lookup);
+            pendingDestination = nbt.contains("PendingDestination", NbtElement.LONG_TYPE)
+                            && nbt.containsUuid("PendingDestinationGeneration")
+                    ? BlockPos.fromLong(nbt.getLong("PendingDestination"))
+                    : null;
+            pendingDestinationGeneration =
+                    pendingDestination == null ? null : nbt.getUuid("PendingDestinationGeneration");
+            pendingClear = nbt.getBoolean("PendingClear");
+            paused = nbt.getBoolean("Paused");
+            returnAllRequested = nbt.getBoolean("ReturnAllRequested") || nbt.getBoolean("ReturnRequested");
+            idleStatus = destination == null ? Status.NO_ROUTE : Status.NO_BOAT;
+        }
+    }
+
+    private final Line[] lines = {new Line(), new Line(), new Line(), new Line(), new Line()};
     private int depositTicks, deliveredTrips;
-    private Status idleStatus = Status.NO_ROUTE;
 
     @Nullable
     private FisheryManager.BindingSearch bindingSearch;
@@ -162,6 +252,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     private static final class Journey {
         final UUID boat;
         BlockPos home;
+        /** Which of the stop's routes this boat runs. */
+        int line;
 
         @Nullable
         BlockPos arrival;
@@ -210,64 +302,74 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     public record BoatView(UUID id, BlockPos berth, Status status, String phase, float travel, List<BlockPos> route) {}
 
-    private final PropertyDelegate properties = new PropertyDelegate() {
-        @Override
-        public int size() {
-            return RiverDeliveryScreenHandler.PROPERTY_COUNT;
-        }
+    /** The menu's numbers for one route; each open menu reads the route its viewer picked. */
+    public PropertyDelegate properties(java.util.function.IntSupplier route) {
+        return new PropertyDelegate() {
+            @Override
+            public int size() {
+                return RiverDeliveryScreenHandler.PROPERTY_COUNT;
+            }
 
-        @Override
-        public void set(int index, int value) {}
+            @Override
+            public void set(int index, int value) {}
 
-        @Override
-        public int get(int index) {
-            Journey j = primary();
-            return switch (index) {
-                case 0 -> status().ordinal();
-                case 1 -> paused ? 1 : 0;
-                case 2 -> destination == null ? 0 : 1;
-                case 3 -> destination == null ? 0 : destination.getX() & 65535;
-                case 4 -> destination == null ? 0 : destination.getY();
-                case 5 -> destination == null ? 0 : destination.getZ() & 65535;
-                case 6 -> loadedWorker() != null ? 1 : 0;
-                case 7 -> loadedBoat() != null
-                                || journeys.values().stream().anyMatch(stowed -> stowed.stowedBoat != null)
-                        ? 1
-                        : 0;
-                case 8 -> j == null ? 0 : Math.max(0, j.route.size() - 1);
-                case 9 -> j == null || j.trip == null
-                        ? 0
-                        : (int) Math.round(Math.max(0, j.route.size() - 1)
-                                * (j.phase == Phase.RETURNING
-                                        ? 1
-                                                - Math.clamp(
-                                                        (j.progress - j.trip.returnStart())
-                                                                / (float) j.trip.returnTicks(),
-                                                        0,
-                                                        1)
-                                        : Math.clamp(
-                                                (j.progress - j.trip.departure())
-                                                        / (float) Math.max(
-                                                                1, j.trip.outwardTicks() + j.trip.pauseTicks()),
-                                                0,
-                                                1)));
-                case 10 -> canClearRoute() ? 1 : 0;
-                case 11 -> Math.min(32767, deliveredTrips);
-                case 12 -> destination == null ? 0 : destination.getX() >> 16;
-                case 13 -> destination == null ? 0 : destination.getZ() >> 16;
-                case 14 -> journeys.size();
-                case 15 -> berthPositions().size();
-                case 16 -> maxRouteSteps();
-                case 17 -> handlingTicks();
-                case 18 -> canRotateLanding() ? 1 : 0;
-                case 19 -> launchFacing().getId();
-                case 20 -> returnCargoEnabled ? 1 : 0;
-                case 21 -> pendingDestination != null || pendingClear ? 1 : 0;
-                case 22 -> land() ? 1 : 0;
-                default -> 0;
-            };
-        }
-    };
+            @Override
+            public int get(int index) {
+                int r = Math.clamp(route.getAsInt(), 0, MAX_ROUTES - 1);
+                Line line = lines[r];
+                BlockPos destination = line.destination;
+                Journey j = primary(r);
+                return switch (index) {
+                    case 0 -> status(r).ordinal();
+                    case 1 -> line.paused ? 1 : 0;
+                    case 2 -> destination == null ? 0 : 1;
+                    case 3 -> destination == null ? 0 : destination.getX() & 65535;
+                    case 4 -> destination == null ? 0 : destination.getY();
+                    case 5 -> destination == null ? 0 : destination.getZ() & 65535;
+                    case 6 -> loadedWorker() != null ? 1 : 0;
+                    case 7 -> loadedBoat() != null
+                                    || journeys.values().stream().anyMatch(stowed -> stowed.stowedBoat != null)
+                            ? 1
+                            : 0;
+                    case 8 -> j == null ? 0 : Math.max(0, j.route.size() - 1);
+                    case 9 -> j == null || j.trip == null
+                            ? 0
+                            : (int) Math.round(Math.max(0, j.route.size() - 1)
+                                    * (j.phase == Phase.RETURNING
+                                            ? 1
+                                                    - Math.clamp(
+                                                            (j.progress - j.trip.returnStart())
+                                                                    / (float) j.trip.returnTicks(),
+                                                            0,
+                                                            1)
+                                            : Math.clamp(
+                                                    (j.progress - j.trip.departure())
+                                                            / (float) Math.max(
+                                                                    1, j.trip.outwardTicks() + j.trip.pauseTicks()),
+                                                    0,
+                                                    1)));
+                    case 10 -> canClearRoute(r) ? 1 : 0;
+                    case 11 -> Math.min(32767, deliveredTrips);
+                    case 12 -> destination == null ? 0 : destination.getX() >> 16;
+                    case 13 -> destination == null ? 0 : destination.getZ() >> 16;
+                    case 14 -> boatsOn(r);
+                    case 15 -> berthPositions().size();
+                    case 16 -> maxRouteSteps();
+                    case 17 -> handlingTicks();
+                    case 18 -> canRotateLanding() ? 1 : 0;
+                    case 19 -> launchFacing().getId();
+                    case 20 -> line.returnCargoEnabled ? 1 : 0;
+                    case 21 -> line.pending() ? 1 : 0;
+                    case 22 -> land() ? 1 : 0;
+                    case 23 -> r;
+                    case 24 -> visibleRoutes();
+                    case 25 -> linkedRoutes();
+                    case 26 -> journeys.size();
+                    default -> 0;
+                };
+            }
+        };
+    }
 
     public RiverDeliveryLandingBlockEntity(BlockPos pos, BlockState state) {
         super(RiverDeliveryContent.LANDING_ENTITY, pos, state);
@@ -276,6 +378,69 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     @Nullable
     private Journey primary() {
         return journeys.isEmpty() ? null : journeys.values().iterator().next();
+    }
+
+    /** The first boat on the route, or null when it has none. */
+    @Nullable
+    private Journey primary(int route) {
+        for (Journey j : journeys.values()) if (j.line == route) return j;
+        return null;
+    }
+
+    private Line line(Journey j) {
+        return lines[Math.clamp(j.line, 0, MAX_ROUTES - 1)];
+    }
+
+    private Line line(int route) {
+        return lines[Math.clamp(route, 0, MAX_ROUTES - 1)];
+    }
+
+    /** How many routes this stop can run: one per berth, so each Fishery Dock or Hitching Post opens another. */
+    public int routeCapacity() {
+        return Math.clamp(berthPositions().size(), 1, MAX_ROUTES);
+    }
+
+    /**
+     * How many routes a menu or the hub lets you page through: every route a berth opens, plus any still linked
+     * beyond that after a dock or post was taken away, so they can be seen and cleared.
+     */
+    public int visibleRoutes() {
+        int shown = routeCapacity();
+        for (int route = shown; route < MAX_ROUTES; route++)
+            if (lines[route].destination != null || boatsOn(route) > 0) shown = route + 1;
+        return shown;
+    }
+
+    /** The first route a berth has opened that is not linked yet, or -1 when every one is in use. */
+    public int freeRoute() {
+        for (int route = 0; route < routeCapacity(); route++)
+            if (lines[route].destination == null && !lines[route].pending() && boatsOn(route) == 0) return route;
+        return -1;
+    }
+
+    /** How many of this stop's routes are linked to a destination. */
+    public int linkedRoutes() {
+        int count = 0;
+        for (Line line : lines) if (line.destination != null) count++;
+        return count;
+    }
+
+    public int boatsOn(int route) {
+        int count = 0;
+        for (Journey j : journeys.values()) if (j.line == route) count++;
+        return count;
+    }
+
+    /** The route leading to that stop, or -1 when none of this stop's routes does. */
+    public int routeTo(@Nullable BlockPos target, @Nullable UUID id) {
+        for (int i = 0; i < MAX_ROUTES; i++) if (lines[i].matches(target, id)) return i;
+        return -1;
+    }
+
+    /** Which route a boat assigned here runs, or -1 when it is not this stop's. */
+    public int routeOf(UUID boat) {
+        Journey j = journeys.get(boat);
+        return j == null ? -1 : j.line;
     }
 
     public UUID generationId() {
@@ -293,19 +458,25 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     /** Follows a rename at the destination whenever that landing is loaded. */
     private void refreshDestinationName(ServerWorld server) {
-        if (destination == null) return;
-        var target = loaded(server, destination);
-        if (target == null || !target.generationId().equals(destinationGeneration)) return;
-        String name = target.getDisplayName().getString();
-        if (!name.equals(destinationName)) {
-            destinationName = name;
-            markDirty();
+        for (Line line : lines) {
+            if (line.destination == null) continue;
+            var target = loaded(server, line.destination);
+            if (target == null || !target.generationId().equals(line.destinationGeneration)) continue;
+            String name = target.getDisplayName().getString();
+            if (!name.equals(line.destinationName)) {
+                line.destinationName = name;
+                markDirty();
+            }
         }
     }
 
-    /** The linked destination's name, or empty when unlinked or never seen loaded. */
+    /** The route's destination's name, or empty when unlinked or never seen loaded. */
+    public String destinationName(int route) {
+        return line(route).destination == null ? "" : line(route).destinationName;
+    }
+
     public String destinationName() {
-        return destination == null ? "" : destinationName;
+        return destinationName(0);
     }
 
     /** A river-flavoured name that no other loaded landing near this one is using. */
@@ -424,7 +595,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 .map(j -> new BoatView(
                         j.boat,
                         j.home,
-                        paused ? Status.PAUSED : j.status,
+                        line(j).paused ? Status.PAUSED : j.status,
                         j.phase.name(),
                         j.progress,
                         List.copyOf(j.route)))
@@ -433,41 +604,102 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     /** The first outward sample, or empty for any cargo. */
     public ItemStack filterStack() {
-        return filter.first();
+        return lines[0].filter.first();
     }
 
+    public CargoFilter cargoFilter(int route) {
+        return line(route).filter;
+    }
+
+    public CargoFilter returnCargoFilter(int route) {
+        return line(route).returnFilter;
+    }
+
+    public boolean returnCargoEnabled(int route) {
+        return line(route).returnCargoEnabled;
+    }
+
+    /** Configuration changes are captured at the next departure loading cycle. */
+    public void setReturnCargoEnabled(int route, boolean enabled) {
+        line(route).returnCargoEnabled = enabled;
+        markDirty();
+    }
+
+    public void setReturnFilter(int route, CargoFilter next) {
+        line(route).returnFilter = next.copy();
+        markDirty();
+    }
+
+    public void setFilter(int route, CargoFilter next) {
+        line(route).filter = next.copy();
+        markDirty();
+    }
+
+    /** What the route is doing: its first boat's status, or why it has none at work. */
+    public Status status(int route) {
+        Line line = line(route);
+        Journey j = primary(route);
+        return line.paused ? Status.PAUSED : j == null ? line.idleStatus : j.status;
+    }
+
+    public boolean paused(int route) {
+        return line(route).paused;
+    }
+
+    @Nullable
+    public BlockPos destination(int route) {
+        return line(route).destination;
+    }
+
+    @Nullable
+    public BlockPos pendingDestination(int route) {
+        return line(route).pendingDestination;
+    }
+
+    public boolean routeChangePending(int route) {
+        return line(route).pending();
+    }
+
+    public boolean matchesDestination(int route, BlockPos candidate, UUID id) {
+        return line(route).matches(candidate, id);
+    }
+
+    public boolean destinationMatches(int route, RiverDeliveryLandingBlockEntity target) {
+        return target != null && target.world == world && matchesDestination(route, target.pos, target.generation);
+    }
+
+    // The first route, as stops had before they had several: kept for older callers' convenience.
+
     public CargoFilter cargoFilter() {
-        return filter;
+        return cargoFilter(0);
     }
 
     public CargoFilter returnCargoFilter() {
-        return returnFilter;
+        return returnCargoFilter(0);
     }
 
     public boolean returnCargoEnabled() {
-        return returnCargoEnabled;
+        return returnCargoEnabled(0);
     }
 
     public ItemStack returnFilterStack() {
-        return returnFilter.first();
+        return lines[0].returnFilter.first();
     }
-    /** Configuration changes are captured at the next departure loading cycle. */
+
     public void setReturnCargoEnabled(boolean enabled) {
-        returnCargoEnabled = enabled;
-        markDirty();
+        setReturnCargoEnabled(0, enabled);
     }
 
     public void setReturnFilter(ItemStack stack) {
-        setReturnFilter(CargoFilter.of(stack));
+        setReturnFilter(0, CargoFilter.of(stack));
     }
 
     public void setReturnFilter(CargoFilter next) {
-        returnFilter = next.copy();
-        markDirty();
+        setReturnFilter(0, next);
     }
 
     public Status status() {
-        return paused ? Status.PAUSED : primary() == null ? idleStatus : primary().status;
+        return status(0);
     }
 
     public String phaseName() {
@@ -479,12 +711,18 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     }
 
     public boolean paused() {
-        return paused;
+        return paused(0);
     }
 
     @Nullable
     public BlockPos destination() {
-        return destination;
+        return destination(0);
+    }
+
+    /** The cells the route's first boat is following this trip, or empty when it has none under way. */
+    public List<BlockPos> route(int route) {
+        Journey j = primary(route);
+        return j == null ? List.of() : List.copyOf(j.route);
     }
 
     public List<BlockPos> route() {
@@ -503,24 +741,23 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     }
 
     public PropertyDelegate properties() {
-        return properties;
+        return properties(() -> 0);
     }
 
     public void setFilter(ItemStack stack) {
-        setFilter(CargoFilter.of(stack));
+        setFilter(0, CargoFilter.of(stack));
     }
 
     public void setFilter(CargoFilter next) {
-        filter = next.copy();
-        markDirty();
+        setFilter(0, next);
     }
 
     public boolean matchesDestination(BlockPos candidate, UUID id) {
-        return candidate != null && candidate.equals(destination) && id != null && id.equals(destinationGeneration);
+        return matchesDestination(0, candidate, id);
     }
 
     public boolean destinationMatches(RiverDeliveryLandingBlockEntity target) {
-        return target != null && target.world == world && matchesDestination(target.pos, target.generation);
+        return destinationMatches(0, target);
     }
 
     public void bindTransportHub(BlockPos hub, UUID id) {
@@ -676,9 +913,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         Journey j = journeys.get(boat);
         if (j == null || berth == null || !(world instanceof ServerWorld server)) return null;
         if (berth.equals(j.home) && berthPositions().contains(berth)) return mooringPosition(berth);
-        var target = loaded(server, destination);
+        var target = targetFor(server, j);
         return target != null
-                        && target.generation.equals(destinationGeneration)
                         && berth.equals(j.arrival)
                         && target.berthPositions().contains(berth)
                 ? target.mooringPosition(berth)
@@ -691,7 +927,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         Journey j = journeys.get(boat);
         return berth.equals(j.home)
                 ? launchFacing()
-                : loaded((ServerWorld) world, destination).launchFacing();
+                : targetFor((ServerWorld) world, j).launchFacing();
     }
 
     public boolean installCrew(PlayerEntity player, Hand hand) {
@@ -742,7 +978,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
      * boat only needs to be launched and crewed. Receiving landings without a route of their own never adopt.
      */
     private void adoptNearbySkiffs(ServerWorld server) {
-        if (destination == null || routeChangePending() || journeys.size() >= 5) return;
+        if (neediestRoute() < 0 || journeys.size() >= 5) return;
         for (BlockPos berth : berthPositions()) {
             if (!FisheryUpgrades.loaded(server, berth)) continue;
             Vec3d mooring = mooringPosition(berth);
@@ -751,10 +987,12 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                     new Box(mooring, mooring).expand(ASSIGNMENT_RADIUS, 1, ASSIGNMENT_RADIUS),
                     boat -> acceptsHull(boat) && boat.ownerPos() == null && boat.hasCrew() && boat.isEmpty());
             for (FisherySkiffEntity boat : nearby) {
-                if (!checkAssignment(boat).eligible() || !assignSkiff(boat)) continue;
+                int route = neediestRoute();
+                if (route < 0 || !checkAssignment(boat).eligible() || !assignSkiff(boat, route)) continue;
+                String to = destinationName(route);
                 Text message = Text.literal(getDisplayName().getString() + " took on ")
                         .append(boat.getDisplayName())
-                        .append(" for its route.");
+                        .append(" for route " + (route + 1) + (to.isEmpty() ? "." : " to " + to + "."));
                 for (var player : server.getPlayers(player -> player.squaredDistanceTo(pos.toCenterPos()) < 24 * 24))
                     player.sendMessage(message, true);
                 if (journeys.size() >= 5) return;
@@ -870,14 +1108,35 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         return new AssignmentCheck(status, berth, message);
     }
 
+    /**
+     * The linked route a new boat should join: the one with the fewest boats, so every route gets one before any
+     * gets two. -1 when no route is linked and settled.
+     */
+    public int neediestRoute() {
+        int best = -1;
+        for (int route = 0; route < routeCapacity(); route++) {
+            Line line = lines[route];
+            if (line.destination == null || line.pending()) continue;
+            if (best < 0 || boatsOn(route) < boatsOn(best)) best = route;
+        }
+        return best;
+    }
+
+    /** Assigns the boat to the route that needs it most, or to the first route before any is linked. */
     public boolean assignSkiff(FisherySkiffEntity boat) {
+        return assignSkiff(boat, Math.max(0, neediestRoute()));
+    }
+
+    public boolean assignSkiff(FisherySkiffEntity boat, int route) {
         if (!(world instanceof ServerWorld server)) return false;
         forgetDestroyed(server);
         cleanIncoming(server);
         AssignmentCheck check = checkAssignment(boat);
         if (!check.eligible()) return false;
         BlockPos berth = check.berth();
-        journeys.put(boat.getUuid(), new Journey(boat.getUuid(), berth));
+        Journey j = new Journey(boat.getUuid(), berth);
+        j.line = Math.clamp(route, 0, MAX_ROUTES - 1);
+        journeys.put(boat.getUuid(), j);
         boat.bindDelivery(pos, berth, generation);
         markDirty();
         return true;
@@ -886,6 +1145,12 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
     /** Why these landings cannot be linked, or null when they can. Boats being away is not a reason. */
     @Nullable
     public String linkProblem(RiverDeliveryLandingBlockEntity target) {
+        return linkProblem(0, target);
+    }
+
+    /** Why this route cannot be linked to the target, or null when it can. Boats being away is not a reason. */
+    @Nullable
+    public String linkProblem(int route, RiverDeliveryLandingBlockEntity target) {
         if (target == this || target.pos.equals(pos)) return "Choose two different " + stop() + "s.";
         if (target.world != world) return "Both " + stop() + "s must be in the same dimension.";
         if (target.land() != land())
@@ -903,6 +1168,13 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                     + (maxRouteSteps() < RiverDeliveryRoute.MAX_STEPS
                             ? ". A Range Tower above it extends the range."
                             : ".");
+        if (route >= routeCapacity())
+            return "Route " + (route + 1) + " needs another berth. Each " + (land() ? "Hitching Post" : "Fishery Dock")
+                    + " beside this " + stop() + " opens one more route, up to " + MAX_ROUTES + ".";
+        int already = routeTo(target.pos, target.generation);
+        if (already >= 0 && already != route)
+            return "Route " + (already + 1) + " already goes to "
+                    + target.getDisplayName().getString() + ".";
         return null;
     }
 
@@ -911,34 +1183,44 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
      * boats finish their current trip, and a boat still loading for the old destination unloads at home.
      */
     public boolean configureDestination(RiverDeliveryLandingBlockEntity target) {
-        if (linkProblem(target) != null) return false;
-        pendingClear = false;
-        if (!canClearRoute()) {
-            if (destinationMatches(target)) {
-                pendingDestination = null;
-                pendingDestinationGeneration = null;
+        return configureDestination(0, target);
+    }
+
+    /** Links one route; the route's own boats finish their trip first, and other routes carry on untouched. */
+    public boolean configureDestination(int route, RiverDeliveryLandingBlockEntity target) {
+        if (linkProblem(route, target) != null) return false;
+        Line line = line(route);
+        line.pendingClear = false;
+        if (!canClearRoute(route)) {
+            if (destinationMatches(route, target)) {
+                line.pendingDestination = null;
+                line.pendingDestinationGeneration = null;
             } else {
-                pendingDestination = target.pos.toImmutable();
-                pendingDestinationGeneration = target.generation;
+                line.pendingDestination = target.pos.toImmutable();
+                line.pendingDestinationGeneration = target.generation;
             }
             markDirty();
             return true;
         }
-        applyDestination(target);
+        applyDestination(route, target);
         return true;
     }
 
-    private void applyDestination(RiverDeliveryLandingBlockEntity target) {
-        pendingDestination = null;
-        pendingDestinationGeneration = null;
-        releaseHomeReservations();
-        destination = target.pos.toImmutable();
-        destinationName = target.getDisplayName().getString();
-        destinationGeneration = target.generation;
-        bindingSearch = null;
-        boundTable = null;
-        returnAllRequested = false;
+    private void applyDestination(int route, RiverDeliveryLandingBlockEntity target) {
+        Line line = line(route);
+        line.pendingDestination = null;
+        line.pendingDestinationGeneration = null;
+        releaseHomeReservations(route);
+        line.destination = target.pos.toImmutable();
+        line.destinationName = target.getDisplayName().getString();
+        line.destinationGeneration = target.generation;
+        if (linkedRoutes() == 1) {
+            bindingSearch = null;
+            boundTable = null;
+        }
+        line.returnAllRequested = false;
         for (Journey j : journeys.values()) {
+            if (j.line != route) continue;
             j.route = List.of();
             j.trip = null;
             j.search = null;
@@ -947,52 +1229,68 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.returnRequested = false;
             j.status = Status.SURVEYING;
         }
-        idleStatus = Status.SURVEYING;
+        line.idleStatus = Status.SURVEYING;
         markDirty();
     }
 
     /** True while a relink or release waits for the fleet to come home. */
     public boolean routeChangePending() {
-        return pendingDestination != null || pendingClear;
+        return routeChangePending(0);
     }
 
     @Nullable
     public BlockPos pendingDestination() {
-        return pendingDestination;
+        return pendingDestination(0);
     }
 
     /** Releases the fleet once every boat is home and empty; boats finish the trip they are on. */
     public boolean requestClear() {
-        if (clearRoute()) return true;
-        if (journeys.isEmpty() && destination == null) return false;
-        pendingClear = true;
-        pendingDestination = null;
-        pendingDestinationGeneration = null;
+        return requestClear(0);
+    }
+
+    /** Releases one route and its boats once they are home and empty; boats finish the trip they are on. */
+    public boolean requestClear(int route) {
+        if (clearRoute(route)) return true;
+        Line line = line(route);
+        if (boatsOn(route) == 0 && line.destination == null) return false;
+        line.pendingClear = true;
+        line.pendingDestination = null;
+        line.pendingDestinationGeneration = null;
         markDirty();
         return true;
     }
 
-    private void applyPendingChange(ServerWorld server) {
-        if (!routeChangePending() || !canClearRoute()) return;
-        if (pendingClear) {
-            pendingClear = false;
-            clearRoute();
+    private void applyPendingChange(ServerWorld server, int route) {
+        Line line = line(route);
+        if (!line.pending() || !canClearRoute(route)) return;
+        if (line.pendingClear) {
+            line.pendingClear = false;
+            clearRoute(route);
             return;
         }
-        var target = loaded(server, pendingDestination);
+        var target = loaded(server, line.pendingDestination);
         // Wait for unloaded terrain, but drop a change whose landing was broken or replaced.
-        if (target == null && !FisheryUpgrades.loaded(server, pendingDestination)) return;
-        if (target == null || !target.generation.equals(pendingDestinationGeneration) || linkProblem(target) != null) {
-            pendingDestination = null;
-            pendingDestinationGeneration = null;
+        if (target == null && !FisheryUpgrades.loaded(server, line.pendingDestination)) return;
+        if (target == null
+                || !target.generation.equals(line.pendingDestinationGeneration)
+                || linkProblem(route, target) != null) {
+            line.pendingDestination = null;
+            line.pendingDestinationGeneration = null;
             markDirty();
             return;
         }
-        applyDestination(target);
+        applyDestination(route, target);
     }
 
     public boolean canClearRoute() {
+        for (int route = 0; route < MAX_ROUTES; route++) if (!canClearRoute(route)) return false;
+        return true;
+    }
+
+    /** Whether every boat on the route is home, moored and empty, so the route can change without losing cargo. */
+    public boolean canClearRoute(int route) {
         for (Journey j : journeys.values()) {
+            if (j.line != route) continue;
             if (j.phase != Phase.HOME || j.transfer != null) return false;
             var boat = loadedBoat(j);
             if (boat == null
@@ -1002,36 +1300,54 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         return true;
     }
 
+    /** Clears every route and releases every boat, once all of them are home and empty. */
     public boolean clearRoute() {
         if (!canClearRoute()) return false;
-        pendingClear = false;
-        pendingDestination = null;
-        pendingDestinationGeneration = null;
-        releaseHomeReservations();
-        for (var boat : loadedBoats()) boat.releaseFromFishery();
-        journeys.clear();
-        destination = null;
-        destinationName = "";
-        destinationGeneration = null;
+        for (int route = 0; route < MAX_ROUTES; route++) clearRoute(route);
         boundTable = null;
         bindingSearch = null;
-        idleStatus = Status.NO_ROUTE;
-        returnAllRequested = false;
+        return true;
+    }
+
+    /** Clears one route and releases its boats, once they are home and empty. */
+    public boolean clearRoute(int route) {
+        if (!canClearRoute(route)) return false;
+        releaseHomeReservations(route);
+        for (var iterator = journeys.values().iterator(); iterator.hasNext(); ) {
+            Journey j = iterator.next();
+            if (j.line != route) continue;
+            var boat = loadedBoat(j);
+            if (boat != null) boat.releaseFromFishery();
+            iterator.remove();
+        }
+        line(route).unlink();
         markDirty();
         return true;
     }
 
     public void togglePaused() {
-        paused = !paused;
-        if (paused) releaseHomeReservations();
+        togglePaused(0);
+    }
+
+    public void togglePaused(int route) {
+        Line line = line(route);
+        line.paused = !line.paused;
+        if (line.paused) releaseHomeReservations(route);
         markDirty();
     }
 
     public boolean requestReturn() {
-        if (journeys.isEmpty()) return false;
-        paused = false;
-        returnAllRequested = true;
+        return requestReturn(0);
+    }
+
+    /** Brings the route's boats home, ending trips under way, and pauses the route once they are all moored. */
+    public boolean requestReturn(int route) {
+        if (boatsOn(route) == 0) return false;
+        Line line = line(route);
+        line.paused = false;
+        line.returnAllRequested = true;
         for (Journey j : journeys.values()) {
+            if (j.line != route) continue;
             j.returnRequested = true;
             if (j.phase == Phase.OUTBOUND && j.trip != null) {
                 j.progress = FisheryAnimation.returnTickAt(j.trip, j.progress);
@@ -1089,24 +1405,28 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             iterator.remove();
             markDirty();
         }
-        applyPendingChange(server);
+        for (int route = 0; route < MAX_ROUTES; route++) applyPendingChange(server, route);
         if (Math.floorMod(server.getTime() + pos.asLong(), 20) == 0) refreshChunkHold(server);
         if (Math.floorMod(server.getTime() + pos.asLong(), 40) == 0) adoptNearbySkiffs(server);
-        if (journeys.isEmpty()) {
-            idleStatus = destination == null ? Status.NO_ROUTE : Status.NO_BOAT;
-            return;
-        }
-        if (paused) return;
-        for (Journey j : journeys.values()) tickJourney(server, j);
-        if (returnAllRequested
-                && journeys.values().stream()
-                        .allMatch(j -> j.phase == Phase.HOME
-                                && j.transfer == null
-                                && loadedBoat(j) != null
-                                && loadedBoat(j).isEmpty())) {
-            returnAllRequested = false;
-            paused = true;
-            for (Journey j : journeys.values()) j.returnRequested = false;
+        for (int route = 0; route < MAX_ROUTES; route++)
+            if (boatsOn(route) == 0)
+                lines[route].idleStatus = lines[route].destination == null ? Status.NO_ROUTE : Status.NO_BOAT;
+        for (Journey j : journeys.values()) if (!line(j).paused) tickJourney(server, j);
+        // A route called home pauses once all its boats are moored and empty.
+        for (int route = 0; route < MAX_ROUTES; route++) {
+            Line line = lines[route];
+            if (!line.returnAllRequested) continue;
+            boolean home = true;
+            for (Journey j : journeys.values())
+                if (j.line == route
+                        && (j.phase != Phase.HOME
+                                || j.transfer != null
+                                || loadedBoat(j) == null
+                                || !loadedBoat(j).isEmpty())) home = false;
+            if (!home) continue;
+            line.returnAllRequested = false;
+            line.paused = true;
+            for (Journey j : journeys.values()) if (j.line == route) j.returnRequested = false;
             markDirty();
         }
     }
@@ -1153,9 +1473,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 return;
             }
             if (j.trip != null && j.progress >= j.trip.returnEnd()) {
-                var oldTarget = loaded(server, destination);
-                if (oldTarget != null && oldTarget.generation.equals(destinationGeneration))
-                    releaseUnusedReservation(j, oldTarget);
+                var oldTarget = targetFor(server, j);
+                if (oldTarget != null) releaseUnusedReservation(j, oldTarget);
                 j.trip = null;
                 j.progress = 0;
                 resetCycle(j);
@@ -1165,17 +1484,17 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 j.status = Status.PAUSED;
                 return;
             }
-            if (routeChangePending()) {
+            if (line(j).pending()) {
                 j.status = Status.ROUTE_CHANGE_PENDING;
                 return;
             }
-            if (destination == null) {
+            if (line(j).destination == null) {
                 j.status = Status.NO_ROUTE;
                 return;
             }
         }
-        var target = loaded(server, destination);
-        if (target == null || !target.generation.equals(destinationGeneration)) {
+        var target = targetFor(server, j);
+        if (target == null) {
             j.status = Status.DESTINATION_UNAVAILABLE;
             return;
         }
@@ -1216,15 +1535,17 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             tickLoading(server, j, boat, this, target, worker, false);
             return;
         }
-        int slot = nextSendableSlot(filter, target);
-        int collection = returnCargoEnabled ? target.nextSendableSlot(returnFilter, this) : -1;
+        Line line = line(j);
+        int slot = nextSendableSlot(line.filter, target);
+        int collection = line.returnCargoEnabled ? target.nextSendableSlot(line.returnFilter, this) : -1;
         boolean outward = slot >= 0, collect = collection >= 0;
         if (!outward && !collect) {
             releaseUnusedReservation(j, target);
-            if (nextEligibleSlot(filter, target.generation) >= 0
-                    || returnCargoEnabled && target.nextEligibleSlot(returnFilter, generation) >= 0)
+            if (nextEligibleSlot(line.filter, target.generation) >= 0
+                    || line.returnCargoEnabled && target.nextEligibleSlot(line.returnFilter, generation) >= 0)
                 j.status = Status.DESTINATION_FULL;
-            else if (nextFilteredSlot(filter) >= 0 || returnCargoEnabled && target.nextFilteredSlot(returnFilter) >= 0)
+            else if (nextFilteredSlot(line.filter) >= 0
+                    || line.returnCargoEnabled && target.nextFilteredSlot(line.returnFilter) >= 0)
                 j.status = Status.RECEIVED_CARGO_ONLY;
             else j.status = hasStoredCargo() ? Status.NO_MATCHING_CARGO : Status.NO_CARGO;
             return;
@@ -1267,9 +1588,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     private void planCycle(Journey j, RiverDeliveryLandingBlockEntity target) {
         j.cyclePlanned = true;
-        j.returnCargo = returnCargoEnabled;
-        j.cycleReturnFilter = returnFilter;
-        j.outboundBatch = captureBatch(filter, target.generation);
+        Line line = line(j);
+        j.returnCargo = line.returnCargoEnabled;
+        j.cycleReturnFilter = line.returnFilter;
+        j.outboundBatch = captureBatch(line.filter, target.generation);
         j.returnBatch = new DeliveryCargoBatch();
         j.returnSnapshot = false;
         j.visitGreeted = false;
@@ -1381,7 +1703,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 beginReturn(j, boat);
                 return;
             }
-            boolean collection = j.returnCargo && targetReturnCargo(targetFor(server), j.cycleReturnFilter) >= 0;
+            boolean collection = j.returnCargo && targetReturnCargo(targetFor(server, j), j.cycleReturnFilter) >= 0;
             if (!boat.isEmpty() || collection) {
                 beginTrip(server, j, boat);
                 return;
@@ -1449,10 +1771,12 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         markDirty();
     }
 
+    /** The loaded stop the boat's route delivers to, or null when it is unloaded, gone or replaced. */
     @Nullable
-    private RiverDeliveryLandingBlockEntity targetFor(ServerWorld server) {
-        var target = loaded(server, destination);
-        return target != null && target.generation.equals(destinationGeneration) ? target : null;
+    private RiverDeliveryLandingBlockEntity targetFor(ServerWorld server, Journey j) {
+        Line line = line(j);
+        var target = loaded(server, line.destination);
+        return target != null && target.generation.equals(line.destinationGeneration) ? target : null;
     }
 
     private int targetReturnCargo(@Nullable RiverDeliveryLandingBlockEntity target, CargoFilter selected) {
@@ -1547,9 +1871,9 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.status = Status.ROUTE_BLOCKED;
             return;
         }
-        var target = returning ? this : loaded(server, destination);
+        var target = returning ? this : targetFor(server, j);
         BlockPos berth = returning ? j.home : j.arrival;
-        if (target == null || !returning && !target.generation.equals(destinationGeneration)) {
+        if (target == null) {
             j.status = Status.DESTINATION_UNAVAILABLE;
             return;
         }
@@ -1720,12 +2044,19 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
 
     /** True while this route has something to do; idle routes let their chunks unload after a short grace. */
     boolean hasWork() {
-        if (paused || destination == null) return false;
+        for (int route = 0; route < MAX_ROUTES; route++) if (hasWork(route)) return true;
+        return false;
+    }
+
+    private boolean hasWork(int route) {
+        Line line = line(route);
+        if (line.paused || line.destination == null) return false;
         for (Journey j : journeys.values())
-            if (j.stowedBoat != null
-                    || j.phase != Phase.HOME
-                    || j.transfer != null
-                    || !IDLE_STATUSES.contains(j.status)) return true;
+            if (j.line == route
+                    && (j.stowedBoat != null
+                            || j.phase != Phase.HOME
+                            || j.transfer != null
+                            || !IDLE_STATUSES.contains(j.status))) return true;
         return false;
     }
 
@@ -1734,13 +2065,21 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         var loader = DeliveryChunkLoader.get(server);
         if (hasWork()) lastWorkTick = server.getTime();
         if (!DeliveryChunkLoader.enabled()
-                || destination == null
+                || linkedRoutes() == 0
                 || server.getTime() - lastWorkTick > CHUNK_HOLD_GRACE) {
             loader.release(server, pos);
             return;
         }
         var chunks = DeliveryChunkLoader.area(pos, new it.unimi.dsi.fastutil.longs.LongOpenHashSet());
-        DeliveryChunkLoader.area(destination, chunks);
+        // Every route still at work keeps its destination loaded; a quiet one lets that stop go.
+        boolean any = false;
+        for (int route = 0; route < MAX_ROUTES; route++)
+            if (hasWork(route)) {
+                DeliveryChunkLoader.area(lines[route].destination, chunks);
+                any = true;
+            }
+        if (!any)
+            for (Line line : lines) if (line.destination != null) DeliveryChunkLoader.area(line.destination, chunks);
         for (Journey j : journeys.values())
             if (j.stowedBoat == null
                     && j.lastBoatPos != Long.MIN_VALUE
@@ -1803,7 +2142,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         if (boat.isEmpty()) {
             if (atHome) {
                 if (j.returnCargoAboard && deliveredTrips < Integer.MAX_VALUE) deliveredTrips++;
-                var remote = targetFor(server);
+                var remote = targetFor(server, j);
                 if (remote != null) releaseUnusedReservation(j, remote);
                 j.phase = Phase.HOME;
                 j.trip = null;
@@ -1833,7 +2172,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             return;
         }
         target.lastServedBoat = boat.getUuid();
-        UUID origin = atHome ? (j.returnCargoAboard ? destinationGeneration : null) : generation;
+        UUID origin = atHome ? (j.returnCargoAboard ? line(j).destinationGeneration : null) : generation;
         if (target.upgrades().crane()) {
             craneUnload(j, boat, target, worker, origin);
             return;
@@ -2070,11 +2409,13 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         j.search = null;
     }
 
-    private void releaseHomeReservations() {
+    private void releaseHomeReservations(int route) {
         if (!(world instanceof ServerWorld server)) return;
-        var target = loaded(server, destination);
-        if (target == null || !target.generation.equals(destinationGeneration)) return;
-        for (Journey j : journeys.values()) if (j.phase == Phase.HOME) releaseUnusedReservation(j, target);
+        for (Journey j : journeys.values()) {
+            if (j.line != route || j.phase != Phase.HOME) continue;
+            var target = targetFor(server, j);
+            if (target != null) releaseUnusedReservation(j, target);
+        }
     }
 
     private void cleanIncoming(ServerWorld server) {
@@ -2086,7 +2427,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             if (source == null || !source.generation.equals(i.generation) || !source.ownsSkiff(i.boat)) return true;
             Journey j = source.journeys.get(i.boat);
             var boat = source.loadedBoat(j);
-            if (!source.matchesDestination(pos, generation) || !i.berth.equals(j.arrival)) return true;
+            if (!source.line(j).matches(pos, generation) || !i.berth.equals(j.arrival)) return true;
             return boat != null
                     && (j.phase == Phase.RETURNING
                             || j.phase == Phase.HOME_UNLOADING
@@ -2540,33 +2881,19 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         nbt.put("DeliveryCargoOrigins", cargoLedger.write(this, lookup));
         if (workerId != null) nbt.putUuid("DeliveryWorker", workerId);
         if (lastServedBoat != null) nbt.putUuid("LastServedBoat", lastServedBoat);
-        if (destination != null && destinationGeneration != null) {
-            nbt.putLong("Destination", destination.asLong());
-            nbt.putUuid("DestinationGeneration", destinationGeneration);
-            if (!destinationName.isEmpty()) nbt.putString("DestinationName", destinationName);
+        lines[0].write(nbt, lookup);
+        NbtList extra = new NbtList();
+        for (int route = 1; route < MAX_ROUTES; route++) {
+            NbtCompound line = new NbtCompound();
+            lines[route].write(line, lookup);
+            extra.add(line);
         }
+        nbt.put("ExtraRoutes", extra);
         if (boundTable != null) nbt.putLong("SurveyTable", boundTable.asLong());
-        if (!filter.any()) {
-            nbt.put("DeliveryFilters", filter.write(lookup));
-            // The first sample keeps the pre-1.30 tag readable by older versions.
-            nbt.put("DeliveryFilter", filter.first().encode(lookup));
-        }
-        nbt.putBoolean("DeliveryReturnEnabled", returnCargoEnabled);
-        if (!returnFilter.any()) {
-            nbt.put("DeliveryReturnFilters", returnFilter.write(lookup));
-            nbt.put("DeliveryReturnFilter", returnFilter.first().encode(lookup));
-        }
         if (transportHub != null && hubGeneration != null) {
             nbt.putLong("TransportHub", transportHub.asLong());
             nbt.putUuid("TransportHubGeneration", hubGeneration);
         }
-        if (pendingDestination != null && pendingDestinationGeneration != null) {
-            nbt.putLong("PendingDestination", pendingDestination.asLong());
-            nbt.putUuid("PendingDestinationGeneration", pendingDestinationGeneration);
-        }
-        nbt.putBoolean("PendingClear", pendingClear);
-        nbt.putBoolean("Paused", paused);
-        nbt.putBoolean("ReturnAllRequested", returnAllRequested);
         nbt.putInt("DeliveredTrips", deliveredTrips);
         nbt.putInt("DepositTicks", depositTicks);
         NbtList fleet = new NbtList();
@@ -2593,6 +2920,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         NbtCompound nbt = new NbtCompound();
         nbt.putUuid("Boat", j.boat);
         nbt.putLong("HomeBerth", j.home.asLong());
+        nbt.putInt("Route", j.line);
         if (j.arrival != null) nbt.putLong("ArrivalBerth", j.arrival.asLong());
         nbt.putBoolean("ReturnRequested", j.returnRequested);
         nbt.putString("DeliveryPhase", j.phase.name());
@@ -2650,20 +2978,11 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         generation = nbt.containsUuid("DeliveryGeneration") ? nbt.getUuid("DeliveryGeneration") : UUID.randomUUID();
         workerId = nbt.containsUuid("DeliveryWorker") ? nbt.getUuid("DeliveryWorker") : null;
         lastServedBoat = nbt.containsUuid("LastServedBoat") ? nbt.getUuid("LastServedBoat") : null;
-        destination = nbt.contains("Destination", NbtElement.LONG_TYPE) && nbt.containsUuid("DestinationGeneration")
-                ? BlockPos.fromLong(nbt.getLong("Destination"))
-                : null;
-        destinationGeneration = destination == null ? null : nbt.getUuid("DestinationGeneration");
-        if (destination != null
-                && (destination.getY() != pos.getY()
-                        || Math.abs((long) destination.getX() - pos.getX())
-                                        + Math.abs((long) destination.getZ() - pos.getZ())
-                                > 324)) {
-            destination = null;
-            destinationGeneration = null;
-        }
-        destinationName = destination == null ? "" : nbt.getString("DestinationName");
-        if (destinationName.length() > 120) destinationName = destinationName.substring(0, 120);
+        lines[0].read(nbt, lookup, pos, land());
+        NbtList extra = nbt.getList("ExtraRoutes", NbtElement.COMPOUND_TYPE);
+        for (int route = 1; route < MAX_ROUTES; route++)
+            lines[route].read(
+                    route - 1 < extra.size() ? extra.getCompound(route - 1) : new NbtCompound(), lookup, pos, land());
         boundTable = nbt.contains("SurveyTable", NbtElement.LONG_TYPE)
                 ? BlockPos.fromLong(nbt.getLong("SurveyTable"))
                 : null;
@@ -2675,17 +2994,6 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 ? BlockPos.fromLong(nbt.getLong("TransportHub"))
                 : null;
         hubGeneration = transportHub == null ? null : nbt.getUuid("TransportHubGeneration");
-        filter = CargoFilter.read(nbt, "DeliveryFilters", "DeliveryFilter", lookup);
-        returnCargoEnabled = nbt.getBoolean("DeliveryReturnEnabled");
-        returnFilter = CargoFilter.read(nbt, "DeliveryReturnFilters", "DeliveryReturnFilter", lookup);
-        pendingDestination = nbt.contains("PendingDestination", NbtElement.LONG_TYPE)
-                        && nbt.containsUuid("PendingDestinationGeneration")
-                ? BlockPos.fromLong(nbt.getLong("PendingDestination"))
-                : null;
-        pendingDestinationGeneration = pendingDestination == null ? null : nbt.getUuid("PendingDestinationGeneration");
-        pendingClear = nbt.getBoolean("PendingClear");
-        paused = nbt.getBoolean("Paused");
-        returnAllRequested = nbt.getBoolean("ReturnAllRequested") || nbt.getBoolean("ReturnRequested");
         deliveredTrips = Math.max(0, nbt.getInt("DeliveredTrips"));
         depositTicks = Math.clamp(nbt.getInt("DepositTicks"), 0, 20);
         journeys.clear();
@@ -2724,12 +3032,15 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         BlockPos home = legacy ? pos : BlockPos.fromLong(nbt.getLong("HomeBerth"));
         if (home.getY() != pos.getY() || home.getManhattanDistance(pos) > 2) return null;
         Journey j = new Journey(nbt.getUuid(legacy ? "DeliveryBoat" : "Boat"), home);
+        // Boats saved before stops had several routes all ran the first.
+        j.line = Math.clamp(nbt.getInt("Route"), 0, MAX_ROUTES - 1);
+        BlockPos destination = line(j).destination;
         j.arrival = nbt.contains("ArrivalBerth", NbtElement.LONG_TYPE)
                 ? BlockPos.fromLong(nbt.getLong("ArrivalBerth"))
                 : destination;
         if (j.arrival != null
                 && (destination == null
-                        || j.arrival.getY() != pos.getY()
+                        || j.arrival.getY() != destination.getY()
                         || j.arrival.getManhattanDistance(destination) > 2)) j.arrival = destination;
         try {
             j.phase = Phase.valueOf(nbt.getString("DeliveryPhase"));
@@ -2800,7 +3111,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                 : null;
         if ((j.phase == Phase.OUTBOUND || j.phase == Phase.RETURNING || j.phase == Phase.RETURN_LOADING)
                 && j.trip == null) {
-            paused = true;
+            line(j).paused = true;
             j.status = Status.ROUTE_BLOCKED;
         }
         return j;
@@ -2817,6 +3128,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             "Destination",
             "DestinationGeneration",
             "DestinationName",
+            "ExtraRoutes",
             "SurveyTable",
             "DeliveryFilter",
             "Paused",

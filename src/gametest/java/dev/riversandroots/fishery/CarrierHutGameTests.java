@@ -30,7 +30,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.GameMode;
 
-/** Carrier's Huts: real placement against a depot, hired Coglings walking both ways, and hub management. */
+/** Porter Huts: real placement against a depot, hired Coglings walking both ways, and hub management. */
 public final class CarrierHutGameTests implements FabricGameTest {
     private static final int FLAGS = Block.FORCE_STATE | Block.NOTIFY_LISTENERS;
 
@@ -510,7 +510,7 @@ public final class CarrierHutGameTests implements FabricGameTest {
                 buffer.release();
             }
             test.assertTrue(refused, "A sample from outside the player's inventory is refused");
-            player.networkHandler.disconnect(Text.literal("Carrier's Hut hub fixture complete"));
+            player.networkHandler.disconnect(Text.literal("Porter Hut hub fixture complete"));
             test.complete();
         });
     }

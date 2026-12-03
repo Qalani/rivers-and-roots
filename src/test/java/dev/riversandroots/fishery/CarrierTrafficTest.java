@@ -7,7 +7,7 @@ import java.util.Random;
 import net.minecraft.util.math.Vec3d;
 import org.junit.jupiter.api.Test;
 
-/** How a Carrier's Hut Cogling finds its way round another one standing between it and where it is going. */
+/** How a Porter Hut Cogling finds its way round another one standing between it and where it is going. */
 class CarrierTrafficTest {
     /** Centre-to-centre distance, along an axis, at which two Coglings' collision boxes stop overlapping. */
     private static final double TOUCH = 2 * CarrierTraffic.HALF - CarrierTraffic.MARGIN;

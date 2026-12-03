@@ -36,12 +36,17 @@ public record TransportActionPayload(
              * Sets one sample slot of the source's own cargo filter from the player's inventory slot in
              * {@code hotbarSlot} (0–35), or clears it with -1. {@code sampleSlot} 0–5 is Send, 6–11 Bring back.
              */
-            SAMPLE = 12;
+            SAMPLE = 12,
+            /**
+             * Shows another of the source's routes, numbered from 0 in {@code sampleSlot}; every later command for
+             * that stop edits the route shown. The choice is this player's own and lasts while the hub is open.
+             */
+            ROUTE = 13;
     /** Inventory slots a sample may be copied from: the hotbar and the three main rows. */
     public static final int INVENTORY_SLOTS = 36, SAMPLE_SLOTS = 12;
 
     public static final UUID NONE = new UUID(0, 0);
-    public static final Id<TransportActionPayload> ID = new Id<>(RiversAndRoots.id("transport_action_v3"));
+    public static final Id<TransportActionPayload> ID = new Id<>(RiversAndRoots.id("transport_action_v4"));
     public static final PacketCodec<RegistryByteBuf, TransportActionPayload> CODEC = PacketCodec.of(
             (p, b) -> {
                 b.writeUuid(p.session);
@@ -65,7 +70,7 @@ public record TransportActionPayload(
                 UUID destinationId = b.readUuid(), boat = b.readUuid();
                 int slot = b.readVarInt(), sample = b.readVarInt();
                 if (action < 0
-                        || action > SAMPLE
+                        || action > ROUTE
                         || slot < -1
                         || slot >= (action == SAMPLE ? INVENTORY_SLOTS : 9)
                         || sample < 0

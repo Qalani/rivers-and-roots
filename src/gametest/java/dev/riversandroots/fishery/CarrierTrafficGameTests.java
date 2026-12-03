@@ -25,7 +25,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 
-/** Carrier's Hut Coglings in each other's way, and in a player's: they make room, pass, wait and never walk through. */
+/** Porter Hut Coglings in each other's way, and in a player's: they make room, pass, wait and never walk through. */
 public final class CarrierTrafficGameTests implements FabricGameTest {
     private static ChestBlockEntity chest(TestContext test, int x, int z, Direction facing) {
         BlockPos pos = test.getAbsolutePos(new BlockPos(x, 2, z));

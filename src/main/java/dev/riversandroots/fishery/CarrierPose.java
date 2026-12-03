@@ -11,7 +11,7 @@ import net.minecraft.util.Rarity;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * How a Carrier's Hut Cogling carries what it holds, chosen from the stack and the Cogling's personality. The
+ * How a Porter Hut Cogling carries what it holds, chosen from the stack and the Cogling's personality. The
  * choice is a pure function of the item, its count, the personality and the Cogling's id, so every client draws
  * the same Cogling the same way on every trip with the same load.
  */

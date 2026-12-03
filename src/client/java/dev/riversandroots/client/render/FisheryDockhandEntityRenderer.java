@@ -62,7 +62,7 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
             float lift = social.heightPixels() + idle.heightPixels() * k;
             boolean folded = idle.folded() && k > .9F;
             var handover = FisherySocialRender.handover(worker, delta);
-            // A Carrier's Hut Cogling walks with its load in one of its carrying poses instead of at arm's length,
+            // A Porter Hut Cogling walks with its load in one of its carrying poses instead of at arm's length,
             // and keeps it there through a wave or a squabble; only passing the load over holds it out in front.
             ItemStack load = worker.carriedStack();
             boolean passing = worker.socialActive() && worker.socialType() == FisherySocialState.PASS_LOAD;

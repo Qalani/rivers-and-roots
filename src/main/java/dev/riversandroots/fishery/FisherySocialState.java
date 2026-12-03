@@ -25,7 +25,7 @@ public final class FisherySocialState {
             SHRUG = 7,
             SHOW_CATCH = 8,
             HANDOFF = 9,
-            // Carrier's Hut traffic: asking for room and every way of giving it.
+            // Porter Hut traffic: asking for room and every way of giving it.
             MAKE_WAY = 10,
             STEP_ASIDE = 11,
             HUG = 12,
@@ -360,7 +360,7 @@ public final class FisherySocialState {
         cooldown = 0;
         if (!root.contains("FisherySocial", NbtElement.COMPOUND_TYPE)) return;
         NbtCompound nbt = root.getCompound("FisherySocial");
-        // Saves before the Carrier's Hut gestures packed four type bits, one role bit and two variant bits.
+        // Saves before the Porter Hut gestures packed four type bits, one role bit and two variant bits.
         int event = nbt.getInt("Event");
         boolean current = nbt.contains("Type", NbtElement.INT_TYPE);
         int type = current ? nbt.getInt("Type") : event & 15;

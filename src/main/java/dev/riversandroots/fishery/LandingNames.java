@@ -44,7 +44,7 @@ public final class LandingNames {
     static final List<String> KINDS = List.of("Landing", "Wharf", "Quay", "Staithe", "Jetty", "Moorings");
     /** Wagon Depots stand on open ground, so their names say so: Heron Yard, Willow Halt. */
     static final List<String> ROAD_KINDS = List.of("Depot", "Yard", "Halt", "Cross", "Stand", "Waystation");
-    /** Carrier's Huts are small shelters for the Coglings who carry goods on foot: Heron Bothy, Willow Hut. */
+    /** Porter Huts are small shelters for the Coglings who carry goods on foot: Heron Bothy, Willow Hut. */
     static final List<String> HUT_KINDS = List.of("Hut", "Bothy", "Shed", "Lodge", "Cabin", "Shelter");
 
     /** Places and kinds both advance, so neighbours differ in both words; coprime with every list size. */
@@ -79,7 +79,7 @@ public final class LandingNames {
         return pick(seed, taken, land ? ROAD_KINDS : KINDS);
     }
 
-    /** As {@link #pick(long, Set)}, with a Carrier's Hut name. */
+    /** As {@link #pick(long, Set)}, with a Porter Hut name. */
     public static String pickHut(long seed, Set<String> taken) {
         return pick(seed, taken, HUT_KINDS);
     }

@@ -66,7 +66,7 @@ The **depot itself is the central bay**. Hitching Posts add side bays exactly li
 | Cargo Store | `(0, 0, 1)` |
 | Loading Crane | `(0, 1, 1)` |
 
-Posts must face the same way as the depot, and an outer post needs the inner one. Each connected post adds one bay, for five in all. Each bay needs drivable ground in front of it. Right-click a post to check it is connected. The depot worker walks across the posts' decks to reach wagons in side bays.
+Posts must face the same way as the depot, and an outer post needs the inner one. Each connected post adds one bay, for five in all, and **opens one more route**: a depot with two posts can send wagons to three different depots, each route with its own samples and switches. The depot menu's **Route ▸** button and the hub's route button pick which one you are editing, exactly as for [landings with docks](RIVER_DELIVERIES.md#several-routes-from-one-landing). Each bay needs drivable ground in front of it. Right-click a post to check it is connected. The depot worker walks across the posts' decks to reach wagons in side bays.
 
 ## Turning a depot
 

@@ -14,7 +14,7 @@ public final class FisheryDockhandModels {
     public static final Identifier FOLDED_ARMS = RiversAndRoots.id("block/fishery_dockhand_folded_arms");
 
     public static final Identifier EYELID = RiversAndRoots.id("block/fishery_dockhand_eyelid");
-    /** Carrier's Hut props: a tied sack, a woven basket and a shoulder yoke, each centred on its own origin. */
+    /** Porter Hut props: a tied sack, a woven basket and a shoulder yoke, each centred on its own origin. */
     public static final Identifier SACK = RiversAndRoots.id("block/carrier_sack");
 
     public static final Identifier BASKET = RiversAndRoots.id("block/carrier_basket");
