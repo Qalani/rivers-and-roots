@@ -489,6 +489,13 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         return primary() == null ? List.of() : List.copyOf(primary().route);
     }
 
+    /** The corners of the road the first wagon is driving this trip, or empty (no trip, a skiff, or an older trip). */
+    public List<Integer> road() {
+        return primary() == null || primary().trip == null
+                ? List.of()
+                : primary().trip.road();
+    }
+
     public float travelTicks() {
         return primary() == null ? 0 : primary().progress;
     }
@@ -1469,7 +1476,9 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.status = Status.ROUTE_BLOCKED;
             return;
         }
-        j.trip = FisheryTrip.delivery(j.route, server.getRandom().nextLong());
+        // A wagon drives a road pulled straight across the ground its wheels can use, not the route's staircase.
+        j.trip = FisheryTrip.delivery(
+                j.route, server.getRandom().nextLong(), land() ? WagonRoad.plan(server, j.route) : List.of());
         j.progress = 0;
         j.phase = Phase.OUTBOUND;
         j.outwardCargo = !boat.isEmpty();
@@ -1506,12 +1515,12 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         if (berth == null || !landing.canDock(boat.getUuid(), berth)) return false;
         boat.bindDelivery(pos, berth, generation);
         Vec3d mooring = landing.mooringPosition(berth);
-        if (boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12) return true;
+        float yaw = FisheryFleet.yaw(landing.launchFacing());
+        // A wagon is only docked once it has also swung round to face out of the bay.
+        if (boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12 && boat.facing(yaw)) return true;
         boolean reached = boat.drivePose(
-                new FisheryAnimation.Pose(
-                        mooring, FisheryFleet.yaw(landing.launchFacing()), boat.wheelAngle(1), 18, false, false, 0, 1),
-                true);
-        return reached && boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12;
+                new FisheryAnimation.Pose(mooring, yaw, boat.wheelAngle(1), 18, false, false, 0, 1), true);
+        return reached && boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12 && boat.facing(yaw);
     }
 
     private void travel(ServerWorld server, Journey j, FisherySkiffEntity boat, boolean returning) {
@@ -2602,6 +2611,10 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             t.putInt("Pause", j.trip.pauseTicks());
             t.putInt("Fishing", j.trip.fishingTicks());
             t.putInt("Return", j.trip.returnTicks());
+            if (!j.trip.road().isEmpty())
+                t.putIntArray(
+                        "Road",
+                        j.trip.road().stream().mapToInt(Integer::intValue).toArray());
             t.putFloat("Progress", j.progress);
             nbt.put("DeliveryTrip", t);
         }
@@ -2676,8 +2689,9 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             BlockPos berth = BlockPos.fromLong(n.getLong("Berth")), source = BlockPos.fromLong(n.getLong("Source"));
             if (berth.getY() != pos.getY()
                     || berth.getManhattanDistance(pos) > 2
-                    || source.getY() != pos.getY()
-                    || source.getManhattanDistance(pos) > 324) continue;
+                    // Wagon depots may stand at different heights; a Range Tower doubles the reach.
+                    || !land() && source.getY() != pos.getY()
+                    || LandRoutes.horizontal(source, pos) > RiverDeliveryRoute.MAX_STEPS + 4) continue;
             UUID id = n.getUuid("Boat");
             incoming.put(id, new Incoming(id, source, n.getUuid("Generation"), berth));
         }
@@ -2732,8 +2746,13 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         if (points.length >= 2 && points.length <= RiverDeliveryRoute.MAX_STEPS + 1) {
             for (long encoded : points) {
                 BlockPos p = BlockPos.fromLong(encoded);
-                if (p.getY() != pos.getY()
-                        || !restored.isEmpty() && restored.getLast().getManhattanDistance(p) != 1) {
+                // A river route stays on one water level; a wagon road climbs or drops a block at a time.
+                boolean step = restored.isEmpty()
+                        || (land()
+                                ? LandRoutes.horizontal(restored.getLast(), p) == 1
+                                        && Math.abs(restored.getLast().getY() - p.getY()) <= 1
+                                : restored.getLast().getManhattanDistance(p) == 1);
+                if (!land() && p.getY() != pos.getY() || !step) {
                     restored.clear();
                     break;
                 }
@@ -2752,7 +2771,8 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
                     t.getInt("PauseAfter"),
                     t.getInt("Pause"),
                     t.getInt("Fishing"),
-                    t.getInt("Return"));
+                    t.getInt("Return"),
+                    java.util.Arrays.stream(t.getIntArray("Road")).boxed().toList());
             float progress = t.getFloat("Progress");
             j.progress = Float.isFinite(progress) ? Math.clamp(progress, 0, j.trip.returnEnd()) : 0;
         }

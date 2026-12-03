@@ -508,6 +508,11 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     /** Only a loaded server owner drives movement. Vanilla entity packets interpolate this position on clients. */
     /** Per-tick speed cap of a working delivery hull; above the planned cruise's eased peak (1.09 x 0.14). */
     static final double DELIVERY_CRUISE_STEP = .16;
+    /**
+     * A wagon turns on its wheels, never through a heading in one tick: where its pose changes facing at once (the
+     * depot's own facing on arrival, the way home on leaving) it swings round at this many degrees a tick instead.
+     */
+    static final float WAGON_TURN_RATE = 12;
 
     public boolean drivePose(FisheryAnimation.Pose pose, boolean docked) {
         if (!(getWorld() instanceof ServerWorld world) || !isAlive() || !hasCrew()) return false;
@@ -579,9 +584,11 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         double rolled = next.subtract(getPos()).horizontalLength();
         setPosition(settle(world, next));
         routeOffset = nextOffset;
-        setYaw(pose.yaw());
-        setBodyYaw(pose.yaw());
-        setHeadYaw(pose.yaw());
+        float yaw = finite(pose.yaw(), getYaw());
+        if (isWagon()) yaw = turnToward(getYaw(), yaw, WAGON_TURN_RATE);
+        setYaw(yaw);
+        setBodyYaw(yaw);
+        setHeadYaw(yaw);
         setVelocity(Vec3d.ZERO);
         // A wagon's wheels turn with the ground actually covered; a skiff's paddles follow the voyage curve.
         dataTracker.set(
@@ -595,6 +602,15 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         dataTracker.set(DOCKED, docked && reached && routeOffset.horizontalLengthSquared() < .01);
         updateMooring();
         return reached;
+    }
+
+    static float turnToward(float from, float to, float rate) {
+        return from + MathHelper.clamp(MathHelper.wrapDegrees(to - from), -rate, rate);
+    }
+
+    /** True once a wagon has swung round to face the way it was told to; a skiff faces it at once. */
+    public boolean facing(float yaw) {
+        return !isWagon() || Math.abs(MathHelper.wrapDegrees(getYaw() - yaw)) < .5F;
     }
 
     /** A final curve point can fall inside a neighbour already tied to the dock row. That point is

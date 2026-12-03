@@ -13,7 +13,8 @@ public record FisheryTrip(
         int pauseAfterTicks,
         int pauseTicks,
         int fishingTicks,
-        int returnTicks) {
+        int returnTicks,
+        List<Integer> road) {
     /** Distance from the landing remains basin-scaled; harmless local loops add travelled steps. */
     public static final int MAX_EXCURSION = 200;
 
@@ -29,6 +30,20 @@ public record FisheryTrip(
         pauseTicks = Math.clamp(pauseTicks, 0, 240);
         fishingTicks = Math.clamp(fishingTicks, 160, 800);
         returnTicks = Math.clamp(returnTicks, 120, 16_000);
+        road = road != null && WagonRoad.valid(road, route.size()) ? List.copyOf(road) : List.of();
+    }
+
+    /** A trip that follows its route cell by cell: every fishing voyage, every skiff delivery. */
+    public FisheryTrip(
+            List<BlockPos> route,
+            long seed,
+            int departure,
+            int outwardTicks,
+            int pauseAfterTicks,
+            int pauseTicks,
+            int fishingTicks,
+            int returnTicks) {
+        this(route, seed, departure, outwardTicks, pauseAfterTicks, pauseTicks, fishingTicks, returnTicks, List.of());
     }
 
     public int outwardEnd() {
@@ -59,10 +74,21 @@ public record FisheryTrip(
      * ({@link FisherySkiffEntity#DELIVERY_CRUISE_STEP}) can always follow, so the voyage clock never waits on it.
      */
     public static FisheryTrip delivery(List<BlockPos> route, long seed) {
+        return delivery(route, seed, List.of());
+    }
+
+    /**
+     * A cargo run along a {@link WagonRoad}: the same clock, timed by the length and bends of the road the wagon
+     * actually drives rather than the block-by-block route. An empty road times and drives the route itself.
+     */
+    public static FisheryTrip delivery(List<BlockPos> route, long seed, List<Integer> road) {
         Random random = new Random(seed);
-        double cost = Math.max(1, FisheryAnimation.travelCost(route, seed));
+        boolean paved = WagonRoad.valid(road, route.size());
+        double cost =
+                Math.max(1, paved ? FisheryAnimation.roadCost(route, road) : FisheryAnimation.travelCost(route, seed));
         int legTicks = (int) Math.ceil(cost / DELIVERY_CRUISE);
-        return new FisheryTrip(route, seed, random.nextInt(21), legTicks, legTicks / 2, 0, 160, legTicks);
+        return new FisheryTrip(
+                route, seed, random.nextInt(21), legTicks, legTicks / 2, 0, 160, legTicks, paved ? road : List.of());
     }
 
     public static FisheryTrip random(List<BlockPos> route, long seed) {
