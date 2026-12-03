@@ -7,3 +7,5 @@ Run the animal and fishery scripts from any working directory; their default out
 Each group's `sources.json` retains source hashes, licence URLs and original download links. The `processed.json` files document exact excerpt times, filters, gains and decoded levels. The source archives and the extracted archive members used by the edits are retained together.
 
 The scripts reproduce the edits. Ogg container stream serial numbers can vary on re-encoding, so decoded content is the relevant reproduction check; the manifest hashes identify the exact shipped files.
+
+`fishery/synth_whistle.py` makes the four Cogling whistles (`crew/whistle_1.ogg` to `whistle_4.ogg`) from scratch with NumPy and FFmpeg. They are original synthesis, not recordings, so they are MIT like the code; the script prints each clip's notes, seed, size and hash for `AUDIO_SOURCES.json`.

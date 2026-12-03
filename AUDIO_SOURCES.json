@@ -229,6 +229,16 @@
       "source_sha256": "2f9723be0147c32ea07db8ef7406229fb8f1a6ce8feabdf0dbf2dc5ee2aacd1a",
       "source_file": "art/audio/fishery/wood.7z",
       "retrieved": "2026-11-29"
+    },
+    {
+      "id": "cogling_whistle_synthesis",
+      "title": "Cogling whistles (original synthesis)",
+      "creator": "Rivers and Roots",
+      "source_url": "art/audio/fishery/synth_whistle.py",
+      "license": "MIT",
+      "license_url": "LICENSE",
+      "source_file": "art/audio/fishery/synth_whistle.py",
+      "note": "Synthesised for this mod: a gliding sine with growing vibrato, pitch-tracking breath noise and a faint second harmonic. No recording is sampled."
     }
   ],
   "clips": [
@@ -1733,18 +1743,230 @@
       "source_member_sha256": "a22c5cac675fa60aaff8d907acf7627f1e9dcc337798ff4eb34f2f8e7a4c9e2e",
       "bytes": 12464,
       "source_id": "water_splash_pack"
+    },
+    {
+      "path": "crew/whistle_1.ogg",
+      "source_id": "cogling_whistle_synthesis",
+      "notes": [
+        [
+          0,
+          1,
+          "t"
+        ],
+        [
+          2,
+          1,
+          "t"
+        ],
+        [
+          4,
+          1,
+          "t"
+        ],
+        [
+          7,
+          2,
+          "t"
+        ],
+        [
+          4,
+          1,
+          "s"
+        ],
+        [
+          2,
+          1,
+          "t"
+        ],
+        [
+          0,
+          3,
+          "t"
+        ]
+      ],
+      "tonic_hz": 1046.5,
+      "beat_seconds": 0.16,
+      "seed": 31,
+      "duration_seconds": 1.72,
+      "target_rms_dbfs": -24.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 12125,
+      "sha256": "833b5447ba55fa73c2177c3ddbfe08221e59cead6118e79804e48a1011d07c9d",
+      "file": "src/main/resources/assets/riversandroots/sounds/crew/whistle_1.ogg"
+    },
+    {
+      "path": "crew/whistle_2.ogg",
+      "source_id": "cogling_whistle_synthesis",
+      "notes": [
+        [
+          7,
+          1.5,
+          "t"
+        ],
+        [
+          4,
+          1,
+          "s"
+        ],
+        [
+          7,
+          1,
+          "t"
+        ],
+        [
+          9,
+          1,
+          "t"
+        ],
+        [
+          7,
+          1,
+          "s"
+        ],
+        [
+          4,
+          1,
+          "t"
+        ],
+        [
+          2,
+          2.5,
+          "~"
+        ]
+      ],
+      "tonic_hz": 1046.5,
+      "beat_seconds": 0.16,
+      "seed": 32,
+      "duration_seconds": 1.56,
+      "target_rms_dbfs": -24.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 10761,
+      "sha256": "bc13dad75d6c82594c9b26e9eca7ce23c866d9318332fa6036234d10f014d956",
+      "file": "src/main/resources/assets/riversandroots/sounds/crew/whistle_2.ogg"
+    },
+    {
+      "path": "crew/whistle_3.ogg",
+      "source_id": "cogling_whistle_synthesis",
+      "notes": [
+        [
+          -3,
+          0.5,
+          "t"
+        ],
+        [
+          9,
+          2,
+          "s"
+        ],
+        [
+          7,
+          1,
+          "t"
+        ],
+        [
+          5,
+          1,
+          "t"
+        ],
+        [
+          4,
+          1,
+          "t"
+        ],
+        [
+          2,
+          1,
+          "t"
+        ],
+        [
+          4,
+          2.5,
+          "t"
+        ]
+      ],
+      "tonic_hz": 1046.5,
+      "beat_seconds": 0.16,
+      "seed": 33,
+      "duration_seconds": 1.56,
+      "target_rms_dbfs": -24.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 11031,
+      "sha256": "b3c459b732845b8da289c99095cb86d0e6ddfed772521161d926c815b952733c",
+      "file": "src/main/resources/assets/riversandroots/sounds/crew/whistle_3.ogg"
+    },
+    {
+      "path": "crew/whistle_4.ogg",
+      "source_id": "cogling_whistle_synthesis",
+      "notes": [
+        [
+          0,
+          1,
+          "t"
+        ],
+        [
+          4,
+          1,
+          "t"
+        ],
+        [
+          7,
+          1,
+          "t"
+        ],
+        [
+          12,
+          2,
+          "t"
+        ],
+        [
+          11,
+          0.5,
+          "s"
+        ],
+        [
+          9,
+          1,
+          "t"
+        ],
+        [
+          11,
+          2.5,
+          "s"
+        ]
+      ],
+      "tonic_hz": 1046.5,
+      "beat_seconds": 0.16,
+      "seed": 34,
+      "duration_seconds": 1.56,
+      "target_rms_dbfs": -24.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 10345,
+      "sha256": "74be17e18c025518a074d2174ad044cd174fe97bdfd746bf512e0f2eb3eded11",
+      "file": "src/main/resources/assets/riversandroots/sounds/crew/whistle_4.ogg"
     }
   ],
   "processing": "Trimmed distinct takes/excerpts, mixed to mono, filtered, level adjusted, short fades, Vorbis encoding; selected foley lightly pitch adapted. See per-clip processing records.",
-  "representation": "Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling. Version 1.24 additionally references the player's vanilla Minecraft sound events, including pitched villager reactions. These Minecraft recordings are not bundled or relicensed.",
+  "representation": "Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling. Version 1.24 additionally references the player's vanilla Minecraft sound events, including pitched villager reactions. These Minecraft recordings are not bundled or relicensed. Cogling whistles are original synthesis (art/audio/fishery/synth_whistle.py) and are MIT like the code.",
   "formats": {
     "codec": "Vorbis",
     "channels": 1,
     "sample_rate": 44100
   },
-  "total_clips": 64,
-  "total_audio_bytes": 734006,
-  "registered_sound_events": 53,
+  "total_clips": 68,
+  "total_audio_bytes": 778268,
+  "registered_sound_events": 54,
   "vanilla_event_references": {
     "minecraft": "1.21.1",
     "note": "Event references only; Minecraft recordings are not redistributed in this mod. Event pitch scales playback rate and pitch together.",

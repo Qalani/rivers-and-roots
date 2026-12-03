@@ -896,5 +896,26 @@
         "attenuation_distance": 7
       }
     ]
+  },
+  "entity.fishery_crew.whistle": {
+    "subtitle": "subtitles.riversandroots.fishery_crew.whistle",
+    "sounds": [
+      {
+        "name": "riversandroots:crew/whistle_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "riversandroots:crew/whistle_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "riversandroots:crew/whistle_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "riversandroots:crew/whistle_4",
+        "attenuation_distance": 12
+      }
+    ]
   }
 }
