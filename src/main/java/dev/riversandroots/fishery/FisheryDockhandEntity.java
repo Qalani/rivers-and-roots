@@ -53,6 +53,10 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private static final TrackedData<Boolean> HANDOVER_GIVING =
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+    /** Set for a Carrier's Hut Cogling, so the client draws its walking carry poses. */
+    private static final TrackedData<Boolean> PORTER =
+            DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
     private static final FisherySocialState.Keys SOCIAL = FisherySocialState.register(FisheryDockhandEntity.class);
     private final FisherySocialState social = new FisherySocialState(this, SOCIAL);
     private static final FisheryCrewIdentity.Keys CREW = FisheryCrewIdentity.register(FisheryDockhandEntity.class);
@@ -89,6 +93,9 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
     /** Idle gestures: the same world-clock plan on both sides; the client fades poses, the server voices them. */
     private final FisheryIdleAnimation.Clock idleClock = new FisheryIdleAnimation.Clock();
 
+    @Nullable
+    private CarrierPorter porter;
+
     public FisheryDockhandEntity(EntityType<? extends PathAwareEntity> type, World world) {
         super(type, world);
         setPersistent();
@@ -113,6 +120,7 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         builder.add(CARGO, ItemStack.EMPTY);
         builder.add(WALKING_NOW, false);
         builder.add(HANDOVER_GIVING, false);
+        builder.add(PORTER, false);
         SOCIAL.initialize(builder);
         CREW.initialize(builder);
     }
@@ -257,6 +265,53 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
 
     public boolean isDeliveryWorker() {
         return deliveryWorker;
+    }
+
+    /** True for a Carrier's Hut Cogling, on both sides. */
+    public boolean isPorter() {
+        return dataTracker.get(PORTER);
+    }
+
+    /** The server-side trip of a Carrier's Hut Cogling, or null for any other Cogling. */
+    @Nullable
+    public CarrierPorter porter() {
+        return porter;
+    }
+
+    /** Binds a newly hired Carrier's Hut Cogling and stands it on the doorstep. */
+    public void bindPorter(BlockPos hut, UUID generation, int slot, Vec3d home) {
+        owner = hut.toImmutable();
+        fleet = generation;
+        deliveryWorker = false;
+        porter = new CarrierPorter(owner, generation, slot);
+        dataTracker.set(PORTER, true);
+        setPersistent();
+        setPosition(home);
+    }
+
+    void carry(ItemStack stack) {
+        setCargo(stack);
+    }
+
+    void act(int state) {
+        setActivity(state);
+    }
+
+    void turnTo(Vec3d target) {
+        face(target);
+    }
+
+    /** One walking step for a porter: moves, faces the way ahead and patters. */
+    void stepTo(Vec3d next, Vec3d look) {
+        double moved = next.squaredDistanceTo(getPos());
+        face(look);
+        setPosition(next);
+        dataTracker.set(WALKING_NOW, true);
+        social.audio().footstep(moved);
+    }
+
+    FisheryCrewAudio audio() {
+        return social.audio();
     }
 
     boolean readyForSocial() {
@@ -499,6 +554,10 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         if (owner == null || fleet == null) return;
         // The worker never force-loads its owner. Pausing also preserves a mid-walk carried stack.
         if (!FisheryUpgrades.loaded(world, owner)) return;
+        if (porter != null) {
+            tickPorter(world);
+            return;
+        }
         if (deliveryWorker) {
             tickDeliveryWorker(world);
             return;
@@ -635,6 +694,17 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
                         0,
                         0);
         } else social.audio().idleGesture(FisheryIdleAnimation.cue(moment.fidget(), moment.variant(), elapsed));
+    }
+
+    private void tickPorter(ServerWorld world) {
+        var hut = CarrierHutBlockEntity.loaded(world, owner);
+        if (hut == null || !fleet.equals(hut.generationId()) || !hut.ownsPorter(getUuid())) {
+            if (++missingOwnerTicks >= 80) retireWithCargo();
+            return;
+        }
+        missingOwnerTicks = 0;
+        porter.tick(world, this, hut);
+        social.audio().idle(activity() == IDLE && !hasCargo() && !social.active() && hurtTime == 0);
     }
 
     private void tickDeliveryWorker(ServerWorld world) {
@@ -943,7 +1013,11 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
                 player.sendMessage(
                         Text.literal(getCrewNickname() + " · "
                                 + getCrewPersonality().label() + " · " + Math.round(getHealth()) + "/12 health · "
-                                + (isBusy() ? "Collecting the boats' catches." : "Waiting for a returning skiff.")),
+                                + (porter != null
+                                        ? isBusy() ? "Carrying for the hut." : "Waiting on the doorstep for cargo."
+                                        : isBusy()
+                                                ? "Collecting the boats' catches."
+                                                : "Waiting for a returning skiff.")),
                         true);
                 social.audio().play(FisheryCrewAudio.Cue.GREETING, .22F, false);
             }
@@ -1019,6 +1093,7 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         social.write(nbt);
         crew.write(nbt);
         nbt.putBoolean("DeliveryWorker", deliveryWorker);
+        if (porter != null) nbt.put("CarrierPorter", porter.write());
         nbt.putBoolean("DeliveryWalking", deliveryWalking);
         nbt.putBoolean("DeliveryEdge", deliveryEdge);
         nbt.putBoolean("CrewReturned", crewReturned);
@@ -1062,6 +1137,10 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         social.read(nbt);
         crew.read(nbt);
         deliveryWorker = nbt.getBoolean("DeliveryWorker");
+        porter = nbt.contains("CarrierPorter", NbtElement.COMPOUND_TYPE)
+                ? CarrierPorter.read(nbt.getCompound("CarrierPorter"))
+                : null;
+        dataTracker.set(PORTER, porter != null);
         deliveryWalking = nbt.getBoolean("DeliveryWalking");
         deliveryEdge = nbt.getBoolean("DeliveryEdge");
         crewReturned = nbt.getBoolean("CrewReturned");

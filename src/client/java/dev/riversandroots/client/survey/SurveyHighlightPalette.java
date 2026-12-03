@@ -16,6 +16,8 @@ public final class SurveyHighlightPalette {
     public static final int AMBER = 0xE7B66F;
     /** Available overland wagon routes: a deeper road amber, clearly apart from the gold selection. */
     public static final int ROAD = 0xE0904F;
+    /** Carrier's Hut footpaths: a pale moss green, apart from both rivers and roads. */
+    public static final int FOOTPATH = 0xB7D98A;
 
     private SurveyHighlightPalette() {}
 

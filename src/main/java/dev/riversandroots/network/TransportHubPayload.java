@@ -2,6 +2,7 @@ package dev.riversandroots.network;
 
 import dev.riversandroots.RiversAndRoots;
 import java.util.*;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.packet.CustomPayload;
@@ -28,13 +29,17 @@ public record TransportHubPayload(
         long routesRevision)
         implements CustomPayload {
     public static final int MAX_LANDINGS = 32,
+            /** Carrier's Huts listed after the landings and depots; they never take part in route planning. */
+            MAX_HUTS = 16,
+            MAX_STOPS = MAX_LANDINGS + MAX_HUTS,
             MAX_BOATS = 160,
             MAX_WATER = 2048,
             MAX_ROUTE = 641,
             MAX_CANDIDATES = 496,
-            MAX_REASONS = 1024;
+            MAX_REASONS = 1024,
+            MAX_SAMPLES = 6;
     // Distinct capability: older clients receive update guidance, never a shifted packet layout.
-    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v4"));
+    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v5"));
 
     public record LandingView(
             BlockPos pos,
@@ -53,7 +58,12 @@ public record TransportHubPayload(
             List<BlockPos> route,
             boolean returnCargoEnabled,
             String returnFilter,
-            boolean land) {
+            int kind,
+            List<ItemStack> sendSamples,
+            List<ItemStack> returnSamples) {
+        /** River Delivery Landing, Wagon Depot and Carrier's Hut stops; routes only join stops of one kind. */
+        public static final int WATER = 0, LAND = 1, WALK = 2;
+
         public LandingView {
             pos = pos.toImmutable();
             destination = destination.toImmutable();
@@ -61,6 +71,71 @@ public record TransportHubPayload(
             filter = shorten(filter, 120);
             returnFilter = shorten(returnFilter, 120);
             route = List.copyOf(route.subList(0, Math.min(MAX_ROUTE, route.size())));
+            if (kind < WATER || kind > WALK) throw new IllegalArgumentException("Invalid transport stop kind");
+            sendSamples = samples(sendSamples);
+            returnSamples = samples(returnSamples);
+        }
+
+        /** A stop with only its cargo descriptions, as older callers and tests build it. */
+        public LandingView(
+                BlockPos pos,
+                UUID generation,
+                String name,
+                int status,
+                int range,
+                int berths,
+                int assigned,
+                boolean worker,
+                boolean paused,
+                boolean canClear,
+                boolean hasDestination,
+                BlockPos destination,
+                String filter,
+                List<BlockPos> route,
+                boolean returnCargoEnabled,
+                String returnFilter,
+                boolean land) {
+            this(
+                    pos,
+                    generation,
+                    name,
+                    status,
+                    range,
+                    berths,
+                    assigned,
+                    worker,
+                    paused,
+                    canClear,
+                    hasDestination,
+                    destination,
+                    filter,
+                    route,
+                    returnCargoEnabled,
+                    returnFilter,
+                    land ? LAND : WATER,
+                    List.of(),
+                    List.of());
+        }
+
+        private static List<ItemStack> samples(List<ItemStack> stacks) {
+            return stacks.stream()
+                    .filter(stack -> !stack.isEmpty())
+                    .limit(MAX_SAMPLES)
+                    .map(stack -> stack.copyWithCount(1))
+                    .toList();
+        }
+
+        public boolean land() {
+            return kind == LAND;
+        }
+
+        public boolean walk() {
+            return kind == WALK;
+        }
+
+        /** Whether a route may join this stop to the other: never across kinds. */
+        public boolean pairs(LandingView other) {
+            return kind == other.kind;
         }
 
         public LandingView(
@@ -208,7 +283,7 @@ public record TransportHubPayload(
         progress = Math.clamp(progress, 0, 100);
         notice = shorten(notice, 800);
         water = List.copyOf(water.subList(0, Math.min(MAX_WATER, water.size())));
-        landings = List.copyOf(landings.subList(0, Math.min(MAX_LANDINGS, landings.size())));
+        landings = List.copyOf(landings.subList(0, Math.min(MAX_STOPS, landings.size())));
         boats = List.copyOf(boats.subList(0, Math.min(MAX_BOATS, boats.size())));
         candidates = List.copyOf(candidates.subList(0, Math.min(MAX_CANDIDATES, candidates.size())));
         routesTotal = Math.clamp(routesTotal, 0, MAX_CANDIDATES);
@@ -264,6 +339,17 @@ public record TransportHubPayload(
     private static List<BlockPos> positions(RegistryByteBuf b, int max) {
         List<BlockPos> list = new ArrayList<>();
         for (int n = count(b, max); n > 0; n--) list.add(b.readBlockPos());
+        return list;
+    }
+
+    private static void samples(RegistryByteBuf b, List<ItemStack> samples) {
+        b.writeVarInt(samples.size());
+        for (var stack : samples) ItemStack.PACKET_CODEC.encode(b, stack);
+    }
+
+    private static List<ItemStack> samples(RegistryByteBuf b) {
+        List<ItemStack> list = new ArrayList<>();
+        for (int n = count(b, MAX_SAMPLES); n > 0; n--) list.add(ItemStack.PACKET_CODEC.decode(b));
         return list;
     }
 
@@ -350,7 +436,9 @@ public record TransportHubPayload(
                     positions(b, l.route);
                     b.writeBoolean(l.returnCargoEnabled);
                     b.writeString(l.returnFilter, 120);
-                    b.writeBoolean(l.land);
+                    b.writeVarInt(l.kind);
+                    samples(b, l.sendSamples);
+                    samples(b, l.returnSamples);
                 }
                 Map<String, Integer> reasons = new LinkedHashMap<>();
                 for (var v : p.boats)
@@ -402,7 +490,7 @@ public record TransportHubPayload(
                 String notice = b.readString(800);
                 List<BlockPos> water = positions(b, MAX_WATER);
                 List<LandingView> landings = new ArrayList<>();
-                for (int n = count(b, MAX_LANDINGS); n > 0; n--) {
+                for (int n = count(b, MAX_STOPS); n > 0; n--) {
                     BlockPos pos = b.readBlockPos();
                     UUID id = b.readUuid();
                     String name = b.readString(120);
@@ -416,7 +504,8 @@ public record TransportHubPayload(
                     List<BlockPos> route = positions(b, MAX_ROUTE);
                     boolean returnCargoEnabled = b.readBoolean();
                     String returnFilter = b.readString(120);
-                    boolean land = b.readBoolean();
+                    int kind = count(b, LandingView.WALK);
+                    List<ItemStack> sendSamples = samples(b), returnSamples = samples(b);
                     landings.add(new LandingView(
                             pos,
                             id,
@@ -434,7 +523,9 @@ public record TransportHubPayload(
                             route,
                             returnCargoEnabled,
                             returnFilter,
-                            land));
+                            kind,
+                            sendSamples,
+                            returnSamples));
                 }
                 List<String> reasons = new ArrayList<>();
                 for (int n = count(b, MAX_REASONS); n > 0; n--) reasons.add(b.readString(120));

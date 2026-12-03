@@ -1,0 +1,167 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "hanging_rope_west_0",
+      "from": [
+        -0.2,
+        0,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        4.6,
+        0.2
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "hanging_rope_east_0",
+      "from": [
+        -0.2,
+        0,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        4.6,
+        0.2
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "hanging_rope_down_0",
+      "from": [
+        -0.2,
+        0,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        4.6,
+        0.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "hanging_rope_up_0",
+      "from": [
+        -0.2,
+        0,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        4.6,
+        0.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "hanging_rope_north_0",
+      "from": [
+        -0.2,
+        0,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        4.6,
+        0.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "hanging_rope_south_0",
+      "from": [
+        -0.2,
+        0,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        4.6,
+        0.2
+      ],
+      "faces": {
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.4,
+            4.6
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -69,6 +69,9 @@ public final class RiversAndRootsClient implements ClientModInitializer {
                 dev.riversandroots.fishery.RiverDeliveryContent.SCREEN_HANDLER, RiverDeliveryScreen::new);
         net.minecraft.client.gui.screen.ingame.HandledScreens.register(
                 dev.riversandroots.fishery.TransportSkiffModules.SCREEN_HANDLER, TransportSkiffScreen::new);
+        net.minecraft.client.gui.screen.ingame.HandledScreens.register(
+                dev.riversandroots.fishery.CarrierContent.SCREEN_HANDLER,
+                dev.riversandroots.client.survey.CarrierHutScreen::new);
         net.minecraft.client.render.block.entity.BlockEntityRendererFactories.register(
                 dev.riversandroots.fishery.FisheryContent.BLOCK_ENTITY,
                 dev.riversandroots.client.render.SustainableFisheryRenderer::new);
@@ -118,7 +121,10 @@ public final class RiversAndRootsClient implements ClientModInitializer {
                                 payload, context.client())));
         ClientPlayNetworking.registerGlobalReceiver(
                 dev.riversandroots.network.LandingNamePayload.ID,
-                (payload, context) -> context.client().execute(() -> RiverDeliveryScreen.acceptName(payload)));
+                (payload, context) -> context.client().execute(() -> {
+                    RiverDeliveryScreen.acceptName(payload);
+                    dev.riversandroots.client.survey.CarrierHutScreen.accept(payload);
+                }));
         ClientPlayNetworking.registerGlobalReceiver(
                 dev.riversandroots.network.LandingRoutePayload.ID,
                 (payload, context) -> context.client().execute(() -> RiverDeliveryScreen.acceptRoute(payload)));

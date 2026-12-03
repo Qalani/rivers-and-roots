@@ -1,0 +1,644 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "basket_floor",
+      "from": [
+        -2.6,
+        0,
+        -2.2
+      ],
+      "to": [
+        2.6,
+        0.6,
+        2.2
+      ],
+      "faces": {
+        "west": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            4.4,
+            0.6
+          ]
+        },
+        "east": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            4.4,
+            0.6
+          ]
+        },
+        "down": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.2,
+            4.4
+          ]
+        },
+        "up": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.2,
+            4.4
+          ]
+        },
+        "north": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.2,
+            0.6
+          ]
+        },
+        "south": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.2,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "basket_front",
+      "from": [
+        -2.8,
+        0,
+        -2.4
+      ],
+      "to": [
+        2.8,
+        4.6,
+        -1.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        },
+        "east": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        },
+        "down": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            0.5
+          ]
+        },
+        "north": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            4.6
+          ]
+        },
+        "south": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "basket_back",
+      "from": [
+        -2.8,
+        0,
+        1.9
+      ],
+      "to": [
+        2.8,
+        4.6,
+        2.4
+      ],
+      "faces": {
+        "west": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        },
+        "east": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        },
+        "down": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            0.5
+          ]
+        },
+        "north": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            4.6
+          ]
+        },
+        "south": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            5.6,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "basket_left",
+      "from": [
+        -2.8,
+        0,
+        -1.9
+      ],
+      "to": [
+        -2.3,
+        4.6,
+        1.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            3.8,
+            4.6
+          ]
+        },
+        "east": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            3.8,
+            4.6
+          ]
+        },
+        "down": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.8
+          ]
+        },
+        "north": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        },
+        "south": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "basket_right",
+      "from": [
+        2.3,
+        0,
+        -1.9
+      ],
+      "to": [
+        2.8,
+        4.6,
+        1.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            3.8,
+            4.6
+          ]
+        },
+        "east": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            3.8,
+            4.6
+          ]
+        },
+        "down": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.8
+          ]
+        },
+        "north": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        },
+        "south": {
+          "texture": "#basket",
+          "uv": [
+            0,
+            0,
+            0.5,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim_front",
+      "from": [
+        -3.0,
+        4.4,
+        -2.6
+      ],
+      "to": [
+        3.0,
+        5.0,
+        -1.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.7000000000000002
+          ]
+        },
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.7000000000000002
+          ]
+        },
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.5999999999999996
+          ]
+        },
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim_back",
+      "from": [
+        -3.0,
+        4.4,
+        1.9
+      ],
+      "to": [
+        3.0,
+        5.0,
+        2.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.7000000000000002
+          ]
+        },
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.7000000000000002
+          ]
+        },
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.5999999999999996
+          ]
+        },
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            6.0,
+            0.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim_left",
+      "from": [
+        -3.0,
+        4.4,
+        -1.9
+      ],
+      "to": [
+        -2.3,
+        5.0,
+        1.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            3.8,
+            0.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            3.8,
+            0.5999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            3.8
+          ]
+        },
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        },
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim_right",
+      "from": [
+        2.3,
+        4.4,
+        -1.9
+      ],
+      "to": [
+        3.0,
+        5.0,
+        1.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            3.8,
+            0.5999999999999996
+          ]
+        },
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            3.8,
+            0.5999999999999996
+          ]
+        },
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            3.8
+          ]
+        },
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        },
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0,
+            0,
+            0.7000000000000002,
+            0.5999999999999996
+          ]
+        }
+      }
+    }
+  ]
+}

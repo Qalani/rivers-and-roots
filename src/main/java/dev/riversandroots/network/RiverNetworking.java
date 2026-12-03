@@ -24,9 +24,12 @@ public final class RiverNetworking {
         PayloadTypeRegistry.playC2S().register(RenameLandingPayload.ID, RenameLandingPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(LandingNamePayload.ID, LandingNamePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(LandingRoutePayload.ID, LandingRoutePayload.CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(RenameLandingPayload.ID, (payload, context) -> context.server()
-                .execute(() ->
-                        dev.riversandroots.fishery.RiverDeliveryScreenHandler.handleRename(context.player(), payload)));
+        ServerPlayNetworking.registerGlobalReceiver(
+                RenameLandingPayload.ID, (payload, context) -> context.server().execute(() -> {
+                    // One rename message serves both menus; each checks it is the player's open menu.
+                    if (!dev.riversandroots.fishery.RiverDeliveryScreenHandler.handleRename(context.player(), payload))
+                        dev.riversandroots.fishery.CarrierHutScreenHandler.handleRename(context.player(), payload);
+                }));
     }
 
     public static void openJournal(ServerPlayerEntity player, String title, List<String> pages) {

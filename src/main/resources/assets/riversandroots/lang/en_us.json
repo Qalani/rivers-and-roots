@@ -175,7 +175,7 @@
   "item.riversandroots.fishery_skiff.crew_hint": "Seat a Cogling, then supply this fishing hull to a fishery berth.",
   "item.riversandroots.fishery_skiff.recover_hint": "Sneak-use an empty, unassigned skiff with a wooden shovel to pack it up.",
   "item.riversandroots.river_crew.skiff_hint": "Use on an empty skiff or wagon to seat this little Cogling.",
-  "item.riversandroots.river_crew.landing_hint": "Use on a fishery, Delivery Landing or Wagon Depot to hire its dockhand.",
+  "item.riversandroots.river_crew.landing_hint": "Use on a fishery, Delivery Landing, Wagon Depot or Carrier’s Hut to hire it as a dockhand or carrier.",
   "item.riversandroots.river_crew.identity_hint": "An individual clockwork Cogling with a lasting personality.",
   "item.riversandroots.river_waybill.route_hint": "Use a Transport Hub to plan routes.",
   "item.riversandroots.river_waybill.skiff_hint": "Existing routes remain available in the new hub.",
@@ -353,5 +353,10 @@
   "delivery.riversandroots.land_status_hint.23": "The receiving worker is loading the saved B → A cargo choice into the wagon, then it rolls home.",
   "delivery.riversandroots.land_status_hint.24": "These supplies came from the other end of this road and are kept here. Add fresh cargo, or remove and reinsert items to deliberately send them back.",
   "delivery.riversandroots.land_status_hint.25": "A route change or release is waiting for every wagon to come home and unload. Wagons finish the trip they are on first; a wagon still loading puts its cargo back.",
-  "delivery.riversandroots.land_status_hint.26": "The wagon has reached this stretch on its voyage clock, but the terrain there is not active. It carries on as soon as it is, for example when a player is nearby. Delivery chunk loading may be turned off, or the world's delivery chunk limit reached."
+  "delivery.riversandroots.land_status_hint.26": "The wagon has reached this stretch on its voyage clock, but the terrain there is not active. It carries on as soon as it is, for example when a player is nearby. Delivery chunk loading may be turned off, or the world's delivery chunk limit reached.",
+  "block.riversandroots.carrier_hut": "Carrier’s Hut",
+  "block.riversandroots.carrier_hut.hint_1": "Set its back against a fishery, Catch Store, Wagon Depot or depot Cargo Store.",
+  "block.riversandroots.carrier_hut.hint_2": "Right-click with Coglings to hire up to three carriers.",
+  "block.riversandroots.carrier_hut.hint_3": "Link it to another hut within 32 blocks, in its menu or at a Transport Hub.",
+  "block.riversandroots.carrier_hut.hint_4": "Coglings carry the Send goods over, then bring the Bring back goods home."
 }

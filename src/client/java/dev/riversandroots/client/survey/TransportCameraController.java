@@ -138,6 +138,22 @@ public final class TransportCameraController {
                 slot));
     }
 
+    /** Edits one sample of the source's own cargo filter; -1 clears the slot. */
+    public static void sendSample(TransportHubPayload.LandingView source, int sampleSlot, int inventorySlot) {
+        if (active == null || !ClientPlayNetworking.canSend(TransportActionPayload.ID)) return;
+        ClientPlayNetworking.send(new TransportActionPayload(
+                active.data.session(),
+                active.data.hub(),
+                TransportActionPayload.SAMPLE,
+                source.pos(),
+                source.generation(),
+                BlockPos.ORIGIN,
+                TransportActionPayload.NONE,
+                TransportActionPayload.NONE,
+                inventorySlot,
+                sampleSlot));
+    }
+
     public static void pan(double forward, double right) {
         if (active != null) active.view.pan(forward, right);
     }
