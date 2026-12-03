@@ -1517,7 +1517,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                 player.sendMessage(
                         hasCrew()
                                 ? crew.description()
-                                : Text.literal("Empty " + hullNoun() + " · use a River Crew to seat its worker."),
+                                : Text.literal("Empty " + hullNoun() + " · use a Cogling to seat its worker."),
                         true);
                 if (hasCrew()) social.audio().play(FisheryCrewAudio.Cue.GREETING, .22F, false);
             }

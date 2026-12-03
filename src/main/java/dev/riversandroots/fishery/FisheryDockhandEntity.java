@@ -23,6 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
@@ -85,6 +86,8 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
     private final LinkedHashMap<UUID, Integer> pickupCargoOrigins = new LinkedHashMap<>();
     private long deliveryLeaseUntil;
     private int deliveryBlockedTicks;
+    /** Idle gestures: the same world-clock plan on both sides; the client fades poses, the server voices them. */
+    private final FisheryIdleAnimation.Clock idleClock = new FisheryIdleAnimation.Clock();
 
     public FisheryDockhandEntity(EntityType<? extends PathAwareEntity> type, World world) {
         super(type, world);
@@ -162,6 +165,15 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
 
     public boolean isBusy() {
         return activity() != IDLE || hasCargo();
+    }
+
+    /** Standing about with nothing to carry, say or fetch: free to yawn, stretch or tap a foot. */
+    public boolean idleForGestures() {
+        return isAlive() && activity() == IDLE && !hasCargo() && !social.active() && !walkingNow() && hurtTime == 0;
+    }
+
+    public FisheryIdleAnimation.Clock idleClock() {
+        return idleClock;
     }
     /** Stable server-owned identity; renderers only read the synchronized profile. */
     public FisheryCrewPersonality getCrewPersonality() {
@@ -481,6 +493,7 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         super.tick();
         setVelocity(Vec3d.ZERO);
         setAir(getMaxAir());
+        tickIdleGestures();
         if (!(getWorld() instanceof ServerWorld world) || !isAlive()) return;
         dataTracker.set(WALKING_NOW, false);
         if (owner == null || fleet == null) return;
@@ -595,6 +608,33 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
                 }
             }
         }
+    }
+
+    private void tickIdleGestures() {
+        World world = getWorld();
+        long time = world.getTime();
+        idleClock.tick(
+                getUuid(),
+                time,
+                idleForGestures(),
+                getCrewPersonality(),
+                world.getTimeOfDay(),
+                world.hasRain(getBlockPos().up()),
+                world.isClient);
+        var moment = idleClock.moment(getUuid(), time, 0);
+        if (!moment.active()) return;
+        int elapsed = (int) moment.elapsed();
+        if (world.isClient) {
+            if (FisheryIdleAnimation.humNote(moment.fidget(), elapsed) && !isInvisible())
+                world.addParticle(
+                        ParticleTypes.NOTE,
+                        getX(),
+                        getY() + .62,
+                        getZ(),
+                        FisheryCrewAudio.variation(getUuid(), time, 25) / 24.0,
+                        0,
+                        0);
+        } else social.audio().idleGesture(FisheryIdleAnimation.cue(moment.fidget(), moment.variant(), elapsed));
     }
 
     private void tickDeliveryWorker(ServerWorld world) {

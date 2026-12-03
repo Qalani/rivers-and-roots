@@ -779,7 +779,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             return assignment(
                     AssignmentStatus.NO_CREW,
                     null,
-                    "This " + noun + " has an empty seat. Right-click it with a River Crew member.");
+                    "This " + noun + " has an empty seat. Right-click it with a Cogling.");
         if (!boat.isEmpty())
             return assignment(
                     AssignmentStatus.HAS_CARGO,

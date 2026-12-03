@@ -64,6 +64,22 @@ final class FisheryCrewAudio {
         rustle(.055F);
     }
 
+    /** Beats of an idle gesture: quiet clothing rustles and foot taps, a sleepy yawn, a jolt awake, a hum. */
+    void idleGesture(int cue) {
+        if (!(owner.getWorld() instanceof ServerWorld) || owner.isSilent()) return;
+        switch (cue) {
+            case FisheryIdleAnimation.CUE_RUSTLE -> rustle(.05F);
+            case FisheryIdleAnimation.CUE_TAP -> RiverSounds.playCrew(
+                    owner, RiverSounds.CREW_STEP, .06F, .98F + variation(owner.getUuid(), owner.age, 5) * .02F);
+            case FisheryIdleAnimation.CUE_YAWN -> play(Cue.CHAT, .12F, .78F);
+            case FisheryIdleAnimation.CUE_STARTLE -> play(Cue.SURPRISED, .13F, 1);
+            case FisheryIdleAnimation.CUE_HUM -> play(Cue.CHAT, .09F, 1.12F);
+            case FisheryIdleAnimation.CUE_CHUCKLE -> play(Cue.CHEER, .1F, 1);
+            case FisheryIdleAnimation.CUE_GRUMBLE -> play(Cue.GRUMBLE, .1F, 1);
+            default -> {}
+        }
+    }
+
     void beginSocial() {
         voice.clear();
         handover.restore(-1, false);
@@ -132,6 +148,15 @@ final class FisheryCrewAudio {
     }
 
     boolean play(Cue cue, float volume, boolean urgent) {
+        return play(cue, volume, urgent, 1);
+    }
+
+    /** An idle voice: never urgent, at a pitch relative to this worker's own voice. */
+    private boolean play(Cue cue, float volume, float pitchScale) {
+        return play(cue, volume, false, pitchScale);
+    }
+
+    private boolean play(Cue cue, float volume, boolean urgent, float pitchScale) {
         if (!(owner.getWorld() instanceof ServerWorld)
                 || !owner.isAlive()
                 || owner.isSilent()
@@ -150,7 +175,8 @@ final class FisheryCrewAudio {
                 };
         float level = personality() == FisheryCrewPersonality.SHY ? volume * .75F : volume;
         float smallVariation = (variation(owner.getUuid(), owner.age + cue.ordinal() * 71, 11) - 5) * .004F;
-        return RiverSounds.playCrew(owner, sound, level, voicePitch(owner.getUuid(), personality()) + smallVariation);
+        return RiverSounds.playCrew(
+                owner, sound, level, (voicePitch(owner.getUuid(), personality()) + smallVariation) * pitchScale);
     }
 
     private FisheryCrewPersonality personality() {

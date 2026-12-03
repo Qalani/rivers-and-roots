@@ -104,7 +104,7 @@ public final class DeliveryLoadingRecoveryGameTests implements FabricGameTest {
         var result = FisheryContent.CREW_ITEM.useOnBlock(new ItemUsageContext(builder, Hand.MAIN_HAND, hit));
         test.assertTrue(
                 result.isAccepted() && item.isEmpty() && landing.loadedWorker() != null,
-                "A real River Crew item hires this landing's worker");
+                "A real Cogling item hires this landing's worker");
     }
 
     private static FisherySkiffEntity launch(TestContext test, PlayerEntity builder, BlockPos water) {

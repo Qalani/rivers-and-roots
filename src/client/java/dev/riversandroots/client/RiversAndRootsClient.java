@@ -138,6 +138,6 @@ public final class RiversAndRootsClient implements ClientModInitializer {
             dev.riversandroots.client.survey.TransportCameraController.disconnected(client);
         });
         RiversAndRoots.LOGGER.info(
-                "Rivers and Roots client ready: herons, beavers, water voles and individual river crews.");
+                "Rivers and Roots client ready: herons, beavers, water voles and individual Coglings.");
     }
 }
