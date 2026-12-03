@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -20,6 +21,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.WorldView;
 import org.jetbrains.annotations.Nullable;
@@ -80,7 +82,10 @@ public final class WaterVoleHabitat {
         for (Direction d : Direction.Type.HORIZONTAL)
             for (int distance = 1; distance <= 3; distance++) {
                 BlockPos candidate = feet.offset(d, distance);
-                if (isSurfaceWater(world, candidate) || isSurfaceWater(world, candidate.down())) return true;
+                // Level with the water, a step above it, or on a bank a whole block higher than the surface.
+                if (isSurfaceWater(world, candidate)
+                        || isSurfaceWater(world, candidate.down())
+                        || isSurfaceWater(world, candidate.down(2))) return true;
             }
         return false;
     }
@@ -169,6 +174,97 @@ public final class WaterVoleHabitat {
             }
         }
         return null;
+    }
+
+    /**
+     * Firm, dry footing a vole can stand on, natural bank or not: no fluid or collision where it stands, and a solid
+     * top beneath it.
+     */
+    public static boolean canStand(WorldView world, BlockPos feet) {
+        if (!readable(world, feet) || !readable(world, feet.down())) return false;
+        BlockState state = world.getBlockState(feet);
+        if (WaterVoleBurrowBlock.usable(state)) return false;
+        return state.getFluidState().isEmpty()
+                && state.getCollisionShape(world, feet).isEmpty()
+                && world.getBlockState(feet.down()).isSideSolidFullSquare(world, feet.down(), Direction.UP);
+    }
+
+    /** How many bearings, and how many blocks along each, a swimming vole looks for the nearest way out. */
+    public static final int EXIT_BEARINGS = 16, EXIT_REACH = 12;
+
+    /**
+     * The nearest place a vole floating in {@code water} can climb out: looking along {@link #EXIT_BEARINGS} bearings
+     * across the surface, at most {@link #EXIT_REACH} blocks each, for the first shore that is either level with the
+     * water or one block above it. A covered bank is preferred to bare soil, and bare soil to stone, by a couple of
+     * blocks' swim each; {@code skip} rules out places that already failed. At most a couple of hundred cells, no
+     * chunk requests.
+     */
+    public static @Nullable BlockPos findExit(WorldView world, Vec3d from, BlockPos water, Predicate<BlockPos> skip) {
+        BlockPos best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (int bearing = 0; bearing < EXIT_BEARINGS; bearing++) {
+            double angle = bearing * Math.PI * 2 / EXIT_BEARINGS, dx = Math.cos(angle), dz = Math.sin(angle);
+            BlockPos last = water;
+            for (double distance = .5; distance <= EXIT_REACH; distance += .5) {
+                BlockPos cell = BlockPos.ofFloored(from.x + dx * distance, water.getY(), from.z + dz * distance);
+                if (cell.equals(last)) continue;
+                if (!readable(world, cell)) break;
+                if (isSurfaceWater(world, cell)) {
+                    last = cell;
+                    continue;
+                }
+                BlockPos exit = exitAbove(world, last, cell);
+                if (exit != null && !skip.test(exit)) {
+                    double score = distance + (isCoveredBank(world, exit) ? 0 : isDryBank(world, exit) ? 2 : 4);
+                    if (score < bestScore) {
+                        bestScore = score;
+                        best = exit;
+                    }
+                }
+                break;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * True when a vole floating at {@code from} in {@code water} can swim straight across open surface water to the
+     * foot of {@code exit}, a shore level with the water or one block above it, within {@link #EXIT_REACH}.
+     */
+    public static boolean straightSwim(WorldView world, Vec3d from, BlockPos water, BlockPos exit) {
+        int rise = exit.getY() - water.getY();
+        if (rise < 1 || rise > 2) return false;
+        double dx = exit.getX() + .5 - from.x, dz = exit.getZ() + .5 - from.z, length = Math.hypot(dx, dz);
+        if (length > EXIT_REACH) return false;
+        BlockPos last = water;
+        for (double along = 0; along < length; along += .25) {
+            BlockPos cell =
+                    BlockPos.ofFloored(from.x + dx * along / length, water.getY(), from.z + dz * along / length);
+            if (cell.getX() == exit.getX() && cell.getZ() == exit.getZ()) return exitAbove(world, last, cell) != null;
+            if (!isSurfaceWater(world, cell)) return false;
+            last = cell;
+        }
+        return false;
+    }
+
+    /** Where a vole floating in {@code water} lands climbing onto {@code shore} beside it, or null if it cannot. */
+    private static @Nullable BlockPos exitAbove(WorldView world, BlockPos water, BlockPos shore) {
+        // Diagonal steps only round an open corner, never between two blocks.
+        if (water.getX() != shore.getX() && water.getZ() != shore.getZ()) {
+            BlockPos a = new BlockPos(shore.getX(), water.getY(), water.getZ());
+            BlockPos b = new BlockPos(water.getX(), water.getY(), shore.getZ());
+            if (!isSurfaceWater(world, a) && !isSurfaceWater(world, b)) return null;
+        }
+        if (canStand(world, shore.up())) return shore.up();
+        // A bank a whole block above the surface needs room to jump up out of the water first.
+        BlockPos high = shore.up(2);
+        return readable(world, water.up(2))
+                        && world.getBlockState(water.up(2))
+                                .getCollisionShape(world, water.up(2))
+                                .isEmpty()
+                        && canStand(world, high)
+                ? high
+                : null;
     }
 
     public static @Nullable BlockPos findSurfaceWater(ServerWorld world, BlockPos center, int radius, Random random) {

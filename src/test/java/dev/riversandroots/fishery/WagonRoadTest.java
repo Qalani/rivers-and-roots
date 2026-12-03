@@ -197,4 +197,121 @@ final class WagonRoadTest {
         assertEquals(route.getLast().getX() + .5, end.x, 1e-6, "It still arrives exactly at its berth");
         assertEquals(route.getLast().getZ() + .5, end.z, 1e-6);
     }
+
+    /** Open water at y 62 over a square, with banks where a hull cannot float. */
+    private record Lake(int size, Set<Long> banks) implements WagonRoad.Water {
+        static Lake open(int size) {
+            return new Lake(size, new HashSet<>());
+        }
+
+        Lake bank(int x, int z) {
+            banks.add(BlockPos.asLong(x, 62, z));
+            return this;
+        }
+
+        @Override
+        public boolean open(BlockPos cell) {
+            return cell.getY() == 62
+                    && cell.getX() >= 0
+                    && cell.getZ() >= 0
+                    && cell.getX() < size
+                    && cell.getZ() < size
+                    && !banks.contains(cell.asLong());
+        }
+    }
+
+    private static List<BlockPos> waterStaircase(int from, int to) {
+        List<BlockPos> route = new ArrayList<>();
+        int x = from, z = from;
+        route.add(new BlockPos(x, 62, z));
+        while (x < to || z < to) {
+            if (x <= z && x < to) x++;
+            else z++;
+            route.add(new BlockPos(x, 62, z));
+        }
+        return route;
+    }
+
+    private static void assertAfloat(Lake lake, List<BlockPos> route, List<Integer> road, double half) {
+        for (var p : WagonRoad.trace(route, road, .05))
+            for (int sx = -1; sx <= 1; sx += 2)
+                for (int sz = -1; sz <= 1; sz += 2)
+                    assertTrue(
+                            lake.open(new BlockPos(
+                                    MathHelper.floor(p.x() + sx * half), 62, MathHelper.floor(p.z() + sz * half))),
+                            "The hull stays over open water at " + p);
+    }
+
+    @Test
+    void aRiverStaircaseIsRowedStraightAcrossOpenWater() {
+        var lake = Lake.open(24);
+        var route = waterStaircase(2, 18);
+        var road = WagonRoad.planWater(lake, route, .47);
+        assertTrue(WagonRoad.valid(road, route.size()));
+        assertTrue(road.size() <= 6, "A cargo skiff crosses open water in a few straights: " + road.size());
+        assertAfloat(lake, route, road, .47);
+        assertTrue(maxTurnPerBlock(route, road) < 120, "No bend is tighter than a gentle curve");
+        assertTrue(WagonRoad.shortcutCells(route, road, .3).size() > 0, "The straights cross water off the route");
+    }
+
+    @Test
+    void aSkiffKeepsItsHullOffTheBankItRowsRound() {
+        var lake = Lake.open(24);
+        var route = waterStaircase(2, 18);
+        // A spit of bank right beside the staircase, where a straight diagonal would cut across.
+        for (int x = 6; x <= 12; x++) for (int z = x + 1; z <= x + 3; z++) lake.bank(x, z);
+        var road = WagonRoad.planWater(lake, route, .32);
+        assertTrue(WagonRoad.valid(road, route.size()));
+        assertAfloat(lake, route, road, .32);
+        for (var cell : WagonRoad.shortcutCells(route, road, .3))
+            assertTrue(lake.open(cell), "Every shortcut crosses only open water: " + cell);
+    }
+
+    @Test
+    void aNarrowChannelStaysOnItsOwnWaterAndRoutesOffOneLevelAreLeftAlone() {
+        var lake = Lake.open(24);
+        var route = waterStaircase(2, 12);
+        Set<Long> keep = new HashSet<>();
+        for (var cell : route) keep.add(cell.asLong());
+        for (int x = 0; x < 24; x++)
+            for (int z = 0; z < 24; z++) if (!keep.contains(BlockPos.asLong(x, 62, z))) lake.bank(x, z);
+        var road = WagonRoad.planWater(lake, route, .47);
+        if (!road.isEmpty()) assertAfloat(lake, route, road, .47);
+        List<BlockPos> uneven = new ArrayList<>(waterStaircase(2, 8));
+        uneven.add(new BlockPos(8, 63, 9));
+        assertTrue(WagonRoad.planWater(lake, uneven, .3).isEmpty(), "A skiff route is all on one level");
+    }
+
+    @Test
+    void aFishingTripRowsItsRoadAndIsTimedByIt() {
+        var lake = Lake.open(24);
+        var route = waterStaircase(2, 18);
+        var road = WagonRoad.planWater(lake, route, .32);
+        var taut = FisheryTrip.random(route, 9L, road);
+        var plain = FisheryTrip.random(route, 9L);
+        assertEquals(road, taut.road());
+        assertEquals(plain.departure(), taut.departure(), "The same seed keeps the same departure and pauses");
+        assertTrue(taut.outwardTicks() < plain.outwardTicks(), "Straight across is quicker than weaving");
+        var nbt = new net.minecraft.nbt.NbtCompound();
+        taut.writeRoad(nbt);
+        assertEquals(road, FisheryTrip.readRoad(nbt), "The road saves with the trip");
+        float previousYaw =
+                FisheryAnimation.pose(taut, taut.departure() + 90, 0).yaw();
+        for (int t = taut.departure() + 91; t < taut.outwardEnd(); t++) {
+            float yaw = FisheryAnimation.pose(taut, t, 0).yaw();
+            assertTrue(
+                    Math.abs(MathHelper.wrapDegrees(yaw - previousYaw)) < FisherySkiffEntity.SKIFF_TURN_RATE,
+                    "A fishing skiff's heading changes gently at " + t);
+            previousYaw = yaw;
+        }
+    }
+
+    @Test
+    void hullsTurnAtTheirOwnRate() {
+        assertEquals(8, FisheryAnimation.turnToward(0, 170, FisherySkiffEntity.SKIFF_TURN_RATE), 1e-6);
+        assertEquals(-12, FisheryAnimation.turnToward(0, -90, FisherySkiffEntity.WAGON_TURN_RATE), 1e-6);
+        assertEquals(175, FisheryAnimation.turnToward(170, 175, 8), 1e-6, "A small turn finishes at once");
+        assertEquals(
+                -176, MathHelper.wrapDegrees(FisheryAnimation.turnToward(176, -170, 8)), 1e-4, "The short way round");
+    }
 }

@@ -39,6 +39,8 @@ import org.jetbrains.annotations.Nullable;
 /** A physical landing owns up to five supplied hulls; every parcel has one real custodian. */
 public final class RiverDeliveryLandingBlockEntity extends LockableContainerBlockEntity implements SidedInventory {
     public static final double ASSIGNMENT_RADIUS = 4.0;
+    /** A cargo skiff's road keeps its hull, and a hair more, over open water. */
+    static final double TRANSPORT_HALF = FisherySkiffEntity.TRANSPORT_DIMENSIONS.width() * .5 + .02;
 
     public enum AssignmentStatus {
         READY,
@@ -1130,6 +1132,7 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.status = Status.NO_CREW;
             return;
         }
+        if (j.phase == Phase.LOADING) finishSwing(boat, this, j.home);
         if (j.phase == Phase.RETURNING) {
             travel(server, j, boat, true);
             return;
@@ -1476,9 +1479,12 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
             j.status = Status.ROUTE_BLOCKED;
             return;
         }
-        // A wagon drives a road pulled straight across the ground its wheels can use, not the route's staircase.
+        // A wagon or cargo skiff travels a road pulled straight across the ground or water it can use, not the
+        // route's staircase.
         j.trip = FisheryTrip.delivery(
-                j.route, server.getRandom().nextLong(), land() ? WagonRoad.plan(server, j.route) : List.of());
+                j.route,
+                server.getRandom().nextLong(),
+                land() ? WagonRoad.plan(server, j.route) : WagonRoad.planWater(server, j.route, TRANSPORT_HALF));
         j.progress = 0;
         j.phase = Phase.OUTBOUND;
         j.outwardCargo = !boat.isEmpty();
@@ -1516,11 +1522,24 @@ public final class RiverDeliveryLandingBlockEntity extends LockableContainerBloc
         boat.bindDelivery(pos, berth, generation);
         Vec3d mooring = landing.mooringPosition(berth);
         float yaw = FisheryFleet.yaw(landing.launchFacing());
-        // A wagon is only docked once it has also swung round to face out of the bay.
-        if (boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12 && boat.facing(yaw)) return true;
-        boolean reached = boat.drivePose(
-                new FisheryAnimation.Pose(mooring, yaw, boat.wheelAngle(1), 18, false, false, 0, 1), true);
-        return reached && boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12 && boat.facing(yaw);
+        if (moored(boat, mooring) && boat.facing(yaw)) return true;
+        boat.drivePose(new FisheryAnimation.Pose(mooring, yaw, boat.wheelAngle(1), 18, false, false, 0, 1), true);
+        // Moored, a hull still swinging round to face out of the bay counts as docked: it turns while it loads.
+        return moored(boat, mooring);
+    }
+
+    private static boolean moored(FisherySkiffEntity boat, Vec3d mooring) {
+        return boat.docked() && boat.getPos().squaredDistanceTo(mooring) < .12 * .12;
+    }
+
+    /** A hull moored at {@code berth} that has not yet swung round to face out of the bay keeps turning. */
+    private static void finishSwing(
+            FisherySkiffEntity boat, RiverDeliveryLandingBlockEntity landing, @Nullable BlockPos berth) {
+        if (berth == null) return;
+        Vec3d mooring = landing.mooringPosition(berth);
+        float yaw = FisheryFleet.yaw(landing.launchFacing());
+        if (moored(boat, mooring) && !boat.facing(yaw))
+            boat.drivePose(new FisheryAnimation.Pose(mooring, yaw, boat.wheelAngle(1), 18, false, false, 0, 1), true);
     }
 
     private void travel(ServerWorld server, Journey j, FisherySkiffEntity boat, boolean returning) {

@@ -35,11 +35,6 @@ public final class RiverkeeperRewardService {
                     "8 Riverkeeper Boardwalks",
                     "Weathered timber decking for a waterside path. Can be waterlogged.",
                     2),
-            new Offer(
-                    "boardwalk_corner",
-                    "4 Boardwalk Corners",
-                    "Turn your boardwalk with a matching corner pattern.",
-                    2),
             new Offer("boardwalk_steps", "4 Boardwalk Steps", "Gentle four-tread steps up to your raised walkway.", 2),
             new Offer(
                     "footbridge",
@@ -304,7 +299,6 @@ public final class RiverkeeperRewardService {
                     case "spade" -> new ItemStack(RestorationContent.RIVERBED_SPADE);
                     case "forage" -> new ItemStack(BeaverContent.FORAGE_BUNDLE);
                     case "boardwalk" -> new ItemStack(RiverkeeperBuildings.BOARDWALK, 8);
-                    case "boardwalk_corner" -> new ItemStack(RiverkeeperBuildings.BOARDWALK_CORNER, 4);
                     case "boardwalk_steps" -> new ItemStack(RiverkeeperBuildings.BOARDWALK_STEPS, 4);
                     case "footbridge" -> new ItemStack(RiverkeeperBuildings.FOOTBRIDGE);
                     case "viewing_hide" -> new ItemStack(RiverkeeperBuildings.VIEWING_HIDE);

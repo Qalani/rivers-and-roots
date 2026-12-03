@@ -78,7 +78,7 @@ public final class WaterVoleEntity extends AnimalEntity {
     private @Nullable BlockPos burrow, destination, mealSpot, plantTarget, homeSearchOrigin;
     private @Nullable UUID foodTarget;
     private @Nullable Vec3d frighteningPosition;
-    private boolean coatChosen, clippedFood, returnInvalidFood;
+    private boolean coatChosen, clippedFood, returnInvalidFood, swimmingStraight;
     private int actionTicks,
             frightenedTicks,
             foodCooldown = 100,
@@ -346,6 +346,8 @@ public final class WaterVoleEntity extends AnimalEntity {
         if (burrow != null && validBurrow(world, burrow) && random.nextInt(4) == 0) target = burrow;
         if (target == null && !isTouchingWater() && random.nextInt(4) == 0)
             target = WaterVoleHabitat.findSurfaceWater(world, getBlockPos(), 4, random);
+        // Swimming, it makes for the nearest shore it can climb, covered banks first, rather than floating.
+        if (target == null && isTouchingWater()) target = exit(world);
         if (target == null) target = WaterVoleHabitat.findCoveredBank(world, getBlockPos(), 5, random);
         // A vole already standing in good habitat still needs distinct destinations.
         if (target != null && arrived(target)) {
@@ -366,6 +368,11 @@ public final class WaterVoleEntity extends AnimalEntity {
             activity(PEEKING);
             actionTicks = 35 + random.nextInt(60);
         }
+    }
+
+    /** The nearest shore this swimming vole can climb onto, skipping any it recently failed to reach. */
+    private @Nullable BlockPos exit(ServerWorld world) {
+        return WaterVoleHabitat.findExit(world, getPos(), getBlockPos(), pos -> temporarilyBlocked(world, pos));
     }
 
     private boolean validBurrow(ServerWorld world, BlockPos pos) {
@@ -554,7 +561,10 @@ public final class WaterVoleEntity extends AnimalEntity {
                 BlockPos doorstep = WaterVoleBurrowBlock.entrance(world.getBlockState(burrow), burrow);
                 // The upright meal pose is taller than the sleeping hollow. Sit on the doorstep.
                 if (!temporarilyBlocked(world, doorstep)) mealSpot = doorstep;
-            } else mealSpot = WaterVoleHabitat.findCoveredBank(world, getBlockPos(), 5, random);
+            } else {
+                if (isTouchingWater()) mealSpot = exit(world);
+                if (mealSpot == null) mealSpot = WaterVoleHabitat.findCoveredBank(world, getBlockPos(), 5, random);
+            }
             // Emergency meals can finish on ordinary dry soil if a restored patch disappeared.
             if (mealSpot == null && heldTicks > 160 && WaterVoleHabitat.isDryBank(world, getBlockPos()))
                 mealSpot = getBlockPos();
@@ -567,7 +577,8 @@ public final class WaterVoleEntity extends AnimalEntity {
                 actionTicks = 85 + random.nextInt(36);
                 return;
             }
-            if (routeExpired() || !WaterVoleHabitat.isDryBank(world, mealSpot)) {
+            if (routeExpired()
+                    || !(WaterVoleHabitat.isDryBank(world, mealSpot) || WaterVoleHabitat.canStand(world, mealSpot))) {
                 failDestination(world);
                 mealSpot = null;
             } else navigate(world, mealSpot, .8);
@@ -661,6 +672,7 @@ public final class WaterVoleEntity extends AnimalEntity {
 
     private void startRoute(BlockPos target) {
         if (target.equals(destination)) return;
+        swimmingStraight = false;
         getNavigation().stop();
         destination = target.toImmutable();
         routeStarted = routeProgressAt = age;
@@ -669,6 +681,7 @@ public final class WaterVoleEntity extends AnimalEntity {
     }
 
     private void stopRoute() {
+        swimmingStraight = false;
         getNavigation().stop();
         destination = null;
     }
@@ -709,6 +722,10 @@ public final class WaterVoleEntity extends AnimalEntity {
             stopRoute();
             return;
         }
+        if (swimmingStraight) {
+            swimStraight(target, speed);
+            return;
+        }
         if (!getNavigation().isIdle() && target.equals(getNavigation().getTargetPos())) {
             getNavigation().setSpeed(speed);
             return;
@@ -726,12 +743,29 @@ public final class WaterVoleEntity extends AnimalEntity {
             routeProgressAt = age;
             return;
         }
+        // Vanilla's amphibious paths never step from the surface onto a bank a block higher. Across open water to
+        // a shore it can leap onto, it simply swims there.
+        if (isTouchingWater() && WaterVoleHabitat.straightSwim(world, getPos(), getBlockPos(), target)) {
+            swimmingStraight = true;
+            swimStraight(target, speed);
+            return;
+        }
         failDestination(world);
+    }
+
+    private void swimStraight(BlockPos target, double speed) {
+        getNavigation().stop();
+        getMoveControl().moveTo(target.getX() + .5, target.getY(), target.getZ() + .5, speed);
     }
 
     @Override
     public void travel(Vec3d movement) {
-        if (isLogicalSideForUpdatingMovement() && isTouchingWater()) {
+        if (isLogicalSideForUpdatingMovement() && isTouchingWater() && age - bankJumpAt < 4 && getVelocity().y > 0) {
+            // Mid-leap out onto a bank: no drag or buoyancy until it is clear of the water.
+            move(MovementType.SELF, getVelocity());
+            setVelocity(getVelocity().add(0, -.08, 0));
+            updateLimbs(false);
+        } else if (isLogicalSideForUpdatingMovement() && isTouchingWater()) {
             updateVelocity(getMovementSpeed(), movement);
             move(MovementType.SELF, getVelocity());
             Vec3d velocity = getVelocity().multiply(.86);
@@ -744,12 +778,12 @@ public final class WaterVoleEntity extends AnimalEntity {
                     && getWorld().getFluidState(water).isIn(FluidTags.WATER))
                 velocity = velocity.add(0, Math.clamp((targetY - getY()) * .018, -.012, .025), 0);
             setVelocity(velocity);
-            if (horizontalCollision && !getNavigation().isIdle() && age - bankJumpAt >= 12) {
+            if (horizontalCollision && (!getNavigation().isIdle() || swimmingStraight) && age - bankJumpAt >= 12) {
                 double rise = moveControl.getTargetY() - getY();
                 Vec3d step =
                         new Vec3d(moveControl.getTargetX() - getX(), 0, moveControl.getTargetZ() - getZ()).normalize();
                 if (rise > .1
-                        && rise <= 1.25
+                        && rise <= 1.4
                         && step.horizontalLengthSquared() > .1
                         && getWorld()
                                 .isSpaceEmpty(
@@ -758,11 +792,16 @@ public final class WaterVoleEntity extends AnimalEntity {
                                                 .offset(step.multiply(.4))
                                                 .offset(0, rise + .05, 0))) {
                     bankJumpAt = age;
-                    setVelocity(getVelocity().add(step.multiply(.045)).add(0, .24, 0));
+                    setVelocity(step.multiply(.06).add(0, jump(rise), 0));
                 }
             }
             updateLimbs(false);
         } else super.travel(movement);
+    }
+
+    /** Upward speed that clears a bank {@code rise} blocks above, with a little to spare, under normal gravity. */
+    static double jump(double rise) {
+        return Math.sqrt(2 * .08 * (Math.max(rise, 0) + .25)) + .04;
     }
 
     @Override
@@ -895,6 +934,20 @@ public final class WaterVoleEntity extends AnimalEntity {
 
         @Override
         public void tick() {
+            if (entity.isTouchingWater() && entity instanceof WaterVoleEntity vole && vole.swimmingStraight) {
+                // Vanilla's swimming control stands still without a path; heading straight for a shore, steer here.
+                if (state != State.MOVE_TO) return;
+                double dx = targetX - entity.getX(), dz = targetZ - entity.getZ();
+                float heading = (float) (MathHelper.atan2(dz, dx) * MathHelper.DEGREES_PER_RADIAN) - 90;
+                entity.setYaw(wrapDegrees(entity.getYaw(), heading, 30));
+                entity.bodyYaw = entity.headYaw = entity.getYaw();
+                entity.setPitch(0);
+                float swim = (float) (speed * entity.getAttributeValue(EntityAttributes.GENERIC_MOVEMENT_SPEED)) * .45F;
+                entity.setMovementSpeed(swim);
+                entity.setForwardSpeed(swim);
+                entity.setUpwardSpeed(0);
+                return;
+            }
             if (entity.isTouchingWater()) {
                 if (state == State.MOVE_TO) {
                     swimming.moveTo(targetX, targetY, targetZ, speed);

@@ -1,23 +1,28 @@
 package dev.riversandroots.fishery;
 
+import it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 /**
- * The line a Cargo Wagon actually drives. A wagon route is planned block by block in the four compass directions,
- * so across open ground a diagonal is a staircase; driven literally, the wagon turns ninety degrees every block.
- * Before each trip the route is pulled taut: from each corner the wagon heads straight for the furthest route cell
- * it can reach while all four wheels stay on drivable ground and the ground under it never steps by more than a
- * block, and every bend is then rounded as widely as the ground beside it allows.
+ * The line a Cargo Wagon, or a skiff, actually travels. A route is planned block by block in the four compass
+ * directions, so across open ground or open water a diagonal is a staircase; followed literally, the hull turns
+ * ninety degrees every block. Before each trip the route is pulled taut: from each corner the hull heads straight for
+ * the furthest route cell it can reach while its whole footprint stays on usable ground, or on open water, and every
+ * bend is then rounded as widely as the ground or water beside it allows.
  *
  * <p>The result is only a few corners, each a route index and a rounding distance. They are saved with the trip, so
- * the voyage clock, stowed travel across unloaded ground and reloads all follow the same road, whatever terrain is
- * loaded later. The wagon still checks its wheels against the live ground every tick as it drives.
+ * the voyage clock, stowed travel across unloaded terrain and reloads all follow the same road, whatever is loaded
+ * later. The hull still checks its footprint against the live world every tick as it goes.
  */
 public final class WagonRoad {
     /** How far one straight stretch may reach along the route, in route steps. */
@@ -43,6 +48,25 @@ public final class WagonRoad {
     @FunctionalInterface
     public interface Ground {
         double floor(BlockPos cell);
+    }
+
+    /** One kind of stretch check: the ground a wagon's wheels need, or the open water a skiff's hull needs. */
+    interface Clearance {
+        boolean clear(List<Point> points);
+
+        boolean exhausted();
+
+        /** The straight line from one route cell's centre to another's. */
+        default boolean straight(List<BlockPos> route, int a, int b) {
+            return clear(trace(route, List.of(corner(a, 0), corner(b, 0)), CHECK_SPACING));
+        }
+
+        /** Only the rounded part of one bend; the straight parts either side were checked as whole stretches. */
+        default boolean bend(List<BlockPos> route, List<Integer> road, int k) {
+            List<Point> points = new ArrayList<>();
+            fillet(points, corners(route, road), k, CHECK_SPACING);
+            return clear(points);
+        }
     }
 
     /** Loaded terrain, read through {@link LandRoutes#floor}, each cell read at most once per plan. */
@@ -186,9 +210,60 @@ public final class WagonRoad {
     }
 
     static List<Integer> plan(Ground ground, List<BlockPos> route) {
+        return plan(route, new Check(ground, route));
+    }
+
+    /**
+     * Plans the road for a skiff whose hull reaches {@code half} blocks either side of its centre, across loaded
+     * water at the route's own level; an empty result means "follow the route as planned".
+     */
+    public static List<Integer> planWater(ServerWorld world, List<BlockPos> route, double half) {
+        if (route.isEmpty()) return List.of();
+        Long2BooleanOpenHashMap seen = new Long2BooleanOpenHashMap();
+        return planWater(
+                cell -> seen.computeIfAbsent(cell.asLong(), key -> FisheryManager.navigableSurface(world, cell)),
+                route,
+                half);
+    }
+
+    static List<Integer> planWater(Water water, List<BlockPos> route, double half) {
+        if (route.size() < 2) return List.of();
+        int level = route.getFirst().getY();
+        for (BlockPos cell : route) if (cell.getY() != level) return List.of();
+        return plan(route, new WaterCheck(water, level, half));
+    }
+
+    /** Whether a hull can float with its footprint over this water cell. */
+    @FunctionalInterface
+    public interface Water {
+        boolean open(BlockPos cell);
+    }
+
+    /**
+     * Every water cell a hull reaching {@code half} either side of its centre passes over along the road, other than
+     * the route's own cells: the extra water a road's shortcuts rely on, to recheck while the route is in use.
+     */
+    public static List<BlockPos> shortcutCells(List<BlockPos> route, List<Integer> road, double half) {
+        if (!valid(road, route.size())) return List.of();
+        int level = route.getFirst().getY();
+        Set<Long> own = new HashSet<>();
+        for (BlockPos cell : route) own.add(cell.asLong());
+        Set<Long> extra = new LinkedHashSet<>();
+        for (Point p : trace(route, road, CHECK_SPACING * 2))
+            for (int sx = -1; sx <= 1; sx += 2)
+                for (int sz = -1; sz <= 1; sz += 2) {
+                    long cell = BlockPos.asLong(
+                            MathHelper.floor(p.x() + sx * half), level, MathHelper.floor(p.z() + sz * half));
+                    if (!own.contains(cell)) extra.add(cell);
+                }
+        List<BlockPos> cells = new ArrayList<>(extra.size());
+        for (long cell : extra) cells.add(BlockPos.fromLong(cell));
+        return cells;
+    }
+
+    static List<Integer> plan(List<BlockPos> route, Clearance check) {
         int n = route.size();
         if (n < 2) return List.of();
-        var check = new Check(ground, route);
         // Pull out of the bay and into the far one along the route itself, then cut straight across between.
         List<Integer> indices = new ArrayList<>();
         indices.add(0);
@@ -201,7 +276,7 @@ public final class WagonRoad {
         while (anchor < end) {
             int best = anchor + 1;
             for (int b = anchor + 2; b <= Math.min(end, anchor + MAX_SKIP); b++) {
-                if (!check.straight(anchor, b)) break;
+                if (!check.straight(route, anchor, b)) break;
                 best = b;
             }
             if (check.exhausted()) return List.of();
@@ -213,7 +288,7 @@ public final class WagonRoad {
         // now expected along the whole of it rather than from that corner.
         for (int k = indices.size() - 2; k >= 1; k--)
             if (!turns(route, indices.get(k - 1), indices.get(k), indices.get(k + 1))
-                    && check.straight(indices.get(k - 1), indices.get(k + 1))) indices.remove(k);
+                    && check.straight(route, indices.get(k - 1), indices.get(k + 1))) indices.remove(k);
         if (check.exhausted()) return List.of();
         // Round each bend as widely as the ground beside it allows.
         List<Integer> road = new ArrayList<>(indices.size());
@@ -224,7 +299,7 @@ public final class WagonRoad {
             double cut = Math.min(MAX_CUT, limit(route, road, k));
             while (cut >= .125) {
                 road.set(k, corner(index, cut));
-                if (check.bend(road, k)) break;
+                if (check.bend(route, road, k)) break;
                 cut *= .5;
             }
             if (cut < .125) road.set(k, corner(index, 0));
@@ -249,8 +324,40 @@ public final class WagonRoad {
         return Math.min(in, out) * .5;
     }
 
+    /** Checks stretches of road against open water at one level, for a hull of a given half-width. */
+    static final class WaterCheck implements Clearance {
+        private final Water water;
+        private final int level;
+        private final double half;
+        private int work;
+
+        WaterCheck(Water water, int level, double half) {
+            this.water = water;
+            this.level = level;
+            this.half = half;
+        }
+
+        @Override
+        public boolean exhausted() {
+            return work > MAX_WORK;
+        }
+
+        @Override
+        public boolean clear(List<Point> points) {
+            for (Point p : points) {
+                if (++work > MAX_WORK) return false;
+                for (int sx = -1; sx <= 1; sx += 2)
+                    for (int sz = -1; sz <= 1; sz += 2)
+                        if (!water.open(new BlockPos(
+                                MathHelper.floor(p.x() + sx * half), level, MathHelper.floor(p.z() + sz * half))))
+                            return false;
+            }
+            return true;
+        }
+    }
+
     /** Checks stretches of road against the ground, counting its work. */
-    static final class Check {
+    static final class Check implements Clearance {
         private final Ground ground;
         private final List<BlockPos> route;
         private int work;
@@ -260,24 +367,13 @@ public final class WagonRoad {
             this.route = route;
         }
 
-        boolean exhausted() {
+        @Override
+        public boolean exhausted() {
             return work > MAX_WORK;
         }
 
-        /** The straight line from one route cell's centre to another's. */
-        boolean straight(int a, int b) {
-            List<Integer> pair = List.of(corner(a, 0), corner(b, 0));
-            return clear(trace(route, pair, CHECK_SPACING));
-        }
-
-        /** Only the rounded part of one bend; the straight parts either side were checked as whole stretches. */
-        boolean bend(List<Integer> road, int k) {
-            List<Point> points = new ArrayList<>();
-            fillet(points, corners(route, road), k, CHECK_SPACING);
-            return clear(points);
-        }
-
-        private boolean clear(List<Point> points) {
+        @Override
+        public boolean clear(List<Point> points) {
             double previous = Double.NaN;
             for (Point p : points) {
                 if (++work > MAX_WORK) return false;

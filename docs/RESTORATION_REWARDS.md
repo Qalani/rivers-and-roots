@@ -169,12 +169,11 @@ The test suites exercise a real tracked eight-column riffle payment while the ba
 
 ## Riverkeeper building collection
 
-These offers appear after equipment and forage in the scrollable Rewards tab. Crafting recipes also provide every item without spending Marks. A local 5-Mark task can fund eight boardwalks, two planted baskets and one pennant. The whole set of nine reward bundles costs 24 Marks.
+These offers appear after equipment and forage in the scrollable Rewards tab. Crafting recipes also provide every item without spending Marks. A local 5-Mark task can fund eight boardwalks, two planted baskets and one pennant. The whole set of eight reward bundles costs 22 Marks.
 
 | Reward | Quantity | Marks |
 | --- | ---: | ---: |
 | Riverkeeper Boardwalk | 8 | 2 |
-| Boardwalk Corner | 4 | 2 |
 | Boardwalk Steps | 4 | 2 |
 | Riverkeeper Footbridge | 1 | 4 |
 | Riverkeeper Viewing Hide | 1 | 8 |

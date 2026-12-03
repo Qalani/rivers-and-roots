@@ -4,14 +4,13 @@ For Minecraft Java 1.21.1, Fabric and Java 21.
 
 ## Get started
 
-Craft the collection from timber, sticks, reeds, thatch and a little copper, or open the River Survey Table's **Rewards** tab and scroll below equipment and forage. All nine items are also in the **Rivers and Roots** Creative tab and Creative Search. The collection works in existing terrain and with existing fishery boats.
+Craft the collection from timber, sticks, reeds, thatch and a little copper, or open the River Survey Table's **Rewards** tab and scroll below equipment and forage. All eight items are also in the **Rivers and Roots** Creative tab and Creative Search. The collection works in existing terrain and with existing fishery boats.
 
-A completed local task pays **5 Restoration Marks**. That buys eight boardwalks, two planted habitat baskets and a pennant. Two local tasks are enough for a whole viewing hide with Marks left over. One of each reward bundle in this table costs **24 Marks**.
+A completed local task pays **5 Restoration Marks**. That buys eight boardwalks, two planted habitat baskets and a pennant. Two local tasks are enough for a whole viewing hide with Marks left over. One of each reward bundle in this table costs **22 Marks**.
 
 | Reward | Quantity | Marks |
 | --- | ---: | ---: |
 | Riverkeeper Boardwalk | 8 | 2 |
-| Boardwalk Corner | 4 | 2 |
 | Boardwalk Steps | 4 | 2 |
 | Riverkeeper Footbridge | 1 | 4 |
 | Riverkeeper Viewing Hide | 1 | 8 |
@@ -22,7 +21,15 @@ A completed local task pays **5 Restoration Marks**. That buys eight boardwalks,
 
 ## Placing a riverside trail
 
-**Boardwalks** and **corners** are individual one-block modules. Place them in the surface layer of source water: their timber tops sit above the water, with visible legs below. Turn while placing a corner to choose its pattern. **Steps** climb through four small treads from the edge facing you to the raised boardwalk level.
+**Boardwalks** are one-block modules. Place them in the surface layer of source water: their timber tops sit above the water, with visible legs below. **Steps** climb through four small treads from the edge facing you to the raised boardwalk level.
+
+Boardwalks **build out like scaffolding**, so you can lay a walkway across water from the dry end:
+
+- **Use a boardwalk on the top of one already placed** to lay the next plank at the far end of the walkway, in the direction you are facing. It walks along every boardwalk in that line, however long, so stand at the bank and keep clicking.
+- **Use it on a side** to build out that way instead: the end of a walkway to carry on straight, or the side of one to start a branch.
+- **Sneak** to place a boardwalk normally on the face you click, for example to stack one.
+
+Nothing is placed, and nothing is used, if the line ends at a solid block or flowing water. A new plank keeps the grain of the one it was laid from when it carries on straight, and turns with the walkway round a corner. Planks laid in source water hold the water.
 
 A **footbridge** is one item that places a three-block span, one block wide and two blocks high including its rails. The clicked block is its middle deck cell, with one deck section on either side along your viewing direction. Its rail opening is wide enough to walk through. Leave this entire footprint clear.
 
@@ -58,13 +65,6 @@ Each grid below shows the crafting-table rows from top to bottom. **—** is an 
 | --- | --- | --- |
 | Stick | Stick | Stick |
 | Any planks | Any planks | Any planks |
-
-### Boardwalk Corner — makes 2
-
-| Left | Middle | Right |
-| --- | --- | --- |
-| Riverkeeper Boardwalk | String | — |
-| Riverkeeper Boardwalk | — | — |
 
 ### Boardwalk Steps — makes 4
 
@@ -121,7 +121,7 @@ Each grid below shows the crafting-table rows from top to bottom. **—** is an 
 | Stick | Any wool | — |
 | String | Copper Ingot | — |
 
-A **Boardwalk Corner** can also be converted back into **one straight Boardwalk** with a shapeless recipe. Combine a pennant and dyes shapelessly to colour it; the wool used to craft a new pennant does not determine its colour.
+Combine a pennant and dyes shapelessly to colour it; the wool used to craft a new pennant does not determine its colour.
 
 ## Performance and resource packs
 

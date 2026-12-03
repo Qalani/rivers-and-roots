@@ -25,8 +25,13 @@ public final class RiverkeeperBuildings {
             WoodTypeBuilder.copyOf(WoodType.OAK).register(RiversAndRoots.id("riverkeeper"), BlockSetType.OAK);
     public static final RiverkeeperBoardwalkBlock BOARDWALK =
             new RiverkeeperBoardwalkBlock(RiverkeeperBoardwalkBlock.Style.STRAIGHT, timber());
+    /** Retired: kept only so old worlds load, and turned into {@link #BOARDWALK} as they do. */
     public static final RiverkeeperBoardwalkBlock BOARDWALK_CORNER =
             new RiverkeeperBoardwalkBlock(RiverkeeperBoardwalkBlock.Style.CORNER, timber());
+
+    /** Retired with the corner block; carried, it turns into boardwalks. */
+    public static final Item BOARDWALK_CORNER_ITEM = new LegacyBoardwalkCorner.CornerItem(new Item.Settings());
+
     public static final RiverkeeperBoardwalkBlock BOARDWALK_STEPS =
             new RiverkeeperBoardwalkBlock(RiverkeeperBoardwalkBlock.Style.STEPS, timber());
     public static final RiverkeeperFootbridgeBlock FOOTBRIDGE =
@@ -68,8 +73,14 @@ public final class RiverkeeperBuildings {
     public static void register() {
         if (registered) return;
         registered = true;
-        registerBlockItem("riverkeeper_boardwalk", BOARDWALK);
-        registerBlockItem("riverkeeper_boardwalk_corner", BOARDWALK_CORNER);
+        Registry.register(Registries.BLOCK, RiversAndRoots.id("riverkeeper_boardwalk"), BOARDWALK);
+        Registry.register(
+                Registries.ITEM,
+                RiversAndRoots.id("riverkeeper_boardwalk"),
+                new BoardwalkItem(BOARDWALK, new Item.Settings()));
+        Registry.register(Registries.BLOCK, RiversAndRoots.id("riverkeeper_boardwalk_corner"), BOARDWALK_CORNER);
+        Registry.register(Registries.ITEM, RiversAndRoots.id("riverkeeper_boardwalk_corner"), BOARDWALK_CORNER_ITEM);
+        LegacyBoardwalkCorner.register();
         registerBlockItem("riverkeeper_boardwalk_steps", BOARDWALK_STEPS);
         registerBlockItem("riverkeeper_footbridge", FOOTBRIDGE);
         registerBlockItem("riverkeeper_viewing_hide", VIEWING_HIDE);
@@ -91,7 +102,6 @@ public final class RiverkeeperBuildings {
                 HABITAT_BASKET)) FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             entries.add(BOARDWALK);
-            entries.add(BOARDWALK_CORNER);
             entries.add(BOARDWALK_STEPS);
             entries.add(FOOTBRIDGE);
             entries.add(VIEWING_HIDE);
