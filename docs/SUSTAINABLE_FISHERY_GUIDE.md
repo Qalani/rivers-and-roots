@@ -36,7 +36,7 @@ The main building's recipe is unchanged: top row Copper ingot · Beaver tooth ·
 
 ## Supply the crew and boats
 
-Craft a **River Crew** member and use it on the fishery to hire its dockhand. Craft a **Fishing Skiff**, place it in open water directly in front of an empty berth, and use another River Crew member on the hull to seat its operator. The fishery adopts that nearby crewed, empty, unassigned fishing boat. You can start with one working boat and fill the other berths later. Empty berths do not grant catch credit. New fisheries and docks do not create boats or workers automatically. The larger **Transport Skiff** is a separate hull for delivery routes; see [the transport guide](RIVER_DELIVERIES.md) for both recipes and its upgrade modules.
+Craft a **Cogling** and use it on the fishery to hire its dockhand. Craft a **Fishing Skiff**, place it in open water directly in front of an empty berth, and use another Cogling on the hull to seat its operator. The fishery adopts that nearby crewed, empty, unassigned fishing boat. You can start with one working boat and fill the other berths later. Empty berths do not grant catch credit. New fisheries and docks do not create boats or workers automatically. The larger **Transport Skiff** is a separate hull for delivery routes; see [the transport guide](RIVER_DELIVERIES.md) for both recipes and its upgrade modules.
 
 The same craft can work a delivery route instead; see `RIVER_DELIVERIES.md`. A boat already assigned to another owner is not adopted by proximity.
 
@@ -54,11 +54,13 @@ When hulls meet, they bump apart on checked water. The operators fall over, get 
 
 Each skiff is a persistent entity with a physical hitbox, **20 health** and **nine cargo slots**. Right-click a boat to open its inventory. You can take its catch or store your own items; leave room for the next catch. The screen closes when the boat is out of reach. Sneak-right-click a damaged skiff with any plank to consume one plank and repair **four health**. Destroying a hull drops the items it actually contains.
 
-Use a crafted River Crew item on the fishery to hire its small clockwork **dockhand**. It matches the boats' little operators and has **12 health**. Once a skiff moors, the worker walks along the connected decking, lifts up to **16 fish**, carries them back to the fishery entrance and unloads. Larger loads need another collection walk. You can right-click a worker carrying fish to take that stack into your inventory; any amount that does not fit remains with the worker.
+Use a crafted Cogling on the fishery to hire its small clockwork **dockhand**. It matches the boats' little operators and has **12 health**. Once a skiff moors, the worker walks along the connected decking, lifts up to **16 fish**, carries them back to the fishery entrance and unloads. Larger loads need another collection walk. You can right-click a worker carrying fish to take that stack into your inventory; any amount that does not fit remains with the worker.
 
 The catch moves from boat to worker to storage. Full core/store capacity leaves it in the worker's arms for another attempt. A broken or obstructed dock can stop the worker's route: restore the connected walkway, or retrieve the carried fish yourself. The next fishing trip waits until the boats and worker have finished unloading.
 
 Crews notice nearby boats and exchange waves, hat-tips, nods, cheers, chats, mock arguments, shrugs and catch-showing gestures. The initiator and responder use independent variations. Short conversations can pause a trip, then release it automatically; collisions and damage interrupt social activity.
+
+Between jobs, a dockhand at a fishery, Delivery Landing or Wagon Depot fidgets in character: shading its eyes, peering about, foot tapping, folded arms, yawns, stretches, a head scratch, humming, dozing at night, checking for rain, leaning back, kicking a pebble or twiddling its thumbs. Gestures only start after two seconds of standing idle and fade out as soon as work, a greeting or damage interrupts it.
 
 On arrival at a boat, the dockhand and operator have one brief, randomly selected exchange. The operator then lifts the visible catch from its tray and hands it across. The actual inventory transfers at contact (36 ticks into a 64-tick handover), and the receiver settles it into its carrying pose. One continuous fish visual follows this delivery, while any other species stays in its separate tray position. Saved receipts prevent the same delivery from being removed twice after reload. Missing owners and interrupted handshakes release their movement hold.
 

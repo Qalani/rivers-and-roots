@@ -5,21 +5,21 @@
 | River | Land |
 | --- | --- |
 | Delivery Landing, placed in surface water | **Wagon Depot**, placed on firm ground |
-| Transport Skiff | **Cargo Wagon**, a clockwork dray driven by a River Crew |
+| Transport Skiff | **Cargo Wagon**, a clockwork dray driven by a Cogling |
 | Fishery Dock side berths | **Hitching Post** side bays |
 | Follows connected surface water on one level | Rolls over any drivable ground, climbing or dropping one block at a time |
 | Blue route lines in the hub | Amber road lines in the same hub |
 
 ## Build your first road
 
-1. **Craft two Wagon Depots, one Cargo Wagon and three River Crews**, plus a Transport Hub if you do not have one. Recipes are below.
+1. **Craft two Wagon Depots, one Cargo Wagon and three Coglings**, plus a Transport Hub if you do not have one. Recipes are below.
 2. **Place the depots on open ground.** The copper arrow and teal edge point to the **bay**, the cell in front where the wagon parks. That cell needs firm ground and two blocks of headroom. Placement turns the depot towards a usable bay if the side you face has none. The message above your hotbar says why if no side does. Depots name themselves, for example Heron Yard or Willow Halt.
-3. **Hire a worker at each depot**: right-click each one with a River Crew.
-4. **Set the wagon down**: use the Cargo Wagon item on the depot itself and it parks in that depot's bay, facing out. You can also use it on any firm ground. Then right-click the wagon with a River Crew to seat its driver.
+3. **Hire a worker at each depot**: right-click each one with a Cogling.
+4. **Set the wagon down**: use the Cargo Wagon item on the depot itself and it parks in that depot's bay, facing out. You can also use it on any firm ground. Then right-click the wagon with a Cogling to seat its driver.
 5. **Link the road at a Transport Hub.** Roads are drawn in amber, rivers in blue. Click a road line, choose the direction and press **Link route**, as for rivers. A crewed, empty wagon in a bay of the home depot joins the route by itself.
 6. **Stock the home depot** (or its Cargo Store) and choose cargo in its menu, exactly as at a landing.
 
-Depots only link to depots and wagons only work from depots. Landings only link to landings and skiffs only work from landings. The hub's destination button skips stops of the other kind, and a refused link or assignment says why.
+Depots only link to depots and wagons only work from depots. Landings only link to landings and skiffs only work from landings. The hub's To list only offers stops of the same kind as A, Shift-clicking a stop of the other kind is refused with an explanation, and a refused link or assignment says why.
 
 ## Where wagons can go
 
@@ -62,7 +62,7 @@ Posts must face the same way as the depot, and an outer post needs the inner one
 
 ## The Cargo Wagon
 
-The wagon has the Transport Skiff's hold and two module sockets: 18 slots, or up to 54 with Capacity modules, and up to 1.8× speed with Speed modules. Its River Crew stands at the centre of the bed, so handovers, greetings, personalities and bumps look and sound as they do on the river. The wheels turn with the ground actually covered, and you hear the ground they roll over. At a depot the wagon is tied to the front hitching post with a rope. Repair, pennants, packing up with a wooden shovel and its 20 health all work as for skiffs.
+The wagon has the Transport Skiff's hold and two module sockets: 18 slots, or up to 54 with Capacity modules, and up to 1.8× speed with Speed modules. Its Cogling stands at the centre of the bed, so handovers, greetings, personalities and bumps look and sound as they do on the river. The wheels turn with the ground actually covered, and you hear the ground they roll over. At a depot the wagon is tied to the front hitching post with a rope. Repair, pennants, packing up with a wooden shovel and its 20 health all work as for skiffs.
 
 ## Status messages
 

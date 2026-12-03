@@ -129,7 +129,7 @@ public final class WagonDeliveryGameTests implements FabricGameTest {
         test.assertTrue(
                 wagon.getPos().squaredDistanceTo(source.mooringPosition(source.getPos())) < .01,
                 "The wagon rests on the ground in front of the depot at its ride height");
-        test.assertTrue(wagon.installCrew(new ItemStack(FisheryContent.CREW_ITEM)), "A River Crew drives the wagon");
+        test.assertTrue(wagon.installCrew(new ItemStack(FisheryContent.CREW_ITEM)), "A Cogling drives the wagon");
         source.setStack(0, new ItemStack(Items.OAK_LOG, 20));
         int total = 20;
         double[] highest = {wagon.getY()};

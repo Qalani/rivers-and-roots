@@ -1,0 +1,87 @@
+{
+  "src/main/resources/assets/riversandroots/models/block/carrier_hut.json": {
+    "elements": 318,
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        15.6,
+        16
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "bc9bc9d1d0d3cf5da1c49c22d198a0bc4aa1d661cef5faccbbe8059fe3057945"
+  },
+  "src/main/resources/assets/riversandroots/models/block/carrier_sack.json": {
+    "elements": 46,
+    "bounds": [
+      [
+        -2.6,
+        0,
+        -2.2
+      ],
+      [
+        2.6,
+        6.8,
+        2.2
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "8eb068c87f91b1d4de5be502b53e9bf61ff804a8599c82babbbacd56bceb081a"
+  },
+  "src/main/resources/assets/riversandroots/models/block/carrier_basket.json": {
+    "elements": 46,
+    "bounds": [
+      [
+        -3.0,
+        0,
+        -2.6
+      ],
+      [
+        3.0,
+        5.0,
+        2.6
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "8cff65f699c7288f621223f358485bf909716433ede6c0b7d87bdef9811621db"
+  },
+  "src/main/resources/assets/riversandroots/models/block/carrier_yoke.json": {
+    "elements": 38,
+    "bounds": [
+      [
+        -8.6,
+        -0.3,
+        -0.7
+      ],
+      [
+        8.6,
+        1.0,
+        0.7
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "6bd3a6345d0717f3946de8ea6b3bc1e289068f3cf2f2ce721de6b6eb4212cd3a"
+  },
+  "src/main/resources/assets/riversandroots/models/block/carrier_rope.json": {
+    "elements": 6,
+    "bounds": [
+      [
+        -0.2,
+        0,
+        -0.2
+      ],
+      [
+        0.2,
+        4.6,
+        0.2
+      ]
+    ],
+    "materials_resolve": true,
+    "sha256": "345fbe9ca4ca7b19908ee0337a21709e1cbd2e342c376d392b0f5de7f2ef18be"
+  }
+}

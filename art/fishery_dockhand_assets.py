@@ -33,6 +33,21 @@ def main():
             box('wooden_leg', [-.75, -3.2, -.75], [.75, 0, .75], 'wood'),
             box('dark_boot', [-1, -4, -1.25], [1, -3.2, 1], 'dark'),
         ],
+        # Idle gestures. The single-segment arms cannot bend, so folded arms are their own part, built
+        # hanging from the shoulder line and swung forward by the renderer to the arms' approach angle.
+        'fishery_dockhand_folded_arms': [
+            box('folded_upper_arm_right', [2.65, -3.5, -.7], [4.05, 0, .7], 'wood'),
+            box('folded_upper_arm_left', [-4.05, -3.5, -.7], [-2.65, 0, .7], 'wood'),
+            # The right forearm crosses in front and above the left one; each hand tucks by the other elbow.
+            box('front_forearm', [-2.65, -3.65, -2.25], [2.65, -2.45, -1.05], 'wood'),
+            box('back_forearm', [-2.65, -4.35, -1.45], [2.65, -3.15, -.25], 'wood'),
+            box('tucked_hand_right', [-3.25, -3.75, -2.4], [-1.85, -2.35, -1.0], 'copper'),
+            box('tucked_hand_left', [1.85, -4.45, -1.6], [3.25, -3.05, -.2], 'copper'),
+        ],
+        # A copper lid hinged at the top of the glowing eye, scaled down over it for blinks, yawns and dozing.
+        'fishery_dockhand_eyelid': [
+            box('copper_eyelid', [-1.05, -1.35, -.12], [1.05, 0, 0], 'copper'),
+        ],
     }
     # The same head and hat now turn independently for greetings and conversations.
     head_names = {'copper_head', 'little_glowing_eye', 'reed_hat', 'hat_crown'}
@@ -54,6 +69,7 @@ def main():
         'height_model_pixels': 13.1,
         'shared_materials': True,
         'new_texture_pixels': False,
+        'idle_gesture_parts': ['fishery_dockhand_folded_arms', 'fishery_dockhand_eyelid'],
     })
 
 

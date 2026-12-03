@@ -1,0 +1,935 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "yoke_pole_down_0",
+      "from": [
+        -8.0,
+        0,
+        -0.5
+      ],
+      "to": [
+        -2.4,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#pole",
+          "uv": [
+            0.1951219512195115,
+            0.0,
+            5.658536585365853,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_down_1",
+      "from": [
+        2.4,
+        0,
+        -0.5
+      ],
+      "to": [
+        8.0,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#pole",
+          "uv": [
+            10.341463414634147,
+            0.0,
+            15.804878048780488,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_up_0",
+      "from": [
+        -8.0,
+        0,
+        -0.5
+      ],
+      "to": [
+        8.0,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#pole",
+          "uv": [
+            0.1951219512195115,
+            0.0,
+            15.804878048780488,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_north_0",
+      "from": [
+        -8.0,
+        0,
+        -0.5
+      ],
+      "to": [
+        -2.4,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            10.341463414634147,
+            0.0,
+            15.804878048780488,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_north_1",
+      "from": [
+        2.4,
+        0,
+        -0.5
+      ],
+      "to": [
+        8.0,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            0.19512195121951237,
+            0.0,
+            5.658536585365853,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_north_2",
+      "from": [
+        -2.4,
+        0.1,
+        -0.5
+      ],
+      "to": [
+        2.4,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            5.658536585365853,
+            0.0,
+            10.341463414634147,
+            0.7999999999999999
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_south_0",
+      "from": [
+        -8.0,
+        0,
+        -0.5
+      ],
+      "to": [
+        -2.4,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            0.1951219512195115,
+            0.0,
+            5.658536585365853,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_south_1",
+      "from": [
+        2.4,
+        0,
+        -0.5
+      ],
+      "to": [
+        8.0,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            10.341463414634147,
+            0.0,
+            15.804878048780488,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_pole_south_2",
+      "from": [
+        -2.4,
+        0.1,
+        -0.5
+      ],
+      "to": [
+        2.4,
+        0.9,
+        0.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            5.658536585365853,
+            0.0,
+            10.341463414634147,
+            0.7999999999999999
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_west_0",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.2,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_east_0",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        -0.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            1.1,
+            0.0,
+            1.2,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_east_1",
+      "from": [
+        -8.6,
+        -0.1,
+        0.5
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.09999999999999991,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_east_2",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.5
+      ],
+      "to": [
+        -8.0,
+        0,
+        0.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.09999999999999991,
+            1.0,
+            1.1,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_east_3",
+      "from": [
+        -8.6,
+        0.9,
+        -0.5
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.09999999999999991,
+            0.0,
+            1.1,
+            0.10000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_down_0",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_up_0",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_north_0",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_west_south_0",
+      "from": [
+        -8.6,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        -8.0,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_west_0",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        -0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.09999999999999998,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_west_1",
+      "from": [
+        8.0,
+        -0.1,
+        0.5
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            1.1,
+            0.0,
+            1.2,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_west_2",
+      "from": [
+        8.0,
+        -0.1,
+        -0.5
+      ],
+      "to": [
+        8.6,
+        0,
+        0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.09999999999999998,
+            1.0,
+            1.1,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_west_3",
+      "from": [
+        8.0,
+        0.9,
+        -0.5
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0.09999999999999998,
+            0.0,
+            1.1,
+            0.10000000000000005
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_east_0",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            1.2,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_down_0",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_up_0",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_north_0",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_cap_east_south_0",
+      "from": [
+        8.0,
+        -0.1,
+        -0.6
+      ],
+      "to": [
+        8.6,
+        1.0,
+        0.6
+      ],
+      "faces": {
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0.0,
+            0.0,
+            0.5999999999999996,
+            1.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_west_0",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        -0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.19999999999999993,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_west_1",
+      "from": [
+        -2.4,
+        -0.3,
+        0.5
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            1.2,
+            0.0,
+            1.4,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_west_2",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.5
+      ],
+      "to": [
+        2.4,
+        0,
+        0.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#binding",
+          "uv": [
+            0.19999999999999993,
+            0.10000000000000005,
+            1.2,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_east_0",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        -0.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            1.2,
+            0.0,
+            1.4,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_east_1",
+      "from": [
+        -2.4,
+        -0.3,
+        0.5
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            0.1999999999999999,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_east_2",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.5
+      ],
+      "to": [
+        2.4,
+        0,
+        0.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#binding",
+          "uv": [
+            0.1999999999999999,
+            0.10000000000000005,
+            1.2,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_down_0",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "down": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.8,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_up_0",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        -0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.8,
+            0.19999999999999993
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_up_1",
+      "from": [
+        -2.4,
+        -0.3,
+        0.5
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            1.2,
+            4.8,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_north_0",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.8,
+            0.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke_shoulder_pad_south_0",
+      "from": [
+        -2.4,
+        -0.3,
+        -0.7
+      ],
+      "to": [
+        2.4,
+        0.1,
+        0.7
+      ],
+      "faces": {
+        "south": {
+          "texture": "#binding",
+          "uv": [
+            0.0,
+            0.0,
+            4.8,
+            0.4
+          ]
+        }
+      }
+    }
+  ]
+}

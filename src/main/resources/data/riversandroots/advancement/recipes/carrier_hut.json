@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cogling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riversandroots:river_crew"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_cogling"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riversandroots:carrier_hut"
+    ]
+  }
+}

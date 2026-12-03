@@ -1,5 +1,6 @@
 package dev.riversandroots.client.survey;
 
+import dev.riversandroots.fishery.CarrierHutBlockEntity;
 import dev.riversandroots.fishery.TransportRoutePicker.Key;
 import dev.riversandroots.network.TransportActionPayload;
 import dev.riversandroots.network.TransportHubPayload;
@@ -31,7 +32,7 @@ public final class TransportHubScreen extends Screen {
     private BlockPos source, destination;
     private UUID boat;
     private int sideX, sideWidth, cooldown;
-    private boolean fleet;
+    private boolean fleet, cargo;
     private String selectionNotice = "", lastServerNotice = "";
     private int serverNoticeTicks;
     private List<Choice> choices = List.of();
@@ -43,7 +44,25 @@ public final class TransportHubScreen extends Screen {
     /** Landing status id: a route change or release is waiting for the fleet to come home. */
     private static final int SWITCHING_AFTER_TRIP = 25;
 
-    private ButtonWidget routesTab, fleetTab, sourceButton, destinationButton, link, focus, assign, pause, back, clear;
+    private ButtonWidget routesTab,
+            cargoTab,
+            fleetTab,
+            sourceButton,
+            destinationButton,
+            link,
+            focus,
+            assign,
+            pause,
+            back,
+            clear,
+            returnToggle;
+    /** The Cargo tab: A's own Send and Bring back samples, shared with A's menu. */
+    private HubCargoEditor cargoEditor;
+    /** The open A or B picker, if any. */
+    @Nullable
+    private StopDropdown dropdown;
+
+    private boolean dropdownForDestination;
 
     public TransportHubScreen(TransportHubPayload payload) {
         super(Text.literal("Transport Hub"));
@@ -54,19 +73,34 @@ public final class TransportHubScreen extends Screen {
     protected void init() {
         boolean initialView = !TransportCameraController.isActive();
         closeChoices();
+        dropdown = null;
         sideWidth = Math.clamp(width * 35 / 100, 152, 250);
         sideX = width - sideWidth - 8;
-        int x = sideX + 8, w = sideWidth - 16, half = (w - 4) / 2;
-        routesTab = button("Routes", x, 48, half, 16, () -> {
-            fleet = false;
+        int x = sideX + 8, w = sideWidth - 16, half = (w - 4) / 2, third = (w - 8) / 3;
+        cargoEditor = new HubCargoEditor(textRenderer, (sampleSlot, inventorySlot) -> {
+            var s = selectedSource();
+            if (s != null) TransportCameraController.sendSample(s, sampleSlot, inventorySlot);
+        });
+        routesTab = button("Routes", x, 48, third, 16, () -> showTab(false, false));
+        cargoTab = button("Cargo", x + third + 4, 48, third, 16, () -> showTab(false, true));
+        fleetTab = button("Fleet", x + 2 * third + 8, 48, w - 2 * third - 8, 16, () -> showTab(true, false));
+        returnToggle = button("Bring back: Off", x, 176, w, 18, () -> {
+            var s = selectedSource();
+            if (s == null || cooldown > 0) return;
+            // A's own setting, as in its menu: no destination is named.
+            TransportCameraController.send(
+                    s.returnCargoEnabled()
+                            ? TransportActionPayload.DISABLE_RETURN
+                            : TransportActionPayload.ENABLE_RETURN,
+                    s,
+                    null,
+                    null,
+                    -1);
+            cooldown = 10;
             updated();
         });
-        fleetTab = button("Fleet", x + half + 4, 48, w - half - 4, 16, () -> {
-            fleet = true;
-            updated();
-        });
-        sourceButton = button("Source", x, 70, w, 18, this::cycleSource);
-        destinationButton = button("Destination", x, 92, w, 18, this::cycleDestination);
+        sourceButton = button("Source", x, 70, w, 18, () -> toggleDropdown(false));
+        destinationButton = button("Destination", x, 92, w, 18, () -> toggleDropdown(true));
         link = button("Link route", x, 114, half, 18, () -> send(TransportActionPayload.LINK));
         assign = button("Assign skiff", x, 114, half, 18, () -> send(TransportActionPayload.ASSIGN));
         focus = button("Focus", x + half + 4, 114, w - half - 4, 18, () -> {
@@ -91,6 +125,14 @@ public final class TransportHubScreen extends Screen {
             TransportCameraController.view()
                     .framing(viewport(), client.options.getFov().getValue(), initialView);
         cameraInput.addButtons(this::addDrawableChild, sideX);
+        updated();
+    }
+
+    private void showTab(boolean fleetTab, boolean cargoTab) {
+        fleet = fleetTab;
+        cargo = cargoTab;
+        dropdown = null;
+        cargoEditor.close();
         updated();
     }
 
@@ -172,42 +214,49 @@ public final class TransportHubScreen extends Screen {
         var list = landings();
         if (selectedSource() == null)
             source = list.isEmpty() ? null : list.getFirst().pos();
-        if (Objects.equals(source, destination) || selectedDestination() == null) {
-            var s = selectedSource();
-            destination = s != null && s.hasDestination() && !s.destination().equals(source)
-                    ? s.destination()
-                    : list.stream()
-                            .filter(l -> !l.pos().equals(source))
-                            .map(TransportHubPayload.LandingView::pos)
-                            .findFirst()
-                            .orElse(null);
-        }
+        // B is always the same kind of stop as A: landings pair with landings and depots with depots.
+        if (Objects.equals(source, destination)
+                || selectedDestination() == null
+                || !pairable(selectedSource(), selectedDestination()))
+            destination = defaultDestination(selectedSource());
         if (selectedBoat() == null)
             boat = candidates().isEmpty() ? null : candidates().getFirst().id();
         var s = selectedSource();
         var d = selectedDestination();
         var b = selectedBoat();
-        routesTab.active = fleet;
+        routesTab.active = fleet || cargo;
+        cargoTab.active = !cargo;
         fleetTab.active = !fleet;
-        sourceButton.setMessage(Text.literal(shortLabel("A", s)));
-        destinationButton.setMessage(Text.literal(shortLabel("B", d)));
+        sourceButton.setMessage(Text.literal(shortLabel("A", s) + " ▾"));
+        destinationButton.setMessage(Text.literal(shortLabel("B", d) + " ▾"));
         sourceButton.setTooltip(Tooltip.of(Text.literal(landingDetails(s)
-                + (s == null
-                        ? ""
-                        : "\n" + cargoSummary(s) + "\n"
-                                + Text.translatable(dev.riversandroots.client.DeliveryText.status(s.status(), s.land()))
-                                        .getString()
-                                + "\n" + statusHint(s))
-                + "\nA is the fleet's home " + stop(s) + ". Click to cycle; click a map marker to choose it.")));
+                + (s == null ? "" : "\n" + cargoSummary(s) + "\n" + statusText(s) + "\n" + statusHint(s))
+                + "\nA is the fleet's home " + stop(s)
+                + ". Click to pick from a searchable list, or click a map marker.")));
         destinationButton.setTooltip(
                 Tooltip.of(
                         Text.literal(
-                                landingDetails(d)
-                                        + "\nClick to cycle; Shift-click a marker to choose a destination. Click a route line to choose both.")));
+                                landingDetails(d) + "\n"
+                                        + (s != null && s.walk()
+                                                ? "Coglings only carry to other Carrier's Huts within "
+                                                        + CarrierHutBlockEntity.RANGE + " blocks."
+                                                : land(s)
+                                                        ? "Wagons only drive to other Wagon Depots."
+                                                        : "Skiffs only sail to other Delivery Landings.")
+                                        + "\nClick to pick from a searchable list, or Shift-click a marker. Click a route line to choose both.")));
         sourceButton.active = !list.isEmpty();
-        destinationButton.active = list.size() > 1;
-        destinationButton.visible = link.visible = !fleet;
+        destinationButton.active = !destinationOptions(s).isEmpty();
+        destinationButton.visible = link.visible = !fleet && !cargo;
         pause.visible = back.visible = clear.visible = assign.visible = fleet;
+        focus.visible = !cargo;
+        returnToggle.visible = cargo;
+        cargoEditor.layout(sideX + 10, 96, sideWidth - 22, sideX, height);
+        returnToggle.setY(cargoEditor.toggleY());
+        returnToggle.active = cooldown == 0 && s != null;
+        returnToggle.setMessage(Text.literal("Bring back: " + (s != null && s.returnCargoEnabled() ? "On" : "Off")));
+        returnToggle.setTooltip(Tooltip.of(Text.literal(
+                "On: after unloading at B, the " + carrier(s) + " collect B's matching goods and bring them home to A."
+                        + " Off: they come back empty. Applies from the next round trip.")));
         boolean savedPair =
                 s != null && d != null && s.hasDestination() && s.destination().equals(d.pos());
         // The button says what a click would do: nothing, keep the saved route, change it, or link one.
@@ -216,7 +265,7 @@ public final class TransportHubScreen extends Screen {
                 savedPair
                         ? switching ? "Keep route" : "Linked"
                         : s != null && s.hasDestination() ? "Change route" : "Link route"));
-        link.active = cooldown == 0 && s != null && d != null && (!savedPair || switching);
+        link.active = cooldown == 0 && pairable(s, d) && (!savedPair || switching);
         link.setTooltip(
                 Tooltip.of(
                         Text.literal(
@@ -229,22 +278,28 @@ public final class TransportHubScreen extends Screen {
                                                         ? "Save the selected direction. Boats that are away finish their current trip first, then switch."
                                                         : "Save the selected direction. Route lines are previews until you link one.")));
         // Keep rejected candidates actionable so the server can explain the exact current obstacle.
-        assign.active = cooldown == 0 && s != null && b != null && !home(b);
-        assign.setMessage(Text.literal(land(s) ? "Assign wagon" : "Assign skiff"));
+        assign.active = cooldown == 0 && s != null && b != null && !home(b) && !s.walk();
+        assign.setMessage(
+                Text.literal(s != null && s.walk() ? "Hire at hut" : land(s) ? "Assign wagon" : "Assign skiff"));
         assign.setTooltip(Tooltip.of(Text.literal(
-                b == null
-                        ? land(s)
-                                ? "Set a Cargo Wagon down in front of this depot and seat a River Crew. A depot with a route takes it on by itself."
-                                : "Launch a Transport Skiff in front of this landing and seat a River Crew. A landing with a route takes it on by itself."
-                        : home(b)
-                                ? "This " + hull(s) + " already works " + name(s) + "'s route."
-                                : assignmentMessage(b))));
+                s != null && s.walk()
+                        ? "Coglings are hired at the hut itself: right-click " + s.name()
+                                + " with a Cogling. Its menu can dismiss one."
+                        : b == null
+                                ? land(s)
+                                        ? "Set a Cargo Wagon down in front of this depot and seat a Cogling. A depot with a route takes it on by itself."
+                                        : "Launch a Transport Skiff in front of this landing and seat a Cogling. A landing with a route takes it on by itself."
+                                : home(b)
+                                        ? "This " + hull(s) + " already works " + name(s) + "'s route."
+                                        : assignmentMessage(b))));
         focus.active = fleet ? b != null : d != null;
         focus.setTooltip(Tooltip.of(
                 Text.literal(fleet ? "Centre the view on the selected " + hull(s) + "." : "Centre the view on B.")));
         pause.active = cooldown == 0 && s != null;
         back.active = cooldown == 0 && s != null && s.assigned() > 0;
-        clear.active = cooldown == 0 && s != null && (s.hasDestination() || s.assigned() > 0);
+        clear.active = cooldown == 0 && s != null && (s.hasDestination() || s.assigned() > 0 && !s.walk());
+        back.setMessage(Text.literal(s != null && s.walk() ? "Recall Coglings" : "Return home"));
+        clear.setMessage(Text.literal(s != null && s.walk() ? "Clear link" : "Clear route & release"));
         pause.setMessage(Text.literal(s != null && s.paused() ? "Resume" : "Pause"));
         layoutPanel();
         var data = TransportCameraController.data();
@@ -268,6 +323,8 @@ public final class TransportHubScreen extends Screen {
     }
 
     private String statusHint(TransportHubPayload.LandingView landing) {
+        if (landing.walk())
+            return CarrierHutBlockEntity.Status.of(landing.status()).hint();
         return Text.translatable(dev.riversandroots.client.DeliveryText.hint(landing.status(), landing.land()))
                 .getString();
     }
@@ -280,9 +337,7 @@ public final class TransportHubScreen extends Screen {
     private String fleetMessage(TransportHubPayload.BoatView boat) {
         var source = selectedSource();
         if (source != null && boat.assigned() && boat.owner().equals(source.pos()))
-            return Text.translatable(dev.riversandroots.client.DeliveryText.status(source.status(), source.land()))
-                            .getString()
-                    + ". " + statusHint(source);
+            return statusText(source) + ". " + statusHint(source);
         return assignmentMessage(boat);
     }
 
@@ -304,8 +359,8 @@ public final class TransportHubScreen extends Screen {
         if (!TransportWorldOverlay.hasVisibleRoutes())
             return "Routes are available outside this view. Use Home or Focus to find the landings, or explore any unloaded river terrain.";
         return roads
-                ? "Click a blue river line or an amber road to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both stops with a River Crew."
-                : "Click a blue route line to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both landings with a River Crew.";
+                ? "Click a blue river line or an amber road to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both stops with a Cogling."
+                : "Click a blue route line to select it (it turns gold), then Link route. A is the fleet's home; B is where it delivers. Staff both landings with a Cogling.";
     }
 
     private String shortLabel(String prefix, @Nullable TransportHubPayload.LandingView l) {
@@ -328,6 +383,7 @@ public final class TransportHubScreen extends Screen {
     }
 
     private void selectSource(BlockPos position) {
+        if (!position.equals(source) && cargoEditor != null) cargoEditor.close();
         source = position;
         boat = null;
         rosterOffset = 0;
@@ -338,25 +394,170 @@ public final class TransportHubScreen extends Screen {
         updated();
     }
 
-    private void cycleSource() {
-        var list = landings();
-        if (list.isEmpty()) return;
-        int i = list.indexOf(selectedSource());
-        selectSource(list.get((i + 1) % list.size()).pos());
-        TransportCameraController.focus(source);
+    /** Skiffs sail only between Delivery Landings; wagons drive only between Wagon Depots. */
+    private static boolean pairable(
+            @Nullable TransportHubPayload.LandingView from, @Nullable TransportHubPayload.LandingView to) {
+        return from != null
+                && to != null
+                && !from.pos().equals(to.pos())
+                && from.pairs(to)
+                && (!from.walk() || withinWalk(from, to));
     }
 
-    private void cycleDestination() {
-        // Skiffs only sail to landings and wagons only roll to depots.
-        boolean road = land(selectedSource());
-        var list = landings().stream()
-                .filter(l -> !l.pos().equals(source) && l.land() == road)
+    /** Coglings carry only to huts within reach; the server checks the footpath itself when linking. */
+    private static boolean withinWalk(TransportHubPayload.LandingView from, TransportHubPayload.LandingView to) {
+        double x = from.pos().getX() - to.pos().getX(),
+                z = from.pos().getZ() - to.pos().getZ();
+        return x * x + z * z <= CarrierHutBlockEntity.RANGE * (double) CarrierHutBlockEntity.RANGE
+                && Math.abs(from.pos().getY() - to.pos().getY()) <= CarrierHutBlockEntity.RANGE_UP;
+    }
+
+    /**
+     * Steps along a found route from A to that stop, in that direction; -2 when the line exists but is beyond A's
+     * range that way, -1 when no route has been found.
+     */
+    private int routeSteps(TransportHubPayload.LandingView from, TransportHubPayload.LandingView to) {
+        var data = TransportCameraController.data();
+        if (data == null) return -1;
+        int result = -1;
+        for (var r : data.candidates()) {
+            boolean forward = r.start().equals(from.pos()) && r.end().equals(to.pos());
+            boolean reverse = r.end().equals(from.pos()) && r.start().equals(to.pos());
+            if (forward && r.forwardAllowed() || reverse && r.reverseAllowed()) return r.steps();
+            if (forward || reverse) result = -2;
+        }
+        return result;
+    }
+
+    /** Every stop A could deliver to: same kind only, found routes first (shortest first), then the nearest. */
+    private List<TransportHubPayload.LandingView> destinationOptions(@Nullable TransportHubPayload.LandingView s) {
+        if (s == null) return List.of();
+        Map<BlockPos, Integer> steps = new HashMap<>();
+        return landings().stream()
+                .filter(l -> pairable(s, l))
+                .sorted(Comparator.<TransportHubPayload.LandingView>comparingInt(l -> {
+                            int found = steps.computeIfAbsent(l.pos(), unused -> routeSteps(s, l));
+                            return found >= 0 ? found : Integer.MAX_VALUE;
+                        })
+                        .thenComparingDouble(l -> l.pos().getSquaredDistance(s.pos())))
                 .toList();
-        if (list.isEmpty()) return;
-        int i = list.indexOf(selectedDestination());
-        destination = list.get((i + 1) % list.size()).pos();
-        selectionNotice = "";
-        updated();
+    }
+
+    /** The saved destination, or else the best same-kind option. */
+    @Nullable
+    private BlockPos defaultDestination(@Nullable TransportHubPayload.LandingView s) {
+        if (s == null) return null;
+        if (s.hasDestination() && !s.destination().equals(s.pos())) return s.destination();
+        var options = destinationOptions(s);
+        return options.isEmpty() ? null : options.getFirst().pos();
+    }
+
+    private static String keywords(TransportHubPayload.LandingView l) {
+        return (l.walk()
+                        ? "hut carrier cogling footpath walk"
+                        : l.land() ? "depot wagon road overland" : "landing skiff river water")
+                + (l.worker() ? " staffed" : " unstaffed")
+                + (l.hasDestination() ? " linked" : " unlinked")
+                + " " + l.pos().getX() + " " + l.pos().getY() + " " + l.pos().getZ();
+    }
+
+    private List<StopDropdown.Entry> sourceEntries() {
+        List<StopDropdown.Entry> entries = new ArrayList<>();
+        for (var l : landings()) {
+            var to = l.hasDestination() ? landing(l.destination()) : null;
+            String detail = (l.walk() ? "Hut · " : l.land() ? "Depot · " : "Landing · ")
+                    + (!l.hasDestination() ? "not linked" : "→ " + (to == null ? "a stop out of view" : to.name()));
+            entries.add(new StopDropdown.Entry(
+                    l.pos(),
+                    name(l),
+                    detail,
+                    l.hasDestination() ? statusColor(l) : SurveyBeaverSites.NEEDS_RESTORATION_COLOR,
+                    l.hasDestination() ? MUTED : DIM,
+                    l.pos().equals(source) ? "A" : "",
+                    NOTE,
+                    keywords(l)));
+        }
+        return entries;
+    }
+
+    private List<StopDropdown.Entry> destinationEntries() {
+        var s = selectedSource();
+        var data = TransportCameraController.data();
+        List<StopDropdown.Entry> entries = new ArrayList<>();
+        if (s == null || data == null) return entries;
+        for (var l : destinationOptions(s)) {
+            int steps = routeSteps(s, l);
+            int away = (int) Math.round(Math.sqrt(l.pos().getSquaredDistance(s.pos())));
+            boolean savedWalk =
+                    s.walk() && s.hasDestination() && s.destination().equals(l.pos());
+            if (s.walk()) steps = savedWalk ? Math.max(0, s.route().size() - 1) : -1;
+            String detail = s.walk()
+                    ? savedWalk
+                            ? "Footpath · " + steps + " steps"
+                            : "Footpath checked when linked · " + away + " blocks away"
+                    : steps >= 0
+                            ? "Route found · " + steps + (s.land() ? " road steps" : " water blocks")
+                            : steps == -2
+                                    ? "Beyond A's range · " + away + " blocks away"
+                                    : (data.routePlanning() ? "Still searching · " : "No route yet · ") + away
+                                            + " blocks away";
+            boolean saved = s.hasDestination() && s.destination().equals(l.pos());
+            entries.add(new StopDropdown.Entry(
+                    l.pos(),
+                    name(l),
+                    detail,
+                    steps >= 0 || s.walk()
+                            ? SurveyBeaverSites.SUITABLE_COLOR
+                            : steps == -2
+                                    ? SurveyBeaverSites.UNSUITABLE_COLOR
+                                    : SurveyBeaverSites.NEEDS_RESTORATION_COLOR,
+                    steps >= 0 ? MUTED : DIM,
+                    saved ? "Linked" : "",
+                    SurveyBeaverSites.SUITABLE_COLOR,
+                    keywords(l)));
+        }
+        return entries;
+    }
+
+    /** Opens the A or B picker under its button, or closes it if it is already open. */
+    private void toggleDropdown(boolean forDestination) {
+        if (dropdown != null && dropdownForDestination == forDestination) {
+            dropdown = null;
+            return;
+        }
+        closeChoices();
+        cameraInput.clear();
+        var anchor = forDestination ? destinationButton : sourceButton;
+        var s = selectedSource();
+        String kind = land(s) ? "depots" : "landings";
+        dropdownForDestination = forDestination;
+        dropdown = new StopDropdown(
+                textRenderer,
+                anchor.getX(),
+                anchor.getY() + anchor.getHeight() + 1,
+                anchor.getWidth(),
+                height - 10,
+                forDestination
+                        ? "Search " + kind + "…"
+                        : "Search " + count(landings().size(), "stop") + "…",
+                forDestination
+                        ? land(s)
+                                ? "No other Wagon Depot nearby. Wagons only drive between depots."
+                                : "No other Delivery Landing nearby. Skiffs only sail between landings."
+                        : "No landings or depots near this hub.",
+                forDestination ? destination : source,
+                forDestination ? this::destinationEntries : this::sourceEntries,
+                pos -> {
+                    dropdown = null;
+                    if (forDestination) {
+                        destination = pos;
+                        selectionNotice = "";
+                        updated();
+                    } else {
+                        selectSource(pos);
+                        TransportCameraController.focus(pos);
+                    }
+                });
     }
 
     private void send(int action) {
@@ -371,8 +572,9 @@ public final class TransportHubScreen extends Screen {
     @Override
     public void tick() {
         if (cooldown > 0 && --cooldown == 0) updated();
+        if (cargoEditor != null) cargoEditor.tick();
         if (serverNoticeTicks > 0) serverNoticeTicks--;
-        cameraInput.tick(choices.isEmpty() && client != null && client.isWindowFocused());
+        cameraInput.tick(choices.isEmpty() && dropdown == null && client != null && client.isWindowFocused());
     }
 
     @Override
@@ -410,12 +612,12 @@ public final class TransportHubScreen extends Screen {
         for (var landing : data.landings())
             if (landing.hasDestination()) {
                 linked++;
-                if (statusColor(landing.status()) == SurveyBeaverSites.UNSUITABLE_COLOR) attention++;
+                if (statusColor(landing) == SurveyBeaverSites.UNSUITABLE_COLOR) attention++;
             }
         String status = data.routePlanning()
                 ? "Finding routes " + data.routesChecked() + "/" + data.routesTotal() + " · "
                         + count(data.candidates().size(), "route") + " ready"
-                : count(data.landings().size(), "landing") + " · "
+                : count(data.landings().size(), "stop") + " · "
                         + count(data.candidates().size(), "possible route");
         if (linked > 0) status += " · " + linked + " linked";
         status = trim(status, width - 100);
@@ -456,7 +658,7 @@ public final class TransportHubScreen extends Screen {
             context.drawCenteredTextWithShadow(textRenderer, Integer.toString(marker.number()), x, y - 3, color);
             var landing = landing(marker.pos());
             if (landing != null && landing.hasDestination())
-                context.fill(x + 5, y - 5, x + 8, y - 2, statusColor(landing.status()));
+                context.fill(x + 5, y - 5, x + 8, y - 2, statusColor(landing));
             if (Math.hypot(mouseX - x, mouseY - y) < 12) hoveredMarker = marker;
         }
         if (count > 0) {
@@ -471,7 +673,9 @@ public final class TransportHubScreen extends Screen {
             if (fleet) {
                 rosterHover = renderRoster(context, s, mouseX, mouseY);
                 renderStatus(context, s, fleetTextTop, height - 10);
-            } else renderRoutesPanel(context, s, 138, height - 10);
+            } else if (cargo)
+                cargoEditor.render(context, s, s.hasDestination() ? landing(s.destination()) : null, mouseX, mouseY);
+            else renderRoutesPanel(context, s, 138, height - 10);
         }
         context.fill(8, height - 41, sideX - 5, height - 8, 0xCF142D27);
         context.drawText(
@@ -480,11 +684,27 @@ public final class TransportHubScreen extends Screen {
                 textRenderer, trim(SurveyCameraInput.HELP_ZOOM, sideX - 22), 12, height - 26, 0xFFB2D3C9, false);
         context.drawText(
                 textRenderer, trim(SurveyCameraInput.HELP_ORBIT, sideX - 22), 12, height - 15, 0xFFB2D3C9, false);
-        super.render(context, mouseX, mouseY, delta);
+        // Widgets under an open picker neither highlight nor show their tooltips through it.
+        boolean overDropdown = dropdown != null && dropdown.contains(mouseX, mouseY);
+        super.render(context, overDropdown ? -1 : mouseX, overDropdown ? -1 : mouseY, delta);
+        if (dropdown != null) {
+            dropdown.render(context, mouseX, mouseY, delta);
+            String tip = dropdown.tooltip(mouseX, mouseY);
+            if (tip != null) context.drawTooltip(textRenderer, Text.literal(tip), mouseX, mouseY);
+            return;
+        }
         if (!choices.isEmpty()) {
             renderChoices(context, mouseX, mouseY);
             return;
         }
+        if (cargo
+                && s != null
+                && cargoEditor.renderOverlay(
+                        context,
+                        s,
+                        client == null || client.player == null ? null : client.player.getInventory(),
+                        mouseX,
+                        mouseY)) return;
         if (count > 0
                 && mouseX >= 12
                 && mouseX < sideX - 8
@@ -534,11 +754,11 @@ public final class TransportHubScreen extends Screen {
                             + (s == null
                                     ? ""
                                     : "\n" + name(s) + " · " + s.assigned() + "/" + s.berths() + " " + hull(s) + "s · "
-                                            + s.range() + (land(s) ? " road steps\n" : " water steps\n")
-                                            + cargoSummary(s) + "\n"
-                                            + Text.translatable(dev.riversandroots.client.DeliveryText.status(
-                                                            s.status(), s.land()))
-                                                    .getString())),
+                                            + s.range()
+                                            + (s.walk()
+                                                    ? " footpath steps\n"
+                                                    : land(s) ? " road steps\n" : " water steps\n")
+                                            + cargoSummary(s) + "\n" + statusText(s))),
                     mouseX,
                     mouseY);
     }
@@ -566,6 +786,10 @@ public final class TransportHubScreen extends Screen {
     private Key selectedRoute() {
         var data = TransportCameraController.data();
         if (data == null) return null;
+        if (source != null && destination != null) {
+            var hut = new Key(source.asLong(), destination.asLong());
+            if (TransportWorldOverlay.footpath(hut)) return hut;
+        }
         return data.candidates().stream()
                 .filter(r -> r.start().equals(source) && r.end().equals(destination)
                         || r.end().equals(source) && r.start().equals(destination))
@@ -597,7 +821,15 @@ public final class TransportHubScreen extends Screen {
             if (route.forwardAllowed()) options.add(new Choice(hit.key(), false));
             if (route.reverseAllowed()) options.add(new Choice(hit.key(), true));
         }
-        if (options.isEmpty()) return;
+        if (options.isEmpty()) {
+            // A hut's footpath has no direction to choose: clicking it selects the hut that walks it.
+            for (var hit : TransportWorldOverlay.hits(x, y))
+                if (TransportWorldOverlay.footpath(hit.key())) {
+                    selectSource(BlockPos.fromLong(hit.key().first()));
+                    return;
+                }
+            return;
+        }
         options.sort(Comparator.<Choice>comparingInt(c -> choiceFrom(c).equals(source) ? 0 : 1)
                 .thenComparing(c -> name(landing(choiceFrom(c))))
                 .thenComparing(c -> name(landing(choiceTo(c)))));
@@ -757,17 +989,33 @@ public final class TransportHubScreen extends Screen {
                 .getString();
     }
 
+    /** A stop's status in words: a hut's own, or a landing's or depot's translated one. */
+    private String statusText(TransportHubPayload.LandingView l) {
+        return l.walk() ? CarrierHutBlockEntity.Status.of(l.status()).label() : statusText(l.status(), l.land());
+    }
+
+    /** The severity colour of any stop: a hut's tone, or a landing's status colour. */
+    private int statusColor(TransportHubPayload.LandingView l) {
+        if (!l.walk()) return statusColor(l.status());
+        return switch (CarrierHutBlockEntity.Status.of(l.status()).tone()) {
+            case GOOD -> SurveyBeaverSites.SUITABLE_COLOR;
+            case PROBLEM -> SurveyBeaverSites.UNSUITABLE_COLOR;
+            case QUIET -> SurveyHighlightPalette.alpha(SurveyHighlightPalette.BLUE, 255);
+            case ATTENTION -> SurveyBeaverSites.NEEDS_RESTORATION_COLOR;
+        };
+    }
+
     private static boolean land(@Nullable TransportHubPayload.LandingView l) {
         return l != null && l.land();
     }
 
     /** The hull and stop words for the selected source: skiff and landing, or wagon and depot. */
     private static String hull(@Nullable TransportHubPayload.LandingView l) {
-        return land(l) ? "wagon" : "skiff";
+        return l != null && l.walk() ? "Cogling" : land(l) ? "wagon" : "skiff";
     }
 
     private static String stop(@Nullable TransportHubPayload.LandingView l) {
-        return land(l) ? "depot" : "landing";
+        return l != null && l.walk() ? "hut" : land(l) ? "depot" : "landing";
     }
 
     /** The Fleet roster grows with its boats, and the fleet buttons sit directly beneath it. */
@@ -821,6 +1069,26 @@ public final class TransportHubScreen extends Screen {
     /** A selectable list of this landing's fleet and the hulls nearby; returns the hovered row or -1. */
     private int renderRoster(DrawContext context, TransportHubPayload.LandingView s, int mouseX, int mouseY) {
         int x = sideX + 8, w = sideWidth - 16;
+        if (s.walk()) {
+            context.drawText(
+                    textRenderer,
+                    trim("Coglings · " + s.assigned() + " of " + s.berths() + " hired", w - 4),
+                    x + 2,
+                    93,
+                    MUTED,
+                    false);
+            var lines = textRenderer.wrapLines(
+                    Text.literal(
+                            s.assigned() == 0
+                                    ? "No Coglings yet. Right-click " + s.name()
+                                            + " with a Cogling to hire one; up to three carry for each hut."
+                                    : "They walk the footpath, carry up to 16 of one item each way and wait at the"
+                                            + " door between trips. Hire or dismiss them at the hut."),
+                    w - 4);
+            for (int i = 0; i < Math.min(3, lines.size()); i++)
+                context.drawText(textRenderer, lines.get(i), x + 2, ROSTER_TOP + 2 + i * 10, NOTE, false);
+            return -1;
+        }
         var rows = candidates();
         context.drawText(
                 textRenderer,
@@ -836,9 +1104,9 @@ public final class TransportHubScreen extends Screen {
                     Text.literal(
                             s.land()
                                     ? "No wagon at " + s.name()
-                                            + "'s bays. Set a Cargo Wagon down in front of it and seat a River Crew; it joins by itself."
+                                            + "'s bays. Set a Cargo Wagon down in front of it and seat a Cogling; it joins by itself."
                                     : "No skiff at " + s.name()
-                                            + "'s berths. Launch a Transport Skiff in front of it and seat a River Crew; it joins by itself."),
+                                            + "'s berths. Launch a Transport Skiff in front of it and seat a Cogling; it joins by itself."),
                     w - 4);
             for (int i = 0; i < Math.min(2, lines.size()); i++)
                 context.drawText(textRenderer, lines.get(i), x + 2, ROSTER_TOP + 2 + i * 10, NOTE, false);
@@ -892,6 +1160,7 @@ public final class TransportHubScreen extends Screen {
     private List<Check> checklist(TransportHubPayload.LandingView s) {
         var to = s.hasDestination() ? landing(s.destination()) : selectedDestination();
         String a = s.name(), b = to == null ? "B" : to.name();
+        if (s.walk()) return hutChecklist(s, to, a, b);
         int status = s.status();
         boolean uncrewed = candidates().stream().anyMatch(boat -> home(boat) && !boat.crew());
         boolean blocked = status == 4 || status == 5 || status == 14;
@@ -905,24 +1174,24 @@ public final class TransportHubScreen extends Screen {
                 new Check(
                         "A worker",
                         s.worker() ? DONE : NEEDED,
-                        s.worker() ? a + " has a dockhand." : "Right-click " + a + " with a River Crew."),
+                        s.worker() ? a + " has a dockhand." : "Right-click " + a + " with a Cogling."),
                 to == null
                         ? new Check("B worker", UNKNOWN, "Choose a destination first.")
                         : new Check(
                                 "B worker",
                                 to.worker() ? DONE : NEEDED,
-                                to.worker() ? b + " has a dockhand." : "Right-click " + b + " with a River Crew."),
+                                to.worker() ? b + " has a dockhand." : "Right-click " + b + " with a Cogling."),
                 new Check(
                         s.land() ? "Wagon" : "Skiff",
                         s.assigned() == 0 || uncrewed ? NEEDED : DONE,
                         s.assigned() == 0
                                 ? s.land()
                                         ? "Set a Cargo Wagon down in front of " + a
-                                                + " and seat a River Crew. It joins the route by itself."
+                                                + " and seat a Cogling. It joins the route by itself."
                                         : "Launch a Transport Skiff in front of " + a
-                                                + " and seat a River Crew. It joins the route by itself."
+                                                + " and seat a Cogling. It joins the route by itself."
                                 : uncrewed
-                                        ? "A " + hull(s) + " in this fleet has no River Crew aboard."
+                                        ? "A " + hull(s) + " in this fleet has no Cogling aboard."
                                         : count(s.assigned(), hull(s)) + " in the fleet."),
                 new Check(
                         s.land() ? "Road" : "Water",
@@ -940,6 +1209,57 @@ public final class TransportHubScreen extends Screen {
                                 : moving ? "Cargo is moving." : "Checked when a " + hull(s) + " is ready to load."));
     }
 
+    /** A hut's setup: its storage, its Coglings, the other hut's storage, the footpath and something to carry. */
+    private List<Check> hutChecklist(
+            TransportHubPayload.LandingView s, @Nullable TransportHubPayload.LandingView to, String a, String b) {
+        var status = CarrierHutBlockEntity.Status.of(s.status());
+        boolean unattached = status == CarrierHutBlockEntity.Status.NO_STORAGE
+                || status == CarrierHutBlockEntity.Status.DOOR_BLOCKED;
+        boolean pathProblem =
+                status == CarrierHutBlockEntity.Status.NO_PATH || status == CarrierHutBlockEntity.Status.BLOCKED;
+        boolean far = status == CarrierHutBlockEntity.Status.TARGET_MISSING
+                || status == CarrierHutBlockEntity.Status.TARGET_UNATTACHED;
+        return List.of(
+                new Check(
+                        "Link",
+                        s.hasDestination() ? DONE : NEEDED,
+                        s.hasDestination() ? "Carries to " + b + "." : "Choose B, then Link route."),
+                new Check(
+                        "A storage",
+                        unattached ? NEEDED : DONE,
+                        unattached ? status.label() + ". " + status.hint() : a + " is attached to its storage."),
+                new Check(
+                        "Coglings",
+                        s.assigned() == 0 ? NEEDED : DONE,
+                        s.assigned() == 0
+                                ? "Right-click " + a + " with a Cogling."
+                                : count(s.assigned(), "Cogling") + " hired."),
+                new Check(
+                        "B storage",
+                        far ? NEEDED : s.hasDestination() ? DONE : UNKNOWN,
+                        far
+                                ? status.label() + ". " + status.hint()
+                                : s.hasDestination() ? b + " is ready." : "Choose B first."),
+                new Check(
+                        "Footpath",
+                        pathProblem ? NEEDED : s.hasDestination() ? DONE : UNKNOWN,
+                        pathProblem
+                                ? status.label() + ". " + status.hint()
+                                : s.hasDestination()
+                                        ? Math.max(0, s.route().size() - 1) + " steps between the doors."
+                                        : "Planned when you link."),
+                new Check(
+                        "Cargo",
+                        status == CarrierHutBlockEntity.Status.WAITING
+                                ? NEEDED
+                                : status == CarrierHutBlockEntity.Status.CARRYING ? DONE : UNKNOWN,
+                        status == CarrierHutBlockEntity.Status.WAITING
+                                ? "Nothing to carry. Stock " + a + "'s storage or change its samples."
+                                : status == CarrierHutBlockEntity.Status.CARRYING
+                                        ? "Coglings are carrying."
+                                        : "Checked once the hut is linked and staffed."));
+    }
+
     private String checklistHelp(TransportHubPayload.LandingView s) {
         StringBuilder text = new StringBuilder("Setup for " + s.name() + " (A)");
         for (var check : checklist(s))
@@ -953,9 +1273,14 @@ public final class TransportHubScreen extends Screen {
     }
 
     private String cargoHelp(TransportHubPayload.LandingView s) {
-        return "Cargo is set at " + s.name() + ": right-click it and put sample items in its Send and Bring back"
-                + " slots (up to six each; none means any cargo), and switch Return on or off.\n\n"
-                + cargoSummary(s) + "\n\nChanges apply to the next round trip.";
+        return cargoSummary(s) + "\n\nClick to edit in the Cargo tab. These are " + s.name()
+                + "'s own settings: its menu shows the same samples, and a change in either place appears in both."
+                + " Changes apply to the next round trip.";
+    }
+
+    /** Who carries this stop's cargo, for cargo wording. */
+    private static String carrier(@Nullable TransportHubPayload.LandingView l) {
+        return l != null && l.walk() ? "Coglings" : land(l) ? "wagons" : "skiffs";
     }
 
     private void marker(DrawContext context, int x, int y, int state) {
@@ -1014,7 +1339,7 @@ public final class TransportHubScreen extends Screen {
         context.fill(x, y + 2, x + textWidth, y + 3, 0x66619496);
         y += 7;
         cargoLinesTop = y;
-        context.drawText(textRenderer, trim("Cargo · set at " + s.name(), textWidth), x, y, DIM, false);
+        context.drawText(textRenderer, trim("Cargo · click to edit", textWidth), x, y, DIM, false);
         y += 11;
         context.drawText(textRenderer, trim("A → B: " + s.filter(), textWidth), x, y, INK, false);
         y += 10;
@@ -1034,10 +1359,10 @@ public final class TransportHubScreen extends Screen {
         if (y + 9 > bottom) return y;
         // Status 0 tells the player to use a hub; here, say what to do in it.
         boolean linked = s.hasDestination();
-        String status = linked ? statusText(s.status(), s.land()) : "Not linked yet";
+        String status = linked ? statusText(s) : "Not linked yet";
         String hint =
                 linked ? statusHint(s) : "Choose B with the button above or by clicking a route line, then Link route.";
-        int color = linked ? statusColor(s.status()) : SurveyBeaverSites.NEEDS_RESTORATION_COLOR;
+        int color = linked ? statusColor(s) : SurveyBeaverSites.NEEDS_RESTORATION_COLOR;
         context.fill(x, y, x + 3, y + 8, color);
         context.drawText(textRenderer, trim(status, textWidth - 6), x + 6, y, color, false);
         y += 11;
@@ -1075,6 +1400,14 @@ public final class TransportHubScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
+        if (dropdown != null) {
+            if (dropdown.mouseClicked(x, y, button)) return true;
+            // A click elsewhere closes the picker; on the other picker's button it opens that one instead.
+            var other = dropdownForDestination ? sourceButton : destinationButton;
+            dropdown = null;
+            if (other.visible && other.isMouseOver(x, y)) other.mouseClicked(x, y, button);
+            return true;
+        }
         if (!choices.isEmpty()) {
             if (!inPopup(x, y) || y < popupY + 22 && x >= popupX + popupWidth - 20) {
                 closeChoices();
@@ -1084,6 +1417,17 @@ public final class TransportHubScreen extends Screen {
             if (button == 0 && index >= 0) selectChoice(choices.get(index));
             else if (y >= popupY + 22 + popupRows * 26)
                 scrollChoices(x < popupX + popupWidth / 2 ? -popupRows : popupRows);
+            return true;
+        }
+        var s = selectedSource();
+        if (cargo
+                && s != null
+                && cargoEditor.mouseClicked(
+                        x, y, button, s, client == null || client.player == null ? null : client.player.getInventory()))
+            return true;
+        // Clicking the Routes tab's cargo summary opens the Cargo tab to edit it.
+        if (!fleet && !cargo && s != null && x > sideX && y >= cargoLinesTop && y < cargoLinesBottom) {
+            showTab(false, true);
             return true;
         }
         if (super.mouseClicked(x, y, button)) return true;
@@ -1115,8 +1459,15 @@ public final class TransportHubScreen extends Screen {
                     .orElse(null);
             if (marker != null) {
                 if (hasShiftDown() && !marker.pos().equals(source)) {
-                    destination = marker.pos();
-                    selectionNotice = "";
+                    var target = landing(marker.pos());
+                    if (target != null && !pairable(selectedSource(), target))
+                        selectionNotice = land(selectedSource())
+                                ? "Wagons only drive between Wagon Depots. Shift-click another depot, or click that landing to make it A."
+                                : "Skiffs only sail between Delivery Landings. Shift-click another landing, or click that depot to make it A.";
+                    else {
+                        destination = marker.pos();
+                        selectionNotice = "";
+                    }
                     updated();
                 } else selectSource(marker.pos());
             } else openChoices(x, y);
@@ -1126,6 +1477,10 @@ public final class TransportHubScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
+        if (dropdown != null && dropdown.contains(x, y)) {
+            dropdown.scroll(vertical);
+            return true;
+        }
         if (!choices.isEmpty()) {
             if (vertical != 0) scrollChoices(vertical > 0 ? -1 : 1);
             return true;
@@ -1141,6 +1496,14 @@ public final class TransportHubScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (dropdown != null) {
+            if (key == GLFW.GLFW_KEY_ESCAPE) {
+                dropdown = null;
+                return true;
+            }
+            // Typing searches; it never pans the camera or triggers the hub's shortcuts.
+            return dropdown.keyPressed(key, scan, modifiers);
+        }
         if (!choices.isEmpty()) {
             if (key == GLFW.GLFW_KEY_ESCAPE) {
                 closeChoices();
@@ -1155,6 +1518,10 @@ public final class TransportHubScreen extends Screen {
                 if (choiceCursor < choiceOffset) choiceOffset = choiceCursor;
                 else if (choiceCursor >= choiceOffset + popupRows) choiceOffset = choiceCursor - popupRows + 1;
             }
+            return true;
+        }
+        if (key == GLFW.GLFW_KEY_ESCAPE && cargoEditor.pickerOpen()) {
+            cargoEditor.close();
             return true;
         }
         if (key == GLFW.GLFW_KEY_ESCAPE) {
@@ -1174,6 +1541,12 @@ public final class TransportHubScreen extends Screen {
     }
 
     @Override
+    public boolean charTyped(char chr, int modifiers) {
+        if (dropdown != null) return dropdown.charTyped(chr, modifiers);
+        return super.charTyped(chr, modifiers);
+    }
+
+    @Override
     public boolean keyReleased(int key, int scan, int modifiers) {
         if (cameraInput.keyReleased(key)) return true;
         return super.keyReleased(key, scan, modifiers);
@@ -1183,6 +1556,7 @@ public final class TransportHubScreen extends Screen {
     public void removed() {
         cameraInput.clear();
         closeChoices();
+        dropdown = null;
         TransportCameraController.removed(client, this);
         super.removed();
     }

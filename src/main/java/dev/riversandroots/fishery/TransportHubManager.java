@@ -50,7 +50,9 @@ public final class TransportHubManager {
     }
 
     private static final class WorldIndex {
-        final LinkedHashMap<BlockPos, Stamp> landings = new LinkedHashMap<>(), hubs = new LinkedHashMap<>();
+        final LinkedHashMap<BlockPos, Stamp> landings = new LinkedHashMap<>(),
+                hubs = new LinkedHashMap<>(),
+                huts = new LinkedHashMap<>();
         final LinkedHashMap<List<TransportRoutePlanner.Endpoint>, CachedNetwork> networks =
                 new LinkedHashMap<>(16, .75F, true);
         int cursor, planningWork;
@@ -100,6 +102,30 @@ public final class TransportHubManager {
             if (old == null && index(world).landings.size() >= MAX_TERMINALS) return null;
             return new Stamp(landing.generationId(), world.getTime());
         });
+    }
+
+    /** Carrier's Huts announce themselves the same way, for the hub and for each other's destination lists. */
+    public static void touchHut(ServerWorld world, CarrierHutBlockEntity hut) {
+        index(world).huts.compute(hut.getPos().toImmutable(), (p, old) -> {
+            if (old == null && index(world).huts.size() >= MAX_TERMINALS) return null;
+            return new Stamp(hut.generationId(), world.getTime());
+        });
+    }
+
+    /** Loaded huts within a horizontal radius of a point, nearest first. */
+    public static List<CarrierHutBlockEntity> huts(ServerWorld world, BlockPos centre, int radius) {
+        var map = index(world).huts;
+        map.entrySet()
+                .removeIf(e -> world.getTime() - e.getValue().time() > 160
+                        || world.getTime() < e.getValue().time());
+        List<CarrierHutBlockEntity> result = new ArrayList<>();
+        for (var entry : map.entrySet()) {
+            if (horizontalDistance(entry.getKey(), centre) > radius * (double) radius) continue;
+            var hut = CarrierHutBlockEntity.loaded(world, entry.getKey());
+            if (hut != null && hut.generationId().equals(entry.getValue().generation())) result.add(hut);
+        }
+        result.sort(Comparator.comparingDouble(h -> horizontalDistance(h.getPos(), centre)));
+        return result;
     }
 
     public static void touchHub(ServerWorld world, TransportHubBlockEntity hub) {
@@ -311,6 +337,12 @@ public final class TransportHubManager {
             send(player, session, false, false);
             return true;
         }
+        var hut = selectedHut(player, session, action.source(), action.sourceGeneration());
+        if (hut != null) {
+            boolean accepted = handleHutAction(player, session, hut, action);
+            send(player, session, false, false);
+            return accepted;
+        }
         var source = selectedLanding(player, session, action.source(), action.sourceGeneration());
         if (source == null) {
             session.feedback = "That source landing is no longer available. Refresh the plan.";
@@ -411,7 +443,10 @@ public final class TransportHubManager {
                     TransportActionPayload.ENABLE_RETURN,
                     TransportActionPayload.DISABLE_RETURN -> {
                 var target = selectedLanding(player, session, action.destination(), action.destinationGeneration());
-                if (target == null || !source.destinationMatches(target)) {
+                // The hub's Cargo tab switches A's own Bring back setting without naming B, as A's menu does.
+                boolean ownSetting = action.action() != TransportActionPayload.RETURN_FILTER
+                        && action.destinationGeneration().equals(TransportActionPayload.NONE);
+                if (!ownSetting && (target == null || !source.destinationMatches(target))) {
                     session.feedback = "Link these landings first. Return cargo belongs to that saved round trip.";
                 } else if (action.action() == TransportActionPayload.RETURN_FILTER) {
                     if (action.hotbarSlot() >= -1 && action.hotbarSlot() < 9) {
@@ -440,12 +475,125 @@ public final class TransportHubManager {
                             : "Return cargo disabled for the next round trip. The current journey keeps its saved cargo choices.";
                 }
             }
+            case TransportActionPayload.SAMPLE -> {
+                boolean returning = action.sampleSlot() >= CargoFilter.SLOTS;
+                var stack = action.hotbarSlot() < 0
+                        ? ItemStack.EMPTY
+                        : player.getInventory().getStack(action.hotbarSlot());
+                var before = returning ? source.returnCargoFilter() : source.cargoFilter();
+                var next = before.withSlot(action.sampleSlot() % CargoFilter.SLOTS, stack);
+                accepted = !next.equals(before);
+                if (accepted && returning) source.setReturnFilter(next);
+                else if (accepted) source.setFilter(next);
+                session.feedback = sampleSlotFeedback(
+                        returning ? "Bring back (B → A)" : "Send (A → B)",
+                        stack,
+                        accepted,
+                        next,
+                        returning && !source.returnCargoEnabled() ? " Switch Bring back on to collect it." : "");
+            }
             default -> {
                 return false;
             }
         }
         send(player, session, false, false);
         return accepted;
+    }
+
+    /**
+     * A Carrier's Hut edited from the hub: the same link, samples and switches as its own menu. Huts need no hull
+     * assignment; their Coglings are hired at the hut.
+     */
+    private static boolean handleHutAction(
+            ServerPlayerEntity player, Session session, CarrierHutBlockEntity hut, TransportActionPayload action) {
+        boolean accepted = false;
+        String name = hut.name();
+        switch (action.action()) {
+            case TransportActionPayload.LINK -> {
+                var other = selectedHut(player, session, action.destination(), action.destinationGeneration());
+                String problem = other == null
+                        ? "That hut is no longer available. Refresh the plan."
+                        : hut.link(session.world, other);
+                accepted = problem == null;
+                session.feedback = accepted
+                        ? "Footpath linked: " + Math.max(0, hut.path().size() - 1) + " steps from " + name + " to "
+                                + other.name() + ". Its Coglings set out when there is cargo."
+                        : problem;
+            }
+            case TransportActionPayload.ASSIGN -> session.feedback =
+                    "Coglings are hired at the hut itself: right-click " + name + " with a Cogling.";
+            case TransportActionPayload.PAUSE -> {
+                hut.togglePaused();
+                accepted = true;
+                session.feedback =
+                        hut.paused() ? name + " paused. Coglings already out finish their trip." : name + " resumed.";
+            }
+            case TransportActionPayload.RETURN -> {
+                accepted = hut.recall();
+                session.feedback = accepted
+                        ? name + "'s Coglings are walking home with what they carry."
+                        : "Every Cogling from " + name + " is already home.";
+            }
+            case TransportActionPayload.CLEAR -> {
+                accepted = hut.clearRoute();
+                session.feedback = accepted
+                        ? "Link cleared. Coglings that are out walk home; they stay hired at " + name + "."
+                        : name + " is not linked.";
+            }
+            case TransportActionPayload.ENABLE_RETURN, TransportActionPayload.DISABLE_RETURN -> {
+                boolean enabled = action.action() == TransportActionPayload.ENABLE_RETURN;
+                hut.setReturnCargoEnabled(enabled);
+                accepted = true;
+                session.feedback = enabled
+                        ? "Bring back on: after unloading, Coglings carry matching goods home to " + name + "."
+                        : "Bring back off: Coglings walk home empty-handed.";
+            }
+            case TransportActionPayload.SAMPLE -> {
+                boolean returning = action.sampleSlot() >= CargoFilter.SLOTS;
+                var stack = action.hotbarSlot() < 0
+                        ? ItemStack.EMPTY
+                        : player.getInventory().getStack(action.hotbarSlot());
+                var before = returning ? hut.returnCargoFilter() : hut.cargoFilter();
+                var next = before.withSlot(action.sampleSlot() % CargoFilter.SLOTS, stack);
+                accepted = !next.equals(before);
+                if (accepted && returning) hut.setReturnFilter(next);
+                else if (accepted) hut.setFilter(next);
+                session.feedback = sampleSlotFeedback(
+                        returning ? "Bring back (B → A)" : "Send (A → B)",
+                        stack,
+                        accepted,
+                        next,
+                        returning && !hut.returnCargoEnabled() ? " Switch Bring back on to collect it." : "");
+            }
+            default -> session.feedback = "The Cargo tab edits a hut's samples.";
+        }
+        return accepted;
+    }
+
+    @Nullable
+    private static CarrierHutBlockEntity selectedHut(
+            ServerPlayerEntity player, Session session, BlockPos pos, UUID generation) {
+        if (horizontalDistance(pos, session.hub.getPos()) > NETWORK_RADIUS * (double) NETWORK_RADIUS
+                || !player.canModifyAt(session.world, pos)) return null;
+        var hut = CarrierHutBlockEntity.loaded(session.world, pos);
+        return hut != null && hut.generationId().equals(generation) ? hut : null;
+    }
+
+    /** Feedback for one edited sample slot; the same filter is shown in the stop's own menu. */
+    static String sampleSlotFeedback(
+            String direction, ItemStack stack, boolean accepted, CargoFilter now, String suffix) {
+        if (!accepted)
+            return stack.isEmpty()
+                    ? "That sample slot is already empty."
+                    : stack.getName().getString() + " is already a " + direction + " sample.";
+        return direction + " now takes " + (now.any() ? "any cargo" : now.describe())
+                + ". Changes apply to the next round trip." + suffix;
+    }
+
+    static List<ItemStack> samples(CargoFilter filter) {
+        List<ItemStack> list = new ArrayList<>(filter.size());
+        for (int i = 0; i < filter.size(); i++) list.add(filter.sample(i));
+        return list;
     }
 
     /**
@@ -556,7 +704,9 @@ public final class TransportHubManager {
                     route,
                     landing.returnCargoEnabled(),
                     landing.returnCargoFilter().describe(),
-                    landing.land()));
+                    landing.land() ? TransportHubPayload.LandingView.LAND : TransportHubPayload.LandingView.WATER,
+                    samples(landing.cargoFilter()),
+                    samples(landing.returnCargoFilter())));
             for (var berth : landing.berthPositions()) {
                 Vec3d centre = landing.mooringPosition(berth);
                 for (var boat : world.getEntitiesByClass(
@@ -570,6 +720,11 @@ public final class TransportHubManager {
                     if (boats.size() < TransportHubPayload.MAX_BOATS) boats.put(boat.getUuid(), boat);
                 }
             }
+        }
+        if (!closed) {
+            var huts = huts(world, hub.getPos(), NETWORK_RADIUS);
+            for (var hut : huts.subList(0, Math.min(TransportHubPayload.MAX_HUTS, huts.size())))
+                terminals.add(hutView(hut));
         }
         List<TransportHubPayload.BoatView> views = new ArrayList<>();
         for (var boat : boats.values()) {
@@ -621,6 +776,31 @@ public final class TransportHubManager {
                 closed ? 0 : hub.routesTotal(),
                 !closed && hub.routePlanning(),
                 hub.routesRevision());
+    }
+
+    /** A hut as the hub lists it: berths are hiring places, assigned are hired Coglings, the route its footpath. */
+    static TransportHubPayload.LandingView hutView(CarrierHutBlockEntity hut) {
+        var dest = hut.destination();
+        return new TransportHubPayload.LandingView(
+                hut.getPos(),
+                hut.generationId(),
+                hut.name(),
+                hut.status().ordinal(),
+                CarrierHutBlockEntity.MAX_STEPS,
+                CarrierHutBlockEntity.MAX_PORTERS,
+                hut.porterCount(),
+                hut.porterCount() > 0,
+                hut.paused(),
+                dest != null || hut.awayCount() > 0,
+                dest != null,
+                dest == null ? BlockPos.ORIGIN : dest,
+                hut.cargoFilter().describe(),
+                hut.path(),
+                hut.returnCargoEnabled(),
+                hut.returnCargoFilter().describe(),
+                TransportHubPayload.LandingView.WALK,
+                samples(hut.cargoFilter()),
+                samples(hut.returnCargoFilter()));
     }
 
     private static void send(ServerPlayerEntity player, Session session, boolean open, boolean closed) {

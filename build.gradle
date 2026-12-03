@@ -4,7 +4,10 @@ plugins {
     id 'com.diffplug.spotless' version '6.25.0'
 }
 
-version = project.mod_version
+// CI stamps each build with its workflow run number (1.29.0+build.42); local builds keep the plain version.
+// SemVer build metadata after "+" is ignored when versions are compared, so dependency checks are unaffected.
+def buildNumber = System.getenv('GITHUB_RUN_NUMBER')
+version = buildNumber ? "${project.mod_version}+build.${buildNumber}" : project.mod_version
 group = project.maven_group
 
 base {
