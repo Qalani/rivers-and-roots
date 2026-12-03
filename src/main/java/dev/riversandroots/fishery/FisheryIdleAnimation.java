@@ -29,8 +29,17 @@ public final class FisheryIdleAnimation {
             CHECK_RAIN = 10,
             RELAX = 11,
             KICK_PEBBLE = 12,
-            TWIDDLE = 13;
-    public static final int FIRST = LOOKOUT, LAST = TWIDDLE;
+            TWIDDLE = 13,
+            SIT = 14,
+            WIND_KEY = 15,
+            SNEEZE = 16,
+            SWAT_FLY = 17,
+            JIG = 18,
+            STARGAZE = 19;
+    public static final int FIRST = LOOKOUT, LAST = STARGAZE;
+
+    /** The tick of a sneeze's "atchoo", when a puff of dust flies. */
+    public static final int SNEEZE_TICK = 34;
 
     /** Sound beats inside a gesture. The server plays them; nothing here touches the world. */
     public static final int CUE_NONE = 0,
@@ -105,6 +114,12 @@ public final class FisheryIdleAnimation {
             case RELAX -> 96 + v * 3;
             case KICK_PEBBLE -> 72;
             case TWIDDLE -> 80 + v * 4;
+            case SIT -> 150 + (v >> 1) * 20;
+            case WIND_KEY -> 100;
+            case SNEEZE -> 72;
+            case SWAT_FLY -> 112;
+            case JIG -> 120;
+            case STARGAZE -> 140 + (v >> 1) * 10;
             default -> 0;
         };
     }
@@ -114,10 +129,11 @@ public final class FisheryIdleAnimation {
         int[] table =
                 switch (personality) {
                         // LOOKOUT PEER TAP CROSSED YAWN STRETCH SCRATCH HUM DOZE RAIN RELAX KICK TWIDDLE
-                    case SHY -> new int[] {3, 6, 1, 1, 3, 2, 4, 3, 2, 2, 1, 6, 7};
-                    case SHOW_OFF -> new int[] {7, 3, 2, 2, 2, 6, 1, 4, 1, 2, 8, 2, 1};
-                    case GRUMBLER -> new int[] {3, 3, 8, 8, 4, 2, 3, 1, 3, 3, 2, 2, 1};
-                    case STORYTELLER -> new int[] {5, 5, 1, 1, 4, 3, 4, 7, 3, 2, 2, 2, 2};
+                        // SIT WIND SNEEZE SWAT JIG STARGAZE
+                    case SHY -> new int[] {3, 6, 1, 1, 3, 2, 4, 3, 2, 2, 1, 6, 7, 3, 3, 2, 2, 1, 4};
+                    case SHOW_OFF -> new int[] {7, 3, 2, 2, 2, 6, 1, 4, 1, 2, 8, 2, 1, 1, 4, 2, 3, 8, 2};
+                    case GRUMBLER -> new int[] {3, 3, 8, 8, 4, 2, 3, 1, 3, 3, 2, 2, 1, 6, 2, 3, 6, 1, 1};
+                    case STORYTELLER -> new int[] {5, 5, 1, 1, 4, 3, 4, 7, 3, 2, 2, 2, 2, 4, 2, 2, 2, 3, 6};
                 };
         if (fidget < FIRST || fidget > LAST) return 0;
         int w = table[fidget - FIRST] * 4;
@@ -127,7 +143,10 @@ public final class FisheryIdleAnimation {
             case CHECK_RAIN -> rain ? w * 3 : 0;
             case DOZE -> night ? w * 3 : w / 4;
             case YAWN -> night ? w * 2 : w;
-            case HUM -> rain ? w / 2 : w;
+            case HUM, JIG -> rain ? w / 2 : w;
+                // Stars only come out at night, and nobody sits down in the rain.
+            case STARGAZE -> night && !rain ? w * 3 : 0;
+            case SIT -> rain ? 0 : w;
             default -> w;
         };
     }
@@ -414,6 +433,103 @@ public final class FisheryIdleAnimation {
                 headRoll = 5;
                 yaw = 6 * (float) Math.sin(2 * Math.PI * t / 50);
             }
+            case SIT -> {
+                // Plonks down on the step, legs out in front, swings its feet a while, then hops back up.
+                float down = smooth(4, 20, t) * (1 - smooth(duration - 24, duration - 8, t));
+                height = -3.6F * down;
+                leftLift = rightLift = -3.6F * down;
+                float swing = 7
+                        * (float) Math.sin(t * .16)
+                        * smooth(24, 34, t)
+                        * (1 - smooth(duration - 34, duration - 24, t));
+                leftLeg = 82 * down + swing;
+                rightLeg = 82 * down - swing;
+                left = right = 30 * down;
+                leftRoll = -8 - 14 * down;
+                rightRoll = 8 + 14 * down;
+                pitch = -6 * down;
+                headYaw = 16 * size * (float) Math.sin(t * .045);
+                headPitch = 4 * down + 3 * (float) Math.sin(t * .07);
+            }
+            case WIND_KEY -> {
+                // Reaches over its shoulder for its own wind-up key and gives it three turns, then a happy shiver.
+                float reach = smooth(6, 18, t) * (1 - smooth(66, 78, t));
+                float turns = (float) Math.sin(Math.max(0, t - 18) * Math.PI / 16)
+                        * smooth(18, 24, t)
+                        * (1 - smooth(62, 68, t));
+                right = -48 * reach;
+                rightRoll = 8 + (30 + 18 * turns) * reach;
+                left = 12 * reach;
+                headRoll = -10 * reach;
+                headPitch = 6 * reach;
+                float shiver = bump(72, 92, t);
+                roll = 4 * (float) Math.sin(t * 1.1) * shiver;
+                height = .5F * shiver;
+                lids = .5F * bump(70, 90, t);
+            }
+            case SNEEZE -> {
+                // A tickle, a wind-up with eyes screwed shut, a fierce "atchoo" forward, and a dazed shake.
+                float build = smooth(6, SNEEZE_TICK - 2, t) * (1 - smooth(SNEEZE_TICK - 2, SNEEZE_TICK + 1, t));
+                float burst = smooth(SNEEZE_TICK - 2, SNEEZE_TICK + 1, t)
+                        * (1 - smooth(SNEEZE_TICK + 4, SNEEZE_TICK + 18, t));
+                headPitch = -18 * build + 16 * burst;
+                pitch = -6 * build + 9 * burst;
+                left = right = 34 * build + 20 * burst;
+                leftRoll = -8 - 12 * build;
+                rightRoll = 8 + 12 * build;
+                lids = Math.max(build, burst * .8F);
+                float daze = bump(SNEEZE_TICK + 8, duration - 10, t);
+                headYaw = 12 * (float) Math.sin(t * .55) * daze;
+                height = -.3F * burst;
+            }
+            case SWAT_FLY -> {
+                // Follows a buzzing fly with its eyes, swats at it twice, then peers into its cupped hands.
+                float track = smooth(4, 14, t) * (1 - smooth(46, 52, t));
+                headYaw = 22 * size * (float) Math.sin(t * .19) * track;
+                headPitch = (-10 + 6 * (float) Math.sin(t * .31)) * track;
+                float swat = bump(46, 60, t), again = bump(64, 78, t);
+                right = 120 * swat + 60 * again;
+                rightRoll = 8 - 30 * swat + 22 * again;
+                left = 20 * swat + 110 * again;
+                leftRoll = -8 - 26 * again;
+                float look = smooth(78, 86, t) * (1 - smooth(duration - 16, duration - 6, t));
+                left += 46 * look;
+                right += 46 * look;
+                leftRoll += 22 * look;
+                rightRoll -= 22 * look;
+                headPitch += 16 * look;
+                pitch = 4 * look + 3 * swat;
+                height = .25F * again;
+            }
+            case JIG -> {
+                // A little clockwork jig: hop from foot to foot, arms swinging, a twirl of the head.
+                float dance = smooth(8, 16, t) * (1 - smooth(duration - 20, duration - 10, t));
+                float beat = (float) Math.sin((t - 8) * Math.PI / 10);
+                leftLift = Math.max(0, beat) * 1.6F * dance;
+                rightLift = Math.max(0, -beat) * 1.6F * dance;
+                leftLeg = 18 * Math.max(0, beat) * dance;
+                rightLeg = 18 * Math.max(0, -beat) * dance;
+                height = Math.abs(beat) * .45F * dance;
+                left = (30 + 40 * beat) * dance;
+                right = (30 - 40 * beat) * dance;
+                leftRoll = -8 - 20 * dance;
+                rightRoll = 8 + 20 * dance;
+                roll = 5 * beat * dance;
+                yaw = 10 * (float) Math.sin(t * .08) * dance;
+                headRoll = -6 * beat * dance;
+            }
+            case STARGAZE -> {
+                // Leans back to the night sky, traces a constellation with one finger, and lets out a happy sigh.
+                float back = smooth(4, 20, t) * (1 - smooth(duration - 22, duration - 8, t));
+                pitch = -8 * back;
+                headPitch = -30 * back;
+                float trace = smooth(24, 34, t) * (1 - smooth(duration - 44, duration - 32, t));
+                right = (150 + 12 * (float) Math.sin(t * .09)) * trace;
+                rightRoll = 8 + (-20 + 16 * (float) Math.sin(t * .13)) * trace;
+                headYaw = 14 * size * (float) Math.sin(t * .05) * back;
+                left = 10 * back;
+                lids = .2F * bump(duration - 40, duration - 16, t);
+            }
             default -> e = 0;
         }
         if ((v & 1) != 0) {
@@ -473,6 +589,18 @@ public final class FisheryIdleAnimation {
             case CHECK_RAIN -> elapsed == 6 || elapsed == 54 ? CUE_RUSTLE : CUE_NONE;
             case RELAX -> elapsed == 5 ? CUE_RUSTLE : elapsed == 52 ? CUE_CHUCKLE : CUE_NONE;
             case KICK_PEBBLE -> elapsed == 16 ? CUE_RUSTLE : elapsed == 28 ? CUE_TAP : CUE_NONE;
+            case SIT -> elapsed == 14 || elapsed == duration - 12 ? CUE_TAP : elapsed == 6 ? CUE_RUSTLE : CUE_NONE;
+            case WIND_KEY -> elapsed == 10
+                    ? CUE_RUSTLE
+                    : elapsed == 26 || elapsed == 42 || elapsed == 58
+                            ? CUE_TAP
+                            : elapsed == 76 ? CUE_CHUCKLE : CUE_NONE;
+            case SNEEZE -> elapsed == 12 ? CUE_RUSTLE : elapsed == SNEEZE_TICK ? CUE_STARTLE : CUE_NONE;
+            case SWAT_FLY -> elapsed == 52 || elapsed == 70
+                    ? CUE_TAP
+                    : elapsed == 90 ? (v >> 1 == 0 ? CUE_CHUCKLE : CUE_GRUMBLE) : CUE_NONE;
+            case JIG -> elapsed >= 18 && elapsed < duration - 20 && (elapsed - 18) % 10 == 0 ? CUE_TAP : CUE_NONE;
+            case STARGAZE -> elapsed == 8 ? CUE_RUSTLE : elapsed == duration - 30 ? CUE_HUM : CUE_NONE;
             default -> CUE_NONE;
         };
     }

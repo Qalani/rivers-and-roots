@@ -33,6 +33,9 @@ final class LandRouteSearch {
     private final Long2LongOpenHashMap parents = new Long2LongOpenHashMap();
     private final Long2IntOpenHashMap steps = new Long2IntOpenHashMap();
     private final LongOpenHashSet closed = new LongOpenHashSet();
+    /** Cells this search must not enter: where someone stands in a Cogling's way. The goal is always allowed. */
+    private final LongOpenHashSet avoid = new LongOpenHashSet();
+
     private boolean started, done, limited;
     private int expanded;
     private List<BlockPos> result = List.of();
@@ -48,6 +51,11 @@ final class LandRouteSearch {
         this.maxExpansions = Math.max(1, maxExpansions);
         costs.defaultReturnValue(Double.MAX_VALUE);
         if (start.equals(end) || LandRoutes.horizontal(start, end) > this.maxSteps) done = true;
+    }
+
+    LandRouteSearch avoiding(java.util.Collection<BlockPos> cells) {
+        for (BlockPos cell : cells) if (!cell.equals(end)) avoid.add(cell.asLong());
+        return this;
     }
 
     boolean done() {
@@ -119,7 +127,7 @@ final class LandRouteSearch {
                 var next = LandRoutes.neighbour(world, at, floor, direction);
                 if (next == null) continue;
                 long key = next.pos().asLong();
-                if (closed.contains(key)) continue;
+                if (closed.contains(key) || avoid.contains(key)) continue;
                 int nextSteps = node.steps() + 1;
                 int remaining = LandRoutes.horizontal(next.pos(), end);
                 if (nextSteps + remaining > maxSteps) continue;

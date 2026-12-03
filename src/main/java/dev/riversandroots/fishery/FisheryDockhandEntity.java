@@ -693,6 +693,21 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
                         FisheryCrewAudio.variation(getUuid(), time, 25) / 24.0,
                         0,
                         0);
+            if (moment.fidget() == FisheryIdleAnimation.SNEEZE
+                    && elapsed == FisheryIdleAnimation.SNEEZE_TICK
+                    && !isInvisible()) {
+                // Atchoo: a little puff of dust in front of the copper face.
+                double fx = -Math.sin(Math.toRadians(getYaw())), fz = Math.cos(Math.toRadians(getYaw()));
+                for (int i = 0; i < 3; i++)
+                    world.addParticle(
+                            ParticleTypes.CLOUD,
+                            getX() + fx * .18,
+                            getY() + .42,
+                            getZ() + fz * .18,
+                            fx * .03 + (i - 1) * .008,
+                            .006,
+                            fz * .03 + (i - 1) * .008);
+            }
         } else social.audio().idleGesture(FisheryIdleAnimation.cue(moment.fidget(), moment.variant(), elapsed));
     }
 

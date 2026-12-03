@@ -46,6 +46,59 @@ final class FisheryAudioTest {
     }
 
     @Test
+    void doorwayAndCompanyGesturesVoiceEachCoglingInTurn() {
+        for (var personality : FisheryCrewPersonality.values())
+            for (int type = FisherySocialState.MAKE_WAY; type <= FisherySocialState.LAST; type++) {
+                boolean paired = FisherySocialState.contact(type) || type == FisherySocialState.SQUABBLE;
+                for (int a = 0; a < 4; a++)
+                    for (int b = 0; b < 4; b++) {
+                        var first = new ArrayList<Integer>();
+                        var reply = new ArrayList<Integer>();
+                        for (int tick = 0; tick < 150; tick++) {
+                            var one = FisheryCrewAudio.socialCue(
+                                    type, FisherySocialState.INITIATOR, a, tick, personality);
+                            var two = FisheryCrewAudio.socialCue(
+                                    type, FisherySocialState.RESPONDER, b, tick, personality);
+                            if (one != null) first.add(tick);
+                            if (two != null) reply.add(tick);
+                        }
+                        String scene = "type " + type + " variants " + a + "/" + b;
+                        assertFalse(first.isEmpty(), "The Cogling who starts it speaks: " + scene);
+                        if (paired) assertFalse(reply.isEmpty(), "Its partner answers: " + scene);
+                        assertTrue(first.size() <= 2 && reply.size() <= 1, "Three short phrases at most: " + scene);
+                        for (int one : first)
+                            for (int two : reply)
+                                assertTrue(Math.abs(one - two) >= 24, "Turns do not overlap: " + scene);
+                        for (int tick : first) assertTrue(tick < FisherySocialState.duration(type, a), scene);
+                        for (int tick : reply) assertTrue(tick < FisherySocialState.duration(type, b), scene);
+                    }
+            }
+        for (int type = FisherySocialState.MAKE_WAY; type <= FisherySocialState.LAST; type++)
+            for (int role = 0; role < 2; role++)
+                for (int variant = 0; variant < 4; variant++) {
+                    int beat = FisheryCrewAudio.gestureTick(type, role, variant);
+                    assertTrue(beat > 0 && beat < FisherySocialState.duration(type, variant));
+                }
+        // Rock, paper, scissors: the winner cheers, a loser grumbles.
+        assertEquals(
+                FisheryCrewAudio.Cue.CHEER,
+                FisheryCrewAudio.socialCue(
+                        FisherySocialState.HAND_GAME,
+                        FisherySocialState.INITIATOR,
+                        2,
+                        FisheryCrewAudio.HAND_GAME_RESULT,
+                        FisheryCrewPersonality.SHY));
+        assertEquals(
+                FisheryCrewAudio.Cue.GRUMBLE,
+                FisheryCrewAudio.socialCue(
+                        FisherySocialState.HAND_GAME,
+                        FisherySocialState.RESPONDER,
+                        1,
+                        FisheryCrewAudio.HAND_GAME_RESULT + 26,
+                        FisheryCrewPersonality.SHY));
+    }
+
+    @Test
     void allGesturesHaveMaterialCuesAndHandoffsReserveAcknowledgementForPhysicalContact() {
         for (int tick = 0; tick < 150; tick++)
             for (var personality : FisheryCrewPersonality.values()) {
