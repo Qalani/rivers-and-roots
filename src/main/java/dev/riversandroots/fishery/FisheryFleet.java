@@ -437,6 +437,7 @@ final class FisheryFleet {
                 plan.putInt("Pause", trip.pauseTicks());
                 plan.putInt("Fishing", trip.fishingTicks());
                 plan.putInt("Return", trip.returnTicks());
+                trip.writeRoad(plan);
                 data.put("RecoveryTrip", plan);
                 data.putFloat("RecoveryTick", member.returnTick);
                 data.putFloat("RecoveryYaw", member.originalYaw);
@@ -491,7 +492,8 @@ final class FisheryFleet {
                     plan.getInt("PauseAt"),
                     plan.getInt("Pause"),
                     plan.getInt("Fishing"),
-                    plan.getInt("Return"));
+                    plan.getInt("Return"),
+                    FisheryTrip.readRoad(plan));
             float tick = data.getFloat("RecoveryTick"), yaw = data.getFloat("RecoveryYaw");
             member.returnTick = Float.isFinite(tick)
                     ? Math.clamp(tick, member.returning.returnStart(), member.returning.returnEnd())

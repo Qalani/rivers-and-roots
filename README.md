@@ -59,7 +59,7 @@ Connect at least four distinct vegetation blocks along a connected bank beside f
 
 ## Riverkeeper building collection
 
-The collection shares weathered timber, woven reeds, rope and patinated copper with the working fishery. Straight and corner boardwalks are one-block modules; steps climb through four small treads. A single footbridge item places a three-block span with rails, and a viewing-hide item places its complete 3-by-3 structure with a door opening, viewing slits and a thatched roof. The visible parts have matching local block collision and preserve source water when waterlogged.
+The collection shares weathered timber, woven reeds, rope and patinated copper with the working fishery. Boardwalks are one-block modules that build out across water like scaffolding: use one on the top of a walkway to lay the next plank at its far end. Steps climb through four small treads. A single footbridge item places a three-block span with rails, and a viewing-hide item places its complete 3-by-3 structure with a door opening, viewing slits and a thatched roof. The visible parts have matching local block collision and preserve source water when waterlogged.
 
 Marker signs use the normal editable Minecraft sign system. Habitat baskets are already planted with rushes and count as reed habitat. Lanterns can stand or hang and give warm level-12 light. Crouch inside a complete viewing hide to watch nearby herons without triggering their ordinary player-startle response; damaging a bird or its nest still provokes its normal reaction.
 

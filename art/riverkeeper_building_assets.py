@@ -438,13 +438,7 @@ def recipes():
     planks, stick = {"tag": "minecraft:planks"}, item("minecraft:stick")
     board, reed = item("riversandroots:riverkeeper_boardwalk"), item("riversandroots:reed_bed")
     recipe("riverkeeper_boardwalk", ["SSS", "PPP"], {"S": stick, "P": planks}, 6)
-    recipe("riverkeeper_boardwalk_corner", ["BS", "B "], {"B": board, "S": item("minecraft:string")}, 2,
-           material="riversandroots:riverkeeper_boardwalk")
-    write(DATA / "recipe/riverkeeper_boardwalk_from_corner.json", {
-        "type": "minecraft:crafting_shapeless", "category": "building",
-        "ingredients": [item("riversandroots:riverkeeper_boardwalk_corner")],
-        "result": {"id": "riversandroots:riverkeeper_boardwalk", "count": 1}})
-    advancement("riverkeeper_boardwalk_from_corner", "riversandroots:riverkeeper_boardwalk_corner")
+    # The Boardwalk Corner is retired: it has no recipe, and old corners turn into straight boardwalks in game.
     recipe("riverkeeper_boardwalk_steps", ["B  ", "BB ", "BBB"], {"B": board}, 4,
            material="riversandroots:riverkeeper_boardwalk")
     recipe("riverkeeper_footbridge", ["S S", "BBB", "PPP"], {"S": stick, "B": board, "P": planks},
@@ -464,7 +458,7 @@ def recipes():
 def language():
     entries = {
         "block.riversandroots.riverkeeper_boardwalk": "Riverkeeper Boardwalk",
-        "block.riversandroots.riverkeeper_boardwalk_corner": "Riverkeeper Boardwalk Corner",
+        "block.riversandroots.riverkeeper_boardwalk_corner": "Riverkeeper Boardwalk",
         "block.riversandroots.riverkeeper_boardwalk_steps": "Riverkeeper Boardwalk Steps",
         "block.riversandroots.riverkeeper_footbridge": "Riverkeeper Footbridge",
         "block.riversandroots.riverkeeper_viewing_hide": "Riverkeeper Viewing Hide",
@@ -473,7 +467,8 @@ def language():
         "block.riversandroots.riverkeeper_habitat_basket": "Riverkeeper Habitat Basket",
         "block.riversandroots.riverkeeper_lantern": "Riverkeeper Lantern",
         "block.riversandroots.riverkeeper_boardwalk.tip": "Waterloggable timber deck for riverside paths.",
-        "block.riversandroots.riverkeeper_boardwalk_corner.tip": "Turn your path with L-shaped timber joinery.",
+        "block.riversandroots.riverkeeper_boardwalk_corner.tip": "Becomes a straight boardwalk as soon as you carry it.",
+        "block.riversandroots.riverkeeper_boardwalk.extend": "Use on a boardwalk to lay the next plank at the far end; sneak to place normally.",
         "block.riversandroots.riverkeeper_boardwalk_steps.tip": "Four shallow treads; the low end faces you when placed.",
         "block.riversandroots.riverkeeper_footbridge.tip": "One item places a 3-block bridge with rails. Needs 1 × 3 × 2 clear space.",
         "block.riversandroots.riverkeeper_viewing_hide.tip": "One item places a thatched hide. Needs 3 × 3 × 4 clear space; doorway faces you.",

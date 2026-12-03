@@ -81,6 +81,12 @@ public final class RiverkeeperBoardwalkBlock extends Block implements Waterlogga
                 .with(WATERLOGGED, fluid.isIn(FluidTags.WATER));
     }
 
+    /** Like scaffolding: with a boardwalk in hand a boardwalk can be built past, so the item sees the clicked one. */
+    @Override
+    protected boolean canReplace(BlockState state, ItemPlacementContext context) {
+        return style == Style.STRAIGHT && context.getStack().isOf(asItem());
+    }
+
     @Override
     protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
         return style == Style.STEPS ? STEPS[state.get(FACING).getHorizontal()] : DECK;

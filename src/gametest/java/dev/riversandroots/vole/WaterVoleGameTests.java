@@ -14,6 +14,7 @@ import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.test.GameTest;
+import net.minecraft.test.GameTestException;
 import net.minecraft.test.TestContext;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
@@ -559,5 +560,86 @@ public final class WaterVoleGameTests implements FabricGameTest {
             AiDiagnostics.setEnabled(world, diagnostics);
         }
         c.complete();
+    }
+
+    /**
+     * A river {@code width} cells wide across the whole template, its surface at {@code y = 2}, with banks whose ground
+     * stands {@code rise} blocks above the water's floor block and is made of {@code shore}. No cover anywhere unless
+     * the caller plants some.
+     */
+    private static void river(TestContext c, int width, int rise, Block shore) {
+        c.setTime(6000);
+        c.getWorld().resetWeather();
+        int from = 18 - width / 2, to = from + width - 1;
+        for (int x = 4; x <= 36; x++)
+            for (int z = 4; z <= 34; z++) {
+                boolean water = z >= from && z <= to;
+                c.setBlockState(x, 0, z, Blocks.STONE);
+                c.setBlockState(x, 1, z, water ? Blocks.GRAVEL : Blocks.DIRT);
+                for (int y = 2; y <= 9; y++) {
+                    Block block = water
+                            ? y == 2 ? Blocks.WATER : Blocks.AIR
+                            : y < 2 + rise ? Blocks.DIRT : y == 2 + rise ? shore : Blocks.AIR;
+                    c.setBlockState(x, y, z, block);
+                }
+            }
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "vole_wide_river",
+            skyAccess = true,
+            tickLimit = 900)
+    public void VoleInAWideRiverWithNoCoverNearbySwimsToABank(TestContext c) {
+        river(c, 11, 0, Blocks.GRASS_BLOCK);
+        // The only cover is far along the bank, out of a short look round.
+        for (int x = 33; x <= 35; x++) c.setBlockState(x, 3, 12, Blocks.SHORT_GRASS);
+        reachesLand(c, animal(c, 12.5F, 2.7F, 18.5F), 880, "Mid-river, banks bare");
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "vole_high_bank",
+            skyAccess = true,
+            tickLimit = 900)
+    public void VoleClimbsOutOverABankOneBlockAboveTheWater(TestContext c) {
+        river(c, 5, 1, Blocks.GRASS_BLOCK);
+        for (int x = 4; x <= 36; x++) {
+            c.setBlockState(x, 4, 15, Blocks.SHORT_GRASS);
+            c.setBlockState(x, 4, 21, Blocks.SHORT_GRASS);
+        }
+        reachesLand(c, animal(c, 18.5F, 2.7F, 18.5F), 880, "Bank top a block above the water");
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "vole_stone_shore",
+            skyAccess = true,
+            tickLimit = 900)
+    public void VoleLeavesWaterOntoABareStoneShore(TestContext c) {
+        river(c, 7, 0, Blocks.STONE);
+        reachesLand(c, animal(c, 18.5F, 2.7F, 18.5F), 880, "Stone shore, no cover");
+    }
+
+    /** Runs until the vole stands on dry ground, failing with its trajectory if it is still in the water by then. */
+    private static void reachesLand(TestContext c, WaterVoleEntity vole, int by, String what) {
+        StringBuilder trajectory = new StringBuilder();
+        for (int t = 40; t < by; t += 40) {
+            final int tick = t;
+            c.runAtTick(
+                    t, () -> trajectory.append("\n t=").append(tick).append(' ').append(movement(vole)));
+        }
+        boolean[] done = {false};
+        int[] ticks = {0};
+        for (int t = 1; t <= by; t++)
+            c.runAtTick(t, () -> {
+                if (done[0]) return;
+                ticks[0]++;
+                if (!vole.isTouchingWater() && vole.isOnGround() && vole.isAlive()) {
+                    done[0] = true;
+                    c.complete();
+                } else if (ticks[0] == by)
+                    throw new GameTestException(what + ": still in the water after " + by + " ticks." + trajectory);
+            });
     }
 }

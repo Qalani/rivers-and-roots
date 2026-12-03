@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "riversandroots:riverkeeper_boardwalk_corner"
+          "name": "riversandroots:riverkeeper_boardwalk"
         }
       ],
       "conditions": [

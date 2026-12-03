@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
 /** Interpolates independently randomized server plans, always within approved water columns. */
@@ -67,8 +68,9 @@ public final class FisheryAnimation {
         }
     };
 
+    /** A trip planned with a road follows it; an older saved trip keeps the cell-by-cell curve it began on. */
     private static SmoothRoute curve(FisheryTrip trip) {
-        return curve(trip, FISHING);
+        return curve(trip, trip.road().isEmpty() ? FISHING : ROAD);
     }
 
     private static synchronized SmoothRoute curve(FisheryTrip trip, int kind) {
@@ -116,7 +118,7 @@ public final class FisheryAnimation {
 
     /** A larger cargo hull follows the same saved voyage with bends inset for its full footprint. */
     public static Pose transportPose(FisheryTrip trip, float ticks, float mooringYaw) {
-        return pose(trip, ticks, mooringYaw, curve(trip, TRANSPORT));
+        return pose(trip, ticks, mooringYaw, curve(trip, trip.road().isEmpty() ? TRANSPORT : ROAD));
     }
 
     /**
@@ -125,10 +127,7 @@ public final class FisheryAnimation {
      * between cells, so this height is only the expected level near which it looks.
      */
     public static Pose wagonPose(FisheryTrip trip, float ticks, float mooringYaw) {
-        // A trip planned with a road drives it; an older saved trip keeps the block-by-block curve it began on.
-        Pose pose = trip.road().isEmpty()
-                ? transportPose(trip, ticks, mooringYaw)
-                : pose(trip, ticks, mooringYaw, curve(trip, ROAD));
+        Pose pose = transportPose(trip, ticks, mooringYaw);
         return new Pose(
                 pose.position().add(0, LandRoutes.RIDE - .91, 0),
                 pose.yaw(),
@@ -199,6 +198,11 @@ public final class FisheryAnimation {
             return 1 - left * left / (2 * edge * (1 - edge));
         }
         return (fraction - edge / 2) / (1 - edge);
+    }
+
+    /** One tick's turn from {@code from} towards {@code to}, the short way round, at most {@code rate} degrees. */
+    static float turnToward(float from, float to, float rate) {
+        return from + MathHelper.clamp(MathHelper.wrapDegrees(to - from), -rate, rate);
     }
 
     private static float yaw(Vec3d tangent) {

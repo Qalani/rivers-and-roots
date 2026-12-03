@@ -33,7 +33,7 @@ public record FisheryTrip(
         road = road != null && WagonRoad.valid(road, route.size()) ? List.copyOf(road) : List.of();
     }
 
-    /** A trip that follows its route cell by cell: every fishing voyage, every skiff delivery. */
+    /** A trip that follows its route cell by cell, as every voyage planned by an older build did. */
     public FisheryTrip(
             List<BlockPos> route,
             long seed,
@@ -44,6 +44,17 @@ public record FisheryTrip(
             int fishingTicks,
             int returnTicks) {
         this(route, seed, departure, outwardTicks, pauseAfterTicks, pauseTicks, fishingTicks, returnTicks, List.of());
+    }
+
+    /** Saves the road beside a trip's other fields; nothing is written for a trip that follows its route. */
+    public void writeRoad(net.minecraft.nbt.NbtCompound plan) {
+        if (!road.isEmpty())
+            plan.putIntArray("Road", road.stream().mapToInt(Integer::intValue).toArray());
+    }
+
+    /** A saved road, or empty; the trip's own constructor drops one that does not fit its route. */
+    public static List<Integer> readRoad(net.minecraft.nbt.NbtCompound plan) {
+        return java.util.Arrays.stream(plan.getIntArray("Road")).boxed().toList();
     }
 
     public int outwardEnd() {
@@ -78,8 +89,8 @@ public record FisheryTrip(
     }
 
     /**
-     * A cargo run along a {@link WagonRoad}: the same clock, timed by the length and bends of the road the wagon
-     * actually drives rather than the block-by-block route. An empty road times and drives the route itself.
+     * A cargo run along a {@link WagonRoad}: the same clock, timed by the length and bends of the road the wagon or
+     * cargo skiff actually travels rather than the block-by-block route. An empty road times and follows the route.
      */
     public static FisheryTrip delivery(List<BlockPos> route, long seed, List<Integer> road) {
         Random random = new Random(seed);
@@ -92,15 +103,31 @@ public record FisheryTrip(
     }
 
     public static FisheryTrip random(List<BlockPos> route, long seed) {
+        return random(route, seed, List.of());
+    }
+
+    /** A fishing voyage along a road pulled taut across open water, timed by that road; empty follows the route. */
+    public static FisheryTrip random(List<BlockPos> route, long seed, List<Integer> road) {
         Random random = new Random(seed);
+        boolean taut = WagonRoad.valid(road, route.size());
         // Curve cost includes real arc length and extra turning time. Straight-water cruise is
         // 1.0–1.3 blocks/second; acceleration, rounded bends and deliberate pauses stay slower.
-        double cost = Math.max(1, FisheryAnimation.travelCost(route, seed));
+        double cost =
+                Math.max(1, taut ? FisheryAnimation.roadCost(route, road) : FisheryAnimation.travelCost(route, seed));
         int outward = Math.max(120, (int) Math.ceil(cost / (.046 + random.nextDouble() * .0138)));
         int inward = Math.max(120, (int) Math.ceil(cost / (.046 + random.nextDouble() * .0138)));
         int departure = random.nextInt(161);
         int pause = random.nextInt(4) != 0 ? 60 + random.nextInt(101) : 0;
         int pauseAt = (int) (outward * (.25 + random.nextDouble() * .45));
-        return new FisheryTrip(route, seed, departure, outward, pauseAt, pause, 260 + random.nextInt(341), inward);
+        return new FisheryTrip(
+                route,
+                seed,
+                departure,
+                outward,
+                pauseAt,
+                pause,
+                260 + random.nextInt(341),
+                inward,
+                taut ? road : List.of());
     }
 }
