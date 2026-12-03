@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A Carrier's Hut: up to three Coglings who walk cargo along a footpath to another hut within 32 blocks and,
  * on the same round trip, bring matching goods back. Each hut uses only the storage its back touches (a fishery,
- * its Catch Store, a Wagon Depot or its Cargo Store), exactly as a hopper on that side would. The Send and Bring
+ * its Catch Store, a chest, a Delivery Landing, a Wagon Depot or either's Cargo Store), exactly as a hopper on that side would. The Send and Bring
  * back samples, the link and the pause switch are this block's own state; its menu and the Transport Hub both
  * edit that one copy.
  */
@@ -48,7 +48,7 @@ public final class CarrierHutBlockEntity extends BlockEntity
         NO_STORAGE(
                 Tone.PROBLEM,
                 "Not attached to storage",
-                "Set its back against a fishery, Catch Store, Wagon Depot or depot Cargo Store."),
+                "Set its back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store."),
         DOOR_BLOCKED(
                 Tone.PROBLEM,
                 "Doorway blocked",
@@ -71,7 +71,7 @@ public final class CarrierHutBlockEntity extends BlockEntity
         TARGET_UNATTACHED(
                 Tone.PROBLEM,
                 "Destination not attached",
-                "The other hut needs a fishery, depot or their storage behind it too."),
+                "The other hut needs a chest, fishery, landing, depot or their storage behind it too."),
         NO_PATH(
                 Tone.PROBLEM,
                 "No footpath",
@@ -326,9 +326,9 @@ public final class CarrierHutBlockEntity extends BlockEntity
         if (!inRange(pos, other.pos))
             return other.name() + " is more than " + RANGE + " blocks away. Coglings only carry to nearby huts.";
         var mine = storage();
-        if (mine == null) return name() + " has no fishery, depot or storage behind it.";
+        if (mine == null) return name() + " has no chest, fishery, landing, depot or storage behind it.";
         var theirs = other.storage();
-        if (theirs == null) return other.name() + " has no fishery, depot or storage behind it.";
+        if (theirs == null) return other.name() + " has no chest, fishery, landing, depot or storage behind it.";
         if (mine.pos().equals(theirs.pos())) return "Both huts serve the same storage, so there is nothing to carry.";
         if (generation.equals(other.targetGeneration) && pos.equals(other.target))
             return other.name() + " already carries here. Use its Bring back samples instead, so goods never bounce.";

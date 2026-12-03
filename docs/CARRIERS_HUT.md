@@ -1,8 +1,8 @@
 # Carrier's Hut
 
-**A Carrier's Hut lets Coglings carry goods on foot between two nearby stores.** Set a hut with its back against a fishery, a Catch Store, a Wagon Depot or a depot's Cargo Store, hire up to three Coglings at its door, and link it to another hut within 32 blocks. The Coglings walk a footpath between the two doors, carrying up to 16 items each way, and you can see what they carry: a fish held up by the tail, logs under one arm, a sack over the shoulder, a wobbling tower of crates.
+**A Carrier's Hut lets Coglings carry goods on foot between two nearby stores.** Set a hut with its back against a chest, a fishery or its Catch Store, or a Delivery Landing or Wagon Depot or its Cargo Store, hire up to three Coglings at its door, and link it to another hut within 32 blocks. The Coglings walk a footpath between the two doors, carrying up to 16 items each way, and you can see what they carry: a fish held up by the tail, logs under one arm, a sack over the shoulder, a wobbling tower of crates.
 
-Huts suit short hops that boats and wagons are too big for: a fishery's catch to the depot next door, planks from a lumber yard to a wagon stop across the lane, a Catch Store to a Cargo Store up the hill.
+Huts suit short hops that boats and wagons are too big for: a fishery's catch to the Delivery Landing on the bank, planks from a storeroom chest to a wagon stop across the lane, a Catch Store to a Cargo Store up the hill.
 
 ## Getting started
 
@@ -16,7 +16,7 @@ Huts suit short hops that boats and wagons are too big for: a fishery's catch to
    ```
 
    The recipe unlocks when you first hold a Cogling.
-2. **Place it against the storage it serves.** Click a side of the fishery, depot or store: the hut's door faces the side you clicked and its back touches the store. If no eligible storage is next to the hut, it faces you and says it is not attached. The chat line after placing names what the hut serves and which way its door faces.
+2. **Place it against the storage it serves.** Sneak and click a side of the chest, fishery, landing, depot or store (without sneaking, its own menu opens): the hut's door faces the side you clicked and its back touches the store. You can also place it on the ground right beside the store, and it turns its back to the store by itself. If no eligible storage is next to the hut, it faces you and says it is not attached. The chat line after placing names what the hut serves and which way its door faces.
 3. **Hire Coglings.** Right-click the hut with a Cogling. It stands on the doorstep; up to three can work at one hut, each taking one Cogling item.
 4. **Do the same at the other end**, within 32 blocks horizontally and 16 up or down. The second hut needs storage behind it too, but it does not need Coglings of its own.
 5. **Link the huts.** Right-click the sending hut (A) and pick the other hut from **Carry to**, or use the Transport Hub (below). The hut plans a footpath straight away and tells you how many steps it is, or why there is none.
@@ -39,12 +39,14 @@ A hut uses its storage the way a hopper on that side would:
 
 | Behind the hut | Coglings take out | Coglings put in |
 | --- | --- | --- |
+| Chest or trapped chest | anything | anything |
 | Sustainable Fishery | its catch | nothing |
 | Fishery Catch Store | its contents | fish only |
+| Delivery Landing | anything | anything |
 | Wagon Depot | anything | anything |
-| Wagon Depot Cargo Store | anything | anything |
+| Cargo Store of a landing or depot | anything | anything |
 
-Only fisheries and overland depots are eligible for now. A Catch Store or Cargo Store counts only while it is attached to its fishery or depot. Goods a hut puts into a Wagon Depot are ordinary depot cargo, so a linked wagon carries them on.
+A double chest is one store, whichever half the hut touches, so two huts on the same double chest cannot link to each other. Like a hopper, a hut still reaches a chest with a cat sitting on it. Other containers, such as barrels, shulker boxes and ender chests, are not eligible. A Catch Store or Cargo Store counts only while it is attached to its fishery, landing or depot. Goods a hut puts into a Delivery Landing or Wagon Depot are ordinary cargo there, so a linked skiff or wagon carries them on.
 
 ## Footpaths
 
@@ -105,7 +107,7 @@ Break a hut with an axe and it drops itself. Its Coglings leave their Cogling it
 
 | Status | What to do |
 | --- | --- |
-| Not attached to storage | Set the hut's back against a fishery, Catch Store, Wagon Depot or depot Cargo Store. |
+| Not attached to storage | Set the hut's back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store. |
 | Doorway blocked | Clear the block in front of the door; it needs firm, dry ground and two blocks of headroom. |
 | No Coglings | Right-click the hut with a Cogling. |
 | Not linked | Pick a hut within 32 blocks in **Carry to**, or link at a Transport Hub. |
