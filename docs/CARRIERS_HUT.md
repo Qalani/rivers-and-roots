@@ -1,0 +1,119 @@
+# Carrier's Hut
+
+**A Carrier's Hut lets Coglings carry goods on foot between two nearby stores.** Set a hut with its back against a fishery, a Catch Store, a Wagon Depot or a depot's Cargo Store, hire up to three Coglings at its door, and link it to another hut within 32 blocks. The Coglings walk a footpath between the two doors, carrying up to 16 items each way, and you can see what they carry: a fish held up by the tail, logs under one arm, a sack over the shoulder, a wobbling tower of crates.
+
+Huts suit short hops that boats and wagons are too big for: a fishery's catch to the depot next door, planks from a lumber yard to a wagon stop across the lane, a Catch Store to a Cargo Store up the hill.
+
+## Getting started
+
+1. **Craft a hut.** Wheat thatch over planks, a wooden door and a barrel:
+
+   ```
+   W W W      W  wheat
+   P D P      P  any planks
+   P B P      D  any wooden door
+              B  barrel
+   ```
+
+   The recipe unlocks when you first hold a Cogling.
+2. **Place it against the storage it serves.** Click a side of the fishery, depot or store: the hut's door faces the side you clicked and its back touches the store. If no eligible storage is next to the hut, it faces you and says it is not attached. The chat line after placing names what the hut serves and which way its door faces.
+3. **Hire Coglings.** Right-click the hut with a Cogling. It stands on the doorstep; up to three can work at one hut, each taking one Cogling item.
+4. **Do the same at the other end**, within 32 blocks horizontally and 16 up or down. The second hut needs storage behind it too, but it does not need Coglings of its own.
+5. **Link the huts.** Right-click the sending hut (A) and pick the other hut from **Carry to**, or use the Transport Hub (below). The hut plans a footpath straight away and tells you how many steps it is, or why there is none.
+6. **Choose cargo.** In A's menu, click a **Send** slot while holding an item to add it as a sample; the item is copied, never taken. No Send samples means any cargo. Click a slot with an empty hand, or right-click it, to remove a sample.
+
+Coglings set out whenever there is something to carry. Each trip takes one stack of up to 16 items that the far store has room for, and leaves only when that room is there.
+
+## Both ways
+
+After unloading, a Cogling can bring goods back. Add samples to A's **Bring back** grid and leave **Bring back: On** (the default). A Cogling picks up matching goods at B, but only what A has room for, then carries them home. If there is nothing to send but something to bring back, a Cogling walks over empty-handed to fetch it.
+
+Goods never bounce between two huts:
+
+- **Bring back only takes goods that Send would not.** While Send takes any cargo, Bring back stays idle, because whatever it fetched would be sent straight back out. Set at least one Send sample to use both directions.
+- **Two huts cannot link to each other.** If B already carries to A, linking A to B is refused; use A's Bring back samples instead.
+
+## What a hut can reach
+
+A hut uses its storage the way a hopper on that side would:
+
+| Behind the hut | Coglings take out | Coglings put in |
+| --- | --- | --- |
+| Sustainable Fishery | its catch | nothing |
+| Fishery Catch Store | its contents | fish only |
+| Wagon Depot | anything | anything |
+| Wagon Depot Cargo Store | anything | anything |
+
+Only fisheries and overland depots are eligible for now. A Catch Store or Cargo Store counts only while it is attached to its fishery or depot. Goods a hut puts into a Wagon Depot are ordinary depot cargo, so a linked wagon carries them on.
+
+## Footpaths
+
+Coglings walk the same ground rules as wagons:
+
+- **Firm, dry footing with headroom.** Every cell needs solid ground below, no fluid, and two blocks of space. Coglings do not swim or wade.
+- **One block up or down at a time.** They climb a step at the start of a stride and drop off a ledge at the end of one, so they never clip a corner.
+- **At most 64 steps**, door to door.
+
+The path is planned when you link, and the hut checks it again every ten seconds. If it breaks, the hut re-plans it in small slices, so a hut with no way through never stalls the server. A Cogling who finds its next step blocked waits, says so, and looks for a way around every three seconds; clear the block and it carries on. Coglings already out finish their trip along the old path after a change; the next departure uses the new one.
+
+## Managing a hut
+
+The hut's menu and the Transport Hub show and edit the same hut, so a change in one appears in the other.
+
+**At the hut**, right-click it:
+
+- **Name**: type a name and press **Save**. An empty name restores a generated one, such as Heron Bothy or Willow Hut.
+- **Carry to**: pick another hut in range. Huts are listed nearest first, with what they serve.
+- **Unlink**: forget the link. Coglings who are out walk home with what they carry.
+- **Bring back: On/Off**: whether Coglings fetch Bring back goods.
+- **Pause / Resume**: a paused hut sends nobody out. Coglings already out finish their trip and wait at home.
+- **Recall**: every Cogling who is out turns round and walks home, then puts whatever it carries back into A's store.
+- **Dismiss**: one idle Cogling at the door packs up and leaves its Cogling item on the doorstep.
+- **Send** and **Bring back** grids: six samples each.
+
+The status panel says what the hut is doing and what to do next, in green when it works, amber when it waits or needs setting up, and red when it needs you.
+
+**At the Transport Hub**, huts within the hub's network appear beside landings and depots as footpath stops, drawn in green. Huts pair only with huts.
+
+- **Routes tab**: pick a hut as A and another hut as B, then **Link route**. The To list shows how far away each hut is; the footpath is checked when you link. **Clear link**, **Pause** and **Recall Coglings** work as at the hut. The setup checklist lists the link, A's storage, Coglings, B's storage, the footpath and cargo.
+- **Cargo tab**: edit A's Send and Bring back samples. Click a slot, then pick an item from your inventory in the list that opens beside it; the item is copied, never taken. **Bring back: On/Off** is here too.
+- **Fleet tab**: shows the hut's Coglings and how many are out. Coglings are hired at the hut itself, not at the hub.
+
+## How Coglings carry things
+
+What a Cogling holds decides how it carries it, so a busy footpath shows at a glance what is moving:
+
+| Load | How it is carried |
+| --- | --- |
+| Rare or enchanted items | Held high overhead, turning slowly |
+| Fish | Held up proudly by the tail |
+| Eggs, glass, potions, pots and cake | Cradled like a baby |
+| Tools, weapons and other single items | Over the shoulder like a woodcutter's axe |
+| Ore, raw metal, stone and metal blocks | Balanced on the head, or a wobbling tower of crates when there are eight or more |
+| Logs, planks, sticks and bamboo | Tucked under one arm |
+| Food, seeds, wheat and sugar cane | In a basket on the back, or split between two baskets on a shoulder yoke for twelve or more |
+| Other blocks | Hugged to the chest, balanced on the head, or stacked as a tower of crates for twelve or more |
+| Anything else | Hugged to the chest in a crate, or in a sack over the shoulder for eight or more |
+
+Personalities show through. Grumblers drag heavy sacks along behind them, storytellers balance blocks on their heads while they chatter, and show-offs hold anything uncommon overhead and stack towers sooner. The choice depends only on the item, the count, the Cogling's personality and its ID, so every player sees the same Cogling carry the same load the same way.
+
+## Removing a hut
+
+Break a hut with an axe and it drops itself. Its Coglings leave their Cogling items where they stand and drop anything they were carrying, so nothing is lost. A Cogling whose hut is gone does the same after four seconds.
+
+## Troubleshooting
+
+| Status | What to do |
+| --- | --- |
+| Not attached to storage | Set the hut's back against a fishery, Catch Store, Wagon Depot or depot Cargo Store. |
+| Doorway blocked | Clear the block in front of the door; it needs firm, dry ground and two blocks of headroom. |
+| No Coglings | Right-click the hut with a Cogling. |
+| Not linked | Pick a hut within 32 blocks in **Carry to**, or link at a Transport Hub. |
+| Destination not attached | The other hut needs eligible storage behind it too. |
+| Destination out of reach | The other hut was removed, or its ground is not loaded. |
+| No footpath | Make a way of firm, dry ground with headroom, one-block steps, within 64 steps. The hut checks again by itself. |
+| A Cogling is stuck | Clear whatever blocks the footpath; the status names the Cogling and the block. |
+| Waiting for room | The store it is delivering to is full. Make room and it unloads, or press **Recall** to bring the load home. |
+| Waiting for cargo | Stock A's store, or check the Send samples. The detail line says whether nothing matches Send or B has no room, and why Bring back is idle. |
+
+A Cogling holds its load at B until there is room; nothing is dropped. If B's hut or storage disappears while it is there, it waits ten seconds and then carries the load home. You can right-click a Cogling to take what it holds.

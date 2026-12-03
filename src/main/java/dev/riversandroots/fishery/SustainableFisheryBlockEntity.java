@@ -196,7 +196,7 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
         nextService = 0;
         sync();
         player.sendMessage(
-                Text.literal("Dockhand ready. Place a skiff in the water in front of a dock and give it a River Crew."),
+                Text.literal("Dockhand ready. Place a skiff in the water in front of a dock and give it a Cogling."),
                 true);
         return true;
     }
@@ -322,7 +322,7 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
         }
         if (liveBerths.isEmpty() || fleet.worker(server) == null) {
             pause(
-                    "Craft a River Crew for this building, then place a crafted skiff in front of a dock and seat its own River Crew.",
+                    "Craft a Cogling for this building, then place a crafted skiff in front of a dock and seat its own Cogling.",
                     false);
             return;
         }

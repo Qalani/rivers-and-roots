@@ -4,11 +4,17 @@
     "fishery_dockhand_body",
     "fishery_dockhand_arm",
     "fishery_dockhand_leg",
+    "fishery_dockhand_folded_arms",
+    "fishery_dockhand_eyelid",
     "fishery_dockhand_head"
   ],
   "method": "Original articulated cuboids and independent head using the existing skiff palette; solid-union face clipping",
   "scale": 0.6,
   "height_model_pixels": 13.1,
   "shared_materials": true,
-  "new_texture_pixels": false
+  "new_texture_pixels": false,
+  "idle_gesture_parts": [
+    "fishery_dockhand_folded_arms",
+    "fishery_dockhand_eyelid"
+  ]
 }

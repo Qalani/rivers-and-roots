@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riversandroots:block/carrier_hut",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "riversandroots:block/carrier_hut",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riversandroots:block/carrier_hut",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riversandroots:block/carrier_hut",
+      "y": 270
+    }
+  }
+}

@@ -391,26 +391,38 @@ public final class TransportRoundTripControlGameTests implements FabricGameTest 
                         action.equals(TransportActionPayload.CODEC.decode(buffer)),
                         "Every actual direction command roundtrips without a client-supplied stack");
             }
+            // {action, inventory slot, sample slot}: SAMPLE is the last action and the only one that may name a
+            // main-inventory slot; its sample slot must be one of the twelve Send and Bring back slots.
             for (int[] invalid : new int[][] {
-                {-1, -1},
-                {TransportActionPayload.DISABLE_RETURN + 1, -1},
-                {TransportActionPayload.RETURN_FILTER, -2},
-                {TransportActionPayload.RETURN_FILTER, 9}
+                {-1, -1, 0},
+                {TransportActionPayload.SAMPLE + 1, -1, 0},
+                {TransportActionPayload.RETURN_FILTER, -2, 0},
+                {TransportActionPayload.RETURN_FILTER, 9, 0},
+                {TransportActionPayload.SAMPLE, TransportActionPayload.INVENTORY_SLOTS, 0},
+                {TransportActionPayload.SAMPLE, -2, 0},
+                {TransportActionPayload.SAMPLE, 3, TransportActionPayload.SAMPLE_SLOTS},
+                {TransportActionPayload.SAMPLE, 3, -1}
             }) {
                 buffer.clear();
                 TransportActionPayload.CODEC.encode(
                         buffer,
                         new TransportActionPayload(
-                                id, a, invalid[0], a, id, b, id, TransportActionPayload.NONE, invalid[1]));
+                                id, a, invalid[0], a, id, b, id, TransportActionPayload.NONE, invalid[1], invalid[2]));
                 boolean rejected = false;
                 try {
                     TransportActionPayload.CODEC.decode(buffer);
                 } catch (IllegalArgumentException expected) {
                     rejected = true;
                 }
-                test.assertTrue(
-                        rejected, "Unknown actions and out-of-hotbar return samples are rejected before handling");
+                test.assertTrue(rejected, "Unknown actions and out-of-range sample slots are rejected before handling");
             }
+            buffer.clear();
+            var sample = new TransportActionPayload(
+                    id, a, TransportActionPayload.SAMPLE, a, id, b, id, TransportActionPayload.NONE, 35, 11);
+            TransportActionPayload.CODEC.encode(buffer, sample);
+            test.assertTrue(
+                    sample.equals(TransportActionPayload.CODEC.decode(buffer)),
+                    "A Cargo tab edit from the last main-inventory slot into the last Bring back slot roundtrips");
         } finally {
             buffer.release();
         }

@@ -4,21 +4,21 @@
 
 The **Transport Hub is a planning desk; Delivery Landings are the route endpoints.** The hub gives you a bird's-eye view of the real river for linking those landings and assigning their boats. It shares the River Survey Table's actual camera and input implementation, including tilt. Opening the hub starts a direct search for connected water between nearby landings; the search does not wait for the ecological survey. Your character stays beside the hub while you plan.
 
-Craft a **Transport Skiff** for deliveries and a **Fishing Skiff** for a sustainable fishery. Both need a separately crafted **River Crew** operator. The transport hull is larger, with dark timber, teal trim, copper fittings, visible storage and a small jib crane; its worker remains the same size as a fishing operator. Transport skiffs have two upgrade sockets to the right of their cargo inventory.
+Craft a **Transport Skiff** for deliveries and a **Fishing Skiff** for a sustainable fishery. Both need a separately crafted **Cogling** operator. The transport hull is larger, with dark timber, teal trim, copper fittings, visible storage and a small jib crane; its worker remains the same size as a fishing operator. Transport skiffs have two upgrade sockets to the right of their cargo inventory.
 
 A landing worker takes parcels from real storage, walks to the skiff and hands them aboard until the visit's available load is ready. The boat follows connected water to another landing, where its worker receives and deposits the cargo. If return loading is enabled, that worker loads the separately chosen return goods into the same skiff. Nicknames, personalities, conversations, bump reactions, ropes, pennants and their animation sounds remain part of the journey. Cargo stays with its actual holder throughout.
 
 ## Build your first route
 
-1. **Craft one Transport Hub, two Delivery Landings, one Transport Skiff and three River Crews.** One crew operates the boat and the other two work at the landings. The recipes below produce one item each. A River Waybill is no longer needed.
+1. **Craft one Transport Hub, two Delivery Landings, one Transport Skiff and three Coglings.** One Cogling operates the boat and the other two work at the landings. The recipes below produce one item each. A River Waybill is no longer needed.
 2. **Place the landings in the river's surface water.** Their decks and mooring posts remain above the water. The large **copper arrow and teal front edge point towards the boat's mooring water**; the dark board marks the rear Cargo Store side. Place from the bank while looking towards the river. Placement prefers that direction and can choose another clear adjacent water approach. Keep the marked front, worker deck and headroom clear. Both landings must share the same water level. Each landing names itself, such as Heron Wharf or Willow Quay, choosing a name no nearby landing is using; right-click it to rename it.
 3. **Place the Transport Hub near the connected landings and open it.** The search begins at the landings' actual water entrances. Possible routes appear progressively and can reuse results from another nearby hub. A new route does not require a separate River Survey Table or a completed ecological survey. The hub is not itself a boat stop.
-4. **Hire both landing workers.** Use one River Crew on each landing. Survival placement consumes the crew item. An assigned worker keeps its personality, nickname and outfit details.
-5. **Launch and crew the Transport Skiff.** Use the hull item on clear water in front of a free source berth, then use a River Crew on the empty hull. If the launch fails, the message above your hotbar says why (no water, something in the way, a block sitting on the water, too little headroom). Keep the hull within four horizontal blocks of that berth's mooring water, at the same water height with a clear direct approach. An empty seat cannot operate the boat.
-6. **Select and link a route in the hub's Routes tab.** Click a glowing route line when it appears. If several routes share that stretch, or both directions are available, choose the named source → destination in the chooser. Click **Link route** to apply the selected connection. You can also click a numbered landing marker for the source and Shift-click another for the destination; the Source and To buttons cycle through landings. **A** is the source and home of this fleet; **B** is its destination. The route must fit A's range and follow suitable connected water. If a link is refused, the hub names the reason: different water levels, out of range, or no connected water found.
+4. **Hire both landing workers.** Use one Cogling on each landing. Survival placement consumes the Cogling item. An assigned worker keeps its personality, nickname and outfit details.
+5. **Launch and crew the Transport Skiff.** Use the hull item on clear water in front of a free source berth, then use a Cogling on the empty hull. If the launch fails, the message above your hotbar says why (no water, something in the way, a block sitting on the water, too little headroom). Keep the hull within four horizontal blocks of that berth's mooring water, at the same water height with a clear direct approach. An empty seat cannot operate the boat.
+6. **Select and link a route in the hub's Routes tab.** Click a glowing route line when it appears. If several routes share that stretch, or both directions are available, choose the named source → destination in the chooser. Click **Link route** to apply the selected connection. You can also click a numbered landing marker for the source and Shift-click another for the destination, or open the Source and To buttons: each drops down a searchable list of stops (type part of a name, then pick with the mouse, the arrow keys and Enter). The To list only offers stops of the same kind as A, routes already found first, so a landing can never be paired with a Wagon Depot. **A** is the source and home of this fleet; **B** is its destination. The route must fit A's range and follow suitable connected water. If a link is refused, the hub names the reason: different water levels, out of range, or no connected water found.
 7. **The boat joins the route by itself.** Once A has a linked route, a crewed, empty, unassigned Transport Skiff at one of A's free berths is taken on automatically within a couple of seconds, and nearby players see a message. A receiving landing without a route of its own never takes boats. The hub's **Fleet** tab lists A's skiffs and any nearby hulls, with crew, cargo and where each boat is; select a nearby hull and press **Assign skiff** if it did not join by itself, and hover it for anything that stops it. Add more hulls later as you expand the docks.
-8. **Choose and supply outward cargo.** Right-click A. Its menu has two grids of six sample slots on the right. Click a **Send** slot while holding an item to add that item as a sample; the item is copied, never taken. Right-click a sample, or click it with an empty hand, to remove it. No samples means any cargo. Put supplies in A's 27 slots, its attached Cargo Store, or feed it with a hopper. If the route is paused, press **Resume**. Cargo is always set here, in A's menu; the hub shows the saved choices read-only.
-9. **Optionally choose return cargo.** In A's menu, add samples to the **Bring back** grid and switch **Return: On** (the hub's B → A controls do the same). Put those goods in B's landing or rear store. The same A-owned boat brings them home after delivering the outward load. Return loading starts off on new and existing routes.
+8. **Choose and supply outward cargo.** Right-click A. Its menu has two grids of six sample slots on the right. Click a **Send** slot while holding an item to add that item as a sample; the item is copied, never taken. Right-click a sample, or click it with an empty hand, to remove it. No samples means any cargo. Put supplies in A's 27 slots, its attached Cargo Store, or feed it with a hopper. If the route is paused, press **Resume**. The hub's **Cargo** tab edits the same samples: click a slot, then pick an item from your inventory in the list beside it.
+9. **Optionally choose return cargo.** In A's menu or the hub's **Cargo** tab, add samples to the **Bring back** grid and switch **Return: On** (the hub's **Bring back: On/Off** does the same). Put those goods in B's landing or rear store. The same A-owned boat brings them home after delivering the outward load. Return loading starts off on new and existing routes.
 
 Each source has **one outbound destination and up to five assigned boats**. Its boats share the route's outward filter, return filter and return-loading setting while keeping their own cargo, travel and handover state. A return leg does not need a second boat or a separate B-owned route. Use another source for a different outbound destination, and add receiving docks when several boats or routes need access to the same landing.
 
@@ -34,7 +34,7 @@ The receiving landing and its rear Cargo Store must have compatible space. If on
 
 For a **fish outward, stone homeward** route, link A to B, then in A's menu put a fish sample in **Send**, stone in **Bring back**, and switch **Return: On**. Supply fish at A and stone at B. After unloading at B, the skiff receives stone from B's worker and returns to A's worker for unloading. Three crews operate the complete route: one at each stop and one aboard.
 
-Each direction holds up to **six samples**; a stack matching any of them is eligible. A **plain** sample (an item with its default components) matches every stack of that item, so a fresh iron pickaxe also matches worn ones. A sample with its own components, such as a custom name or enchantments, matches only stacks with exactly those components. Edit the samples in the source landing's menu; it is the only place cargo is chosen, and the hub's Routes tab shows what is saved. Samples are never consumed. Filter and return-loading changes apply to the **next round trip**, so a voyage already underway keeps its chosen job.
+Each direction holds up to **six samples**; a stack matching any of them is eligible. A **plain** sample (an item with its default components) matches every stack of that item, so a fresh iron pickaxe also matches worn ones. A sample with its own components, such as a custom name or enchantments, matches only stacks with exactly those components. Edit the samples in the source landing's menu or in the hub's Cargo tab; both edit the same saved samples, and the Routes tab shows them. Samples are never consumed. Filter and return-loading changes apply to the **next round trip**, so a voyage already underway keeps its chosen job.
 
 With return loading enabled, a boat may sail outward empty when B has eligible goods to send home. If neither direction has eligible stock, it waits at A. Switching **Return: Off** keeps the saved return filter but stops return collection on subsequent round trips; ordinary travel home still takes place.
 
@@ -58,8 +58,8 @@ A Range Tower extends its own fleet's route allowance, so a long preview can be 
 | --- | --- |
 | Click a route line | Select its endpoints, or choose a named direction when several routes match. Press Link route to apply it. |
 | Click a landing marker | Select that source. |
-| Shift-click a different landing marker | Select that destination. |
-| Source / To buttons | Cycle through available landings. |
+| Shift-click a different landing marker | Select that destination. A Wagon Depot is refused: landings only pair with landings. |
+| Source / To buttons | Open a searchable drop-down of stops. Type to filter; Up/Down, Page Up/Down and the wheel move; Enter or a click picks; right-click the search box to clear it; Esc closes the list. |
 | Routes / Fleet tabs | Switch between route selection, the setup checklist and saved cargo, or the boat roster with Assign, Pause/Return and Clear. |
 | Click a roster row (Fleet) | Select that skiff for Assign skiff or Focus; the wheel scrolls a long roster. |
 | WASD or arrow keys | Pan the camera; hold Shift for faster panning. |
@@ -151,9 +151,9 @@ Both berth approaches and the complete route must be suitable when they are chec
 | --- | --- |
 | No source or destination listed | Place a Delivery Landing in loaded terrain within the hub's network area. Refresh after exploration. |
 | No river found / no route lines | Check the listed landings' surface water and clear entrances in front of their arrows. Direct route discovery uses those entrances; a background ecological survey is not required to finish first. |
-| Sending landing needs a worker / Receiving landing needs a worker | Use a River Crew on the named landing as well as on the hull. A route needs three workers in total. An unloaded assigned worker is not replaced with a duplicate. |
+| Sending landing needs a Cogling / Receiving landing needs a Cogling | Use a Cogling on the named landing as well as on the hull. A route needs three workers in total. An unloaded assigned worker is not replaced with a duplicate. |
 | No available skiff / too far from a free berth | Launch a Transport Skiff within four horizontal blocks of a free berth's mooring water, in front of the landing or one of its connected side docks. With a linked route it joins automatically once crewed. |
-| Empty seat / cargo aboard | Add a River Crew; empty the cargo inventory before assignment. Installed speed and capacity modules can stay fitted. |
+| Empty seat / cargo aboard | Add a Cogling; empty the cargo inventory before assignment. Installed speed and capacity modules can stay fitted. |
 | Already assigned elsewhere | Return and release the boat at its existing source first. |
 | All berths assigned or reserved | Release a boat, wait for an incoming reservation to clear, or add another connected side dock. |
 | Different water heights | Place the landing in the same surface-water block level as the skiff. A landing on the bank above the water cannot use that lower approach. |
@@ -216,14 +216,14 @@ Total: **4 planks, 2 string, 1 barrel, 1 wooden shovel**. This retains the earli
 
 Total: **6 planks, 1 iron ingot, 1 chest, 1 chain**.
 
-### River Crew
+### Cogling
 
 | Empty | Wool | Empty |
 | --- | --- | --- |
 | Stick | Copper ingot | Stick |
 | Empty | Redstone | Empty |
 
-Total: **1 wool, 2 sticks, 1 copper ingot, 1 redstone**. Use the same clockwork crew item on either skiff, a fishery core or a Delivery Landing.
+Total: **1 wool, 2 sticks, 1 copper ingot, 1 redstone**. Use the same Cogling on either skiff, a Cargo Wagon, a fishery core, a Delivery Landing or a Wagon Depot. Coglings were called River Crew in earlier versions; the item ID is still `riversandroots:river_crew`, so commands, datapacks and existing worlds are unaffected.
 
 ### Delivery Landing
 
@@ -338,7 +338,7 @@ Existing **1.25 delivery boats** adopt the transport appearance, dimensions and 
 
 The **Old River Waybill** remains readable in saved inventories but is no longer craftable or listed in Creative. It no longer links routes or assigns boats. In Survival, sneak-use one on a Transport Hub to reclaim **2 paper and 1 string**; the ink sac is not refunded. Existing route data lives on its landing, so the old paper item is not required to retain that route.
 
-Established fishing fleets keep their existing hulls and crews. For a new fishery, craft Fishing Skiffs, launch them beside its connected berths and seat River Crews; hire the dockhand separately on the core. Fishing boats still put earned fish into their inventory while actually fishing, and the dockhand physically collects those same stacks after each return. Full holds pause further catch progress. The [fishery guide](SUSTAINABLE_FISHERY_GUIDE.md) covers its river-quality requirements and separate upgrades.
+Established fishing fleets keep their existing hulls and crews. For a new fishery, craft Fishing Skiffs, launch them beside its connected berths and seat Coglings; hire the dockhand separately on the core. Fishing boats still put earned fish into their inventory while actually fishing, and the dockhand physically collects those same stacks after each return. Full holds pause further catch progress. The [fishery guide](SUSTAINABLE_FISHERY_GUIDE.md) covers its river-quality requirements and separate upgrades.
 
 ## Source and visual evidence
 

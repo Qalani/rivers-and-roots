@@ -17,7 +17,8 @@ public record TransportActionPayload(
         BlockPos destination,
         UUID destinationGeneration,
         UUID boat,
-        int hotbarSlot)
+        int hotbarSlot,
+        int sampleSlot)
         implements CustomPayload {
     public static final int CLOSE = 0,
             REFRESH = 1,
@@ -30,9 +31,17 @@ public record TransportActionPayload(
             PING = 8,
             RETURN_FILTER = 9,
             ENABLE_RETURN = 10,
-            DISABLE_RETURN = 11;
+            DISABLE_RETURN = 11,
+            /**
+             * Sets one sample slot of the source's own cargo filter from the player's inventory slot in
+             * {@code hotbarSlot} (0–35), or clears it with -1. {@code sampleSlot} 0–5 is Send, 6–11 Bring back.
+             */
+            SAMPLE = 12;
+    /** Inventory slots a sample may be copied from: the hotbar and the three main rows. */
+    public static final int INVENTORY_SLOTS = 36, SAMPLE_SLOTS = 12;
+
     public static final UUID NONE = new UUID(0, 0);
-    public static final Id<TransportActionPayload> ID = new Id<>(RiversAndRoots.id("transport_action_v2"));
+    public static final Id<TransportActionPayload> ID = new Id<>(RiversAndRoots.id("transport_action_v3"));
     public static final PacketCodec<RegistryByteBuf, TransportActionPayload> CODEC = PacketCodec.of(
             (p, b) -> {
                 b.writeUuid(p.session);
@@ -44,6 +53,7 @@ public record TransportActionPayload(
                 b.writeUuid(p.destinationGeneration);
                 b.writeUuid(p.boat);
                 b.writeVarInt(p.hotbarSlot);
+                b.writeVarInt(p.sampleSlot);
             },
             b -> {
                 UUID session = b.readUuid();
@@ -53,12 +63,30 @@ public record TransportActionPayload(
                 UUID sourceId = b.readUuid();
                 BlockPos destination = b.readBlockPos();
                 UUID destinationId = b.readUuid(), boat = b.readUuid();
-                int slot = b.readVarInt();
-                if (action < 0 || action > DISABLE_RETURN || slot < -1 || slot > 8)
-                    throw new IllegalArgumentException("Invalid transport command");
+                int slot = b.readVarInt(), sample = b.readVarInt();
+                if (action < 0
+                        || action > SAMPLE
+                        || slot < -1
+                        || slot >= (action == SAMPLE ? INVENTORY_SLOTS : 9)
+                        || sample < 0
+                        || sample >= SAMPLE_SLOTS) throw new IllegalArgumentException("Invalid transport command");
                 return new TransportActionPayload(
-                        session, hub, action, source, sourceId, destination, destinationId, boat, slot);
+                        session, hub, action, source, sourceId, destination, destinationId, boat, slot, sample);
             });
+
+    /** Every command except {@link #SAMPLE}, which also names the sample slot it edits. */
+    public TransportActionPayload(
+            UUID session,
+            BlockPos hub,
+            int action,
+            BlockPos source,
+            UUID sourceGeneration,
+            BlockPos destination,
+            UUID destinationGeneration,
+            UUID boat,
+            int hotbarSlot) {
+        this(session, hub, action, source, sourceGeneration, destination, destinationGeneration, boat, hotbarSlot, 0);
+    }
 
     @Override
     public Id<? extends CustomPayload> getId() {

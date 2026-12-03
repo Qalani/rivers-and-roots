@@ -44,6 +44,7 @@ public final class RiversAndRoots implements ModInitializer {
         BeaverContent.register();
         dev.riversandroots.fishery.FisheryContent.register();
         dev.riversandroots.fishery.RiverDeliveryContent.register();
+        dev.riversandroots.fishery.CarrierContent.register();
         dev.riversandroots.fishery.TransportSkiffModules.register();
         dev.riversandroots.fishery.DeliveryUpgrades.register();
         dev.riversandroots.fishery.DeliveryChunkLoader.register();

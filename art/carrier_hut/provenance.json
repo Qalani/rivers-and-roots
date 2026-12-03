@@ -1,0 +1,33 @@
+{
+  "generator": "art/carrier_hut_assets.py",
+  "authoring": "Original named cuboid geometry with exposed-union face clipping",
+  "license": "MIT",
+  "new_raster_assets": [],
+  "vanilla_texture_pixels_embedded": false,
+  "materials": {
+    "wood": "minecraft:block/spruce_planks",
+    "dark": "minecraft:block/stripped_dark_oak_log",
+    "teal": "minecraft:block/warped_planks",
+    "copper": "minecraft:block/cut_copper",
+    "patina": "minecraft:block/weathered_cut_copper",
+    "thatch": "riversandroots:block/thatch",
+    "stone": "minecraft:block/cobblestone",
+    "binding": "riversandroots:block/fishery_rope",
+    "barrel": "minecraft:block/barrel_side",
+    "end": "minecraft:block/barrel_top",
+    "glow": "minecraft:block/ochre_froglight_side",
+    "sack": "minecraft:block/brown_wool",
+    "basket": "minecraft:block/stripped_bamboo_block",
+    "pole": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "models": [
+    "src/main/resources/assets/riversandroots/models/block/carrier_hut.json",
+    "src/main/resources/assets/riversandroots/models/block/carrier_sack.json",
+    "src/main/resources/assets/riversandroots/models/block/carrier_basket.json",
+    "src/main/resources/assets/riversandroots/models/block/carrier_yoke.json",
+    "src/main/resources/assets/riversandroots/models/block/carrier_rope.json"
+  ],
+  "props_origin": "centred on the model origin; drawn in Cogling body space, one model pixel per body pixel",
+  "preview": "art/carrier_hut/model-geometry-preview.png"
+}

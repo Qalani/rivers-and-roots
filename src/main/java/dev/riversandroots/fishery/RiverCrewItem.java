@@ -62,6 +62,10 @@ public final class RiverCrewItem extends Item {
                 return ActionResult.FAIL;
             return ActionResult.success(world.isClient);
         }
+        if (world.getBlockEntity(pos) instanceof CarrierHutBlockEntity hut) {
+            if (!world.isClient && !hut.installCrew(context.getPlayer(), context.getHand())) return ActionResult.FAIL;
+            return ActionResult.success(world.isClient);
+        }
         return RiverDeliveryContent.installCrew(world, pos, context.getPlayer(), context.getHand());
     }
 }
