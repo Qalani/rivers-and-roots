@@ -47,6 +47,76 @@ final class FisherySocialAnimationTest {
     }
 
     @Test
+    void doorwayAndCompanyGesturesMoveSmoothlyAndTouchOnlyWhenTheyShould() {
+        for (int type = FisherySocialState.MAKE_WAY; type <= FisherySocialState.LAST; type++)
+            for (int v = 0; v < 4; v++)
+                for (int role = 0; role < 2; role++) {
+                    int duration = FisherySocialState.duration(type, v);
+                    float most = 0;
+                    for (float t = 0; t < duration; t += .25F) {
+                        var a = FisherySocialAnimation.pose(type, role, v, t, duration, true);
+                        var b = FisherySocialAnimation.pose(type, role, v, t + .25F, duration, true);
+                        String at = "type " + type + " variant " + v + " role " + role + " at " + t;
+                        assertTrue(Float.isFinite(a.leftArmPitch()) && Float.isFinite(a.rightArmPitch()), at);
+                        assertTrue(Float.isFinite(a.headPitch()) && Float.isFinite(a.heightPixels()), at);
+                        assertTrue(Math.abs(a.leftArmPitch() - b.leftArmPitch()) < 8, at);
+                        assertTrue(Math.abs(a.rightArmPitch() - b.rightArmPitch()) < 8, at);
+                        assertTrue(Math.abs(a.leftArmRoll() - b.leftArmRoll()) < 8, at);
+                        assertTrue(Math.abs(a.rightArmRoll() - b.rightArmRoll()) < 8, at);
+                        assertTrue(Math.abs(a.contact() - b.contact()) < .1F, "Hands meet gradually: " + at);
+                        most = Math.max(most, a.contact());
+                    }
+                    var start = FisherySocialAnimation.pose(type, role, v, 0, duration, true);
+                    var end = FisherySocialAnimation.pose(type, role, v, duration, duration, true);
+                    assertEquals(0, start.contact(), 1e-4);
+                    assertEquals(0, end.contact(), 1e-4, "Hands part before the gesture ends");
+                    if (FisherySocialState.contact(type) && type != FisherySocialState.HAND_GAME)
+                        assertTrue(most > .9F, "Type " + type + " brings the hands together");
+                    else assertEquals(0, most, 1e-4, "Type " + type + " never reaches for the partner");
+                }
+    }
+
+    @Test
+    void bothPartnersAgreeWhereTheirHandsMeet() {
+        int[] types = {
+            FisherySocialState.HUG,
+            FisherySocialState.HIGH_FIVE,
+            FisherySocialState.HANDSHAKE,
+            FisherySocialState.PASS_LOAD
+        };
+        Vec3d one = new Vec3d(10.5, 64, 10.5), two = new Vec3d(10.86, 64, 10.62);
+        for (int type : types) {
+            int duration = FisherySocialState.duration(type, 0);
+            float peak = 0, best = -1;
+            for (float t = 0; t < duration; t += .25F) {
+                float contact = FisherySocialAnimation.pose(type, 0, 0, t, duration, true)
+                        .contact();
+                if (contact > best) {
+                    best = contact;
+                    peak = t;
+                }
+            }
+            var a = FisheryContactGeometry.of(
+                    type, FisherySocialAnimation.pose(type, 0, 0, peak, duration, true), one, two);
+            var b = FisheryContactGeometry.of(
+                    type, FisherySocialAnimation.pose(type, 1, 0, peak, duration, true), two, one);
+            assertNotNull(a, "Type " + type);
+            assertNotNull(b, "Type " + type);
+            assertEquals(0, a.meeting().distanceTo(b.meeting()), 1e-9, "Type " + type + " meets in one place");
+            assertEquals(0, a.shift().add(b.shift()).length(), 1e-9, "Each leans the same way in");
+            assertTrue(a.shift().length() <= FisheryContactGeometry.MAX_LEAN + 1e-9);
+            assertTrue(a.shift().dotProduct(two.subtract(one)) >= 0, "Leans towards the partner");
+        }
+        assertNull(
+                FisheryContactGeometry.of(
+                        FisherySocialState.HUG,
+                        FisherySocialAnimation.pose(FisherySocialState.HUG, 0, 0, 30, 66, true),
+                        one,
+                        one.add(3, 0, 0)),
+                "Too far apart to touch");
+    }
+
+    @Test
     void raisedGreetingHandsClearTheHeadInsteadOfDisappearingInsideIt() {
         for (int v = 0; v < 4; v++)
             for (int role = 0; role < 2; role++)

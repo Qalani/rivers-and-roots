@@ -24,8 +24,23 @@ public final class FisherySocialState {
             BANTER = 6,
             SHRUG = 7,
             SHOW_CATCH = 8,
-            HANDOFF = 9;
+            HANDOFF = 9,
+            // Carrier's Hut traffic: asking for room and every way of giving it.
+            MAKE_WAY = 10,
+            STEP_ASIDE = 11,
+            HUG = 12,
+            HIGH_FIVE = 13,
+            HANDSHAKE = 14,
+            SQUABBLE = 15,
+            PASS_LOAD = 16,
+            // Hut-mates at a loose end: rock, paper, scissors.
+            HAND_GAME = 17,
+            LAST = HAND_GAME;
     public static final int INITIATOR = 0, RESPONDER = 1;
+    /** Two porters' hands meet the load half-way through a pass, when it changes hands for real. */
+    public static final int PASS_CONTACT_TICK = 30;
+
+    private static final int TYPE_BITS = 5, TYPE_MASK = (1 << TYPE_BITS) - 1;
     public static final int HANDOFF_CONTACT_TICK = 36, HANDOFF_DURATION = 64;
     private static final int MAX_COOLDOWN = 2400;
 
@@ -91,21 +106,47 @@ public final class FisherySocialState {
                     case SHRUG -> 60;
                     case SHOW_CATCH -> 72;
                     case HANDOFF -> HANDOFF_DURATION;
+                    case MAKE_WAY -> 52;
+                    case STEP_ASIDE -> 44;
+                    case HUG -> 66;
+                    case HIGH_FIVE -> 40;
+                    case HANDSHAKE -> 54;
+                    case SQUABBLE -> 104;
+                    case PASS_LOAD -> 60;
+                    case HAND_GAME -> 92;
                     default -> 0;
                 };
-        return base + (type == NONE || type == HANDOFF ? 0 : Math.floorMod(variant, 4) * 4);
+        // Contact gestures keep one length so both partners' hands meet on the same tick.
+        boolean fixed = type == NONE || type == HANDOFF || contact(type);
+        return base + (fixed ? 0 : Math.floorMod(variant, 4) * 4);
+    }
+
+    /** Gestures where two Coglings' hands actually meet: both play the same clock. */
+    public static boolean contact(int type) {
+        return type == HUG || type == HIGH_FIVE || type == HANDSHAKE || type == PASS_LOAD || type == HAND_GAME;
+    }
+
+    /** True for every gesture type this build knows. */
+    public static boolean known(int type) {
+        return type > NONE && type <= LAST;
     }
 
     int type() {
-        return tracker().get(keys.event()) & 15;
+        return tracker().get(keys.event()) & TYPE_MASK;
     }
 
     int role() {
-        return (tracker().get(keys.event()) >>> 4) & 1;
+        return (tracker().get(keys.event()) >>> TYPE_BITS) & 1;
     }
 
     int variant() {
-        return (tracker().get(keys.event()) >>> 5) & 3;
+        return (tracker().get(keys.event()) >>> TYPE_BITS + 1) & 3;
+    }
+
+    private static int pack(int type, int role, int variant) {
+        return Math.clamp(type, NONE, LAST)
+                | Math.clamp(role, 0, 1) << TYPE_BITS
+                | Math.floorMod(variant, 4) << TYPE_BITS + 1;
     }
 
     int duration() {
@@ -153,7 +194,20 @@ public final class FisherySocialState {
     }
 
     boolean holdsMovement() {
-        return active() && (type() == CHAT || type() == BANTER || type() == SHOW_CATCH || type() == HANDOFF);
+        int type = type();
+        return active()
+                && (type == CHAT
+                        || type == BANTER
+                        || type == SHOW_CATCH
+                        || type == HANDOFF
+                        || type == MAKE_WAY
+                        || type == SQUABBLE
+                        || contact(type));
+    }
+
+    /** Remaining ticks of the current gesture, or 0 when none is playing. */
+    int remaining() {
+        return active() ? duration() - age() : 0;
     }
 
     boolean pairedWith(Entity entity) {
@@ -171,12 +225,7 @@ public final class FisherySocialState {
         previousAge = 0;
         handoverSilence = 0;
         cooldown = Math.clamp(cooldownTicks, 0, MAX_COOLDOWN);
-        tracker()
-                .set(
-                        keys.event(),
-                        Math.clamp(type, NONE, HANDOFF)
-                                | (Math.clamp(role, 0, 1) << 4)
-                                | (Math.floorMod(variant, 4) << 5));
+        tracker().set(keys.event(), pack(type, role, variant));
         tracker().set(keys.age(), 0);
         tracker().set(keys.partner(), other.getId());
         tracker().set(keys.handover(), ItemStack.EMPTY);
@@ -270,9 +319,32 @@ public final class FisherySocialState {
         return true;
     }
 
+    /**
+     * Starts a gesture for two Coglings at once whatever they were doing, for the moments the porters themselves
+     * decide on: asking for room, a hug in the doorway, a load passed over.
+     */
+    static boolean force(Entity first, Entity second, int type, int variant, int replyVariant, int cooldown) {
+        FisherySocialState a = of(first), b = of(second);
+        if (a == null || b == null || !first.isAlive() || !second.isAlive() || first.getWorld() != second.getWorld())
+            return false;
+        a.interrupt();
+        b.interrupt();
+        a.start(type, INITIATOR, variant, second, cooldown);
+        b.start(type, RESPONDER, replyVariant, first, cooldown + 40);
+        return true;
+    }
+
+    /** One Cogling's own gesture towards someone, a player or a mob, who has no gestures of their own. */
+    void startAlone(int type, int variant, Entity other, int cooldown) {
+        interrupt();
+        start(type, INITIATOR, variant, other, cooldown);
+    }
+
     void write(NbtCompound root) {
         NbtCompound nbt = new NbtCompound();
-        nbt.putInt("Event", tracker().get(keys.event()));
+        nbt.putInt("Type", type());
+        nbt.putInt("Role", role());
+        nbt.putInt("Variant", variant());
         nbt.putInt("Age", age());
         nbt.putInt("Cooldown", cooldown);
         if (partner != null) nbt.putUuid("Partner", partner);
@@ -288,11 +360,16 @@ public final class FisherySocialState {
         cooldown = 0;
         if (!root.contains("FisherySocial", NbtElement.COMPOUND_TYPE)) return;
         NbtCompound nbt = root.getCompound("FisherySocial");
-        int event = nbt.getInt("Event"), type = event & 15;
+        // Saves before the Carrier's Hut gestures packed four type bits, one role bit and two variant bits.
+        int event = nbt.getInt("Event");
+        boolean current = nbt.contains("Type", NbtElement.INT_TYPE);
+        int type = current ? nbt.getInt("Type") : event & 15;
+        int role = current ? nbt.getInt("Role") : event >>> 4 & 1;
+        int variant = current ? nbt.getInt("Variant") : event >>> 5 & 3;
         cooldown = Math.clamp(nbt.getInt("Cooldown"), 0, MAX_COOLDOWN);
-        if (type == NONE || type > HANDOFF || !nbt.containsUuid("Partner")) return;
+        if (!known(type) || !nbt.containsUuid("Partner")) return;
         partner = nbt.getUuid("Partner");
-        tracker().set(keys.event(), event & 127);
+        tracker().set(keys.event(), pack(type, role, variant));
         tracker().set(keys.age(), Math.clamp(nbt.getInt("Age"), 0, duration()));
         previousAge = age();
         float yaw = nbt.getFloat("LookYaw");

@@ -79,6 +79,7 @@
       "dev.riversandroots.riverkeeper.RiverkeeperBuildingsGameTests",
       "dev.riversandroots.fishery.FisheryCrewPersonalityGameTests",
       "dev.riversandroots.fishery.CarrierHutGameTests",
+      "dev.riversandroots.fishery.CarrierTrafficGameTests",
       "dev.riversandroots.test.RiverLifeIntegrationGameTests",
       "dev.riversandroots.worldgen.WaterVoleBurrowGenerationGameTests",
       "dev.riversandroots.vole.WaterVoleGameTests",

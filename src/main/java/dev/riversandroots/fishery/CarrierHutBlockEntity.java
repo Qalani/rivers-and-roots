@@ -212,16 +212,30 @@ public final class CarrierHutBlockEntity extends BlockEntity
         return world == null ? null : CarrierStorage.resolve(world, pos, facing());
     }
 
-    /** Where a hired Cogling stands at home: on the doorstep, side by side. */
+    /**
+     * Where a hired Cogling stands at home: on the doorstep, side by side, three abreast filling the step. Anyone
+     * else wanting the door has to ask them to make room.
+     */
     public Vec3d homeSpot(int slot) {
         Direction facing = facing(), side = facing.rotateYClockwise();
         BlockPos door = door();
         double floor = world == null ? Double.NaN : LandRoutes.floor(world, door);
-        double lateral = (Math.clamp(slot, 0, MAX_PORTERS - 1) - 1) * .26;
+        double lateral = (Math.clamp(slot, 0, MAX_PORTERS - 1) - 1) * .30;
         return new Vec3d(
                 door.getX() + .5 + side.getOffsetX() * lateral - facing.getOffsetX() * .14,
                 Double.isNaN(floor) ? door.getY() : floor,
                 door.getZ() + .5 + side.getOffsetZ() * lateral - facing.getOffsetZ() * .14);
+    }
+
+    /** Where a Cogling from another hut stands to hand goods in: the middle of the doorstep, a little forward. */
+    public Vec3d visitorSpot() {
+        Direction facing = facing();
+        BlockPos door = door();
+        double floor = world == null ? Double.NaN : LandRoutes.floor(world, door);
+        return new Vec3d(
+                door.getX() + .5 + facing.getOffsetX() * .08,
+                Double.isNaN(floor) ? door.getY() : floor,
+                door.getZ() + .5 + facing.getOffsetZ() * .08);
     }
 
     public int porterCount() {

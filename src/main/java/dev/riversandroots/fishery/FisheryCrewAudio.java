@@ -9,6 +9,9 @@ import org.jetbrains.annotations.Nullable;
 
 /** Short server-owned voices. Audio never consumes the worker's behaviour RNG or holds up a job. */
 final class FisheryCrewAudio {
+    /** The tick of a rock, paper, scissors game at which the hands are shown and the result is known. */
+    static final int HAND_GAME_RESULT = 58;
+
     enum Cue {
         GREETING,
         CHAT,
@@ -201,8 +204,8 @@ final class FisheryCrewAudio {
 
     /** The short samples fit alternating turns; handoff speech is reserved for actual item contact. */
     static @Nullable Cue socialCue(int type, int role, int variant, int elapsed, FisheryCrewPersonality personality) {
-        if (type < FisherySocialState.WAVE
-                || type > FisherySocialState.SHOW_CATCH
+        if (!FisherySocialState.known(type)
+                || type == FisherySocialState.HANDOFF
                 || elapsed < 0
                 || elapsed >= FisherySocialState.duration(type, variant)) return null;
         int first = (role == FisherySocialState.INITIATOR ? 4 : 33) + Math.floorMod(variant, 4);
@@ -211,20 +214,40 @@ final class FisheryCrewAudio {
                 && type == FisherySocialState.CHAT
                 && elapsed == 65 + Math.floorMod(variant, 4);
         boolean extraBanter = role == FisherySocialState.INITIATOR
-                && type == FisherySocialState.BANTER
+                && (type == FisherySocialState.BANTER || type == FisherySocialState.SQUABBLE)
                 && elapsed == 65 + Math.floorMod(variant, 4);
+        if (type == FisherySocialState.HAND_GAME) {
+            // Rock, paper, scissors: one calls the throw, then each reacts to the result in turn, the winner with a
+            // cheer and a loser with a grumble.
+            boolean starter = role == FisherySocialState.INITIATOR;
+            if (elapsed == (starter ? HAND_GAME_RESULT : HAND_GAME_RESULT + 26))
+                return (variant & 2) != 0 ? Cue.CHEER : Cue.GRUMBLE;
+            return starter && elapsed == first ? Cue.CHAT : null;
+        }
         if (elapsed != first && !extraStory && !extraBanter) return null;
         return switch (type) {
             case FisherySocialState.WAVE, FisherySocialState.HAT_TIP, FisherySocialState.NOD -> Cue.GREETING;
             case FisherySocialState.CHEER -> Cue.CHEER;
             case FisherySocialState.BANTER, FisherySocialState.SHRUG -> Cue.GRUMBLE;
             case FisherySocialState.SHOW_CATCH -> role == FisherySocialState.INITIATOR ? Cue.CHEER : Cue.CHAT;
+            case FisherySocialState.MAKE_WAY -> Math.floorMod(variant, 4) == 3
+                    ? Cue.EFFORT
+                    : Math.floorMod(variant, 4) == 2 ? Cue.GREETING : Cue.CHAT;
+            case FisherySocialState.STEP_ASIDE -> switch (Math.floorMod(variant, 4)) {
+                case 0 -> Cue.SURPRISED;
+                case 2 -> Cue.GRUMBLE;
+                default -> Cue.GREETING;
+            };
+            case FisherySocialState.HUG, FisherySocialState.HIGH_FIVE -> Cue.CHEER;
+            case FisherySocialState.HANDSHAKE -> Cue.GREETING;
+            case FisherySocialState.SQUABBLE -> Cue.GRUMBLE;
+            case FisherySocialState.PASS_LOAD -> role == FisherySocialState.INITIATOR ? Cue.EFFORT : Cue.HANDOVER;
             default -> Cue.CHAT;
         };
     }
 
     static int gestureTick(int type, int role, int variant) {
-        if (type < FisherySocialState.WAVE || type > FisherySocialState.SHOW_CATCH) return -1;
+        if (!FisherySocialState.known(type) || type == FisherySocialState.HANDOFF) return -1;
         return (type == FisherySocialState.HAT_TIP ? 16 : 8)
                 + (role == FisherySocialState.RESPONDER ? 7 : 0)
                 + Math.floorMod(variant, 4);

@@ -58,6 +58,36 @@ Coglings walk the same ground rules as wagons:
 
 The path is planned when you link, and the hut checks it again every ten seconds. If it breaks, the hut re-plans it in small slices, so a hut with no way through never stalls the server. A Cogling who finds its next step blocked waits, says so, and looks for a way around every three seconds; clear the block and it carries on. Coglings already out finish their trip along the old path after a change; the next departure uses the new one.
 
+## Sharing the path
+
+Coglings never walk through players, mobs or each other. On a busy footpath they behave like people on a narrow lane:
+
+- **Passing.** Two Coglings walking towards each other both keep to their right and pass. A Cogling catching up with one walking the same way falls in behind it. Someone standing in the path is passed on whichever side has room.
+- **Players.** A Cogling never pushes past a player. After a moment it gestures for you to step aside, and asks again every twelve seconds; the hut's status names you as the one in the way.
+- **Mobs.** A Cogling asks a mob to move in the same way, and after twelve seconds edges past it.
+- **Another way round.** Every three seconds a waiting Cogling looks for another path round whoever is in the way, and takes it if it is no more than ten steps longer. Only when another Cogling has blocked it for eight seconds and there is no way round does it squeeze past.
+- **Busy doorsteps.** A Cogling arriving where another is still handing goods in waits a step short, to the right, so the other can walk out past it. If someone stands on its place for six seconds, it unloads from where it is.
+
+### Making room at the door
+
+A hut's idle Coglings wait on its doorstep, which is also where Coglings arriving with goods need to stand. When an arriving Cogling comes within about a block and a half and finds them in its way, it asks for room: it shoos them, points to one side, bows politely, or announces it is coming through. Each Cogling it asks moves to a free place beside the door, never into the newcomer's path and never round a wall corner, and goes back to its place once the newcomer has finished.
+
+The first Cogling asked does not always just step aside:
+
+| Answer | What happens |
+| --- | --- |
+| Steps aside | A startled hop, an after-you bow, a muttered grumble with folded arms, or a salute |
+| Hug | It walks up and hugs the newcomer, then steps aside |
+| High five or handshake | Needs a free hand on both sides, so not when the newcomer's load fills both arms |
+| Squabble | A short argument, which the doorstep Cogling loses before it shuffles off muttering |
+| Takes the load in | It takes the newcomer's stack and carries it into the hut's store itself. This happens only when the store is where the stack was going and has room, and the whole stack changes hands at once, so nothing is copied or lost |
+
+Personality decides which answers are likely: grumblers squabble more, shy Coglings and storytellers hug, and show-offs high-five. Now and then one of the others gives a cheer as it steps aside.
+
+### Company
+
+Two Coglings meeting on a footpath greet each other in passing with a wave, a nod or a tip of the hat, or now and then stop for a chat, a bit of banter, a high five, a handshake or a hug. Hut-mates at a loose end on the doorstep do the same, play rock, paper, scissors (the winner cheers, the loser sulks) or squabble, and they greet a player who comes within six blocks.
+
 ## Managing a hut
 
 The hut's menu and the Transport Hub show and edit the same hut, so a change in one appears in the other.
