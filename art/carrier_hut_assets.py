@@ -179,7 +179,7 @@ def language():
     values = json.loads(path.read_text())
     values.update({
         'block.riversandroots.carrier_hut': 'Carrier’s Hut',
-        'block.riversandroots.carrier_hut.hint_1': 'Set its back against a fishery, Catch Store, Wagon Depot or depot Cargo Store.',
+        'block.riversandroots.carrier_hut.hint_1': 'Set its back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store.',
         'block.riversandroots.carrier_hut.hint_2': 'Right-click with Coglings to hire up to three carriers.',
         'block.riversandroots.carrier_hut.hint_3': 'Link it to another hut within 32 blocks, in its menu or at a Transport Hub.',
         'block.riversandroots.carrier_hut.hint_4': 'Coglings carry the Send goods over, then bring the Bring back goods home.',
