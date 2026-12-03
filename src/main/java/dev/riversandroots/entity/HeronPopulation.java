@@ -2,6 +2,7 @@ package dev.riversandroots.entity;
 
 import static dev.riversandroots.util.Columns.column;
 
+import dev.riversandroots.RiversAndRoots;
 import java.util.*;
 import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.server.world.ServerWorld;
@@ -10,10 +11,17 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
 
-/** Four resident birds per chunk, with bounded searches along connected, loaded freshwater. */
+/**
+ * Four resident birds per chunk and a few per stretch of river, with bounded searches along connected, loaded
+ * freshwater. Births and natural spawns stop when the river around is full, and the birds that arrived last move on
+ * when it is crowded, so numbers level off instead of growing without end.
+ */
 public final class HeronPopulation {
     public static final int MAX_PER_CHUNK = 4;
     public static final int SEARCH_RADIUS = 64;
+    /** How far around a bird counts as its stretch of river, horizontally. */
+    public static final int NEIGHBOURHOOD = 24;
+
     private static final int MAX_VISITED = 4096;
 
     private HeronPopulation() {}
@@ -29,14 +37,57 @@ public final class HeronPopulation {
     }
 
     public static int nearby(ServerWorld world, BlockPos pos) {
-        return world.getEntitiesByClass(HeronEntity.class, new Box(pos).expand(24, 16, 24), HeronEntity::isAlive)
-                .size();
+        return around(world, pos).size();
     }
 
-    /** Checked immediately before every natural spawn/egg use/hatch; simultaneous hatches recheck each bird. */
+    private static List<HeronEntity> around(ServerWorld world, BlockPos pos) {
+        return world.getEntitiesByClass(
+                HeronEntity.class, new Box(pos).expand(NEIGHBOURHOOD, 16, NEIGHBOURHOOD), HeronEntity::isAlive);
+    }
+
+    /** The most herons one stretch of river holds; set by {@code maxNearbyNestingHerons}. */
+    public static int neighbourhoodCap() {
+        return RiversAndRoots.CONFIG == null ? MAX_PER_CHUNK : RiversAndRoots.CONFIG.maxNearbyNestingHerons;
+    }
+
+    /**
+     * Whether a heron may be born, hatched or spawned here: the chunk has room and so does the river around it.
+     * Checked immediately before every natural spawn, clutch and hatch; simultaneous hatches recheck each bird.
+     */
     public static boolean canAdd(ServerWorld world, BlockPos pos) {
-        if (!WetlandSpawnRules.readable(world, pos) || inChunk(world, pos).size() >= MAX_PER_CHUNK) return false;
-        return nearby(world, pos) < MAX_PER_CHUNK || findRoute(world, pos, null) != null;
+        return WetlandSpawnRules.readable(world, pos)
+                && inChunk(world, pos).size() < MAX_PER_CHUNK
+                && nearby(world, pos) < neighbourhoodCap();
+    }
+
+    /**
+     * Whether a player may place a heron here. A full stretch of river still takes one more while a free chunk lies
+     * along the water, because the bird that arrived last can move on to it.
+     */
+    public static boolean canPlace(ServerWorld world, BlockPos pos) {
+        if (canAdd(world, pos)) return true;
+        return WetlandSpawnRules.readable(world, pos)
+                && inChunk(world, pos).size() < MAX_PER_CHUNK
+                && findRoute(world, pos, null) != null;
+    }
+
+    /**
+     * Whether this bird is one too many for its stretch of river. Anchored birds keep their place first, then those
+     * that settled earliest; the rest are surplus. Birds already migrating are on their way out and do not count.
+     */
+    public static boolean surplus(HeronEntity bird) {
+        if (!(bird.getWorld() instanceof ServerWorld world) || bird.isMigrating()) return false;
+        int cap = neighbourhoodCap();
+        List<HeronEntity> birds = new ArrayList<>(around(world, bird.getBlockPos()));
+        birds.removeIf(other -> other != bird && other.isMigrating());
+        if (birds.size() <= cap) return false;
+        Map<HeronEntity, Boolean> anchored = new HashMap<>();
+        for (HeronEntity other : birds) anchored.put(other, other.anchored());
+        if (anchored.get(bird)) return false;
+        birds.sort(Comparator.comparing((HeronEntity other) -> !anchored.get(other))
+                .thenComparingLong(HeronEntity::populationArrival)
+                .thenComparing(other -> other.getUuid().toString()));
+        return birds.indexOf(bird) >= cap;
     }
 
     public static boolean needsMigration(HeronEntity bird, boolean newcomer) {
@@ -69,7 +120,9 @@ public final class HeronPopulation {
                     && (reserved.getX() >> 4) == (pos.getX() >> 4)
                     && (reserved.getZ() >> 4) == (pos.getZ() >> 4)) return false;
         }
-        return inChunk(world, pos).stream().noneMatch(bird -> bird != migrant);
+        // The stretch of river around must have room too, or a migrant would only crowd it and move on again.
+        return inChunk(world, pos).stream().noneMatch(bird -> bird != migrant)
+                && around(world, pos).stream().filter(bird -> bird != migrant).count() < neighbourhoodCap();
     }
 
     /** The crowded home chunk may be exited; a migrant never enters a neighbouring full chunk. */

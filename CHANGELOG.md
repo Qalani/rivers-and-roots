@@ -44,6 +44,14 @@
 - Give the swaying Cogling's music notes a sound: it now whistles two short phrases, at its own pitch, instead of a hum. The four tunes are original synthesis (`art/audio/fishery/synth_whistle.py`), MIT like the code.
 - Give every idle Cogling six more things to do: sit down for a rest (not in the rain), wind its own key, sneeze out a puff of steam, swat at a fly, dance a little jig (less often in the rain) and, on clear nights, gaze at the stars and trace a constellation. Each personality has its favourites and each has quiet sounds.
 - Fix water voles getting stuck floating in rivers. A swimming vole with no covered bank in reach used to pick no destination and drift. It now heads for the nearest shore it can climb, preferring covered banks, then dry natural ones. It can swim straight to a bank its path search cannot reach, and climbs out onto a bank one block above the water.
+- Fix herons multiplying without limit. Nothing ever removed a heron, pairs nested again every Minecraft day, and births were allowed whenever any free chunk lay within 64 blocks along the water, so numbers kept growing. Now:
+  - A stretch of river (24 blocks around) holds at most `maxNearbyNestingHerons` herons, four by default, besides four per chunk. The setting was read nowhere before.
+  - Nesting, hatching and natural spawns stop at the cap, and clutches fit the room left.
+  - Over the cap, the birds that arrived last move on to a stretch of river with room or, if there is none, fly up and away and are gone. Out of a player's sight they simply go. A bird must be found surplus at two checks in a row, so a passing crowd moves nobody.
+  - Named, leashed and spawn-egg herons, chicks, and parents with eggs or chicks stay.
+  - Pairs wait three Minecraft days between clutches (was one), and young birds two days before their first (was half a day).
+  - Spawn eggs and dispensers keep the old allowance: a full stretch takes one more bird while a stretch with room lies along the water.
+  - A crowded existing world thins to the cap within about half a minute of loaded time. Lower the setting for fewer herons.
 - Retire the Boardwalk Corner: a straight boardwalk does the same job. Corners in existing worlds become straight boardwalks with the same facing and water when their chunk loads, and corner items become boardwalks when carried. The corner's recipes and reward bundle are removed, so the Riverkeeper collection costs 22 Marks.
 - Build boardwalks out like scaffolding. Use a boardwalk on one already placed and the new plank goes at the far end of that walkway, however long it is, so you can build across water from the bank. Clicking a side builds that way and turns the grain with a corner; clicking the top builds the way you face. Sneak to place one normally.
 - Crew gestures are now saved as a type, role and variant. Gestures saved by earlier builds are converted when loaded.

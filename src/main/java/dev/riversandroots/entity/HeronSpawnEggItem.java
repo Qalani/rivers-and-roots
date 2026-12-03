@@ -23,7 +23,10 @@ import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
 
-/** Player eggs observe the same population gate as natural spawning and nest hatching. */
+/**
+ * Player eggs respect the chunk limit; a full stretch of river still takes one more bird while a free stretch lies
+ * along the water for a bird to move on to.
+ */
 public final class HeronSpawnEggItem extends SpawnEggItem {
     public HeronSpawnEggItem(EntityType<? extends MobEntity> type, int primary, int secondary, Settings settings) {
         super(type, primary, secondary, settings);
@@ -36,7 +39,7 @@ public final class HeronSpawnEggItem extends SpawnEggItem {
                 Direction facing = pointer.state().get(DispenserBlock.FACING);
                 BlockPos spawn = pointer.pos().offset(facing);
                 setSuccess(false);
-                if (!HeronPopulation.canAdd(pointer.world(), spawn)) return stack;
+                if (!HeronPopulation.canPlace(pointer.world(), spawn)) return stack;
                 var bird = getEntityType(stack)
                         .spawnFromItemStack(
                                 pointer.world(),
@@ -64,7 +67,7 @@ public final class HeronSpawnEggItem extends SpawnEggItem {
                 world.getBlockState(clicked).getCollisionShape(world, clicked).isEmpty()
                         ? clicked
                         : clicked.offset(context.getSide());
-        if (world instanceof ServerWorld server && !HeronPopulation.canAdd(server, spawn)) {
+        if (world instanceof ServerWorld server && !HeronPopulation.canPlace(server, spawn)) {
             explain(context.getPlayer());
             return ActionResult.FAIL;
         }
@@ -76,7 +79,7 @@ public final class HeronSpawnEggItem extends SpawnEggItem {
         BlockHitResult hit = raycast(world, player, RaycastContext.FluidHandling.SOURCE_ONLY);
         if (hit.getType() == HitResult.Type.BLOCK
                 && world instanceof ServerWorld server
-                && !HeronPopulation.canAdd(server, hit.getBlockPos())) {
+                && !HeronPopulation.canPlace(server, hit.getBlockPos())) {
             explain(player);
             return TypedActionResult.fail(player.getStackInHand(hand));
         }
@@ -87,7 +90,7 @@ public final class HeronSpawnEggItem extends SpawnEggItem {
         if (player != null)
             player.sendMessage(
                     Text.literal(
-                            "This river area is full: herons need space (maximum four per chunk) and an open river route."),
+                            "This river is full: herons need room (four per chunk, a few per stretch of river) or a free stretch to move on to."),
                     true);
     }
 }

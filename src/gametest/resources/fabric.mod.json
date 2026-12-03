@@ -58,6 +58,7 @@
       "dev.riversandroots.fishery.SustainableFisheryGameTests",
       "dev.riversandroots.beaver.BeaverMealsGameTests",
       "dev.riversandroots.test.HeronRecoveryGameTests",
+      "dev.riversandroots.test.HeronBalanceGameTests",
       "dev.riversandroots.test.HeronContinuityGameTests",
       "dev.riversandroots.fishery.FisheryUpgradeGameTests",
       "dev.riversandroots.fishery.FisheryFishingPatchesGameTests",

@@ -18,7 +18,7 @@ import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-/** Loaded-time incubation with parent attendance, persistent ownership and a local population cap. */
+/** Loaded-time incubation with parent attendance, persistent ownership and local population caps. */
 public final class HeronNestBlockEntity extends BlockEntity {
     private int incubationTicks;
 
@@ -56,10 +56,13 @@ public final class HeronNestBlockEntity extends BlockEntity {
                 || !Nesting.validSite(world, pos)
                 || Nesting.hasChicks(server, pos)
                 || !HeronPopulation.canAdd(server, pos)) return false;
+        // A clutch is sized to the room left, in the chunk and along the river around it.
         int clutch = Math.min(
                 2,
-                HeronPopulation.MAX_PER_CHUNK
-                        - HeronPopulation.inChunk(server, pos).size());
+                Math.min(
+                        HeronPopulation.MAX_PER_CHUNK
+                                - HeronPopulation.inChunk(server, pos).size(),
+                        HeronPopulation.neighbourhoodCap() - HeronPopulation.nearby(server, pos)));
         if (clutch <= 0) return false;
         firstParent = first.getUuid();
         secondParent = second.getUuid();

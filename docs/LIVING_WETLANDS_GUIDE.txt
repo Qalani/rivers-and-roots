@@ -68,10 +68,18 @@ removes ten seconds from a chick's remaining growth, with a ten-second
 feeding cooldown. A player can feed raw cod or salmon to remove thirty
 seconds, at most once per second. Feeding also heals the chick.
 
-Adults wait twenty loaded minutes after claiming a nest before nesting
-again. A newly mature chick waits ten loaded minutes before nesting.
-The default nesting population cap is eight herons in the nearby area;
-eggs can wait for room instead of exceeding that cap.
+Adults wait an hour of loaded time (three Minecraft days) after claiming
+a nest before nesting again. A newly mature chick waits forty loaded
+minutes (two days) before nesting.
+
+Heron numbers level off by themselves. A chunk holds at most four herons,
+and any stretch of river within 24 blocks holds at most
+maxNearbyNestingHerons (four by default), chicks included. Nesting,
+hatching and natural spawning stop at that cap, and a clutch is sized to
+the room left. When a stretch is over the cap, the birds that arrived last
+move on along the river to a stretch with room, or fly away if there is
+none. Named, leashed and spawn-egg herons, chicks, and parents with eggs
+or chicks always stay.
 
 Healthy waterways can support natural nesting. A pair of adults that has
 been loaded for at least a minute can find or build a nest when the habitat
@@ -438,7 +446,8 @@ defaults are:
   heronNestingEnabled: true          Allow nesting and incubation.
   heronEggHatchTicks: 6000            Five minutes of attended incubation.
   heronChickGrowthTicks: 12000        Ten minutes before feeding bonuses.
-  maxNearbyNestingHerons: 4          Legacy field; 1.15 enforces four resident herons per chunk.
+  maxNearbyNestingHerons: 4          Most herons on a 24-block stretch of
+                                     river (2 to 16). Lower for fewer.
   habitatParticlesEnabled: true      Show habitat appearance clues.
   restorationRange: 50              Default size for new river tables.
                                      Use 50, 100, 175 or 300.
