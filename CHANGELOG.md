@@ -44,6 +44,7 @@
 - Vary the outline of large beaver ponds by location. Their wobble was derived from the bits of a block position that store its height, so every such pond at one height had the same shape.
 - Track block and bucket placement with MixinExtras `@WrapOperation` instead of `@Redirect`, so other mods can wrap the same calls without a startup conflict.
 - Name the Falling Timber entity, unlock the beaver access ramp in the recipe book, and accept any planks for the River Survey Table.
+- Development: CI builds stamp the GitHub Actions run number into the mod version and jar name (`1.29.0+build.42`), and the uploaded artifact is named `rivers-and-roots-build-42`, so every downloaded build is distinguishable. Local builds keep the plain version.
 - Development: restore the repository as a normal source tree, format all Java with palantir-java-format (verified bytecode-identical), share one column-key helper instead of 20 copies, and add CI that runs Spotless, JUnit tests and GameTests. Fix intermittent GameTest failures (about one full run in three failed): clear leftover animals and beaver colonies between batches, because beavers in later tests were joining colonies left by earlier ones; keep meals out of the timber hauling tests; and let the excavation test find a suitable terrain case at every test origin.
 
 ## 1.29.0 — cached route planning, fuller holds and return cargo
