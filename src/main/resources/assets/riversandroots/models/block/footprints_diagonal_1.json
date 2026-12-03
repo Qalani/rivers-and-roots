@@ -1,0 +1,6 @@
+{
+  "parent": "riversandroots:block/path_wear_template",
+  "textures": {
+    "wear": "riversandroots:block/footprints_diagonal_1"
+  }
+}

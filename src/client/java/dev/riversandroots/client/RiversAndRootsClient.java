@@ -78,6 +78,11 @@ public final class RiversAndRootsClient implements ClientModInitializer {
         SurveyTaskTracker.initialize();
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REED_BED, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(WetlandContent.RUSHES, RenderLayer.getCutout());
+        // Worn marks are see-through shading over the ground, so grass, sand or gravel shows through.
+        BlockRenderLayerMap.INSTANCE.putBlocks(
+                RenderLayer.getTranslucent(),
+                dev.riversandroots.fishery.PathWear.RUTS,
+                dev.riversandroots.fishery.PathWear.FOOTPRINTS);
         BlockRenderLayerMap.INSTANCE.putBlock(WetlandContent.MARSH_IRIS, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(RestorationContent.RIVER_SURVEY_TABLE, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(RestorationContent.BRUSHWOOD_BUNDLE, RenderLayer.getCutout());

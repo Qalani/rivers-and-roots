@@ -68,6 +68,8 @@ Coglings walk the same ground rules as wagons:
 - **One block up or down at a time.** They climb a step at the start of a stride and drop off a ledge at the end of one, so they never clip a corner.
 - **At most 64 steps**, door to door.
 
+A busy footpath wears in. Coglings out on a trip leave footprints in grass, dirt, sand, gravel and clay that build up through four stages into a trodden strip of bare soil, and fade again once the path is no longer used. They are a thin overlay, so the ground block never changes, and they never block anything; see [worn roads](WAGON_DELIVERIES.md#worn-roads) for the details, which are the same for wagon ruts. Where a wagon road and a footpath share ground, the wheels flatten the footprints into ruts.
+
 The path is planned when you link, and the hut checks it again every ten seconds. If it breaks, the hut re-plans it in small slices, so a hut with no way through never stalls the server. A Cogling who finds its next step blocked waits, says so, and looks for a way around every three seconds; clear the block and it carries on. Coglings already out finish their trip along the old path after a change; the next departure uses the new one.
 
 ## Sharing the path

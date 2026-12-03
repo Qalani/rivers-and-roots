@@ -80,6 +80,7 @@
       "dev.riversandroots.fishery.FisheryCrewPersonalityGameTests",
       "dev.riversandroots.fishery.CarrierHutGameTests",
       "dev.riversandroots.fishery.MultiRouteGameTests",
+      "dev.riversandroots.fishery.PathWearGameTests",
       "dev.riversandroots.fishery.CarrierTrafficGameTests",
       "dev.riversandroots.test.RiverLifeIntegrationGameTests",
       "dev.riversandroots.worldgen.WaterVoleBurrowGenerationGameTests",

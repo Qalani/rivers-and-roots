@@ -199,6 +199,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     private static final double MAX_CLEARANCE_OFFSET = 4;
     private static final int MAX_CLEARANCE_NODES = 192;
     private @Nullable Vec3d audioPosition;
+    private final PathWear.Tracker wear = new PathWear.Tracker();
     private int paddleSoundDelay = -1, hullSoundDelay = -1;
     private boolean recoveringBerth;
 
@@ -1298,6 +1299,10 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                 if (rest.y != getY()) setPosition(rest);
             }
             if (dataTracker.get(CATCH_PULSE) > 0) dataTracker.set(CATCH_PULSE, dataTracker.get(CATCH_PULSE) - 1);
+            // A working wagon's wheels wear ruts into the ground it crosses again and again.
+            if (isWagon() && owner != null && !collisionActive())
+                wear.moved((ServerWorld) getWorld(), getPos(), .05, PathWearBlock.Kind.RUTS);
+            else wear.reset();
             tickCollision((ServerWorld) getWorld());
             if (!collisionActive()) noticeOtherCrew((ServerWorld) getWorld());
             if (owner != null && getWorld().isChunkLoaded(owner)) {
