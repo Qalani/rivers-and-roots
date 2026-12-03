@@ -32,7 +32,8 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 
 /**
- * A small timber hut whose back is set against a fishery, a Wagon Depot or their storage. Its door faces the
+ * A small timber hut whose back is set against a chest, a fishery, a Delivery Landing, a Wagon Depot or their
+ * storage. Its door faces the
  * ground where its Coglings wait; a footpath from that doorstep to another hut's is their whole route.
  */
 public final class CarrierHutBlock extends BlockWithEntity {
@@ -122,7 +123,7 @@ public final class CarrierHutBlock extends BlockWithEntity {
         Direction facing = state.get(FACING);
         var storage = CarrierStorage.resolve(world, pos, facing);
         if (storage == null)
-            return "Set a Carrier's Hut with its back against a fishery, Catch Store, Wagon Depot or depot Cargo Store.";
+            return "Set a Carrier's Hut with its back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store.";
         String door = LandRoutes.problem(world, pos.offset(facing));
         return door == null
                 ? "Carrier's Hut serving " + storage.kind().description() + ". Its door faces " + facing.asString()

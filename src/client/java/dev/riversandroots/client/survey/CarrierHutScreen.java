@@ -124,7 +124,7 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
                         Text.literal(
                                 handler.opening().options().isEmpty()
                                         ? "No other Carrier's Hut within " + CarrierHutBlockEntity.RANGE
-                                                + " blocks. Build one against another fishery, depot or their storage."
+                                                + " blocks. Build one against a chest, fishery, landing, depot or their storage."
                                         : "Pick a hut within " + CarrierHutBlockEntity.RANGE
                                                 + " blocks. The footpath is checked when you pick it; the Transport Hub shows the same link.")));
         unlink.active = handler.linked() || handler.away() > 0;
