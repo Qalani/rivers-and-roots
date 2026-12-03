@@ -432,13 +432,16 @@ public final class HeronRecoveryGameTests implements FabricGameTest {
         }
         c.assertTrue(
                 HeronPopulation.findRoute(c.getWorld(), home, null) == null
-                        && !HeronPopulation.canAdd(c.getWorld(), home),
+                        && !HeronPopulation.canPlace(c.getWorld(), home),
                 "A full chunk in each river direction blocks spawning even when distant chunks are empty");
         left.forEach(HeronEntity::discard);
         c.assertTrue(
                 HeronPopulation.findRoute(c.getWorld(), home, null) != null
-                        && HeronPopulation.canAdd(c.getWorld(), home),
-                "An available neighbouring river territory reopens the population gate");
+                        && HeronPopulation.canPlace(c.getWorld(), home),
+                "An available neighbouring river territory lets a player place one more bird");
+        c.assertFalse(
+                HeronPopulation.canAdd(c.getWorld(), home),
+                "Births and natural spawns still wait: a free stretch elsewhere never makes room here");
         c.complete();
     }
 }

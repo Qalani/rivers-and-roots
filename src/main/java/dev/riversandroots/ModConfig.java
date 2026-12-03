@@ -38,8 +38,12 @@ public final class ModConfig {
     public boolean heronNestingEnabled = true;
     public int heronEggHatchTicks = 6000;
     public int heronChickGrowthTicks = 12000;
-    // Legacy config field retained; the 1.15 resident limit is four per chunk.
+    /**
+     * The most herons within 24 blocks of each other (besides the limit of four per chunk). Nesting, hatching and
+     * natural spawns stop at this many, and above it the birds that arrived last move on or leave.
+     */
     public int maxNearbyNestingHerons = 4;
+
     public boolean habitatParticlesEnabled = true;
     /** Legacy 1.3 setting retained for old configuration files; table challenges use no hold timer. */
     public int restorationHoldTicks = 6000;
