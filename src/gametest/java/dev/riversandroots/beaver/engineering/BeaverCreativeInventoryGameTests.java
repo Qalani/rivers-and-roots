@@ -60,6 +60,14 @@ public final class BeaverCreativeInventoryGameTests implements FabricGameTest {
         int blockCount = 0;
         for (Block block : Registries.BLOCK) {
             if (!Registries.BLOCK.getId(block).getNamespace().equals(RiversAndRoots.MOD_ID)) continue;
+            // The retired Boardwalk Corner stays registered only so old worlds load; it turns into a boardwalk.
+            if (block == dev.riversandroots.riverkeeper.RiverkeeperBuildings.BOARDWALK_CORNER) {
+                context.assertFalse(
+                        containsItem(
+                                entries, dev.riversandroots.riverkeeper.RiverkeeperBuildings.BOARDWALK_CORNER_ITEM),
+                        "The retired Boardwalk Corner is not offered in the creative catalogue");
+                continue;
+            }
             blockCount++;
             Item item = RiverCreativeInventory.itemFor(block);
             context.assertTrue(
