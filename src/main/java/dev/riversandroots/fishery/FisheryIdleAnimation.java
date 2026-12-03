@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /**
  * What a Cogling dockhand does with itself while it waits: shading its eyes to look down the river, peering about
- * with its hands behind its back, tapping a foot, folding its arms, yawning, stretching, humming, dozing off and
+ * with its hands behind its back, tapping a foot, folding its arms, yawning, stretching, whistling, dozing off and
  * more. The schedule is decided only by the worker's identity and the world clock, so the server and every client
  * agree on which gesture plays and when, and the server can voice it in time without any extra network data.
  *
@@ -49,7 +49,8 @@ public final class FisheryIdleAnimation {
             CUE_STARTLE = 4,
             CUE_HUM = 5,
             CUE_CHUCKLE = 6,
-            CUE_GRUMBLE = 7;
+            CUE_GRUMBLE = 7,
+            CUE_WHISTLE = 8;
 
     /** Each worker has one chance at a gesture in every 12-second slot, offset per worker. */
     static final int SLOT = 240;
@@ -355,7 +356,7 @@ public final class FisheryIdleAnimation {
                 height = .1F * bump(14, 26, t);
             }
             case HUM -> {
-                // Rocking from foot to foot, humming, eyes half closed.
+                // Rocking from foot to foot, whistling a tune, eyes half closed.
                 double beat = 2 * Math.PI * t / 40;
                 float sway = (float) Math.sin(beat);
                 roll = 4 * sway;
@@ -584,7 +585,8 @@ public final class FisheryIdleAnimation {
                     : elapsed >= 14 && elapsed < duration - 16 && (elapsed - 14) % 8 == 5 ? CUE_TAP : CUE_NONE;
             case YAWN -> elapsed == 4 ? CUE_RUSTLE : elapsed == 18 ? CUE_YAWN : CUE_NONE;
             case STRETCH -> elapsed == 8 || elapsed == 44 ? CUE_RUSTLE : CUE_NONE;
-            case HUM -> elapsed == 18 || elapsed == 66 ? CUE_HUM : CUE_NONE;
+                // Two whistled phrases of under two seconds each, with the notes drifting up during them.
+            case HUM -> elapsed == 14 || elapsed == 62 ? CUE_WHISTLE : CUE_NONE;
             case DOZE -> elapsed == 92 ? CUE_STARTLE : elapsed == 100 ? CUE_TAP : CUE_NONE;
             case CHECK_RAIN -> elapsed == 6 || elapsed == 54 ? CUE_RUSTLE : CUE_NONE;
             case RELAX -> elapsed == 5 ? CUE_RUSTLE : elapsed == 52 ? CUE_CHUCKLE : CUE_NONE;
@@ -605,7 +607,7 @@ public final class FisheryIdleAnimation {
         };
     }
 
-    /** Ticks at which a humming worker lets a musical note drift up. */
+    /** Ticks at which a whistling worker lets a musical note drift up. */
     public static boolean humNote(int fidget, int elapsed) {
         return fidget == HUM && (elapsed == 20 || elapsed == 50 || elapsed == 80);
     }

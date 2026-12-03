@@ -60,6 +60,7 @@ public final class RiverSounds {
     public static final SoundEvent CREW_STEP = register("entity.fishery_crew.step");
     public static final SoundEvent CREW_CARGO = register("entity.fishery_crew.cargo");
     public static final SoundEvent CREW_EFFORT = register("entity.fishery_crew.effort");
+    public static final SoundEvent CREW_WHISTLE = register("entity.fishery_crew.whistle");
     public static final SoundEvent SKIFF_CAST = register("entity.fishery_skiff.cast");
     public static final SoundEvent SKIFF_REEL = register("entity.fishery_skiff.reel");
     public static final SoundEvent SKIFF_FLOAT = register("entity.fishery_skiff.float");

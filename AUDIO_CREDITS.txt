@@ -7,7 +7,7 @@ The original titles, creators, source and licence links are retained below.
 
 CHANGES
 Trimmed distinct takes/excerpts, mixed to mono, filtered, level adjusted, short fades, Vorbis encoding; selected foley lightly pitch adapted. See per-clip processing records.
-Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling.
+Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings; Cogling whistles are original synthesis. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling.
 
 20081221.grey.heron.wav
 Creator: dobroide
@@ -128,3 +128,9 @@ Portable processing scripts and used source recordings are included under art/au
 
 VANILLA MINECRAFT EVENT REFERENCES — 1.24
 Additional animation effects reference installed Minecraft 1.21.1 sound events, including villager voices, footsteps, water, fishing lines, cloth, wood, grass, mud and soft animal breathing. Event aliases adjust levels and pitch/playback speed and provide mob-specific subtitles. Minecraft audio files are not redistributed in this JAR/source bundle, and their rights are not changed by the licences above. The full event/alias mapping is in art/audio/vanilla_bindings.json and AUDIO_SOURCES.json.
+
+Cogling whistles (original synthesis)
+Creator: Rivers and Roots
+Source: art/audio/fishery/synth_whistle.py (no recording is sampled)
+Licence: MIT, as the mod's original code and assets
+Files: crew/whistle_1.ogg, crew/whistle_2.ogg, crew/whistle_3.ogg, crew/whistle_4.ogg

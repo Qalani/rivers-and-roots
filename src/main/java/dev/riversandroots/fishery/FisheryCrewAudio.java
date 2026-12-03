@@ -20,7 +20,8 @@ final class FisheryCrewAudio {
         SURPRISED,
         HANDOVER,
         HURT,
-        EFFORT
+        EFFORT,
+        WHISTLE
     }
 
     /** Tick-counted so paused/unloaded workers neither accumulate a backlog nor replay a conversation. */
@@ -67,7 +68,7 @@ final class FisheryCrewAudio {
         rustle(.055F);
     }
 
-    /** Beats of an idle gesture: quiet clothing rustles and foot taps, a sleepy yawn, a jolt awake, a hum. */
+    /** Beats of an idle gesture: quiet clothing rustles and foot taps, a sleepy yawn, a jolt awake, a whistle. */
     void idleGesture(int cue) {
         if (!(owner.getWorld() instanceof ServerWorld) || owner.isSilent()) return;
         switch (cue) {
@@ -79,6 +80,9 @@ final class FisheryCrewAudio {
             case FisheryIdleAnimation.CUE_HUM -> play(Cue.CHAT, .09F, 1.12F);
             case FisheryIdleAnimation.CUE_CHUCKLE -> play(Cue.CHEER, .1F, 1);
             case FisheryIdleAnimation.CUE_GRUMBLE -> play(Cue.GRUMBLE, .1F, 1);
+                // A whistle carries a little further than a hum, and show-offs whistle out loud.
+            case FisheryIdleAnimation.CUE_WHISTLE -> play(
+                    Cue.WHISTLE, personality() == FisheryCrewPersonality.SHOW_OFF ? .2F : .15F, 1);
             default -> {}
         }
     }
@@ -175,6 +179,7 @@ final class FisheryCrewAudio {
                     case HANDOVER -> RiverSounds.CREW_HANDOVER;
                     case HURT -> RiverSounds.CREW_HURT;
                     case EFFORT -> RiverSounds.CREW_EFFORT;
+                    case WHISTLE -> RiverSounds.CREW_WHISTLE;
                 };
         float level = personality() == FisheryCrewPersonality.SHY ? volume * .75F : volume;
         float smallVariation = (variation(owner.getUuid(), owner.age + cue.ordinal() * 71, 11) - 5) * .004F;

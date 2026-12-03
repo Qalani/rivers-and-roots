@@ -28,6 +28,7 @@ Version 1.25 retains the 1.24 sound definitions and all licensed recordings unch
 | Annoyed look, pointing or shrug after a collision | Grumble | After getting up; all variants have a complete sound timeline |
 | Injury and death | Crew reaction voice | Minecraft's normal hurt/death timing with explicit independent packet seeds |
 | Player greeting/inspection and handing the catch to a player | Greeting or handover/grumble | Existing interaction gates prevent repeated-click noise |
+| Swaying and whistling | Two short whistled phrases, at the Cogling's own pitch, as the music notes drift up | Four original tunes; show-offs whistle a little louder; less likely in rain |
 | Sitting down for a rest | Clothing rustle, then a tap as it sits and as it gets up | Not chosen in rain |
 | Winding its own key | Rustle, three ratchet taps and a chuckle | All personalities |
 | Sneezing | Rustle as it winds up, surprised voice on the sneeze | A small puff of cloud particles on the client at the sneeze |

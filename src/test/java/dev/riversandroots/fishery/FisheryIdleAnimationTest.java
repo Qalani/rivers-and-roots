@@ -103,6 +103,28 @@ final class FisheryIdleAnimationTest {
     }
 
     @Test
+    void theSwayingGestureWhistlesTwoPhrasesThatFitWhileTheNotesRise() {
+        // The whistle clips run just under two seconds, 32 to 35 ticks.
+        int phrase = 36;
+        for (int variant = 0; variant < 4; variant++) {
+            int duration = duration(HUM, variant), whistles = 0, last = -1000;
+            boolean noteDuringPhrase = false;
+            for (int t = 0; t < duration; t++) {
+                if (cue(HUM, variant, t) == CUE_WHISTLE) {
+                    whistles++;
+                    assertTrue(t - last >= phrase, "Phrases never overlap");
+                    assertTrue(t + phrase <= duration, "A phrase ends before the gesture does");
+                    for (int n = t; n < t + phrase; n++) noteDuringPhrase |= humNote(HUM, n);
+                    last = t;
+                }
+                assertNotEquals(CUE_HUM, cue(HUM, variant, t), "Swaying whistles rather than hums");
+            }
+            assertEquals(2, whistles, "Two whistled phrases");
+            assertTrue(noteDuringPhrase, "Music notes rise while it whistles");
+        }
+    }
+
+    @Test
     void everyGestureHasASoundBeatInsideIt() {
         for (int fidget = FIRST; fidget <= LAST; fidget++)
             for (int variant = 0; variant < 4; variant++) {
