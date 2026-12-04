@@ -81,6 +81,15 @@ move on along the river to a stretch with room, or fly away if there is
 none. Named, leashed and spawn-egg herons, chicks, and parents with eggs
 or chicks always stay.
 
+Where herons crowd a river, a white-tailed eagle may arrive by day and
+stay, circling high over its stretch and sitting on the tallest tree
+nearby. It hunts only the surplus herons, the birds above
+maxNearbyNestingHerons that would move on anyway: it stoops, kills one
+outright, leaves a feather or two, feeds on the bank and rests for two to
+three minutes before it hunts again. It never takes a heron the river has
+room for, nor a bird that always stays. Hurt, it flies off and returns.
+Eagles never arrive within 96 blocks of another and do not despawn.
+
 Healthy waterways can support natural nesting. A pair of adults that has
 been loaded for at least a minute can find or build a nest when the habitat
 is Thriving and live fish are nearby. Natural construction respects the
@@ -412,7 +421,7 @@ Blocks; thatch and mats under Building Blocks; the basket, plaque and
 River Survey Table under Functional Blocks; and journal tools, the Reed
 Planter, Riverbed Spade and Watershed Staff under Tools & Utilities. The
 Combat group contains the reward Marsh Waders with Depth Strider III.
-The heron has a spawn egg.
+The heron and the white-tailed eagle have spawn eggs.
 
 UPGRADING AN EXISTING WORLD
 
@@ -448,6 +457,8 @@ defaults are:
   heronChickGrowthTicks: 12000        Ten minutes before feeding bonuses.
   maxNearbyNestingHerons: 4          Most herons on a 24-block stretch of
                                      river (2 to 16). Lower for fewer.
+  whiteTailedEaglesEnabled: true     Eagles come to crowded rivers and
+                                     take the surplus herons.
   habitatParticlesEnabled: true      Show habitat appearance clues.
   restorationRange: 50              Default size for new river tables.
                                      Use 50, 100, 175 or 300.

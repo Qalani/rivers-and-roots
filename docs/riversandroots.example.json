@@ -18,6 +18,7 @@
   "heronEggHatchTicks": 6000,
   "heronChickGrowthTicks": 12000,
   "maxNearbyNestingHerons": 4,
+  "whiteTailedEaglesEnabled": true,
   "habitatParticlesEnabled": true,
   "restorationRange": 50,
   "restorationColumnsPerTick": 128,

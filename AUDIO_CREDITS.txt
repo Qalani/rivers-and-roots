@@ -7,7 +7,7 @@ The original titles, creators, source and licence links are retained below.
 
 CHANGES
 Trimmed distinct takes/excerpts, mixed to mono, filtered, level adjusted, short fades, Vorbis encoding; selected foley lightly pitch adapted. See per-clip processing records.
-Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings; Cogling whistles are original synthesis. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling.
+Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings; Cogling whistles and the white-tailed eagle's voice are original synthesis. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling.
 
 20081221.grey.heron.wav
 Creator: dobroide
@@ -134,3 +134,10 @@ Creator: Rivers and Roots
 Source: art/audio/fishery/synth_whistle.py (no recording is sampled)
 Licence: MIT, as the mod's original code and assets
 Files: crew/whistle_1.ogg, crew/whistle_2.ogg, crew/whistle_3.ogg, crew/whistle_4.ogg
+
+White-tailed eagle calls, cries and strike (original synthesis)
+Creator: Rivers and Roots
+Source: art/audio/animals/synth_eagle.py (no recording is sampled)
+Licence: MIT, as the mod's original code and assets
+Files: white_tailed_eagle/call_1.ogg, call_2.ogg, call_3.ogg, hurt_1.ogg, hurt_2.ogg, strike.ogg
+The eagle's wingbeats reuse the heron flap recordings above at a lower pitch; its feeding plays the player's vanilla eating sound.

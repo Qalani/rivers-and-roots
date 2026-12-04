@@ -134,6 +134,112 @@ public final class RiverkeeperBuildingsGameTests implements FabricGameTest {
 
     @GameTest(
             templateName = "riversandroots-test:habitat",
+            batchId = "riverkeeper_bridge_start",
+            skyAccess = true,
+            tickLimit = 40)
+    public void aFootbridgeStartsAtTheAimedBlockAndRunsAwayFromThePlayer(TestContext context) {
+        var world = context.getWorld();
+        var player = context.createMockPlayer(GameMode.SURVIVAL);
+        var bridge = RiverkeeperBuildings.FOOTBRIDGE;
+        int number = 0;
+        for (Direction looking : Direction.Type.HORIZONTAL) {
+            BlockPos aimed = context.getAbsolutePos(new BlockPos(10 + (number % 2) * 20, 4, 10 + (number++ / 2) * 20));
+            site(context, aimed.offset(looking));
+            player.setPosition(Vec3d.ofCenter(aimed.offset(looking, -4)));
+            player.setYaw(looking.asRotation());
+            ItemStack stack = new ItemStack(bridge, 1);
+            context.assertTrue(useOnTop(player, stack, aimed.down()).isAccepted(), "The bridge places");
+            for (int n = 0; n < 3; n++)
+                context.assertTrue(
+                        world.getBlockState(aimed.offset(looking, n)).isOf(bridge)
+                                && world.getBlockState(aimed.offset(looking, n).up())
+                                        .isOf(bridge),
+                        "Looking " + looking + ", the deck and rails start at the aimed block and run away");
+            context.assertTrue(
+                    world.getBlockState(aimed.offset(looking, -1)).isAir(), "Nothing lands behind the aimed block");
+        }
+        context.complete();
+    }
+
+    private static ActionResult use(PlayerEntity player, ItemStack stack, BlockPos block, Vec3d hit, Direction face) {
+        player.setStackInHand(Hand.MAIN_HAND, stack);
+        return stack.useOnBlock(
+                new ItemUsageContext(player, Hand.MAIN_HAND, new BlockHitResult(hit, face, block, false)));
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "riverkeeper_railing",
+            skyAccess = true,
+            tickLimit = 40)
+    public void railingsRunAlongTheAimedEdgeTurnCornersAndCarryTheirLineOn(TestContext context) {
+        var world = context.getWorld();
+        var player = context.createMockPlayer(GameMode.SURVIVAL);
+        var railing = RiverkeeperBuildings.RAILING;
+        BlockPos deck = context.getAbsolutePos(new BlockPos(20, 3, 20));
+        site(context, deck.up());
+        world.setBlockState(deck, RiverkeeperBuildings.BOARDWALK.getDefaultState(), FLAGS);
+        world.setBlockState(deck.east(), RiverkeeperBuildings.BOARDWALK.getDefaultState(), FLAGS);
+        BlockPos a = deck.up();
+        player.setPosition(Vec3d.ofBottomCenter(a.south(3)));
+        player.setYaw(Direction.NORTH.asRotation());
+        ItemStack stack = new ItemStack(railing, 8);
+
+        // Aimed near the deck's north edge, the rail goes along that edge.
+        context.assertTrue(
+                use(player, stack, deck, Vec3d.of(deck).add(.5, 1, .1), Direction.UP)
+                        .isAccepted(),
+                "A railing places on a walkway");
+        BlockState placed = world.getBlockState(a);
+        context.assertTrue(
+                placed.isOf(railing)
+                        && placed.get(RiverkeeperRailingBlock.NORTH)
+                        && RiverkeeperRailingBlock.sides(placed) == 1,
+                "It runs along the aimed edge");
+        context.assertTrue(stack.getCount() == 7, "One rail costs one railing");
+        double top = placed.getCollisionShape(world, a).getMax(Direction.Axis.Y);
+        context.assertTrue(
+                top >= 1.5 && placed.getOutlineShape(world, a).getMax(Direction.Axis.Y) <= .76,
+                "It looks three quarters of a block tall but cannot be jumped over, like a fence");
+
+        // Aimed inside the same block near its east edge, a second rail turns the corner.
+        context.assertTrue(
+                use(player, stack, a, Vec3d.of(a).add(.95, .69, .5), Direction.UP)
+                        .isAccepted(),
+                "A second rail goes into the same block");
+        placed = world.getBlockState(a);
+        context.assertTrue(
+                placed.get(RiverkeeperRailingBlock.NORTH)
+                        && placed.get(RiverkeeperRailingBlock.EAST)
+                        && RiverkeeperRailingBlock.sides(placed) == 2,
+                "One block holds rails on two sides for a corner");
+
+        // Aimed at the end of the north rail, the next block carries the same line on.
+        context.assertTrue(
+                use(player, stack, a, Vec3d.of(a).add(1, .5, .03), Direction.EAST)
+                        .isAccepted(),
+                "Building on from a railing's end places into the next block");
+        BlockState next = world.getBlockState(a.east());
+        context.assertTrue(
+                next.isOf(railing)
+                        && next.get(RiverkeeperRailingBlock.NORTH)
+                        && RiverkeeperRailingBlock.sides(next) == 1,
+                "The next block continues the north rail rather than turning");
+        context.assertTrue(stack.getCount() == 5, "Three rails cost three railings");
+
+        world.breakBlock(a, true);
+        int dropped = world
+                .getEntitiesByClass(ItemEntity.class, new Box(a).expand(2), item -> item.getStack()
+                        .isOf(railing.asItem()))
+                .stream()
+                .mapToInt(item -> item.getStack().getCount())
+                .sum();
+        context.assertTrue(dropped == 2, "Breaking a corner gives both rails back: " + dropped);
+        context.complete();
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
             batchId = "riverkeeper_placement",
             skyAccess = true,
             tickLimit = 40)

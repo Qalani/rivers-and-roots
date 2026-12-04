@@ -94,7 +94,7 @@
   "block.riversandroots.riverkeeper_boardwalk.tip": "Waterloggable timber deck for riverside paths.",
   "block.riversandroots.riverkeeper_boardwalk_corner.tip": "Becomes a straight boardwalk as soon as you carry it.",
   "block.riversandroots.riverkeeper_boardwalk_steps.tip": "Four shallow treads; the low end faces you when placed.",
-  "block.riversandroots.riverkeeper_footbridge.tip": "One item places a 3-block bridge with rails. Needs 1 × 3 × 2 clear space.",
+  "block.riversandroots.riverkeeper_footbridge.tip": "Places a 3-block bridge with rails, from the block you aim at away from you. Needs 1 × 3 × 2 clear space.",
   "block.riversandroots.riverkeeper_viewing_hide.tip": "One item places a thatched hide. Needs 3 × 3 × 4 clear space; doorway faces you.",
   "block.riversandroots.riverkeeper_marker_sign.tip": "Write on either side; use dye, glow ink or honeycomb like a wooden sign.",
   "block.riversandroots.riverkeeper_habitat_basket.tip": "A planted wicker refuge for the water's edge. Can hold water.",
@@ -364,5 +364,16 @@
   "block.riversandroots.carrier_hut.hint_2": "Right-click with Coglings to hire up to three porters.",
   "block.riversandroots.carrier_hut.hint_3": "Link up to three routes to other huts within 32 blocks, in its menu or at a Transport Hub. Each route needs a Cogling of its own.",
   "block.riversandroots.carrier_hut.hint_4": "Coglings carry the Send goods over, then bring the Bring back goods home.",
-  "block.riversandroots.riverkeeper_boardwalk.extend": "Use on a boardwalk to lay the next plank at the far end; sneak to place normally."
+  "block.riversandroots.riverkeeper_boardwalk.extend": "Use on a boardwalk to lay the next plank at the far end; sneak to place normally.",
+  "block.riversandroots.riverkeeper_railing": "Riverkeeper Railing",
+  "block.riversandroots.riverkeeper_railing.tip": "Runs along the edge you aim at. Use again on the same block to rail another side.",
+  "block.riversandroots.riverkeeper_deck_support": "Riverkeeper Deck Support",
+  "message.riversandroots.deck_too_far": "Too far out over deep water: a deck needs legs on the bed within %s decks.",
+  "entity.riversandroots.white_tailed_eagle": "White-tailed Eagle",
+  "item.riversandroots.white_tailed_eagle_spawn_egg": "White-tailed Eagle Spawn Egg",
+  "subtitles.riversandroots.white_tailed_eagle.ambient": "Eagle yelps",
+  "subtitles.riversandroots.white_tailed_eagle.hurt": "Eagle cries",
+  "subtitles.riversandroots.white_tailed_eagle.strike": "Eagle strikes",
+  "subtitles.riversandroots.white_tailed_eagle.flap": "Eagle beats its wings",
+  "subtitles.riversandroots.white_tailed_eagle.feed": "Eagle feeds"
 }

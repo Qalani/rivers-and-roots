@@ -68,8 +68,10 @@ public final class RiversAndRoots implements ModInitializer {
         RiverWildlife.register();
         RiverJournal.register();
         RiverCommands.register();
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS)
-                .register(entries -> entries.add(ModEntities.HERON_SPAWN_EGG));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> {
+            entries.add(ModEntities.HERON_SPAWN_EGG);
+            entries.add(ModEntities.WHITE_TAILED_EAGLE_SPAWN_EGG);
+        });
         LOGGER.info(
                 "Rivers and Roots {} initialised",
                 FabricLoader.getInstance()

@@ -43,7 +43,7 @@ Read [the transport guide](docs/RIVER_DELIVERIES.md), [update instructions](docs
 
 ## Sounds of a living river
 
-Herons have real recorded calls, wing flaps and fishing splashes. Beavers chatter, gnaw, munch and snore; voles have quieter squeaks and nibbling. Fishery voices follow individual personalities and existing social gestures, with alternating conversation turns and an actual-contact handover cue. Skiffs paddle gently, creak, bump and settle at their moorings. Recorded cues retain distinct takes, and vanilla aliases use the game's existing variations with adjusted pitch. All 53 events have subtitles.
+Herons have real recorded calls, wing flaps and fishing splashes. Beavers chatter, gnaw, munch and snore; voles have quieter squeaks and nibbling. Fishery voices follow individual personalities and existing social gestures, with alternating conversation turns and an actual-contact handover cue. Skiffs paddle gently, creak, bump and settle at their moorings. White-tailed eagles yelp, and you hear the rush of a stoop. Recorded cues retain distinct takes, and vanilla aliases use the game's existing variations with adjusted pitch. All 59 events have subtitles.
 
 Use Friendly Creatures volume or the three independent configuration multipliers described in [the audio guide](docs/RIVER_AUDIO.md). The bundled clips occupy about 717 KiB of encoded audio; the vanilla effects are referenced from the installed game. Full online sources and reuse licences are in [AUDIO_CREDITS.txt](AUDIO_CREDITS.txt); the editable sources include the recordings and processing scripts.
 
@@ -59,7 +59,9 @@ Connect at least four distinct vegetation blocks along a connected bank beside f
 
 ## Riverkeeper building collection
 
-The collection shares weathered timber, woven reeds, rope and patinated copper with the working fishery. Boardwalks are one-block modules that build out across water like scaffolding: use one on the top of a walkway to lay the next plank at its far end. Steps climb through four small treads. A single footbridge item places a three-block span with rails, and a viewing-hide item places its complete 3-by-3 structure with a door opening, viewing slits and a thatched roof. The visible parts have matching local block collision and preserve source water when waterlogged.
+The collection shares weathered timber, woven reeds, rope and patinated copper with the working fishery. Boardwalks are one-block modules that build out across water like scaffolding: use one on the top of a walkway to lay the next plank at its far end. Steps climb through four small treads. A single footbridge item places a three-block span with rails, starting at the block you click and running away from you. A viewing-hide item places its complete 3-by-3 structure with a door opening, viewing slits and a thatched roof. The visible parts have matching local block collision and preserve source water when waterlogged.
+
+Walkways **stand on the riverbed**. Boardwalk, step and footbridge legs reach down through up to three blocks of water; over deeper water a **timber lattice arch** springs from the legs on either side and rises to carry the deck, sized to the gap. Legs and arches cost nothing and drop nothing, but they are solid. A deck can stand at most 16 blocks from legs on the bed; further out, placement is refused. A **Riverkeeper Railing** is the footbridge's rail on its own, three quarters of a block tall, standing along one edge of a path block; use another on the same block to rail a second side for a corner.
 
 Marker signs use the normal editable Minecraft sign system. Habitat baskets are already planted with rushes and count as reed habitat. Lanterns can stand or hang and give warm level-12 light. Crouch inside a complete viewing hide to watch nearby herons without triggering their ordinary player-startle response; damaging a bird or its nest still provokes its normal reaction.
 
@@ -142,6 +144,7 @@ For the new live camera, table recipes and restoration challenges, read `docs/RI
 - Naturally spawns in rivers, swamps, and mangrove swamps. Thriving areas are preferred; Sparse habitat suppresses normal natural spawning.
 - Thriving freshwater habitat can gain occasional additional herons where fish are present. Local population caps apply.
 - A Heron Spawn Egg is available in Creative's Spawn Eggs tab. Commands: `/give @s riversandroots:heron_spawn_egg` or `/summon riversandroots:heron`.
+- **White-tailed eagles** keep crowded rivers in check: see below.
 
 ### Flight, daily routines and families
 
@@ -158,6 +161,12 @@ Craft and place a **Heron Nest** on a dry supported bank close to water. Feed tw
 Eggs have visible incubation stages and require an attending parent. The default hatch time is **5 minutes of attended, loaded time**. Chicks remain near home and grow gradually over **10 minutes of loaded time**; parent feeding and feeding raw fish by hand accelerate growth. Adults wait three Minecraft days (an hour of loaded time) between clutches, and a newly grown chick waits two days before its first.
 
 Heron numbers level off by themselves. A chunk holds at most **four** herons, chicks included, and any stretch of river (24 blocks around) holds at most `maxNearbyNestingHerons`, four by default. Nesting, hatching and natural spawning stop at that cap, and a clutch is sized to the room left. When a stretch is over the cap, the birds that arrived last move on along the river to a stretch with room, or fly away if there is none; out of a player's sight they simply go. Named, leashed and spawn-egg herons, chicks, and parents with eggs or chicks never move on. A spawn egg still works on a full stretch while a stretch with room lies along the water, because a bird can move on to it. Breaking a nest drops the empty nest, without copying its eggs.
+
+### White-tailed eagles
+
+Where herons crowd a river, a **white-tailed eagle** may come and stay. It circles high over its stretch of river on flat, broad wings, sits on the tallest tree nearby, and calls with a run of yelps. Eagles arrive by day at rivers with herons, more readily where a stretch is at its heron cap, and never within 96 blocks of another eagle.
+
+An eagle hunts **only the surplus herons**: the birds above `maxNearbyNestingHerons` on a stretch, which would otherwise move on by themselves. It watches from above, stoops with wings swept back and talons forward, and kills its bird outright in a burst of feathers, leaving a feather or two. It then lands on the nearest dry bank to feed, and rests for two to three loaded minutes before it hunts again. It never takes a heron the river has room for, nor a named, leashed or spawn-egg heron, a chick, or a parent with eggs or chicks. Hurt it and it flies off, then comes back to its river. Eagles don't despawn and never take fall damage. Turn new arrivals off with `whiteTailedEaglesEnabled`; the White-tailed Eagle Spawn Egg works either way.
 
 These birds remain wild, with no tame-owner or sitting commands.
 
@@ -407,7 +416,7 @@ On first launch, `config/riversandroots.json` is created. Settings are server-au
 
 Common options are `reedFishingRadius`, `reedFishingLuckBonus`, `reedCatchRateBonus`, `thrivingCatchRateBonus`, `sparseCatchRatePenalty`, `watershedColumnsPerTick`, `watershedRescanIntervalTicks`, `thrivingWildlifeEnabled`, `maxNearbyFish`, and `maxNearbyHerons`.
 
-Wildlife options include `heronFlightEnabled`, `heronNestingEnabled`, `heronEggHatchTicks` (6000), `heronChickGrowthTicks` (12000), `maxNearbyNestingHerons` (default 4, from 2 to 16: the most herons on a 24-block stretch of river, besides four per chunk; lower it for fewer herons) and `habitatParticlesEnabled`. Table options are `restorationRange` (initial tier; 50, 100, 175 or 300), `restorationColumnsPerTick` (128; shared across each world) and `restorationRescanTicks` (200). The old `restorationHoldTicks` setting no longer drives challenges. Times are in game ticks; 20 ticks are approximately one second at normal speed. New settings use their defaults when absent from an existing config. See `docs/riversandroots.example.json`.
+Wildlife options include `heronFlightEnabled`, `heronNestingEnabled`, `heronEggHatchTicks` (6000), `heronChickGrowthTicks` (12000), `maxNearbyNestingHerons` (default 4, from 2 to 16: the most herons on a 24-block stretch of river, besides four per chunk; lower it for fewer herons), `whiteTailedEaglesEnabled` (default true: eagles come to crowded rivers and take the surplus herons) and `habitatParticlesEnabled`. Table options are `restorationRange` (initial tier; 50, 100, 175 or 300), `restorationColumnsPerTick` (128; shared across each world) and `restorationRescanTicks` (200). The old `restorationHoldTicks` setting no longer drives challenges. Times are in game ticks; 20 ticks are approximately one second at normal speed. New settings use their defaults when absent from an existing config. See `docs/riversandroots.example.json`.
 
 Data packs can extend `riversandroots:watershed_vegetation`, `riversandroots:watershed_barriers`, and `riversandroots:reed_substrates` for other mods' blocks.
 

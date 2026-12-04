@@ -12,6 +12,7 @@ import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.SpawnLocationTypes;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.Item;
+import net.minecraft.item.SpawnEggItem;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.server.world.ServerWorld;
@@ -41,6 +42,23 @@ public final class ModEntities {
             Registries.ITEM,
             RiversAndRoots.id("heron_spawn_egg"),
             new HeronSpawnEggItem(HERON, 0x87969C, 0xE1B459, new Item.Settings()));
+
+    public static final EntityType<WhiteTailedEagleEntity> WHITE_TAILED_EAGLE = Registry.register(
+            Registries.ENTITY_TYPE,
+            RiversAndRoots.id("white_tailed_eagle"),
+            FabricEntityTypeBuilder.<WhiteTailedEagleEntity>createMob()
+                    .spawnGroup(SpawnGroup.CREATURE)
+                    .entityFactory(WhiteTailedEagleEntity::new)
+                    .dimensions(EntityDimensions.changing(0.8F, 0.95F).withEyeHeight(0.85F))
+                    .trackRangeBlocks(96)
+                    .trackedUpdateRate(2)
+                    .defaultAttributes(WhiteTailedEagleEntity::createAttributes)
+                    .build());
+
+    public static final Item WHITE_TAILED_EAGLE_SPAWN_EGG = Registry.register(
+            Registries.ITEM,
+            RiversAndRoots.id("white_tailed_eagle_spawn_egg"),
+            new SpawnEggItem(WHITE_TAILED_EAGLE, 0x5B4330, 0xF2EEE3, new Item.Settings()));
 
     private ModEntities() {}
 
