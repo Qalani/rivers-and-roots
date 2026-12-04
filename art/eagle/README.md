@@ -75,9 +75,12 @@ the wrist between arm and hand does the work:
   sweeping the hand back and turning it up. The hand lags the arm, so the tip whips.
 - **Stooping**, the arms sweep back and the hands fold right back along the body.
 - **Feeding**, it mantles: the wings half open and droop forward over the kill, the primaries down at the ground.
-- **Opening and closing**, the wings move ahead of the body. The arm swings out and lifts first, then the hand flicks
-  out, so the hanging hand clears the ground; landing runs the same in reverse.
+- **Opening and closing**, the wings move ahead of the body. The folded wing first rolls up off the flank about the
+  forearm, hinged at its leading edge, so the hand under it lies level, pointing back; then the arm swings out and up
+  and the hand sweeps out with it. The hand never hangs below the body or reaches the ground on the way; landing runs
+  the same in reverse.
 
 `EaglePoseTest` checks the shapes (which way the folded wing faces, where the primaries end, the wrist on each stroke)
-and steps a take-off and landing tick by tick to make sure no wing goes through the ground. It also writes sample
+and steps a take-off and landing tick by tick to make sure no wing goes through the ground and the opening hand
+never hangs. It also writes sample
 poses to `build/eagle-poses.json` for checking.
