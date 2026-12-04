@@ -4,7 +4,13 @@
 
 - Replace the heron with a grey heron model and original texture. The previous model and texture were adapted from ***REMOVED*** (All Rights Reserved) and could not be redistributed; they are removed. The heron is edited in Blockbench (`art/heron.bbmodel`), with layered wing feathers, breast plumes, a swept crest and a tapering bill, and stands exactly on the ground.
 - Give each wing a wrist joint halfway along it. In flight the hands fold back and droop on the upstroke, straighten through the downstroke and bow in a glide, so wings no longer move as flat boards; the feather shake flutters them too.
-- Fold the heron's tail fan in line with its tail as it takes off, and keep it folded through flight and landing.
+- Fold the heron's tail fan in line with its tail as it takes off and keep it folded in flight; it spreads again as a brake for landing.
+- Rework the heron's take-off, flight and landing:
+  - Fix landing herons stopping about 0.2 blocks above the ground and hanging there for a second before dropping, with their legs still trailing behind them in the air. The descent now brakes to a gentle touchdown on the landing spot, halfway through the landing animation, and the bird stands up as soon as the animation ends.
+  - Landing now reads as a heron's: the body flares upright, the neck stretches towards the ground, the tail spreads, the legs swing forward to meet the ground and the wings brake in quick strokes, held high at touchdown and then folded.
+  - Taking off, the neck stretches forward and the legs hang below the bird as it climbs, before the legs swing back and the neck folds into flight's S.
+  - In the air the toes close along the trailing legs instead of standing out at right angles; the downstroke is a little shallower and the hands droop less on the upstroke.
+  - A resting heron curls the toes of its tucked-up foot.
 - Tuck the sleeping heron's head under its wing. The head used to sink about halfway into the back; now the neck folds into the shoulder feathers, the head lies along one flank with the bill pointing back, and that wing lifts slightly to cover it. Settling in is staged so the head never passes through the wing.
 - Rework the heron animations for the two-joint neck: the strike now thrusts the neck forward and stabs the bill down and forward, and sleep draws the neck in with the head laid back over the shoulders.
 - Make river deliveries much easier to set up and run:
