@@ -53,8 +53,8 @@ public final class RiverSoundsGameTests implements FabricGameTest {
                 }
             }
         test.assertTrue(
-                count == 54 && ids.size() == 54,
-                "All 54 wildlife, crew and hull events registered before registry freeze");
+                count == 59 && ids.size() == 59,
+                "All 59 wildlife, crew and hull events registered before registry freeze");
         test.complete();
     }
 

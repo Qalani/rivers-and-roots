@@ -36,6 +36,11 @@ public final class RiverkeeperBuildings {
             new RiverkeeperBoardwalkBlock(RiverkeeperBoardwalkBlock.Style.STEPS, timber());
     public static final RiverkeeperFootbridgeBlock FOOTBRIDGE =
             new RiverkeeperFootbridgeBlock(timber().pistonBehavior(PistonBehavior.BLOCK));
+    public static final RiverkeeperRailingBlock RAILING = new RiverkeeperRailingBlock(timber());
+    /** Legs and arches the decks put up for themselves; no item, no drops. */
+    public static final RiverkeeperDeckSupportBlock DECK_SUPPORT =
+            new RiverkeeperDeckSupportBlock(timber().dropsNothing().pistonBehavior(PistonBehavior.BLOCK));
+
     public static final ViewingHideBlock VIEWING_HIDE =
             new ViewingHideBlock(timber().pistonBehavior(PistonBehavior.BLOCK));
     public static final SignBlock MARKER_SIGN = new SignBlock(WOOD_TYPE, AbstractBlock.Settings.copy(Blocks.OAK_SIGN));
@@ -83,6 +88,8 @@ public final class RiverkeeperBuildings {
         LegacyBoardwalkCorner.register();
         registerBlockItem("riverkeeper_boardwalk_steps", BOARDWALK_STEPS);
         registerBlockItem("riverkeeper_footbridge", FOOTBRIDGE);
+        registerBlockItem("riverkeeper_railing", RAILING);
+        Registry.register(Registries.BLOCK, RiversAndRoots.id("riverkeeper_deck_support"), DECK_SUPPORT);
         registerBlockItem("riverkeeper_viewing_hide", VIEWING_HIDE);
         Registry.register(Registries.BLOCK, RiversAndRoots.id("riverkeeper_marker_sign"), MARKER_SIGN);
         Registry.register(Registries.BLOCK, RiversAndRoots.id("riverkeeper_wall_marker_sign"), WALL_MARKER_SIGN);
@@ -96,6 +103,8 @@ public final class RiverkeeperBuildings {
                 BOARDWALK_CORNER,
                 BOARDWALK_STEPS,
                 FOOTBRIDGE,
+                RAILING,
+                DECK_SUPPORT,
                 VIEWING_HIDE,
                 MARKER_SIGN,
                 WALL_MARKER_SIGN,
@@ -104,12 +113,14 @@ public final class RiverkeeperBuildings {
             entries.add(BOARDWALK);
             entries.add(BOARDWALK_STEPS);
             entries.add(FOOTBRIDGE);
+            entries.add(RAILING);
             entries.add(VIEWING_HIDE);
             entries.add(MARKER_SIGN_ITEM);
             entries.add(HABITAT_BASKET);
             entries.add(LANTERN);
         });
         RiverkeeperStructureBlock.registerRecovery();
+        DeckSupports.register();
     }
 
     private static void registerBlockItem(String name, Block block) {

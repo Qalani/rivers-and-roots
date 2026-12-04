@@ -171,7 +171,8 @@ public final class RiverDeliveryGameTests implements FabricGameTest {
                     reload(f.boat);
                 }
             }
-            if (f.source.phaseName().equals("OUTBOUND") && f.source.travelTicks() > 200 && !seen[5]) {
+            // Mid-voyage: rowed taut, this 29-step route takes only about 200 ticks, so reload well before then.
+            if (f.source.phaseName().equals("OUTBOUND") && f.source.travelTicks() > 80 && !seen[5]) {
                 seen[5] = true;
                 reload(f.source);
                 reload(f.boat);
@@ -203,7 +204,9 @@ public final class RiverDeliveryGameTests implements FabricGameTest {
                     && count(f.target, Items.OAK_LOG) == 16) {
                 for (boolean check : seen)
                     test.assertTrue(
-                            check, "Both contact sequences, all three reload points and the empty return are observed");
+                            check,
+                            "Both contact sequences, all three reload points and the empty return are observed: "
+                                    + java.util.Arrays.toString(seen));
                 test.assertTrue(
                         f.source.route().size() > 20
                                 && f.source.route().getFirst().equals(f.source.launchWater())

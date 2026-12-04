@@ -15,6 +15,11 @@ public final class RiverSounds {
     public static final SoundEvent HERON_DEATH = register("entity.heron.death");
     public static final SoundEvent HERON_FLAP = register("entity.heron.flap");
     public static final SoundEvent HERON_SPLASH = register("entity.heron.fish_strike");
+    public static final SoundEvent EAGLE_CALL = register("entity.white_tailed_eagle.ambient");
+    public static final SoundEvent EAGLE_HURT = register("entity.white_tailed_eagle.hurt");
+    public static final SoundEvent EAGLE_FLAP = register("entity.white_tailed_eagle.flap");
+    public static final SoundEvent EAGLE_STRIKE = register("entity.white_tailed_eagle.strike");
+    public static final SoundEvent EAGLE_FEED = register("entity.white_tailed_eagle.feed");
     public static final SoundEvent BEAVER_CHATTER = register("entity.beaver.ambient");
     public static final SoundEvent BEAVER_HURT = register("entity.beaver.hurt");
     public static final SoundEvent BEAVER_DEATH = register("entity.beaver.death");

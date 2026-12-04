@@ -55,6 +55,7 @@ public final class RiverCreativeInventory {
             "riverkeeper_boardwalk",
             "riverkeeper_boardwalk_steps",
             "riverkeeper_footbridge",
+            "riverkeeper_railing",
             "riverkeeper_viewing_hide",
             "riverkeeper_marker_sign",
             "riverkeeper_habitat_basket",

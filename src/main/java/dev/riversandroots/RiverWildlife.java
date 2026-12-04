@@ -4,6 +4,7 @@ import dev.riversandroots.ecology.RiverWildlifePolicy;
 import dev.riversandroots.entity.HeronEntity;
 import dev.riversandroots.entity.HeronPopulation;
 import dev.riversandroots.entity.ModEntities;
+import dev.riversandroots.entity.WhiteTailedEagleEntity;
 import dev.riversandroots.watershed.HabitatSnapshot;
 import dev.riversandroots.watershed.WatershedManager;
 import java.util.List;
@@ -58,6 +59,7 @@ public final class RiverWildlife {
         // to an old save without extra world scans or regenerated terrain.
         if (config.waterVolesEnabled && world.random.nextInt(3) == 0)
             dev.riversandroots.vole.WaterVoleContent.replenish(world, water);
+        if (world.isDay() && world.random.nextInt(4) == 0) WhiteTailedEagleEntity.arrive(world, water);
         if (fishCount >= 3
                 && world.isDay()
                 && world.random.nextDouble() < RiverWildlifePolicy.heronInterest(habitat.score())

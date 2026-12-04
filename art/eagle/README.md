@@ -1,0 +1,48 @@
+# White-tailed eagle model
+
+The white-tailed eagle (*Haliaeetus albicilla*) is a box-UV entity model with 18 cubes on a 128 × 64 skin.
+`white_tailed_eagle.py` defines every part once and writes it out wherever it is needed:
+
+| File | What it is |
+| --- | --- |
+| `art/eagle/white_tailed_eagle.bbmodel` | Blockbench project (Modded Entity, box UV) with the skin embedded, for painting |
+| `art/eagle/white_tailed_eagle_uv_template.png` | The skin at 8× scale: every face outlined and shaded by direction, the larger ones named (north, up, …), each cube named or numbered with a key below |
+| `src/main/resources/assets/riversandroots/textures/entity/white_tailed_eagle.png` | The skin the game uses. At the moment this is a flat base coat with eyes, ready to paint over |
+| `src/client/java/dev/riversandroots/client/model/WhiteTailedEagleModelData.java` | The same parts for the game |
+
+## Painting the skin
+
+1. Open `white_tailed_eagle.bbmodel` in Blockbench and paint on the model or the texture. Save the texture over
+   `src/main/resources/assets/riversandroots/textures/entity/white_tailed_eagle.png` (right-click it in the Textures
+   panel, then Save As). Or paint that PNG in any editor, with `white_tailed_eagle_uv_template.png` scaled down to
+   128 × 64 as a guide layer. Keep it 128 × 64.
+2. The right wing, leg and foot mirror the left and share its pixels, so each feather is painted once.
+3. The model rests with its wings spread flat and its legs hanging; the game folds the wings, stands the body upright
+   on a perch and tucks the legs in flight. Paint the upper and lower faces of the wings both: you see the upper side
+   from above and the underside as it circles overhead.
+4. Painting needs no code change: rebuild the mod and the new skin is in game.
+
+Field marks to aim for, from the [RSPB](https://www.rspb.org.uk/birds-and-wildlife/white-tailed-eagle) and
+[BTO](https://bto.org/understanding-birds/birdfacts/white-tailed-eagle): a brown body and coverts with darker flight
+feathers, a paler, buff to cream head and neck that grows paler with age, a short, wedge-shaped white tail, a heavy
+yellow bill, pale yellow eyes and yellow feet. Juveniles are darker all over, with a dark bill and a dark tail.
+
+## Changing the shape
+
+Edit `PARTS` in `white_tailed_eagle.py` and run it again:
+
+```bash
+python3 art/eagle/white_tailed_eagle.py
+```
+
+That rewrites the Blockbench project, the template and the Java model. It **keeps the painted skin**. Moving a cube
+keeps its pixels, but resizing one changes the skin layout, so the old painting no longer lines up; then start again
+from a fresh base coat with:
+
+```bash
+python3 art/eagle/white_tailed_eagle.py --repaint
+```
+
+The animation is not in the model: `EaglePose.java` works out the joint angles (perched, feeding, gliding, flapping,
+banking and stooping), and `EaglePoseTest` writes sample poses to `build/eagle-poses.json` for checking.
+Needs Python 3 and Pillow.

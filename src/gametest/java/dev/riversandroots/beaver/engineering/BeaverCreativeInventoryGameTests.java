@@ -70,6 +70,8 @@ public final class BeaverCreativeInventoryGameTests implements FabricGameTest {
             }
             // Worn ruts and footprints are traces traffic leaves in the ground, never items.
             if (block instanceof dev.riversandroots.fishery.PathWearBlock) continue;
+            // Legs and arches under decks are put up by the decks themselves.
+            if (block == dev.riversandroots.riverkeeper.RiverkeeperBuildings.DECK_SUPPORT) continue;
             blockCount++;
             Item item = RiverCreativeInventory.itemFor(block);
             context.assertTrue(

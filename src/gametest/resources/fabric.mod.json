@@ -59,6 +59,7 @@
       "dev.riversandroots.beaver.BeaverMealsGameTests",
       "dev.riversandroots.test.HeronRecoveryGameTests",
       "dev.riversandroots.test.HeronBalanceGameTests",
+      "dev.riversandroots.test.WhiteTailedEagleGameTests",
       "dev.riversandroots.test.HeronContinuityGameTests",
       "dev.riversandroots.fishery.FisheryUpgradeGameTests",
       "dev.riversandroots.fishery.FisheryFishingPatchesGameTests",
@@ -107,7 +108,8 @@
       "dev.riversandroots.fishery.TransportUsabilityGameTests",
       "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests",
       "dev.riversandroots.fishery.WagonDeliveryGameTests",
-      "dev.riversandroots.riverkeeper.BoardwalkGameTests"
+      "dev.riversandroots.riverkeeper.BoardwalkGameTests",
+      "dev.riversandroots.riverkeeper.DeckSupportGameTests"
     ]
   },
   "mixins": [

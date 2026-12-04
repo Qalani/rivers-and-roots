@@ -239,6 +239,14 @@
       "license_url": "LICENSE",
       "source_file": "art/audio/fishery/synth_whistle.py",
       "note": "Synthesised for this mod: a gliding sine with growing vibrato, pitch-tracking breath noise and a faint second harmonic. No recording is sampled."
+    },
+    {
+      "id": "white_tailed_eagle_synthesis",
+      "title": "White-tailed eagle calls, cries and strike (original synthesis)",
+      "creator": "Rivers and Roots",
+      "source_url": "art/audio/animals/synth_eagle.py",
+      "license": "MIT",
+      "note": "No recording is sampled. Call shape follows field-guide descriptions of a run of metallic yelps ('kri-kri-kri', 'kya-kya-kya')."
     }
   ],
   "clips": [
@@ -1955,18 +1963,129 @@
       "bytes": 10345,
       "sha256": "74be17e18c025518a074d2174ad044cd174fe97bdfd746bf512e0f2eb3eded11",
       "file": "src/main/resources/assets/riversandroots/sounds/crew/whistle_4.ogg"
+    },
+    {
+      "path": "white_tailed_eagle/call_1.ogg",
+      "source_id": "white_tailed_eagle_synthesis",
+      "yelps": 7,
+      "pitch_hz": [
+        1750,
+        1350
+      ],
+      "seed": 3,
+      "duration_seconds": 1.331905,
+      "target_rms_dbfs": -22.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 12203,
+      "sha256": "2fea4bd94c2dea9c75a3b3533001d3e093099dd2ce952190acdf1d52e332972a",
+      "file": "src/main/resources/assets/riversandroots/sounds/white_tailed_eagle/call_1.ogg"
+    },
+    {
+      "path": "white_tailed_eagle/call_2.ogg",
+      "source_id": "white_tailed_eagle_synthesis",
+      "yelps": 9,
+      "pitch_hz": [
+        1900,
+        1300
+      ],
+      "seed": 5,
+      "duration_seconds": 1.590884,
+      "target_rms_dbfs": -22.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 14736,
+      "sha256": "741c6c29d31d63914b4fc12a7c104bb806465449c588f1f21e57b35ead001484",
+      "file": "src/main/resources/assets/riversandroots/sounds/white_tailed_eagle/call_2.ogg"
+    },
+    {
+      "path": "white_tailed_eagle/call_3.ogg",
+      "source_id": "white_tailed_eagle_synthesis",
+      "yelps": 5,
+      "pitch_hz": [
+        1650,
+        1450
+      ],
+      "seed": 8,
+      "duration_seconds": 1.06746,
+      "target_rms_dbfs": -22.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 9695,
+      "sha256": "db0378888429067d6448fb2ef16a28886ee6047239a148d7ef15f31311130c56",
+      "file": "src/main/resources/assets/riversandroots/sounds/white_tailed_eagle/call_3.ogg"
+    },
+    {
+      "path": "white_tailed_eagle/hurt_1.ogg",
+      "source_id": "white_tailed_eagle_synthesis",
+      "yelps": 2,
+      "pitch_hz": [
+        2150,
+        1900
+      ],
+      "seed": 13,
+      "duration_seconds": 0.506395,
+      "target_rms_dbfs": -22.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 7090,
+      "sha256": "a04a77f6e6ed32a4860f662fef4282afefdf5eedc9abb1afafb9f854d2f3adfa",
+      "file": "src/main/resources/assets/riversandroots/sounds/white_tailed_eagle/hurt_1.ogg"
+    },
+    {
+      "path": "white_tailed_eagle/hurt_2.ogg",
+      "source_id": "white_tailed_eagle_synthesis",
+      "yelps": 3,
+      "pitch_hz": [
+        2300,
+        1800
+      ],
+      "seed": 21,
+      "duration_seconds": 0.650045,
+      "target_rms_dbfs": -22.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 8322,
+      "sha256": "7ec8c694fd02fb7095073d41e6cd5a984eb7f3169dbe40ddc00a06b6cdaaabae",
+      "file": "src/main/resources/assets/riversandroots/sounds/white_tailed_eagle/hurt_2.ogg"
+    },
+    {
+      "path": "white_tailed_eagle/strike.ogg",
+      "source_id": "white_tailed_eagle_synthesis",
+      "yelps": null,
+      "pitch_hz": null,
+      "seed": 34,
+      "duration_seconds": 0.75,
+      "target_rms_dbfs": -22.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "codec": "vorbis",
+      "vorbis_quality": 4,
+      "bytes": 8170,
+      "sha256": "4da7da8312b550a1d63edb2c9ed02d1059742496ca51e8baf7ae199e75c8aa5f",
+      "file": "src/main/resources/assets/riversandroots/sounds/white_tailed_eagle/strike.ogg"
     }
   ],
   "processing": "Trimmed distinct takes/excerpts, mixed to mono, filtered, level adjusted, short fades, Vorbis encoding; selected foley lightly pitch adapted. See per-clip processing records.",
-  "representation": "Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling. Version 1.24 additionally references the player's vanilla Minecraft sound events, including pitched villager reactions. These Minecraft recordings are not bundled or relicensed. Cogling whistles are original synthesis (art/audio/fishery/synth_whistle.py) and are MIT like the code.",
+  "representation": "Heron calls are grey-heron field recordings. Beaver and vole voices are stylised rodent/guinea-pig/voice foley; snoring is adapted human foley. Crew voices are nonverbal recordings. Skiff rowing is recorded wooden-boat movement; mooring is wooden settling. Version 1.24 additionally references the player's vanilla Minecraft sound events, including pitched villager reactions. These Minecraft recordings are not bundled or relicensed. Cogling whistles are original synthesis (art/audio/fishery/synth_whistle.py) and are MIT like the code. White-tailed eagle calls, cries and strike are original synthesis (art/audio/animals/synth_eagle.py); its wingbeats reuse the heron's flap recordings at a lower pitch and its feeding the player's vanilla eating sound.",
   "formats": {
     "codec": "Vorbis",
     "channels": 1,
     "sample_rate": 44100
   },
-  "total_clips": 68,
-  "total_audio_bytes": 778268,
-  "registered_sound_events": 54,
+  "total_clips": 74,
+  "total_audio_bytes": 838484,
+  "registered_sound_events": 59,
   "vanilla_event_references": {
     "minecraft": "1.21.1",
     "note": "Event references only; Minecraft recordings are not redistributed in this mod. Event pitch scales playback rate and pitch together.",
