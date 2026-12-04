@@ -13,16 +13,16 @@ The white-tailed eagle (*Haliaeetus albicilla*) is a box-UV entity model with 18
 ## The skin
 
 The skin is pixel art painted in Blockbench with its brush, a texel at a time, and checked on the model in the
-game's perched, feeding and gliding poses ([preview](white-tailed-eagle-preview.png); those are Blockbench renders,
-not in-game screenshots). The adult's field marks:
+game's poses ([preview](white-tailed-eagle-preview.png); those are Blockbench renders, not in-game screenshots). The
+adult's field marks:
 
 - **Head and neck:** pale buff to cream, a little darker on the nape, blending into the brown mantle.
 - **Eye and bill:** a pale yellow iris with the pupil forward, under a slightly darker brow; a heavy yellow bill,
   paler at the cere and darker at the hook.
 - **Back:** a scalloped brown mantle with pale feather tips, darkening to the rump.
-- **Upperwing:** mottled pale coverts with a faint pale-tipped bar over blackish secondaries and primaries.
-- **Underwing:** dark brown coverts over blackish flight feathers. When perched, the folded wing shows its underside
-  outward (the pose folds the whole wing as one plate), so the underwing is also what you see on the perched bird.
+- **Upperwing:** mottled pale coverts with a faint pale-tipped bar over blackish secondaries and primaries. The
+  perched bird folds its wing upper side out, so this is also the folded wing on its flank.
+- **Underwing:** dark brown coverts over blackish flight feathers.
 - **Underparts:** brown with buff streaks at the breast, dark at the vent; brown feathered thighs, then bare yellow
   shanks and toes with black talons.
 - **Tail:** white, greyer at the base where the brown coverts lie over it.
@@ -36,7 +36,7 @@ not in-game screenshots). The adult's field marks:
 2. The right wing, leg and foot mirror the left and share its pixels, so each feather is painted once.
 3. The model rests with its wings spread flat and its legs hanging; the game folds the wings, stands the body upright
    on a perch and tucks the legs in flight. Paint the upper and lower faces of the wings both: you see the upper side
-   from above, the underside as it circles overhead and on the folded wing of a perched bird.
+   from above and on the folded wing of a perched bird, the underside as it circles overhead.
 4. Painting needs no code change: rebuild the mod and the new skin is in game.
 
 Field marks to aim for, from the [RSPB](https://www.rspb.org.uk/birds-and-wildlife/white-tailed-eagle) and
@@ -60,6 +60,24 @@ from a flat base coat with (this throws the painted skin away, so keep a copy):
 python3 art/eagle/white_tailed_eagle.py --repaint
 ```
 
+The script needs Python 3 and Pillow.
+
+## Animation
+
 The animation is not in the model: `EaglePose.java` works out the joint angles (perched, feeding, gliding, flapping,
-banking and stooping), and `EaglePoseTest` writes sample poses to `build/eagle-poses.json` for checking.
-Needs Python 3 and Pillow.
+banking and stooping). Each wing is three parts, the arm (forearm and secondaries), the hand and the primaries, and
+the wrist between arm and hand does the work:
+
+- **Perched**, the wing folds in a Z down the flank as a real one does. The arm points forward, upper side out and
+  leading edge up, from a shoulder slid back to where the elbow would be (the model has no humerus). The hand folds
+  back from the wrist under it, so the primaries lie alongside the tail.
+- **Flapping**, the hand spreads and twists leading edge down on the downstroke, then the wrist flexes on the upstroke,
+  sweeping the hand back and turning it up. The hand lags the arm, so the tip whips.
+- **Stooping**, the arms sweep back and the hands fold right back along the body.
+- **Feeding**, it mantles: the wings half open and droop forward over the kill, the primaries down at the ground.
+- **Opening and closing**, the wings move ahead of the body. The arm swings out and lifts first, then the hand flicks
+  out, so the hanging hand clears the ground; landing runs the same in reverse.
+
+`EaglePoseTest` checks the shapes (which way the folded wing faces, where the primaries end, the wrist on each stroke)
+and steps a take-off and landing tick by tick to make sure no wing goes through the ground. It also writes sample
+poses to `build/eagle-poses.json` for checking.

@@ -8,6 +8,13 @@ import net.minecraft.util.math.MathHelper;
  * its wings folded, gliding on flat wings with upturned fingers, beating slowly when it climbs, stooping with wings
  * swept back and talons forward, or mantling over a kill as it feeds.
  *
+ * <p>Each wing is two plates and the fingers: the arm (forearm and secondaries) from the shoulder, the hand from the
+ * wrist, the primaries from the hand. Folded, they lie in a Z down the flank as a real wing does: the arm points
+ * forward from where the shoulder has slid back to (the elbow, which the model has no humerus for), upper side out and
+ * leading edge up, and the hand folds back under it from the wrist so the primaries lie alongside the tail. In the air
+ * the wrist works the hand: spread and twisted leading edge down on the downstroke, flexed back and turned up on the
+ * upstroke, folded right back along the body in a stoop.
+ *
  * <p>Angles are radians in the model's own space: positive pitch tips a part's front (toward -z) down, positive roll
  * dips a left-hand part's outer end. Right-hand parts mirror the left ones.
  */
@@ -47,6 +54,8 @@ public final class EaglePose {
             float bodyPitch,
             float time) {}
 
+    private static final Part[] WING = {Part.WING, Part.HAND, Part.FINGERS};
+
     private EaglePose() {}
 
     /** Left-hand angles for every part; {@link #mirror} gives a right-hand part's from its left twin's. */
@@ -55,6 +64,9 @@ public final class EaglePose {
         float[][] out = new float[Part.values().length][6];
         for (int part = 0; part < out.length; part++)
             for (int n = 0; n < 6; n++) out[part][n] = MathHelper.lerp(in.flight(), perch[part][n], air[part][n]);
+        // The wings move ahead of the body: they open early on take-off and fold late on landing.
+        for (Part part : WING) out[part.ordinal()] = perch[part.ordinal()].clone();
+        unfold(out, air, Math.min(1, in.flight() / .4F));
         // However it is posed, the head turns to look about.
         float yaw = MathHelper.clamp(in.headYaw(), -110, 110) * MathHelper.RADIANS_PER_DEGREE;
         float pitch = MathHelper.clamp(in.headPitch(), -40, 50) * MathHelper.RADIANS_PER_DEGREE;
@@ -78,12 +90,7 @@ public final class EaglePose {
         set(p, Part.NECK, .35F, 0, 0);
         set(p, Part.HEAD, .5F - breathe, 0, 0);
         set(p, Part.TAIL, .3F + flick(in.time()), 0, 0);
-        // Wings folded down the flanks, the primaries slid back over the secondaries to lie along the tail.
-        set(p, Part.WING, -1.12F, -1.62F, -.05F);
-        set(p, Part.HAND, 0, 0, 0);
-        move(p, Part.HAND, -8.4F, .9F, .2F);
-        set(p, Part.FINGERS, 0, -.04F, 0);
-        move(p, Part.FINGERS, -2.5F, 0, 0);
+        folded(p);
         // Legs stand straight under the tilted body.
         set(p, Part.LEG, .85F, 0, 0);
         set(p, Part.SHANK, 0, 0, 0);
@@ -95,8 +102,9 @@ public final class EaglePose {
             add(p, Part.NECK, f * .55F, 0, 0);
             add(p, Part.HEAD, f * (.35F + tear * .35F), 0, 0);
             add(p, Part.JAW, f * tear * .35F, 0, 0);
-            add(p, Part.WING, f * .55F, f * .7F, f * .45F);
-            add(p, Part.HAND, 0, f * -.2F, f * .3F);
+            float[][] spread = new float[Part.values().length][6];
+            mantle(spread);
+            unfold(p, spread, f);
             add(p, Part.LEG, f * -.75F, 0, 0);
         }
         return p;
@@ -104,32 +112,85 @@ public final class EaglePose {
 
     private static float[][] flying(Input in) {
         float[][] p = new float[Part.values().length][6];
-        float down = MathHelper.sin(in.phase()), lag = MathHelper.sin(in.phase() - .7F);
         float flap = in.flap() * (1 - in.dive()), dive = in.dive();
+        // The tip is lowest at phase pi/2 and highest at 3pi/2: it falls on the downstroke, while the cosine is
+        // positive, and rises on the upstroke.
+        float down = MathHelper.sin(in.phase()), cos = MathHelper.cos(in.phase());
+        float falling = Math.max(0, cos), rising = Math.max(0, -cos);
         float pitch = MathHelper.clamp(in.bodyPitch(), -35, 40) * MathHelper.RADIANS_PER_DEGREE;
         set(p, Part.BODY, pitch, 0, in.bank());
         set(p, Part.NECK, -.08F, 0, 0);
         set(p, Part.HEAD, .2F, 0, -in.bank() * .6F);
         set(p, Part.TAIL, -.05F - flap * .1F, 0, in.bank() * .3F);
-        // Flat wings, primaries upturned at the tips; a slow, deep beat when climbing.
-        set(p, Part.WING, 0, flap * .18F * Math.max(0, -down), -.03F + flap * .5F * down);
-        set(p, Part.HAND, 0, 0, -.1F + flap * .3F * lag);
-        set(p, Part.FINGERS, 0, 0, -.16F + flap * .25F * MathHelper.sin(in.phase() - 1.2F));
+        // Flat wings, primaries upturned at the tips; a slow, deep beat when climbing. On the downstroke the wing is
+        // spread and reaches a little forward, the hand twisted leading edge down to pull; on the upstroke the wrist
+        // flexes, sweeping the hand back and turning it leading edge up to slip the air. The hand trails the arm
+        // through the beat, so the tip whips.
+        set(p, Part.WING, 0, flap * (.1F * falling - .15F * rising), -.03F + flap * .5F * down);
+        set(
+                p,
+                Part.HAND,
+                flap * (.2F * falling - .15F * rising),
+                -.08F - flap * .6F * rising,
+                -.1F + flap * .3F * MathHelper.sin(in.phase() - .7F));
+        set(p, Part.FINGERS, 0, -.04F - flap * .15F * rising, -.16F + flap * .25F * MathHelper.sin(in.phase() - 1.2F));
         // Legs tucked back under the tail.
         set(p, Part.LEG, 1.3F, 0, 0);
         set(p, Part.SHANK, .35F, 0, 0);
         set(p, Part.FOOT, .5F, 0, 0);
         if (dive > 0) {
-            // The stoop: wings swept back and half closed, talons thrown forward.
-            add(p, Part.WING, 0, dive * -.85F, dive * -.2F);
-            add(p, Part.HAND, 0, dive * -.6F, 0);
-            add(p, Part.FINGERS, 0, dive * -.2F, dive * .1F);
+            // The stoop: arms swept back, hands folded right back along the body, talons thrown forward.
+            add(p, Part.WING, 0, dive * -.45F, dive * -.15F);
+            add(p, Part.HAND, 0, dive * -1.75F, dive * .1F);
+            add(p, Part.FINGERS, 0, dive * -.35F, dive * .1F);
             add(p, Part.LEG, dive * -2.3F, 0, 0);
             add(p, Part.SHANK, dive * -.5F, 0, 0);
             add(p, Part.FOOT, dive * -.9F, 0, 0);
             add(p, Part.HEAD, dive * .3F, 0, 0);
         }
         return p;
+    }
+
+    /**
+     * The wing folded in a Z down the flank. The arm turns a quarter about its own length, leading edge up, then a
+     * quarter forward, so it points forward with its upper side out; its root slides back and up to where the elbow
+     * would be. The hand folds back from the wrist (a little past straight back, so the primaries cross toward the
+     * tail rather than the ground) and tucks in under the arm.
+     */
+    private static void folded(float[][] p) {
+        set(p, Part.WING, -MathHelper.HALF_PI, MathHelper.HALF_PI, 0);
+        move(p, Part.WING, 1, -1, 7);
+        set(p, Part.HAND, 0, -3.25F, 0);
+        move(p, Part.HAND, 0, .9F, 6);
+        set(p, Part.FINGERS, 0, 0, 0);
+        move(p, Part.FINGERS, 0, 0, 0);
+    }
+
+    /** Mantling: wings half open and drooped forward over a kill, the primaries down at the ground around it. */
+    private static void mantle(float[][] p) {
+        set(p, Part.WING, .2F, .5F, .35F);
+        set(p, Part.HAND, 0, -.1F, .35F);
+        set(p, Part.FINGERS, 0, -.15F, .2F);
+    }
+
+    /**
+     * Blends the wing in {@code p} toward the one in {@code open}, {@code t} from 0 to 1, the way a bird opens its
+     * wing: the arm swings out first, lifting as it goes so the hand hanging from it clears the ground, then the hand
+     * flicks out from the wrist. Run backwards it folds the wing the same way.
+     */
+    private static void unfold(float[][] p, float[][] open, float t) {
+        float arm = smooth(t / .75F), hand = smooth((t - .25F) / .75F);
+        for (Part part : WING) {
+            float u = part == Part.WING ? arm : hand;
+            float[] from = p[part.ordinal()], to = open[part.ordinal()];
+            for (int n = 0; n < 6; n++) from[n] = MathHelper.lerp(u, from[n], to[n]);
+        }
+        p[Part.WING.ordinal()][ROLL] -= .8F * MathHelper.sin(MathHelper.PI * arm);
+    }
+
+    private static float smooth(float t) {
+        t = MathHelper.clamp(t, 0, 1);
+        return t * t * (3 - 2 * t);
     }
 
     /** Now and then a quick flick of the tail. */
