@@ -7,10 +7,27 @@ The white-tailed eagle (*Haliaeetus albicilla*) is a box-UV entity model with 18
 | --- | --- |
 | `art/eagle/white_tailed_eagle.bbmodel` | Blockbench project (Modded Entity, box UV) with the skin embedded, for painting |
 | `art/eagle/white_tailed_eagle_uv_template.png` | The skin at 8× scale: every face outlined and shaded by direction, the larger ones named (north, up, …), each cube named or numbered with a key below |
-| `src/main/resources/assets/riversandroots/textures/entity/white_tailed_eagle.png` | The skin the game uses. At the moment this is a flat base coat with eyes, ready to paint over |
+| `src/main/resources/assets/riversandroots/textures/entity/white_tailed_eagle.png` | The skin the game uses, painted in Blockbench |
 | `src/client/java/dev/riversandroots/client/model/WhiteTailedEagleModelData.java` | The same parts for the game |
 
-## Painting the skin
+## The skin
+
+The skin is pixel art painted in Blockbench with its brush, a texel at a time, and checked on the model in the
+game's perched, feeding and gliding poses ([preview](white-tailed-eagle-preview.png); those are Blockbench renders,
+not in-game screenshots). The adult's field marks:
+
+- **Head and neck:** pale buff to cream, a little darker on the nape, blending into the brown mantle.
+- **Eye and bill:** a pale yellow iris with the pupil forward, under a slightly darker brow; a heavy yellow bill,
+  paler at the cere and darker at the hook.
+- **Back:** a scalloped brown mantle with pale feather tips, darkening to the rump.
+- **Upperwing:** mottled pale coverts with a faint pale-tipped bar over blackish secondaries and primaries.
+- **Underwing:** dark brown coverts over blackish flight feathers. When perched, the folded wing shows its underside
+  outward (the pose folds the whole wing as one plate), so the underwing is also what you see on the perched bird.
+- **Underparts:** brown with buff streaks at the breast, dark at the vent; brown feathered thighs, then bare yellow
+  shanks and toes with black talons.
+- **Tail:** white, greyer at the base where the brown coverts lie over it.
+
+## Repainting or touching up the skin
 
 1. Open `white_tailed_eagle.bbmodel` in Blockbench and paint on the model or the texture. Save the texture over
    `src/main/resources/assets/riversandroots/textures/entity/white_tailed_eagle.png` (right-click it in the Textures
@@ -19,7 +36,7 @@ The white-tailed eagle (*Haliaeetus albicilla*) is a box-UV entity model with 18
 2. The right wing, leg and foot mirror the left and share its pixels, so each feather is painted once.
 3. The model rests with its wings spread flat and its legs hanging; the game folds the wings, stands the body upright
    on a perch and tucks the legs in flight. Paint the upper and lower faces of the wings both: you see the upper side
-   from above and the underside as it circles overhead.
+   from above, the underside as it circles overhead and on the folded wing of a perched bird.
 4. Painting needs no code change: rebuild the mod and the new skin is in game.
 
 Field marks to aim for, from the [RSPB](https://www.rspb.org.uk/birds-and-wildlife/white-tailed-eagle) and
@@ -37,7 +54,7 @@ python3 art/eagle/white_tailed_eagle.py
 
 That rewrites the Blockbench project, the template and the Java model. It **keeps the painted skin**. Moving a cube
 keeps its pixels, but resizing one changes the skin layout, so the old painting no longer lines up; then start again
-from a fresh base coat with:
+from a flat base coat with (this throws the painted skin away, so keep a copy):
 
 ```bash
 python3 art/eagle/white_tailed_eagle.py --repaint
