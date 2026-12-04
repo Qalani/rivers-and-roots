@@ -6,6 +6,7 @@ import dev.riversandroots.entity.ModEntities;
 import dev.riversandroots.nesting.HeronNestBlock;
 import dev.riversandroots.nesting.HeronNestBlockEntity;
 import dev.riversandroots.nesting.Nesting;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -17,6 +18,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.test.GameTest;
 import net.minecraft.test.TestContext;
 import net.minecraft.util.Hand;
@@ -79,6 +81,9 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
         double[] highest = {start.y};
         boolean[] airborne = {false};
         float[] touchdown = {-1};
+        // How far across the bird is when 1.5 blocks up on the climb, and 1.5 blocks above the landing on the descent.
+        double[] climbAcross = {-1}, descentShort = {-1};
+        Vec3d landing = destination.toBottomCenterPos();
         context.runAtTick(
                 5,
                 () -> context.assertTrue(
@@ -94,6 +99,10 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
             if (step > .01) movingTicks[0]++;
             previous[0] = heron.getPos();
             highest[0] = Math.max(highest[0], heron.getY());
+            if (climbAcross[0] < 0 && heron.getY() - start.y >= 1.5)
+                climbAcross[0] = heron.getPos().subtract(start).horizontalLength();
+            if (descentShort[0] < 0 && highest[0] - landing.y > 1.8 && heron.getY() - landing.y <= 1.5)
+                descentShort[0] = heron.getPos().subtract(landing).horizontalLength();
             phases.add(heron.getFishingPhase());
             airborne[0] |= heron.isFlying();
             if (touchdown[0] < 0
@@ -116,6 +125,14 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
                 context.assertTrue(
                         highest[0] > start.y + 1.8 && movingTicks[0] > 30,
                         "Flight must visibly rise and move for many ticks");
+                // An open route is flown as a heron flies it: a leap forward into an angled climb and an angled
+                // glide in, not straight up, across and straight down.
+                context.assertTrue(
+                        climbAcross[0] > .8,
+                        "The bird must climb forward at an angle, not straight up; across " + climbAcross[0]);
+                context.assertTrue(
+                        descentShort[0] > .8,
+                        "The bird must glide in at an angle, not drop straight down; short " + descentShort[0]);
                 context.assertTrue(
                         heron.getPos().squaredDistanceTo(destination.toBottomCenterPos()) < 1,
                         "The bird must finish at its checked landing site");
@@ -124,6 +141,82 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
                         "Landing must return to a safe shore cell");
                 context.complete();
             }
+        });
+    }
+
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "heron_defence_landing",
+            skyAccess = true,
+            tickLimit = 300)
+    public void aerialNestDefenceEndsWithALandingBesideTheNest(TestContext context) {
+        river(context);
+        BlockPos home = nest(context);
+        HeronEntity parent = bird(context, 23.5F, 21.5F);
+        parent.claimNest(home);
+        // The vandal stands on a stump, so the parent swoops a couple of blocks above the bank: a drop from there
+        // would be a fall.
+        context.setBlockState(24, 3, 16, Blocks.STONE);
+        context.setBlockState(24, 4, 16, Blocks.STONE);
+        ServerPlayerEntity player = context.createMockCreativeServerPlayerInWorld();
+        player.changeGameMode(GameMode.SURVIVAL);
+        Vec3d stump = context.getAbsolute(new Vec3d(24.5, 5, 16.5));
+        player.refreshPositionAndAngles(stump.x, stump.y, stump.z, 0, 0);
+        int ground = home.getY();
+        int leaves = 70;
+        List<Byte> phases = new ArrayList<>();
+        double[] previousY = {0};
+        float[] touchdown = {-1};
+        long[] stopped = {-1};
+        context.runAtTick(5, () -> parent.defendNest(player, home));
+        context.runAtTick(leaves, () -> {
+            // The vandal leaves, which ends the defence.
+            context.getWorld().getServer().getPlayerManager().remove(player);
+            context.assertTrue(
+                    parent.isFlying() && parent.getFishingPhase() == HeronEntity.FLYING,
+                    "The parent must be swooping at the vandal when the defence ends; phase="
+                            + parent.getFishingPhase());
+            context.assertTrue(
+                    parent.getY() - ground > 1.5,
+                    "The parent must be well above the bank when the defence ends; y=" + parent.getY());
+        });
+        context.runAtEveryTick(() -> {
+            long tick = context.getTick();
+            if (tick > leaves) {
+                byte phase = parent.getFishingPhase();
+                if (phases.isEmpty() || phases.getLast() != phase) phases.add(phase);
+                if (touchdown[0] < 0 && phase == HeronEntity.LANDING && parent.getY() - ground < .03)
+                    touchdown[0] = parent.getPhaseTicks(0);
+                if (stopped[0] < 0 && !parent.isFlying()) {
+                    stopped[0] = tick;
+                    context.assertTrue(
+                            phases.size() >= 2
+                                    && phases.get(phases.size() - 2) == HeronEntity.LANDING
+                                    && phase == HeronEntity.IDLE,
+                            "An aerial defence must end with the landing animation, then idle; phases=" + phases);
+                    // As in flight: the braking descent puts the feet down halfway through the landing animation.
+                    context.assertTrue(
+                            touchdown[0] >= 8 && touchdown[0] <= 12,
+                            "Touchdown must come as the landing legs reach the ground; landing tick " + touchdown[0]);
+                    context.assertFalse(parent.hasNoGravity(), "Landing must restore normal gravity");
+                    context.assertTrue(
+                            parent.getBlockPos().getSquaredDistance(home) <= 16
+                                    && HeronHabitat.isWadingCell(context.getWorld(), parent.getBlockPos()),
+                            "The parent must land on a bank beside its nest, not at " + parent.getBlockPos());
+                }
+                if (stopped[0] >= 0) {
+                    double fall = previousY[0] - parent.getY();
+                    context.assertTrue(
+                            fall < .2, "After the defence the parent must not fall; it dropped " + fall + " in a tick");
+                    if (tick >= stopped[0] + 10) {
+                        context.assertTrue(
+                                Math.abs(parent.getY() - ground) < .03,
+                                "The parent must stand on the ground; y=" + parent.getY() + ", ground=" + ground);
+                        context.complete();
+                    }
+                }
+            }
+            previousY[0] = parent.getY();
         });
     }
 

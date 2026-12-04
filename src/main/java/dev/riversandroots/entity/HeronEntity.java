@@ -1040,18 +1040,126 @@ public final class HeronEntity extends PathAwareEntity {
         return true;
     }
 
+    private boolean clearFlightPath(Vec3d from, List<Vec3d> points) {
+        Vec3d previous = from;
+        for (Vec3d point : points) {
+            if (!clearFlightSegment(previous, point)) return false;
+            previous = point;
+        }
+        return true;
+    }
+
+    /** Where a bird standing on this cell has its feet; the small lift keeps collision checks off the ground. */
+    private static Vec3d landingPoint(BlockPos cell) {
+        return new Vec3d(cell.getX() + .5, cell.getY() + .025, cell.getZ() + .5);
+    }
+
     @Nullable
     private FlightPlan planFlight(BlockPos target) {
         if (!landingCell(target) || target.getSquaredDistance(getBlockPos()) < 16) return null;
-        Vec3d landing = new Vec3d(target.getX() + .5, target.getY() + .025, target.getZ() + .5);
-        double height = Math.max(getY(), landing.y) + 2.4;
-        Vec3d rise = new Vec3d(getX(), height, getZ());
-        Vec3d across = new Vec3d(landing.x, height, landing.z);
-        return clearFlightSegment(getPos(), rise)
-                        && clearFlightSegment(rise, across)
-                        && clearFlightSegment(across, landing)
-                ? new FlightPlan(target.toImmutable(), rise, across, landing)
-                : null;
+        return planRoute(target, landingPoint(target), false);
+    }
+
+    /**
+     * Plans a flight to a landing point. A heron leaps forward and climbs at an angle, cruises, and glides in to
+     * land, the glide steepening at the end as it flares and drops onto its feet. Where that shape is blocked,
+     * steeper climbs and drops are tried, down to straight up and straight down into a tight spot. Every part is
+     * collision-checked; null if no shape is clear. An airborne bird does not leap, and climbs only if it must.
+     */
+    @Nullable
+    private FlightPlan planRoute(BlockPos target, Vec3d landing, boolean airborne) {
+        Vec3d from = getPos();
+        double dx = landing.x - from.x, dz = landing.z - from.z, distance = Math.sqrt(dx * dx + dz * dz);
+        Vec3d heading = distance < 1.0E-3 ? Vec3d.ZERO : new Vec3d(dx / distance, 0, dz / distance);
+        double climbRun = airborne ? AIRBORNE_CLIMB_RUN : CLIMB_RUN;
+        double low = Math.max(from.y, landing.y) + (airborne ? 0 : HOP_HEIGHT);
+        double high =
+                airborne ? Math.max(from.y, landing.y + CRUISE_HEIGHT) : Math.max(from.y, landing.y) + CRUISE_HEIGHT;
+        // The height at which the climb and the glide, each at its own angle, just fill the distance: a short hop
+        // flies lower rather than steeper.
+        double fit = (distance + climbRun * from.y + GLIDE_RUN * landing.y) / (climbRun + GLIDE_RUN);
+        double cruise = Math.max(low, Math.min(fit, high));
+        FlightPlan plan = planRoute(target, from, landing, heading, distance, cruise, climbRun, airborne);
+        // A low hop can be blocked where the full cruising height is clear.
+        if (plan == null && cruise < high)
+            plan = planRoute(target, from, landing, heading, distance, high, climbRun, airborne);
+        if (plan == null && airborne && clearFlightSegment(from, landing))
+            plan = new FlightPlan(target.toImmutable(), List.of(landing), -1);
+        return plan;
+    }
+
+    @Nullable
+    private FlightPlan planRoute(
+            BlockPos target,
+            Vec3d from,
+            Vec3d landing,
+            Vec3d heading,
+            double distance,
+            double cruise,
+            double climbRun,
+            boolean airborne) {
+        double climbHeight = Math.max(0, cruise - from.y), glideHeight = cruise - landing.y;
+        double climb = climbRun * climbHeight, glide = GLIDE_RUN * glideHeight;
+        // Too short for both at their own angles: both steepen alike.
+        double scale = Math.min(1, distance / Math.max(1.0E-3, climb + glide));
+        climb *= scale;
+        glide *= scale;
+        List<Vec3d> rising = null;
+        for (double run : new double[] {climb, 0}) {
+            List<Vec3d> points = climbCurve(from, heading, run, climbHeight, airborne ? 1 : CLIMB_CURVE);
+            if (clearFlightPath(from, points)) {
+                rising = points;
+                break;
+            }
+            if (run == 0) return null;
+        }
+        List<Vec3d> falling = null;
+        double tried = -1;
+        for (double run : new double[] {glide, Math.min(glide, STEEP_RUN * glideHeight), 0}) {
+            if (run == tried) continue;
+            tried = run;
+            List<Vec3d> points = glideCurve(landing, heading, run, glideHeight);
+            if (clearFlightPath(points.getFirst(), points.subList(1, points.size()))) {
+                falling = points;
+                break;
+            }
+        }
+        if (falling == null) return null;
+        Vec3d top = rising.isEmpty() ? from : rising.getLast();
+        if (!clearFlightSegment(top, falling.getFirst())) return null;
+        List<Vec3d> path = new ArrayList<>(rising);
+        path.addAll(falling);
+        return new FlightPlan(target.toImmutable(), List.copyOf(path), rising.size());
+    }
+
+    /**
+     * Waypoints climbing {@code height} over {@code run} along {@code heading}. A curve below 1 makes the first
+     * stride the steepest, as the legs push off, and levels out towards the top. A run of 0 climbs straight up.
+     */
+    private static List<Vec3d> climbCurve(Vec3d from, Vec3d heading, double run, double height, double curve) {
+        List<Vec3d> points = new ArrayList<>();
+        if (height < 1.0E-3) return points;
+        int steps = Math.max(1, (int) Math.ceil(run / WAYPOINT_SPACING));
+        for (int i = 1; i <= steps; i++) {
+            double t = (double) i / steps;
+            points.add(from.add(heading.multiply(run * t)).add(0, height * Math.pow(t, curve), 0));
+        }
+        return points;
+    }
+
+    /**
+     * Waypoints gliding down {@code height} over {@code run} onto {@code landing}, arriving along {@code heading};
+     * the first is the top of the glide. The glide steepens towards the end, so the bird drops the last stretch
+     * almost vertically. A run of 0 drops straight down.
+     */
+    private static List<Vec3d> glideCurve(Vec3d landing, Vec3d heading, double run, double height) {
+        List<Vec3d> points = new ArrayList<>();
+        int steps = Math.max(1, (int) Math.ceil(run / WAYPOINT_SPACING));
+        for (int i = 0; i <= steps; i++) {
+            double t = 1 - (double) i / steps;
+            points.add(landing.subtract(heading.multiply(run * t)).add(0, height * Math.pow(t, GLIDE_CURVE), 0));
+        }
+        return points;
     }
 
     /** Request a checked flight, used by family returns as well as normal relocation. */
@@ -1089,7 +1197,44 @@ public final class HeronEntity extends PathAwareEntity {
         return null;
     }
 
-    private record FlightPlan(BlockPos target, Vec3d rise, Vec3d across, Vec3d landing) {}
+    /**
+     * A checked flight: waypoints ending on the landing point. Those before {@code descent} climb; the one at
+     * {@code descent} is the top of the glide, reached at cruising speed; the rest glide in to land.
+     */
+    private record FlightPlan(BlockPos target, List<Vec3d> path, int descent) {
+        Vec3d landing() {
+            return path.getLast();
+        }
+    }
+
+    /** Cruising height above the higher of take-off and landing. */
+    private static final double CRUISE_HEIGHT = 2.4;
+
+    /** The least a short hop climbs above the higher of take-off and landing. */
+    private static final double HOP_HEIGHT = 1.2;
+
+    /**
+     * Take-off: horizontal run per block climbed, and the curve of the climb. The first stride is steep, the rest
+     * flattens to about 20 degrees at cruising height; on average about 32 degrees.
+     */
+    private static final double CLIMB_RUN = 1.6, CLIMB_CURVE = .6;
+
+    /** An airborne bird climbs, if it has to, in a straight line of about 35 degrees. */
+    private static final double AIRBORNE_CLIMB_RUN = 1.4;
+
+    /**
+     * Glide in: horizontal run per block of descent for the usual glide (about 34 degrees on average) and the steep
+     * drop into a tight spot (about 59). GLIDE_CURVE steepens the end of each, where the bird flares and drops.
+     */
+    private static final double GLIDE_RUN = 1.5, STEEP_RUN = .6, GLIDE_CURVE = .7;
+
+    private static final double WAYPOINT_SPACING = .5;
+
+    /**
+     * The bird steers for the first waypoint at least this far ahead (squared), which rounds the path's corners. No
+     * further than the old take-off corner was cut, so a straight climb out of a tight spot still clears its edge.
+     */
+    private static final double PURSUIT_SQUARED = .12;
 
     /**
      * Landing starts this far (squared, in blocks) from the landing point. The braking descent below then
@@ -1115,10 +1260,74 @@ public final class HeronEntity extends PathAwareEntity {
         return getFishingPhase() == LANDING && getPhaseTicks(0) >= LANDING_TICKS;
     }
 
+    /** Flies a FlightPlan from waypoint to waypoint, ending with a braking glide that lands halfway through LANDING. */
+    private final class FlightPath {
+        private final FlightPlan plan;
+        private int waypoint, landedTicks;
+        private boolean landed;
+
+        FlightPath(FlightPlan plan) {
+            this.plan = plan;
+        }
+
+        /** True once the bird has landed and the landing animation is over. */
+        boolean landed() {
+            return landed;
+        }
+
+        /**
+         * One tick of flight. Returns true when the flight is over: landed (see {@link #landed()}), or blocked,
+         * when the caller ends the flight and the bird drops.
+         */
+        boolean tick(boolean collisionEnds) {
+            List<Vec3d> path = plan.path();
+            int last = path.size() - 1;
+            while (waypoint < last && getPos().squaredDistanceTo(path.get(waypoint)) < PURSUIT_SQUARED) waypoint++;
+            Vec3d target = path.get(waypoint);
+            Vec3d difference = target.subtract(getPos());
+            double toLanding = getPos().distanceTo(plan.landing());
+            if (toLanding * toLanding < LANDING_REACH_SQUARED && getFishingPhase() != LANDING) setPhase(LANDING, false);
+            if (waypoint == last && (landedTicks > 0 || touchedDown(difference))) {
+                // At touchdown the bird is within .02 of the landing point, which floats .025 above the block:
+                // close that gap and step down onto the block, so the feet stand on it and nothing drops later.
+                boolean settle = landedTicks == 0 && !isOnGround();
+                setVelocity(settle ? difference.add(0, -.05, 0) : Vec3d.ZERO);
+                landed = ++landedTicks >= LANDING_TICKS || landingAnimationDone();
+                return landed;
+            }
+            double speed =
+                    waypoint < plan.descent() ? .21 : waypoint == plan.descent() ? .26 : brakingSpeed(.16, toLanding);
+            Vec3d desired = difference.lengthSquared() < 1.0E-4
+                    ? Vec3d.ZERO
+                    : difference.normalize().multiply(Math.min(speed, difference.length()));
+            Vec3d velocity = getVelocity().lerp(desired, .35);
+            if (waypoint == last) velocity = stopAt(velocity, difference);
+            if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && collisionEnds)
+                return true;
+            setVelocity(velocity);
+            turnTowards(velocity.x, velocity.z, 12);
+            getLookControl().lookAt(target.x, target.y + getStandingEyeHeight(), target.z, 10, 8);
+            return false;
+        }
+    }
+
+    private void turnTowards(double dx, double dz, float maxStep) {
+        if (dx * dx + dz * dz <= 1.0E-4) return;
+        float yaw = (float) (Math.atan2(-dx, dz) * 180 / Math.PI);
+        setYaw(MathHelper.stepUnwrappedAngleTowards(getYaw(), yaw, maxStep));
+        setBodyYaw(getYaw());
+        setHeadYaw(getYaw());
+    }
+
     @Nullable
     private BlockPos approachNest(BlockPos nest) {
-        BlockPos best = null;
-        double distance = Double.MAX_VALUE;
+        List<BlockPos> banks = nestBanks(nest);
+        return banks.isEmpty() ? null : banks.getFirst();
+    }
+
+    /** Safe dry bank cells within four blocks of a nest, nearest the bird first. */
+    private List<BlockPos> nestBanks(BlockPos nest) {
+        List<BlockPos> banks = new ArrayList<>();
         // Nests can sit four blocks back from water. Adults care for those
         // nests from the nearest safe bank; their normal walking stays on shore.
         for (int dx = -4; dx <= 4; dx++)
@@ -1127,15 +1336,12 @@ public final class HeronEntity extends PathAwareEntity {
                 if (dx == 0 && dz == 0) continue;
                 for (int dy = -1; dy <= 1; dy++) {
                     BlockPos p = nest.add(dx, dy, dz);
-                    if (!landingCell(p) || HeronHabitat.isWater(getWorld(), p)) continue;
-                    double d = p.toCenterPos().squaredDistanceTo(getPos());
-                    if (d < distance) {
-                        best = p;
-                        distance = d;
-                    }
+                    if (landingCell(p) && !HeronHabitat.isWater(getWorld(), p)) banks.add(p);
                 }
             }
-        return best;
+        // Stable: of equally near banks, the first found is still chosen.
+        banks.sort(Comparator.comparingDouble(p -> p.toCenterPos().squaredDistanceTo(getPos())));
+        return banks;
     }
 
     @Nullable
@@ -1165,9 +1371,8 @@ public final class HeronEntity extends PathAwareEntity {
 
     private final class FlightGoal extends Goal {
         private FlightPlan plan;
+        private FlightPath flight;
         private int ticks;
-        private int stage;
-        private int landedTicks;
         private boolean finished;
 
         FlightGoal() {
@@ -1209,8 +1414,9 @@ public final class HeronEntity extends PathAwareEntity {
 
         @Override
         public void start() {
-            ticks = stage = landedTicks = 0;
+            ticks = 0;
             finished = false;
+            flight = new FlightPath(plan);
             flightGoalRunning = true;
             getNavigation().stop();
             setVelocity(Vec3d.ZERO);
@@ -1235,49 +1441,15 @@ public final class HeronEntity extends PathAwareEntity {
         public void tick() {
             ticks++;
             fallDistance = 0;
-            // The first power stroke starts from a planted crouch. Let the
-            // synchronized three-tick anticipation finish before real ascent.
-            if (stage == 0 && ticks <= 3) {
+            // The first power stroke starts from a planted crouch. Let the synchronized three-tick anticipation
+            // finish before the leap, turning in it to face the way the bird will go.
+            if (ticks <= 3) {
                 setVelocity(Vec3d.ZERO);
+                turnTowards(plan.landing().x - getX(), plan.landing().z - getZ(), 45);
                 return;
             }
-            Vec3d target = stage == 0 ? plan.rise() : stage == 1 ? plan.across() : plan.landing();
-            Vec3d difference = target.subtract(getPos());
-            if (stage == 0 && difference.lengthSquared() < .12 && ticks >= TAKEOFF_TICKS) {
-                stage = 1;
-                setPhase(FLYING, false);
-                target = plan.across();
-                difference = target.subtract(getPos());
-            } else if (stage == 1 && difference.lengthSquared() < .35) {
-                stage = 2;
-                target = plan.landing();
-                difference = target.subtract(getPos());
-            }
-            if (stage == 2 && difference.lengthSquared() < LANDING_REACH_SQUARED && getFishingPhase() != LANDING)
-                setPhase(LANDING, false);
-            if (stage == 2 && (landedTicks > 0 || touchedDown(difference))) {
-                setVelocity(Vec3d.ZERO);
-                if (++landedTicks >= LANDING_TICKS || landingAnimationDone()) finished = true;
-                return;
-            }
-            double speed = stage == 0 ? .21 : stage == 1 ? .26 : brakingSpeed(.16, difference.length());
-            Vec3d desired = difference.lengthSquared() < .0001
-                    ? Vec3d.ZERO
-                    : difference.normalize().multiply(Math.min(speed, difference.length()));
-            Vec3d velocity = getVelocity().lerp(desired, .35);
-            if (stage == 2) velocity = stopAt(velocity, difference);
-            if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && ticks > 4) {
-                finished = true;
-                return;
-            }
-            setVelocity(velocity);
-            if (velocity.horizontalLengthSquared() > .0001) {
-                float yaw = (float) (Math.atan2(-velocity.x, velocity.z) * 180 / Math.PI);
-                setYaw(MathHelper.stepUnwrappedAngleTowards(getYaw(), yaw, 12));
-                setBodyYaw(getYaw());
-                setHeadYaw(getYaw());
-            }
-            getLookControl().lookAt(target.x, target.y + getStandingEyeHeight(), target.z, 10, 8);
+            if (getFishingPhase() == TAKEOFF && ticks >= TAKEOFF_TICKS) setPhase(FLYING, false);
+            finished = flight.tick(ticks > 4);
         }
 
         @Override
@@ -1320,25 +1492,32 @@ public final class HeronEntity extends PathAwareEntity {
                     Comparator.comparingDouble((BlockPos p) -> p.toCenterPos().squaredDistanceTo(damageThreat))
                             .reversed());
         for (BlockPos p : candidates) {
-            double height = Math.max(getY(), p.getY()) + 2.4;
-            Vec3d rise = new Vec3d(getX(), height, getZ());
-            Vec3d across = new Vec3d(p.getX() + .5, height, p.getZ() + .5);
-            Vec3d land = new Vec3d(p.getX() + .5, p.getY() + .025, p.getZ() + .5);
-            if (clearFlightSegment(getPos(), rise)
-                    && clearFlightSegment(rise, across)
-                    && clearFlightSegment(across, land)) return new FlightPlan(p, rise, across, land);
+            FlightPlan plan = planRoute(p, landingPoint(p), false);
+            if (plan != null) return plan;
         }
         return null;
     }
 
-    /** Parents make real, collision-checked warning swoops and pecks close to their damaged nest. */
+    /**
+     * Parents make real, collision-checked warning swoops and pecks close to their damaged nest. A parent still in the
+     * air when the defence ends flies back and lands on a bank beside the nest.
+     */
     private final class NestDefenceGoal extends Goal {
         @Nullable
         private PlayerEntity player;
 
+        /** The defended nest, kept for the flight home after the defence (and defendedNest) has ended. */
+        @Nullable
+        private BlockPos home;
+
+        @Nullable
+        private FlightPath homeward;
+
         private int ticks;
+        private int homewardTicks;
         private int nextPeck;
         private boolean aerial;
+        private boolean finished;
 
         NestDefenceGoal() {
             setControls(EnumSet.of(Control.MOVE, Control.LOOK, Control.JUMP));
@@ -1362,7 +1541,28 @@ public final class HeronEntity extends PathAwareEntity {
 
         @Override
         public boolean shouldContinue() {
-            return ticks < 600 && canDefend();
+            if (homeward != null)
+                return !finished && homewardTicks < 240 && isAlive() && isFlying() && !hasVehicle() && flightEnabled();
+            if (ticks < 600 && canDefend()) return true;
+            // The defence is over. Rather than drop from the air, land beside the nest; with no clear way down to
+            // any bank there, stop and drop as before.
+            if (!isFlying() || !isAlive() || hasVehicle() || !flightEnabled() || home == null) return false;
+            FlightPlan plan = planLandingNear(home);
+            if (plan == null) return false;
+            homeward = new FlightPath(plan);
+            homewardTicks = 0;
+            return true;
+        }
+
+        /** A checked flight down to the reachable bank beside the nest that is nearest the bird. */
+        @Nullable
+        private FlightPlan planLandingNear(BlockPos nest) {
+            List<BlockPos> banks = nestBanks(nest);
+            for (int i = 0; i < Math.min(6, banks.size()); i++) {
+                FlightPlan plan = planRoute(banks.get(i), landingPoint(banks.get(i)), true);
+                if (plan != null) return plan;
+            }
+            return null;
         }
 
         private boolean canDefend() {
@@ -1380,6 +1580,9 @@ public final class HeronEntity extends PathAwareEntity {
         @Override
         public void start() {
             ticks = nextPeck = 0;
+            home = defendedNest;
+            homeward = null;
+            finished = false;
             getNavigation().stop();
             setPhase(IDLE, false);
             aerial = flightEnabled() && clearFlightSegment(getPos(), getPos().add(0, 1.3, 0));
@@ -1399,6 +1602,13 @@ public final class HeronEntity extends PathAwareEntity {
         public void tick() {
             ticks++;
             fallDistance = 0;
+            if (homeward != null) {
+                homewardTicks++;
+                if (getFishingPhase() == TAKEOFF && ticks >= TAKEOFF_TICKS) setPhase(FLYING, false);
+                finished = homeward.tick(true);
+                return;
+            }
+            if (defendedNest != null) home = defendedNest;
             if (player == null) return;
             getLookControl().lookAt(player, 25, 20);
             if (aerial) {
@@ -1443,15 +1653,20 @@ public final class HeronEntity extends PathAwareEntity {
             setPhase(IDLE, false);
             setTarget(null);
             nextRoutineAge = age + 20;
+            homeward = null;
         }
     }
 
     /** Follows the connected-water route rather than flying straight across bends or dry land. */
     private final class MigrationGoal extends Goal {
+        private static final double HEIGHT = 3.2;
         private HeronPopulation.Route route;
-        private int ticks, waypoint, stage, landed;
+        private int ticks, waypoint, stage, climbWaypoint, cruiseFrom;
         private boolean finished, success, walking;
-        private Vec3d rise;
+        private List<Vec3d> climb;
+
+        @Nullable
+        private FlightPath glide;
 
         @Nullable
         private Path groundPath;
@@ -1472,8 +1687,7 @@ public final class HeronEntity extends PathAwareEntity {
                     || age < forcedFleeUntil) return false;
             route = migrationRoute;
             groundPath = null;
-            rise = getPos().add(0, 3.2, 0);
-            walking = !flightEnabled() || !clearFlightSegment(getPos(), rise);
+            walking = !flightEnabled() || !planClimb();
             if (walking) {
                 groundPath = getNavigation().findPathTo(route.landing(), 0);
                 if (navigationDeferred()) return false;
@@ -1500,9 +1714,36 @@ public final class HeronEntity extends PathAwareEntity {
             return true;
         }
 
+        /**
+         * Leap and climb at an angle to cruising height over a point of the route far enough ahead for the whole
+         * climb, skipping the route before it; straight up where that is blocked.
+         */
+        private boolean planClimb() {
+            Vec3d from = getPos();
+            List<BlockPos> water = route.water();
+            int ahead = 0;
+            while (ahead < water.size() - 1
+                    && cruisePoint(water.get(ahead)).subtract(from).horizontalLength() < CLIMB_RUN * HEIGHT) ahead++;
+            Vec3d top = cruisePoint(water.get(ahead));
+            Vec3d run = top.subtract(from).multiply(1, 0, 1);
+            if (top.y - from.y > 1 && run.horizontalLength() > 1) {
+                climb = climbCurve(from, run.normalize(), run.horizontalLength(), top.y - from.y, CLIMB_CURVE);
+                cruiseFrom = ahead + 1;
+                if (clearFlightPath(from, climb)) return true;
+            }
+            climb = List.of(from.add(0, HEIGHT, 0));
+            cruiseFrom = 0;
+            return clearFlightPath(from, climb);
+        }
+
+        private static Vec3d cruisePoint(BlockPos water) {
+            return new Vec3d(water.getX() + .5, water.getY() + HEIGHT, water.getZ() + .5);
+        }
+
         @Override
         public void start() {
-            ticks = waypoint = stage = landed = 0;
+            ticks = waypoint = stage = climbWaypoint = 0;
+            glide = null;
             finished = success = false;
             lastProgress = getPos();
             getNavigation().stop();
@@ -1557,11 +1798,25 @@ public final class HeronEntity extends PathAwareEntity {
                 }
                 return;
             }
-            if (stage == 0 && ticks <= 3) return;
-            Vec3d target = rise;
-            if (stage == 0 && ticks >= TAKEOFF_TICKS && getPos().squaredDistanceTo(rise) < .15) {
-                stage = 1;
-                setPhase(FLYING, false);
+            if (stage == 0 && ticks <= 3) {
+                // The take-off crouch, turning to face the way the climb goes.
+                turnTowards(climb.getLast().x - getX(), climb.getLast().z - getZ(), 45);
+                return;
+            }
+            if (getFishingPhase() == TAKEOFF && ticks >= TAKEOFF_TICKS) setPhase(FLYING, false);
+            if (stage == 2) {
+                tickGlide();
+                return;
+            }
+            Vec3d target = null;
+            if (stage == 0) {
+                while (climbWaypoint < climb.size()
+                        && getPos().squaredDistanceTo(climb.get(climbWaypoint)) < PURSUIT_SQUARED) climbWaypoint++;
+                if (climbWaypoint < climb.size()) target = climb.get(climbWaypoint);
+                else {
+                    stage = 1;
+                    waypoint = cruiseFrom;
+                }
             }
             if (stage == 1) {
                 BlockPos point =
@@ -1574,42 +1829,36 @@ public final class HeronEntity extends PathAwareEntity {
                     abort();
                     return;
                 }
-                target = new Vec3d(point.getX() + .5, point.getY() + 3.2, point.getZ() + .5);
+                target = cruisePoint(point);
                 if (getPos().squaredDistanceTo(target) < .25) {
-                    if (++waypoint >= route.water().size()) {
-                        if (!(getWorld() instanceof ServerWorld server)
-                                || !landingCell(route.landing())
-                                || !HeronPopulation.freeDestination(server, route.landing(), HeronEntity.this)) {
+                    boolean end = ++waypoint >= route.water().size();
+                    Vec3d landing = landingPoint(route.landing());
+                    // Glide in once the landing is within a glide's reach, or at the latest from the end of the route.
+                    if (end || landing.subtract(getPos()).horizontalLength() <= GLIDE_RUN * (getY() - landing.y)) {
+                        FlightPlan plan = getWorld() instanceof ServerWorld server
+                                        && landingCell(route.landing())
+                                        && HeronPopulation.freeDestination(server, route.landing(), HeronEntity.this)
+                                ? planRoute(route.landing(), landing, true)
+                                : null;
+                        if (plan != null) {
+                            stage = 2;
+                            glide = new FlightPath(plan);
+                            tickGlide();
+                            return;
+                        }
+                        if (end) {
                             abort();
                             return;
                         }
-                        stage = 2;
                     }
-                }
-            }
-            if (stage == 2) {
-                target = new Vec3d(
-                        route.landing().getX() + .5,
-                        route.landing().getY() + .025,
-                        route.landing().getZ() + .5);
-                if (getPos().squaredDistanceTo(target) < LANDING_REACH_SQUARED && getFishingPhase() != LANDING)
-                    setPhase(LANDING, false);
-                if (landed > 0 || touchedDown(target.subtract(getPos()))) {
-                    setVelocity(Vec3d.ZERO);
-                    if (++landed >= LANDING_TICKS || landingAnimationDone()) {
-                        success = true;
-                        finished = true;
-                    }
-                    return;
                 }
             }
             Vec3d delta = target.subtract(getPos());
-            double speed = stage == 0 ? .21 : stage == 1 ? .30 : brakingSpeed(.15, delta.length());
+            double speed = stage == 0 ? .21 : .30;
             Vec3d desired = delta.lengthSquared() < .0001
                     ? Vec3d.ZERO
                     : delta.normalize().multiply(Math.min(speed, delta.length()));
             Vec3d velocity = getVelocity().lerp(desired, .45);
-            if (stage == 2) velocity = stopAt(velocity, delta);
             if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && ticks > 4) {
                 abort();
                 return;
@@ -1621,6 +1870,12 @@ public final class HeronEntity extends PathAwareEntity {
                 setBodyYaw(getYaw());
                 setHeadYaw(getYaw());
             }
+        }
+
+        private void tickGlide() {
+            if (!glide.tick(ticks > 4)) return;
+            if (glide.landed()) success = finished = true;
+            else abort();
         }
 
         private void abort() {
@@ -1657,8 +1912,10 @@ public final class HeronEntity extends PathAwareEntity {
      */
     private final class DepartureGoal extends Goal {
         private static final int FLIGHT_TICKS = 200;
-        private int ticks;
-        private Vec3d rise, heading;
+        private static final double CLIMB = 3.2;
+        private int ticks, waypoint;
+        private List<Vec3d> climb;
+        private Vec3d heading;
 
         DepartureGoal() {
             setControls(EnumSet.of(Control.MOVE, Control.LOOK, Control.JUMP));
@@ -1674,7 +1931,7 @@ public final class HeronEntity extends PathAwareEntity {
                     || isDefendingNest()
                     || age < forcedFleeUntil
                     || !(isOnGround() || isTouchingWater())) return false;
-            rise = getPos().add(0, 3.2, 0);
+            Vec3d rise = getPos().add(0, CLIMB, 0);
             if (!clearFlightSegment(getPos(), rise)) return false;
             // Away from whoever is watching, or any way at all.
             PlayerEntity watcher = getWorld().getClosestPlayer(HeronEntity.this, 64);
@@ -1683,12 +1940,15 @@ public final class HeronEntity extends PathAwareEntity {
                     : getPos().subtract(watcher.getPos()).multiply(1, 0, 1);
             if (away.lengthSquared() < .01) away = Vec3d.fromPolar(0, random.nextFloat() * 360);
             heading = away.normalize();
+            // Leap forward and climb away at an angle; straight up where that is blocked.
+            climb = climbCurve(getPos(), heading, CLIMB_RUN * CLIMB, CLIMB, CLIMB_CURVE);
+            if (!clearFlightPath(getPos(), climb)) climb = List.of(rise);
             return true;
         }
 
         @Override
         public void start() {
-            ticks = 0;
+            ticks = waypoint = 0;
             getNavigation().stop();
             clearHeldFish();
             setVelocity(Vec3d.ZERO);
@@ -1717,16 +1977,19 @@ public final class HeronEntity extends PathAwareEntity {
                 discard();
                 return;
             }
-            Vec3d desired;
-            if (ticks <= TAKEOFF_TICKS) {
-                Vec3d delta = rise.subtract(getPos());
-                desired = delta.lengthSquared() < .0001
-                        ? Vec3d.ZERO
-                        : delta.normalize().multiply(Math.min(.21, delta.length()));
-            } else {
-                if (getFishingPhase() != FLYING) setPhase(FLYING, false);
-                desired = heading.multiply(.32).add(0, .1, 0);
+            if (ticks <= 3) {
+                // The take-off crouch, turning to face away.
+                turnTowards(heading.x, heading.z, 45);
+                return;
             }
+            if (ticks >= TAKEOFF_TICKS && getFishingPhase() != FLYING) setPhase(FLYING, false);
+            while (waypoint < climb.size() && getPos().squaredDistanceTo(climb.get(waypoint)) < PURSUIT_SQUARED)
+                waypoint++;
+            Vec3d desired;
+            if (waypoint < climb.size()) {
+                Vec3d delta = climb.get(waypoint).subtract(getPos());
+                desired = delta.normalize().multiply(Math.min(.21, delta.length()));
+            } else desired = heading.multiply(.32).add(0, .1, 0);
             Vec3d velocity = getVelocity().lerp(desired, .45);
             // Flying on past the edge of the simulated world: the bird has gone, rather than hang there frozen.
             if (getWorld() instanceof ServerWorld server
@@ -1736,8 +1999,8 @@ public final class HeronEntity extends PathAwareEntity {
             }
             if (!clearFlightSegment(getPos(), getPos().add(velocity))) {
                 // Something in the way: climb over it, or wheel round and try another way.
-                Vec3d climb = new Vec3d(0, .2, 0);
-                velocity = clearFlightSegment(getPos(), getPos().add(climb)) ? climb : Vec3d.ZERO;
+                Vec3d up = new Vec3d(0, .2, 0);
+                velocity = clearFlightSegment(getPos(), getPos().add(up)) ? up : Vec3d.ZERO;
                 if (velocity == Vec3d.ZERO) heading = heading.rotateY((float) Math.PI / 2);
             }
             setVelocity(velocity);
