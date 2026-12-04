@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "BS",
-    "B "
+    "SSS",
+    "STS"
   ],
   "key": {
-    "B": {
-      "item": "riversandroots:riverkeeper_boardwalk"
-    },
     "S": {
+      "item": "minecraft:stick"
+    },
+    "T": {
       "item": "minecraft:string"
     }
   },
   "result": {
-    "id": "riversandroots:riverkeeper_boardwalk_corner",
-    "count": 2
+    "id": "riversandroots:riverkeeper_railing",
+    "count": 4
   }
 }

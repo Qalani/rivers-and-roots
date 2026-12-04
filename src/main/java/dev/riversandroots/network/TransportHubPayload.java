@@ -29,7 +29,7 @@ public record TransportHubPayload(
         long routesRevision)
         implements CustomPayload {
     public static final int MAX_LANDINGS = 32,
-            /** Carrier's Huts listed after the landings and depots; they never take part in route planning. */
+            /** Porter Huts listed after the landings and depots; they never take part in route planning. */
             MAX_HUTS = 16,
             MAX_STOPS = MAX_LANDINGS + MAX_HUTS,
             MAX_BOATS = 160,
@@ -37,9 +37,11 @@ public record TransportHubPayload(
             MAX_ROUTE = 641,
             MAX_CANDIDATES = 496,
             MAX_REASONS = 1024,
-            MAX_SAMPLES = 6;
+            MAX_SAMPLES = 6,
+            /** A landing or depot runs one route per berth, up to five; a Porter Hut up to three. */
+            MAX_STOP_ROUTES = 5;
     // Distinct capability: older clients receive update guidance, never a shifted packet layout.
-    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v5"));
+    public static final Id<TransportHubPayload> ID = new Id<>(RiversAndRoots.id("transport_hub_v6"));
 
     public record LandingView(
             BlockPos pos,
@@ -60,9 +62,24 @@ public record TransportHubPayload(
             String returnFilter,
             int kind,
             List<ItemStack> sendSamples,
-            List<ItemStack> returnSamples) {
-        /** River Delivery Landing, Wagon Depot and Carrier's Hut stops; routes only join stops of one kind. */
+            List<ItemStack> returnSamples,
+            int routeIndex,
+            int routeSlots,
+            List<OtherRoute> otherRoutes) {
+        /** River Delivery Landing, Wagon Depot and Porter Hut stops; routes only join stops of one kind. */
         public static final int WATER = 0, LAND = 1, WALK = 2;
+
+        /**
+         * Every field above that describes one route (status, destination, cargo, path) describes {@code routeIndex},
+         * the route this player has picked at this stop. The stop's other linked routes come with just enough to draw
+         * them and to pick them.
+         */
+        public record OtherRoute(int index, BlockPos destination, List<BlockPos> path) {
+            public OtherRoute {
+                destination = destination.toImmutable();
+                path = List.copyOf(path.subList(0, Math.min(MAX_ROUTE, path.size())));
+            }
+        }
 
         public LandingView {
             pos = pos.toImmutable();
@@ -74,6 +91,76 @@ public record TransportHubPayload(
             if (kind < WATER || kind > WALK) throw new IllegalArgumentException("Invalid transport stop kind");
             sendSamples = samples(sendSamples);
             returnSamples = samples(returnSamples);
+            routeSlots = Math.clamp(routeSlots, 1, MAX_STOP_ROUTES);
+            routeIndex = Math.clamp(routeIndex, 0, routeSlots - 1);
+            otherRoutes = List.copyOf(otherRoutes.subList(0, Math.min(MAX_STOP_ROUTES - 1, otherRoutes.size())));
+        }
+
+        /** A stop showing its first route only, as stops were before they had several. */
+        public LandingView(
+                BlockPos pos,
+                UUID generation,
+                String name,
+                int status,
+                int range,
+                int berths,
+                int assigned,
+                boolean worker,
+                boolean paused,
+                boolean canClear,
+                boolean hasDestination,
+                BlockPos destination,
+                String filter,
+                List<BlockPos> route,
+                boolean returnCargoEnabled,
+                String returnFilter,
+                int kind,
+                List<ItemStack> sendSamples,
+                List<ItemStack> returnSamples) {
+            this(
+                    pos,
+                    generation,
+                    name,
+                    status,
+                    range,
+                    berths,
+                    assigned,
+                    worker,
+                    paused,
+                    canClear,
+                    hasDestination,
+                    destination,
+                    filter,
+                    route,
+                    returnCargoEnabled,
+                    returnFilter,
+                    kind,
+                    sendSamples,
+                    returnSamples,
+                    0,
+                    1,
+                    List.of());
+        }
+
+        /** The stop's route going to {@code destination}: the one shown, another, or -1 when none does. */
+        public int routeTo(BlockPos destination) {
+            if (hasDestination && this.destination.equals(destination)) return routeIndex;
+            for (var other : otherRoutes) if (other.destination.equals(destination)) return other.index;
+            return -1;
+        }
+
+        /** The first route slot with no destination, or -1 when every route is in use. */
+        public int freeRoute() {
+            for (int index = 0; index < routeSlots; index++) {
+                if (index == routeIndex ? hasDestination : routeTo(index)) continue;
+                return index;
+            }
+            return -1;
+        }
+
+        private boolean routeTo(int index) {
+            for (var other : otherRoutes) if (other.index == index) return true;
+            return false;
         }
 
         /** A stop with only its cargo descriptions, as older callers and tests build it. */
@@ -439,6 +526,15 @@ public record TransportHubPayload(
                     b.writeVarInt(l.kind);
                     samples(b, l.sendSamples);
                     samples(b, l.returnSamples);
+                    b.writeVarInt(l.routeIndex);
+                    b.writeVarInt(l.routeSlots);
+                    b.writeVarInt(l.otherRoutes.size());
+                    for (var other : l.otherRoutes) {
+                        b.writeVarInt(other.index);
+                        b.writeBlockPos(other.destination);
+                        b.writeBoolean(other.path.size() >= 2);
+                        if (other.path.size() >= 2) path(b, other.path);
+                    }
                 }
                 Map<String, Integer> reasons = new LinkedHashMap<>();
                 for (var v : p.boats)
@@ -506,6 +602,13 @@ public record TransportHubPayload(
                     String returnFilter = b.readString(120);
                     int kind = count(b, LandingView.WALK);
                     List<ItemStack> sendSamples = samples(b), returnSamples = samples(b);
+                    int routeIndex = count(b, MAX_STOP_ROUTES - 1), routeSlots = count(b, MAX_STOP_ROUTES);
+                    List<LandingView.OtherRoute> others = new ArrayList<>();
+                    for (int k = count(b, MAX_STOP_ROUTES - 1); k > 0; k--) {
+                        int index = count(b, MAX_STOP_ROUTES - 1);
+                        BlockPos to = b.readBlockPos();
+                        others.add(new LandingView.OtherRoute(index, to, b.readBoolean() ? path(b) : List.of()));
+                    }
                     landings.add(new LandingView(
                             pos,
                             id,
@@ -525,7 +628,10 @@ public record TransportHubPayload(
                             returnFilter,
                             kind,
                             sendSamples,
-                            returnSamples));
+                            returnSamples,
+                            routeIndex,
+                            routeSlots,
+                            others));
                 }
                 List<String> reasons = new ArrayList<>();
                 for (int n = count(b, MAX_REASONS); n > 0; n--) reasons.add(b.readString(120));

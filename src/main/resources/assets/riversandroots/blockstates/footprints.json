@@ -1,0 +1,156 @@
+{
+  "variants": {
+    "trend=north_south,wear=1": [
+      {
+        "model": "riversandroots:block/footprints_straight_1"
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_1",
+        "y": 180
+      }
+    ],
+    "trend=east_west,wear=1": [
+      {
+        "model": "riversandroots:block/footprints_straight_1",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_1",
+        "y": 270
+      }
+    ],
+    "trend=northwest,wear=1": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_1"
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_1",
+        "y": 180
+      }
+    ],
+    "trend=northeast,wear=1": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_1",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_1",
+        "y": 270
+      }
+    ],
+    "trend=north_south,wear=2": [
+      {
+        "model": "riversandroots:block/footprints_straight_2"
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_2",
+        "y": 180
+      }
+    ],
+    "trend=east_west,wear=2": [
+      {
+        "model": "riversandroots:block/footprints_straight_2",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_2",
+        "y": 270
+      }
+    ],
+    "trend=northwest,wear=2": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_2"
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_2",
+        "y": 180
+      }
+    ],
+    "trend=northeast,wear=2": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_2",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_2",
+        "y": 270
+      }
+    ],
+    "trend=north_south,wear=3": [
+      {
+        "model": "riversandroots:block/footprints_straight_3"
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_3",
+        "y": 180
+      }
+    ],
+    "trend=east_west,wear=3": [
+      {
+        "model": "riversandroots:block/footprints_straight_3",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_3",
+        "y": 270
+      }
+    ],
+    "trend=northwest,wear=3": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_3"
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_3",
+        "y": 180
+      }
+    ],
+    "trend=northeast,wear=3": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_3",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_3",
+        "y": 270
+      }
+    ],
+    "trend=north_south,wear=4": [
+      {
+        "model": "riversandroots:block/footprints_straight_4"
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_4",
+        "y": 180
+      }
+    ],
+    "trend=east_west,wear=4": [
+      {
+        "model": "riversandroots:block/footprints_straight_4",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_straight_4",
+        "y": 270
+      }
+    ],
+    "trend=northwest,wear=4": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_4"
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_4",
+        "y": 180
+      }
+    ],
+    "trend=northeast,wear=4": [
+      {
+        "model": "riversandroots:block/footprints_diagonal_4",
+        "y": 90
+      },
+      {
+        "model": "riversandroots:block/footprints_diagonal_4",
+        "y": 270
+      }
+    ]
+  }
+}

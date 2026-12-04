@@ -53,7 +53,7 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private static final TrackedData<Boolean> HANDOVER_GIVING =
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-    /** Set for a Carrier's Hut Cogling, so the client draws its walking carry poses. */
+    /** Set for a Porter Hut Cogling, so the client draws its walking carry poses. */
     private static final TrackedData<Boolean> PORTER =
             DataTracker.registerData(FisheryDockhandEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
@@ -95,6 +95,8 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
 
     @Nullable
     private CarrierPorter porter;
+
+    private final PathWear.Tracker wear = new PathWear.Tracker();
 
     public FisheryDockhandEntity(EntityType<? extends PathAwareEntity> type, World world) {
         super(type, world);
@@ -267,18 +269,18 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         return deliveryWorker;
     }
 
-    /** True for a Carrier's Hut Cogling, on both sides. */
+    /** True for a Porter Hut Cogling, on both sides. */
     public boolean isPorter() {
         return dataTracker.get(PORTER);
     }
 
-    /** The server-side trip of a Carrier's Hut Cogling, or null for any other Cogling. */
+    /** The server-side trip of a Porter Hut Cogling, or null for any other Cogling. */
     @Nullable
     public CarrierPorter porter() {
         return porter;
     }
 
-    /** Binds a newly hired Carrier's Hut Cogling and stands it on the doorstep. */
+    /** Binds a newly hired Porter Hut Cogling and stands it on the doorstep. */
     public void bindPorter(BlockPos hut, UUID generation, int slot, Vec3d home) {
         owner = hut.toImmutable();
         fleet = generation;
@@ -693,6 +695,21 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
                         FisheryCrewAudio.variation(getUuid(), time, 25) / 24.0,
                         0,
                         0);
+            if (moment.fidget() == FisheryIdleAnimation.SNEEZE
+                    && elapsed == FisheryIdleAnimation.SNEEZE_TICK
+                    && !isInvisible()) {
+                // Atchoo: a little puff of dust in front of the copper face.
+                double fx = -Math.sin(Math.toRadians(getYaw())), fz = Math.cos(Math.toRadians(getYaw()));
+                for (int i = 0; i < 3; i++)
+                    world.addParticle(
+                            ParticleTypes.CLOUD,
+                            getX() + fx * .18,
+                            getY() + .42,
+                            getZ() + fz * .18,
+                            fx * .03 + (i - 1) * .008,
+                            .006,
+                            fz * .03 + (i - 1) * .008);
+            }
         } else social.audio().idleGesture(FisheryIdleAnimation.cue(moment.fidget(), moment.variant(), elapsed));
     }
 
@@ -704,6 +721,9 @@ public final class FisheryDockhandEntity extends PathAwareEntity {
         }
         missingOwnerTicks = 0;
         porter.tick(world, this, hut);
+        // Out on a trip, a porter's feet wear footprints into the footpath; doorstep shuffling does not count.
+        if (porter.atHome()) wear.reset();
+        else wear.moved(world, getPos(), .05, PathWearBlock.Kind.FOOTPRINTS);
         social.audio().idle(activity() == IDLE && !hasCargo() && !social.active() && hurtTime == 0);
     }
 

@@ -1,0 +1,40 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "riversandroots:block/riverkeeper_railing_side",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "riversandroots:block/riverkeeper_railing_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "riversandroots:block/riverkeeper_railing_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "riversandroots:block/riverkeeper_railing_side",
+        "y": 270
+      }
+    }
+  ]
+}

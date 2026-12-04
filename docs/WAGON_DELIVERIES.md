@@ -40,6 +40,29 @@ Open country has no banks to contain a search the way a river does. The hub ther
 
 Found roads are cached by the hub. When terrain near a road changes, the hub drives the road again cell by cell and withdraws it if a cell is no longer drivable. A pair with no road is searched again two hundred ticks after the ground around it changes, or at once when you press R. A wagon checks its whole loaded road before each departure. If something is in the way, the trip waits with **Road blocked** and the pair is searched again. A depot whose hub is gone finds its road itself, using the same bounded search.
 
+## The road a wagon drives
+
+The route search works cell by cell, so across open ground its road is a staircase: one block east, one south, one east. A wagon does not drive that staircase. When it sets off, the depot pulls the route taut:
+
+- **Straight where the ground allows.** From each point the road runs straight to the farthest later route cell it can reach, up to 20 cells on. The straight is accepted only if every point along it, at a tenth of a block apart, passes the wagon's own driving check. All four wheels stand on drivable ground, no step between neighbouring points is more than one block, and the ground stays within about one block of the height the route had there. So a shortcut never cuts across a pond corner, through a tree or down a cliff the route went round.
+- **Rounded at each bend.** Each corner becomes a curve, up to 2.5 blocks from the corner on each side. The curve is tightened until it also passes the driving check.
+- **Never worse than the route.** Where no shortcut fits, for example a lane one block wide between trees, the road follows the route's own cells exactly.
+
+The road is saved with the trip, so a wagon stowed while away from players, or a world reloaded mid-trip, drives the same line. The trip's time is measured along this road, so a diagonal journey is also quicker than the staircase. Trips saved by an older build keep the curve they started with.
+
+A wagon also never swings its heading round in a single tick. Turning to face out of a bay on arrival, or round for home, it turns at up to 12° a tick, about 0.75 seconds for a full about-turn. While driving, the road alone steers it.
+
+## Worn roads
+
+Wagons that keep driving the same road wear it into the ground. Each time a working wagon rolls into a new block of grass, dirt, sand, gravel or clay, there is a chance it leaves faint wheel ruts there, or deepens the ruts already there. Ruts deepen through four stages, from a pair of faint lines to deep, dark ruts with raised edges, turned-up stones and a strip of bare soil, with grass hanging on between the wheels. A road driven a few dozen times is fully worn.
+
+- **The ground stays as it is.** Ruts are a thin overlay lying on top, so the grass, sand or gravel shows through and nothing is dug up. Short grass and ferns on the road are flattened; flowers, crops, snow, carpets, slabs and paved or farmed ground are never marked.
+- **Ruts follow the road.** They run the way the wagon was heading, straight or on the diagonal, and once worn they keep their line when another road crosses.
+- **They grow back.** A road no longer used fades one step every quarter of an hour or so while players are nearby, until the grass is whole again. Regular trips easily outpace that.
+- **They never get in the way.** Ruts have no collision, give way to any block you build there, vanish if the ground under them goes, drop nothing, and can be cleared by hand. Wagons, Coglings and mobs pass over them.
+
+Server owners can switch wear off with `pathWear` in `riversandroots.json`. Which blocks wear is the `riversandroots:wears_into_path` block tag, so a datapack can change it.
+
 ## Hitching Posts
 
 The **depot itself is the central bay**. Hitching Posts add side bays exactly like Fishery Docks beside a landing:
@@ -54,7 +77,7 @@ The **depot itself is the central bay**. Hitching Posts add side bays exactly li
 | Cargo Store | `(0, 0, 1)` |
 | Loading Crane | `(0, 1, 1)` |
 
-Posts must face the same way as the depot, and an outer post needs the inner one. Each connected post adds one bay, for five in all. Each bay needs drivable ground in front of it. Right-click a post to check it is connected. The depot worker walks across the posts' decks to reach wagons in side bays.
+Posts must face the same way as the depot, and an outer post needs the inner one. Each connected post adds one bay, for five in all, and **opens one more route**: a depot with two posts can send wagons to three different depots, each route with its own samples and switches. The depot menu's **Route ▸** button and the hub's route button pick which one you are editing, exactly as for [landings with docks](RIVER_DELIVERIES.md#several-routes-from-one-landing). Each bay needs drivable ground in front of it. Right-click a post to check it is connected. The depot worker walks across the posts' decks to reach wagons in side bays.
 
 ## Turning a depot
 

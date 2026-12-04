@@ -41,6 +41,8 @@ import net.minecraft.client.render.entity.model.EntityModelLayer;
 public final class RiversAndRootsClient implements ClientModInitializer {
     public static final EntityModelLayer HERON_LAYER = new EntityModelLayer(RiversAndRoots.id("heron"), "main");
     public static final EntityModelLayer BEAVER_LAYER = new EntityModelLayer(RiversAndRoots.id("beaver"), "main");
+    public static final EntityModelLayer WHITE_TAILED_EAGLE_LAYER =
+            new EntityModelLayer(RiversAndRoots.id("white_tailed_eagle"), "main");
     public static final EntityModelLayer WATER_VOLE_LAYER =
             new EntityModelLayer(RiversAndRoots.id("water_vole"), "main");
 
@@ -78,6 +80,11 @@ public final class RiversAndRootsClient implements ClientModInitializer {
         SurveyTaskTracker.initialize();
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REED_BED, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(WetlandContent.RUSHES, RenderLayer.getCutout());
+        // Worn marks are see-through shading over the ground, so grass, sand or gravel shows through.
+        BlockRenderLayerMap.INSTANCE.putBlocks(
+                RenderLayer.getTranslucent(),
+                dev.riversandroots.fishery.PathWear.RUTS,
+                dev.riversandroots.fishery.PathWear.FOOTPRINTS);
         BlockRenderLayerMap.INSTANCE.putBlock(WetlandContent.MARSH_IRIS, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(RestorationContent.RIVER_SURVEY_TABLE, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(RestorationContent.BRUSHWOOD_BUNDLE, RenderLayer.getCutout());
@@ -87,6 +94,10 @@ public final class RiversAndRootsClient implements ClientModInitializer {
                 dev.riversandroots.riverkeeper.RiverkeeperBuildings.LANTERN, RenderLayer.getCutout());
         EntityModelLayerRegistry.registerModelLayer(HERON_LAYER, HeronEntityModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.HERON, HeronEntityRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(
+                WHITE_TAILED_EAGLE_LAYER, dev.riversandroots.client.model.WhiteTailedEagleModelData::create);
+        EntityRendererRegistry.register(
+                ModEntities.WHITE_TAILED_EAGLE, dev.riversandroots.client.render.WhiteTailedEagleEntityRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(BEAVER_LAYER, BeaverEntityModel::getTexturedModelData);
         EntityRendererRegistry.register(BeaverContent.BEAVER, BeaverEntityRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(

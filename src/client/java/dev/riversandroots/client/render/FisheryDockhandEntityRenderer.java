@@ -3,16 +3,19 @@ package dev.riversandroots.client.render;
 import dev.riversandroots.client.model.FisheryDockhandModels;
 import dev.riversandroots.client.model.FisheryModels;
 import dev.riversandroots.fishery.CarrierPose;
+import dev.riversandroots.fishery.FisheryContactGeometry;
 import dev.riversandroots.fishery.FisheryDockhandEntity;
 import dev.riversandroots.fishery.FisheryHandoverGeometry;
 import dev.riversandroots.fishery.FisheryIdleAnimation;
 import dev.riversandroots.fishery.FisherySocialAnimation;
+import dev.riversandroots.fishery.FisherySocialState;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.texture.SpriteAtlasTexture;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
@@ -59,9 +62,11 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
             float lift = social.heightPixels() + idle.heightPixels() * k;
             boolean folded = idle.folded() && k > .9F;
             var handover = FisherySocialRender.handover(worker, delta);
-            // A Carrier's Hut Cogling walks with its load in one of its carrying poses instead of at arm's length.
+            // A Porter Hut Cogling walks with its load in one of its carrying poses instead of at arm's length,
+            // and keeps it there through a wave or a squabble; only passing the load over holds it out in front.
             ItemStack load = worker.carriedStack();
-            CarrierPose carry = handover == null && worker.isPorter() && !worker.socialActive()
+            boolean passing = worker.socialActive() && worker.socialType() == FisherySocialState.PASS_LOAD;
+            CarrierPose carry = handover == null && worker.isPorter() && !passing
                     ? CarrierPose.of(load, worker.getCrewPersonality(), worker.getUuid())
                     : null;
             CarrierPoseRender.Frame carryFrame = carry == null ? null : CarrierPoseRender.frame(carry, age, step);
@@ -70,7 +75,16 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                 bodyRoll += carryFrame.bodyRoll();
             }
             Vec3d position = FisherySocialRender.position(worker, delta);
-            Vec3d bodyShift = handover == null ? Vec3d.ZERO : handover.frame().workerShift();
+            // Hugs, high fives, handshakes and passing a load: hands meet the partner's, not thin air.
+            Entity partner = worker.socialActive() && social.contact() > .001F
+                    ? worker.getWorld().getEntityById(worker.socialPartnerId())
+                    : null;
+            var touch = partner instanceof FisheryDockhandEntity mate
+                    ? FisheryContactGeometry.of(
+                            worker.socialType(), social, position, FisherySocialRender.position(mate, delta))
+                    : null;
+            Vec3d bodyShift =
+                    handover != null ? handover.frame().workerShift() : touch != null ? touch.shift() : Vec3d.ZERO;
             Matrix4f root =
                     new Matrix4f().rotateY((float) Math.toRadians(baseHeading)).translate(0, Math.abs(step) * .008F, 0);
             Vec3d shift = FisherySocialRender.localPoint(
@@ -85,7 +99,10 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
             Vec3d heldWorld = handover != null
                     ? handover.frame().fish()
                     : worker.hasCargo() && carry == null
-                            ? FisheryHandoverGeometry.carriedFishPosition(position, baseHeading + turn)
+                            ? passing && touch != null
+                                    ? touch.load(
+                                            FisheryHandoverGeometry.carriedFishPosition(position, baseHeading + turn))
+                                    : FisheryHandoverGeometry.carriedFishPosition(position, baseHeading + turn)
                             : null;
             Vec3d fishLocal =
                     heldWorld == null ? null : FisherySocialRender.localPoint(actor, heldWorld.subtract(position));
@@ -125,10 +142,29 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                     overlay);
             if (carry != null)
                 CarrierPoseRender.load(carry, carryFrame, load, age, matrices, consumers, light, overlay, worker);
+            // A gesture led by a hand that is holding the load is made with the other hand instead.
+            boolean swap = false;
+            if (carry != null && worker.socialActive()) {
+                boolean leadRight = (social.contactHands() & FisherySocialAnimation.Pose.RIGHT_HAND) != 0
+                        || Math.abs(social.rightArmPitch()) >= Math.abs(social.leftArmPitch());
+                swap = leadRight ? carry.rightBusy() && !carry.leftBusy() : carry.leftBusy() && !carry.rightBusy();
+            }
             if (carry != null)
                 for (int side : new int[] {-1, 1}) {
                     var arm = side < 0 ? carryFrame.left() : carryFrame.right();
+                    boolean busy = side < 0 ? carry.leftBusy() : carry.rightBusy();
                     Vec3d hand = arm.hand();
+                    float pitch = arm.pitch(), roll = arm.roll(), reachTo = hand == null ? 0 : 1;
+                    Vec3d target = hand == null ? null : hand.subtract(side * .065, 0, 0);
+                    if (!busy && worker.socialActive()) {
+                        boolean right = swap ? side < 0 : side > 0;
+                        pitch = right ? social.rightArmPitch() : social.leftArmPitch();
+                        roll = right ? social.rightArmRoll() : social.leftArmRoll();
+                        if (swap) roll = -roll;
+                        Vec3d meet = touch == null ? null : touch.hand(right);
+                        target = meet == null ? null : FisherySocialRender.localPoint(actor, meet.subtract(position));
+                        reachTo = meet == null ? 0 : social.contact();
+                    }
                     FisherySocialRender.arm(
                             matrices,
                             consumers,
@@ -137,10 +173,10 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                             CarrierPoseRender.shoulder(side),
                             1,
                             1,
-                            arm.pitch(),
-                            arm.roll(),
-                            hand == null ? null : hand.subtract(side * .065, 0, 0),
-                            hand == null ? 0 : 1,
+                            pitch,
+                            roll,
+                            target,
+                            reachTo,
                             side);
                 }
             else if (folded) {
@@ -161,6 +197,13 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                         arm = 48 + MathHelper.sin(age * .16F) * 16;
                     arm = MathHelper.lerp(k, arm, side < 0 ? idle.leftArmPitch() : idle.rightArmPitch());
                     armRoll = MathHelper.lerp(k, armRoll, side < 0 ? idle.leftArmRoll() : idle.rightArmRoll());
+                    Vec3d target = fishLocal;
+                    float reachTo = reach;
+                    Vec3d meet = touch == null || heldWorld != null ? null : touch.hand(side > 0);
+                    if (meet != null) {
+                        target = FisherySocialRender.localPoint(actor, meet.subtract(position));
+                        reachTo = social.contact();
+                    }
                     FisherySocialRender.arm(
                             matrices,
                             consumers,
@@ -171,8 +214,8 @@ public final class FisheryDockhandEntityRenderer extends EntityRenderer<FisheryD
                             1,
                             arm,
                             armRoll,
-                            fishLocal,
-                            reach,
+                            target,
+                            reachTo,
                             side);
                 }
             matrices.push();

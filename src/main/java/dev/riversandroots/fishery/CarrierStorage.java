@@ -15,7 +15,7 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The storage a Carrier's Hut is attached to, used exactly as a hopper on that side would use it: a fishery core
+ * The storage a Porter Hut is attached to, used exactly as a hopper on that side would use it: a fishery core
  * lets fish out and nothing in, its Catch Store takes fish only, and a chest, a Delivery Landing, a Wagon Depot or
  * either's Cargo Store take anything. A double chest is one store, as it is to a hopper. Removal happens only after the receiving side is known to have room.
  */

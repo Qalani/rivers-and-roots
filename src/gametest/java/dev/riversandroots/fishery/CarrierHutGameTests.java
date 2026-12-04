@@ -30,12 +30,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.GameMode;
 
-/** Carrier's Huts: real placement against a depot, hired Coglings walking both ways, and hub management. */
+/** Porter Huts: real placement against a depot, hired Coglings walking both ways, and hub management. */
 public final class CarrierHutGameTests implements FabricGameTest {
     private static final int FLAGS = Block.FORCE_STATE | Block.NOTIFY_LISTENERS;
 
     /** A stone floor whose top is at relative y 2, walled by two-high stone so footpaths stay in the area. */
-    private static void arena(TestContext test) {
+    static void arena(TestContext test) {
         for (int x = 0; x < 8; x++)
             for (int z = 0; z < 8; z++) {
                 set(test, x, 1, z, Blocks.STONE.getDefaultState());
@@ -45,7 +45,7 @@ public final class CarrierHutGameTests implements FabricGameTest {
             }
     }
 
-    private static void set(TestContext test, int x, int y, int z, BlockState state) {
+    static void set(TestContext test, int x, int y, int z, BlockState state) {
         test.getWorld().setBlockState(test.getAbsolutePos(new BlockPos(x, y, z)), state, FLAGS);
     }
 
@@ -63,7 +63,7 @@ public final class CarrierHutGameTests implements FabricGameTest {
         return depot;
     }
 
-    private static CarrierHutBlockEntity hut(TestContext test, int x, int z, Direction door) {
+    static CarrierHutBlockEntity hut(TestContext test, int x, int z, Direction door) {
         BlockPos pos = test.getAbsolutePos(new BlockPos(x, 2, z));
         test.getWorld()
                 .setBlockState(pos, CarrierContent.HUT.getDefaultState().with(CarrierHutBlock.FACING, door), FLAGS);
@@ -72,21 +72,21 @@ public final class CarrierHutGameTests implements FabricGameTest {
         return hut;
     }
 
-    private static int count(Inventory inventory, Item item) {
+    static int count(Inventory inventory, Item item) {
         int n = 0;
         for (int i = 0; i < inventory.size(); i++)
             if (inventory.getStack(i).isOf(item)) n += inventory.getStack(i).getCount();
         return n;
     }
 
-    private static int carried(List<FisheryDockhandEntity> crew, Item item) {
+    static int carried(List<FisheryDockhandEntity> crew, Item item) {
         int n = 0;
         for (var worker : crew)
             if (worker.carriedStack().isOf(item)) n += worker.carriedStack().getCount();
         return n;
     }
 
-    private static PlayerEntity hirer(TestContext test, CarrierHutBlockEntity hut, int coglings) {
+    static PlayerEntity hirer(TestContext test, CarrierHutBlockEntity hut, int coglings) {
         PlayerEntity player = test.createMockPlayer(GameMode.SURVIVAL);
         player.setStackInHand(Hand.MAIN_HAND, new ItemStack(FisheryContent.CREW_ITEM, coglings));
         player.setPosition(hut.door().toCenterPos().add(0, 1, -1));
@@ -510,7 +510,7 @@ public final class CarrierHutGameTests implements FabricGameTest {
                 buffer.release();
             }
             test.assertTrue(refused, "A sample from outside the player's inventory is refused");
-            player.networkHandler.disconnect(Text.literal("Carrier's Hut hub fixture complete"));
+            player.networkHandler.disconnect(Text.literal("Porter Hut hub fixture complete"));
             test.complete();
         });
     }

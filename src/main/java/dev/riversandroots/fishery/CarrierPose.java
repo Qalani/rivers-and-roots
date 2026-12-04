@@ -11,7 +11,7 @@ import net.minecraft.util.Rarity;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * How a Carrier's Hut Cogling carries what it holds, chosen from the stack and the Cogling's personality. The
+ * How a Porter Hut Cogling carries what it holds, chosen from the stack and the Cogling's personality. The
  * choice is a pure function of the item, its count, the personality and the Cogling's id, so every client draws
  * the same Cogling the same way on every trip with the same load.
  */
@@ -40,6 +40,27 @@ public enum CarrierPose {
     DRAGGED,
     /** Something rare or enchanted held high overhead: a show-off's way. */
     OVERHEAD;
+
+    /** True while this way of carrying needs the left hand; a free hand can still wave, shake or high-five. */
+    public boolean leftBusy() {
+        return switch (this) {
+            case CHEST_CRATE, UNDER_ARM, ON_HEAD, YOKE, TOWER, CRADLED, OVERHEAD -> true;
+            default -> false;
+        };
+    }
+
+    /** True while this way of carrying needs the right hand. */
+    public boolean rightBusy() {
+        return switch (this) {
+            case BACK_BASKET, UNDER_ARM -> false;
+            default -> true;
+        };
+    }
+
+    /** A hand free for a handshake or a high five: the right if it can, else the left. */
+    public boolean handFree() {
+        return !leftBusy() || !rightBusy();
+    }
 
     /** The pose for this load, or null with nothing in hand. */
     @Nullable

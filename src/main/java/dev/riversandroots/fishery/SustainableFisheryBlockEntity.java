@@ -7,7 +7,9 @@ import dev.riversandroots.restoration.RestorationManager;
 import dev.riversandroots.restoration.RestorationTier;
 import dev.riversandroots.restoration.RiverSurveyTableBlockEntity;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.IntStream;
 import net.minecraft.block.Block;
@@ -414,7 +416,13 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
                 pause("Charting independent skiff routes through the measured river…", false);
                 return;
             }
-            trips = routeSearch.trips(server.random.nextLong(), liveBerths.size(), scanner);
+            // Each skiff rows a road pulled taut across the open water, not the search's block-by-block staircase.
+            trips = routeSearch.trips(server.random.nextLong(), liveBerths.size(), scanner).stream()
+                    .map(trip -> FisheryTrip.random(
+                            trip.route(),
+                            trip.seed(),
+                            WagonRoad.planWater(server, trip.route(), FisherySkiffEntity.FISHING_HALF + .02)))
+                    .toList();
             if (trips.isEmpty()) {
                 routeSearch = null;
                 pause(
@@ -588,6 +596,19 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
         return true;
     }
 
+    private final Map<FisheryTrip, List<BlockPos>> checkedWater = new IdentityHashMap<>();
+
+    /** The water a trip's skiff relies on: its route's cells, then any its road's shortcuts cross besides. */
+    private List<BlockPos> checkedWater(FisheryTrip trip) {
+        if (trip.road().isEmpty()) return trip.route();
+        if (checkedWater.size() > 10) checkedWater.keySet().retainAll(trips);
+        return checkedWater.computeIfAbsent(trip, t -> {
+            List<BlockPos> cells = new ArrayList<>(t.route());
+            cells.addAll(WagonRoad.shortcutCells(t.route(), t.road(), FisherySkiffEntity.FISHING_HALF));
+            return List.copyOf(cells);
+        });
+    }
+
     private boolean validateRouteSlice(ServerWorld server, int budget) {
         if (trips.isEmpty()) return false;
         for (int n = 0; n < budget; n++) {
@@ -595,7 +616,7 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
                 routeCheckBoat = 0;
                 routeCheckPoint = 0;
             }
-            List<BlockPos> path = trips.get(routeCheckBoat).route();
+            List<BlockPos> path = checkedWater(trips.get(routeCheckBoat));
             if (path.isEmpty()) return false;
             if (routeCheckPoint >= path.size()) {
                 routeCheckPoint = 0;
@@ -795,6 +816,7 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
             plan.putInt("Pause", trip.pauseTicks());
             plan.putInt("Fishing", trip.fishingTicks());
             plan.putInt("Return", trip.returnTicks());
+            trip.writeRoad(plan);
             plans.add(plan);
         }
         nbt.put("SkiffTrips", plans);
@@ -854,7 +876,8 @@ public final class SustainableFisheryBlockEntity extends LockableContainerBlockE
                     plan.getInt("PauseAt"),
                     plan.getInt("Pause"),
                     plan.getInt("Fishing"),
-                    plan.getInt("Return"));
+                    plan.getInt("Return"),
+                    FisheryTrip.readRoad(plan));
             if (trip.returnEnd() >= tripDuration) {
                 readTrips.clear();
                 break;

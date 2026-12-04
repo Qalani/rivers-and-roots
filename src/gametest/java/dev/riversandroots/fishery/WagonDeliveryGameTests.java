@@ -23,6 +23,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 
@@ -166,6 +167,93 @@ public final class WagonDeliveryGameTests implements FabricGameTest {
                         false,
                         "The overland round trip must finish: phase=" + source.phaseName() + " status="
                                 + source.status() + " wagon=" + wagon.getPos()));
+    }
+
+    @GameTest(
+            templateName = FabricGameTest.EMPTY_STRUCTURE,
+            batchId = "wagon_road_diagonal",
+            skyAccess = true,
+            tickLimit = 2600)
+    public void aWagonCutsDiagonallyAcrossOpenGroundWithoutBlockByBlockTurns(TestContext test) {
+        var world = test.getWorld();
+        arena(test);
+        // A one-block rise across the field: the straight road climbs it at an angle.
+        for (int z = 1; z < 7; z++) set(test, 4, 2, z, Blocks.STONE.getDefaultState());
+        var source = depot(test, new BlockPos(1, 2, 1), Direction.SOUTH);
+        var target = depot(test, new BlockPos(6, 2, 6), Direction.NORTH);
+        PlayerEntity player = test.createMockPlayer(GameMode.SURVIVAL);
+        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(FisheryContent.CREW_ITEM, 2));
+        player.setPosition(source.getPos().toCenterPos().add(0, 1, 0));
+        test.assertTrue(source.installCrew(player, Hand.MAIN_HAND), "The sending depot hires a worker");
+        player.setPosition(target.getPos().toCenterPos().add(0, 1, 0));
+        test.assertTrue(target.installCrew(player, Hand.MAIN_HAND), "The receiving depot hires a worker");
+        test.assertTrue(source.configureDestination(target), "The depots link");
+        player.setStackInHand(Hand.MAIN_HAND, new ItemStack(FisheryContent.CARGO_WAGON_ITEM));
+        player.setPosition(source.getPos().toCenterPos().add(0, 1, -1.5));
+        FisheryContent.CARGO_WAGON_ITEM.useOnBlock(new ItemUsageContext(
+                player,
+                Hand.MAIN_HAND,
+                new BlockHitResult(source.getPos().toCenterPos(), Direction.UP, source.getPos(), false)));
+        var wagon = world.getEntitiesByClass(
+                        FisherySkiffEntity.class,
+                        new net.minecraft.util.math.Box(source.launchWater()).expand(1),
+                        FisherySkiffEntity::isWagon)
+                .getFirst();
+        test.assertTrue(wagon.installCrew(new ItemStack(FisheryContent.CREW_ITEM)), "A Cogling drives the wagon");
+        source.setStack(0, new ItemStack(Items.OAK_LOG, 12));
+        float[] lastYaw = {wagon.getYaw()}, sharpest = {0}, underWay = {0};
+        boolean[] saved = {false}, paved = {false};
+        Vec3d[] lastPos = {wagon.getPos()};
+        test.runAtEveryTick(() -> {
+            // Every tick, docked or driving: arriving, unloading and pulling away are where headings used to snap.
+            float turn = Math.abs(MathHelper.wrapDegrees(wagon.getYaw() - lastYaw[0]));
+            sharpest[0] = Math.max(sharpest[0], turn);
+            lastYaw[0] = wagon.getYaw();
+            // Rolling along it, the road alone steers: it never needs the swing-round limit at all.
+            boolean rolling = wagon.getPos().subtract(lastPos[0]).horizontalLength() > .04;
+            lastPos[0] = wagon.getPos();
+            if (rolling && source.phaseName().equals("OUTBOUND")) underWay[0] = Math.max(underWay[0], turn);
+            var road = source.road();
+            if (!road.isEmpty()) {
+                paved[0] = true;
+                // Start, pull-out, one bend and the berth: the staircase pulled taut.
+                test.assertTrue(
+                        road.size() <= Math.max(4, source.route().size() / 2),
+                        "The road pulls the staircase taut into a few corners: " + road.size() + " for "
+                                + source.route().size() + " cells");
+            }
+            if (!saved[0] && source.phaseName().equals("OUTBOUND") && source.travelTicks() > 30) {
+                saved[0] = true;
+                var registries = world.getRegistryManager();
+                var copy = (RiverDeliveryLandingBlockEntity) net.minecraft.block.entity.BlockEntity.createFromNbt(
+                        source.getPos(),
+                        source.getCachedState(),
+                        source.createNbtWithIdentifyingData(registries),
+                        registries);
+                test.assertTrue(
+                        source.route().stream()
+                                .anyMatch(cell ->
+                                        cell.getY() > source.launchWater().getY()),
+                        "The route climbs the rise");
+                test.assertTrue(
+                        copy != null && copy.route().equals(source.route()),
+                        "A saved wagon route that climbs survives a reload");
+                test.assertTrue(copy.road().equals(source.road()), "So does the road it is driving");
+                test.assertTrue(copy.phaseName().equals("OUTBOUND"), "And the trip carries on rather than pausing");
+            }
+            if (source.completedDeliveries() >= 1
+                    && source.phaseName().equals("HOME")
+                    && count(target, Items.OAK_LOG) == 12) {
+                test.assertTrue(paved[0] && saved[0], "The trip drove a planned road and was saved mid-way");
+                test.assertTrue(
+                        sharpest[0] <= FisherySkiffEntity.WAGON_TURN_RATE + .01F,
+                        "The wagon never snaps round: sharpest " + sharpest[0] + " degrees in a tick");
+                test.assertTrue(
+                        underWay[0] > 0 && underWay[0] < FisherySkiffEntity.WAGON_TURN_RATE - .5F,
+                        "Driving its road, the wagon turns gently by itself: " + underWay[0] + " degrees in a tick");
+                test.complete();
+            }
+        });
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "wagon_drivable_ground")

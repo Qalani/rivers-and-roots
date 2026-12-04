@@ -95,7 +95,6 @@ public final class RiverkeeperCollectionGameTests implements FabricGameTest {
         record Bundle(String key, Item item, int quantity, int cost) {}
         var bundles = List.of(
                 new Bundle("boardwalk", RiverkeeperBuildings.BOARDWALK.asItem(), 8, 2),
-                new Bundle("boardwalk_corner", RiverkeeperBuildings.BOARDWALK_CORNER.asItem(), 4, 2),
                 new Bundle("boardwalk_steps", RiverkeeperBuildings.BOARDWALK_STEPS.asItem(), 4, 2),
                 new Bundle("footbridge", RiverkeeperBuildings.FOOTBRIDGE.asItem(), 1, 4),
                 new Bundle("viewing_hide", RiverkeeperBuildings.VIEWING_HIDE.asItem(), 1, 8),
@@ -105,12 +104,12 @@ public final class RiverkeeperCollectionGameTests implements FabricGameTest {
                 new Bundle("boat_pennant", RiverkeeperPennants.BOAT_PENNANT, 1, 1));
         try {
             var notes = RiverJournal.state(world).notes(player.getUuid());
-            notes.restorationMarks = 24;
+            notes.restorationMarks = 22;
             player.refreshPositionAndAngles(pos.getX() + 50, pos.getY(), pos.getZ(), 0, 0);
             context.assertFalse(
                     RestorationManager.redeemReward(player, table, "viewing_hide"),
                     "New building rewards obey the same local table authority as equipment");
-            context.assertTrue(notes.restorationMarks == 24, "Rejected remote purchases cannot debit the wallet");
+            context.assertTrue(notes.restorationMarks == 22, "Rejected remote purchases cannot debit the wallet");
             player.refreshPositionAndAngles(pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5, 0, 0);
             for (var bundle : bundles) {
                 var offer = RiverkeeperRewardService.OFFERS.stream()
@@ -129,7 +128,7 @@ public final class RiverkeeperCollectionGameTests implements FabricGameTest {
                                 && player.getInventory().count(bundle.item()) == bundle.quantity(),
                         "Actual reward and debit must match the displayed offer: " + bundle.key());
             }
-            context.assertTrue(notes.restorationMarks == 0, "One of every bundle costs twenty-four Marks");
+            context.assertTrue(notes.restorationMarks == 0, "One of every bundle costs twenty-two Marks");
             context.complete();
         } finally {
             player.networkHandler.disconnect(Text.literal("Collection shop fixture complete"));
@@ -143,7 +142,6 @@ public final class RiverkeeperCollectionGameTests implements FabricGameTest {
                 "The visible rush planting must count as one real reed habitat group");
         for (var block : List.of(
                 RiverkeeperBuildings.BOARDWALK,
-                RiverkeeperBuildings.BOARDWALK_CORNER,
                 RiverkeeperBuildings.BOARDWALK_STEPS,
                 RiverkeeperBuildings.FOOTBRIDGE,
                 RiverkeeperBuildings.VIEWING_HIDE,

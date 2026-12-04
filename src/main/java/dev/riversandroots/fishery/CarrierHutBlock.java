@@ -123,10 +123,10 @@ public final class CarrierHutBlock extends BlockWithEntity {
         Direction facing = state.get(FACING);
         var storage = CarrierStorage.resolve(world, pos, facing);
         if (storage == null)
-            return "Set a Carrier's Hut with its back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store.";
+            return "Set a Porter Hut with its back against a chest, fishery, Catch Store, Delivery Landing, Wagon Depot or Cargo Store.";
         String door = LandRoutes.problem(world, pos.offset(facing));
         return door == null
-                ? "Carrier's Hut serving " + storage.kind().description() + ". Its door faces " + facing.asString()
+                ? "Porter Hut serving " + storage.kind().description() + ". Its door faces " + facing.asString()
                         + "; hire Coglings by right-clicking it with one."
                 : "Attached to " + storage.kind().description() + ", but Coglings cannot stand at the door: " + door
                         + ".";

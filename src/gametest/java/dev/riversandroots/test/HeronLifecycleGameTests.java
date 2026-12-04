@@ -78,6 +78,7 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
         int[] movingTicks = {0};
         double[] highest = {start.y};
         boolean[] airborne = {false};
+        float[] touchdown = {-1};
         context.runAtTick(
                 5,
                 () -> context.assertTrue(
@@ -95,7 +96,17 @@ public final class HeronLifecycleGameTests implements FabricGameTest {
             highest[0] = Math.max(highest[0], heron.getY());
             phases.add(heron.getFishingPhase());
             airborne[0] |= heron.isFlying();
+            if (touchdown[0] < 0
+                    && heron.getFishingPhase() == HeronEntity.LANDING
+                    && heron.getY() - destination.getY() < .03) touchdown[0] = heron.getPhaseTicks(0);
             if (airborne[0] && !heron.isFlying()) {
+                // The landing animation plants the feet halfway through (HeronAnimation): the braking descent
+                // must put the bird on the ground then, not hover above it or arrive after the legs have landed.
+                context.assertTrue(
+                        touchdown[0] >= 8 && touchdown[0] <= 12,
+                        "Touchdown must come as the landing legs reach the ground; landing tick " + touchdown[0]);
+                context.assertTrue(
+                        heron.getY() - destination.getY() < .03, "The bird must stand on the ground, not above it");
                 context.assertFalse(heron.hasNoGravity(), "Landing must always restore normal gravity");
                 context.assertTrue(
                         phases.contains(HeronEntity.TAKEOFF)

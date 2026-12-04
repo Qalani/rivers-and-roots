@@ -19,21 +19,23 @@ import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The Carrier's Hut menu: name, status, where its Coglings carry to (a searchable list of nearby huts), the Send
+ * The Porter Hut menu: name, status, where its Coglings carry to (a searchable list of nearby huts), the Send
  * and Bring back samples, and the crew controls. Everything here is the hut's own state, shared with the hub.
  */
 public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandler> {
     private static final int GOOD = 0xFF9AC6AA, ATTENTION = 0xFFE7D195, PROBLEM = 0xFFE7A08C, QUIET = 0xFFB8C4B0;
     private static final int INK = 0xFFE9EEDC, MUTED = 0xFFAFCCBD, DIM = 0xFF89A595, LABEL = 0xFFD7E0C8;
-    private ButtonWidget carryTo, unlink, bringBack, pause, recall, dismiss, saveName;
+    private ButtonWidget route, carryTo, unlink, bringBack, pause, recall, dismiss, saveName;
     private TextFieldWidget nameField;
     private String savedName;
     private boolean pendingName;
 
     @Nullable
     private StopDropdown dropdown;
-    /** The offered destination shown as linked: from the opening data, then from the player's own picks. */
-    private int chosen = -1, picked = -1;
+    /** Per route, the offered destination shown as linked: from the opening data, then from the player's picks. */
+    private final int[] chosen = new int[CarrierHutBlockEntity.MAX_ROUTES];
+
+    private int picked = -1, pickedRoute = -1;
 
     private String feedback = "";
     private boolean feedbackGood = true;
@@ -47,7 +49,11 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
         playerInventoryTitleY = CarrierHutScreenHandler.INVENTORY_Y - 11;
         savedName = handler.opening().name();
         var options = handler.opening().options();
-        for (int i = 0; i < options.size(); i++) if (options.get(i).linked()) chosen = i;
+        java.util.Arrays.fill(chosen, -1);
+        for (int i = 0; i < options.size(); i++) {
+            int linked = options.get(i).route();
+            if (linked >= 0 && linked < chosen.length) chosen[linked] = i;
+        }
     }
 
     @Override
@@ -67,15 +73,17 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
         saveName = addDrawableChild(ButtonWidget.builder(Text.literal("Save"), b -> saveName())
                 .dimensions(x + 165, y + 4, 40, 16)
                 .build());
+        route = action(CarrierHutScreenHandler.NEXT_ROUTE, "", 8, 62, 54);
         carryTo = addDrawableChild(ButtonWidget.builder(Text.literal(""), b -> toggleDropdown())
-                .dimensions(x + 8, y + 62, 186, 16)
+                .dimensions(x + 66, y + 62, 128, 16)
                 .build());
         unlink = action(CarrierHutScreenHandler.UNLINK, "Unlink", 198, 62, 50);
-        unlink.setTooltip(Tooltip.of(Text.literal("Forget the destination. Coglings that are out walk home.")));
+        unlink.setTooltip(
+                Tooltip.of(Text.literal("Forget this route's destination. Its Coglings that are out walk home.")));
         bringBack = action(CarrierHutScreenHandler.BRING_BACK, "", 8, 114, 84);
         pause = action(CarrierHutScreenHandler.PAUSE, "Pause", 96, 114, 48);
         recall = action(CarrierHutScreenHandler.RECALL, "Recall", 148, 114, 48);
-        recall.setTooltip(Tooltip.of(Text.literal("Turn every Cogling that is out for home, cargo and all.")));
+        recall.setTooltip(Tooltip.of(Text.literal("Turn every Cogling out on this route for home, cargo and all.")));
         dismiss = action(CarrierHutScreenHandler.DISMISS, "Dismiss", 200, 114, 48);
         dismiss.setTooltip(Tooltip.of(Text.literal(
                 "Send one idle Cogling on the doorstep away; it leaves a Cogling item behind to hire elsewhere.")));
@@ -110,20 +118,26 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
     @Nullable
     private CarrierHutScreenHandler.Option linkedOption() {
         var options = handler.opening().options();
-        return handler.linked() && chosen >= 0 && chosen < options.size() ? options.get(chosen) : null;
+        int linked = chosen[Math.clamp(handler.route(), 0, chosen.length - 1)];
+        return handler.linked() && linked >= 0 && linked < options.size() ? options.get(linked) : null;
     }
 
     private void updateButtons() {
         if (pause == null) return;
         var linked = linkedOption();
         String target = !handler.linked() ? "not linked" : linked == null ? "a hut out of view" : linked.name();
-        carryTo.setMessage(Text.literal(textRenderer.trimToWidth("Carry to: " + target, 170) + " ▾"));
+        carryTo.setMessage(Text.literal(textRenderer.trimToWidth("To: " + target, 112) + " ▾"));
+        route.setMessage(Text.literal("Route " + (handler.route() + 1) + " ▸"));
+        route.setTooltip(Tooltip.of(Text.literal("This hut runs up to " + CarrierHutBlockEntity.MAX_ROUTES
+                + " routes, each to a different hut with its own samples. Every route needs a Cogling of its own. "
+                + handler.linkedRoutes() + " linked, " + handler.porters() + " Cogling"
+                + (handler.porters() == 1 ? "" : "s") + " hired. Click to show the next route.")));
         carryTo.active = !handler.opening().options().isEmpty() || dropdown != null;
         carryTo.setTooltip(
                 Tooltip.of(
                         Text.literal(
                                 handler.opening().options().isEmpty()
-                                        ? "No other Carrier's Hut within " + CarrierHutBlockEntity.RANGE
+                                        ? "No other Porter Hut within " + CarrierHutBlockEntity.RANGE
                                                 + " blocks. Build one against a chest, fishery, landing, depot or their storage."
                                         : "Pick a hut within " + CarrierHutBlockEntity.RANGE
                                                 + " blocks. The footpath is checked when you pick it; the Transport Hub shows the same link.")));
@@ -157,7 +171,7 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
                 carryTo.getWidth() + 54,
                 height - 6,
                 "Search huts…",
-                "No other Carrier's Hut within " + CarrierHutBlockEntity.RANGE + " blocks.",
+                "No other Porter Hut within " + CarrierHutBlockEntity.RANGE + " blocks.",
                 current == null ? null : current.pos(),
                 this::entries,
                 pos -> {
@@ -165,6 +179,7 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
                     for (int i = 0; i < options.size(); i++)
                         if (options.get(i).pos().equals(pos)) {
                             picked = i;
+                            pickedRoute = handler.route();
                             click(CarrierHutScreenHandler.LINK + i);
                         }
                 });
@@ -175,16 +190,19 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
         var options = handler.opening().options();
         for (int i = 0; i < options.size(); i++) {
             var option = options.get(i);
-            boolean linked = handler.linked() && i == chosen;
+            int shown = Math.clamp(handler.route(), 0, chosen.length - 1);
+            boolean linked = handler.linked() && i == chosen[shown];
+            int other = -1;
+            for (int r = 0; r < chosen.length; r++) if (r != shown && chosen[r] == i) other = r;
             entries.add(new StopDropdown.Entry(
                     option.pos(),
                     option.name(),
                     option.distance() + " blocks · serves " + option.serves(),
                     linked ? GOOD : DIM,
                     MUTED,
-                    linked ? "linked" : "",
+                    linked ? "linked" : other >= 0 ? "route " + (other + 1) : "",
                     ATTENTION,
-                    "hut carrier cogling footpath " + option.serves()));
+                    "hut porter carrier cogling footpath " + option.serves()));
         }
         return entries;
     }
@@ -199,8 +217,10 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
         if (screen.pendingName && payload.accepted() && replaceInput) screen.nameField.setText(payload.name());
         screen.pendingName = false;
         if (screen.picked >= 0) {
-            if (payload.accepted()) screen.chosen = screen.picked;
+            if (payload.accepted() && screen.pickedRoute >= 0 && screen.pickedRoute < screen.chosen.length)
+                screen.chosen[screen.pickedRoute] = screen.picked;
             screen.picked = -1;
+            screen.pickedRoute = -1;
         }
         screen.feedback = payload.message();
         screen.feedbackGood = payload.accepted();
@@ -249,7 +269,7 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
                     top + 1,
                     left + 7,
                     top + 7,
-                    hired ? (i < handler.away() ? GOOD : 0xFF7E9B83) : 0xFF233D33);
+                    hired ? (i < handler.awayFromHut() ? GOOD : 0xFF7E9B83) : 0xFF233D33);
         }
     }
 
@@ -274,7 +294,12 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
     protected void drawForeground(DrawContext context, int mouseX, int mouseY) {
         var status = handler.status();
         context.drawText(
-                textRenderer, textRenderer.trimToWidth(status.label(), 236), 10, 27, toneColor(status.tone()), false);
+                textRenderer,
+                textRenderer.trimToWidth("Route " + (handler.route() + 1) + " · " + status.label(), 236),
+                10,
+                27,
+                toneColor(status.tone()),
+                false);
         context.drawText(textRenderer, textRenderer.trimToWidth(status.hint(), 236), 10, 38, MUTED, false);
         String line = feedbackTicks > 0
                 ? feedback
@@ -284,7 +309,7 @@ public final class CarrierHutScreen extends HandledScreen<CarrierHutScreenHandle
                                 : handler.opening().serves())
                         + " · Coglings " + handler.porters() + " of " + CarrierHutBlockEntity.MAX_PORTERS
                         + (handler.away() > 0 ? " · " + handler.away() + " out" : "")
-                        + (handler.linked() ? " · footpath " + handler.pathLength() + " steps" : "");
+                        + (handler.linked() ? " · " + handler.pathLength() + " steps" : "");
         int color = feedbackTicks > 0 ? (feedbackGood ? GOOD : PROBLEM) : LABEL;
         context.drawText(textRenderer, textRenderer.trimToWidth(line, 236), 10, 49, color, false);
         context.drawText(textRenderer, "Send · out to B", CarrierHutScreenHandler.SEND_X, 82, LABEL, false);

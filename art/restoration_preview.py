@@ -36,15 +36,25 @@ def takeoff():
             frames.append(g.preview(data,640,540,label,'RIVERS AND ROOTS 1.4 · Actual model / pose curves · 20 frames per second'))
         elapsed+=ticks
     frames[0].save(ROOT/'art/heron-takeoff-preview.gif',save_all=True,append_images=frames[1:],duration=50,loop=0,optimize=True)
+    contact_sheet('HERON TAKEOFF · THREE POWER STROKES',7,[(2,'PLANTED ANTICIPATION'),(3,'WINGS RAISED'),
+                  (5,'FIRST DOWNSTROKE · PUSH-OFF'),(9,'NECK OUT · LEGS HANGING'),(11,'SECOND DOWNSTROKE'),
+                  (17,'NECK FOLDING · LEGS TRAILING')],'art/heron-takeoff-preview.png')
+
+def landing():
+    # HeronEntity's braking descent touches down about tick 10 of the 20-tick landing.
+    contact_sheet('HERON LANDING · BRAKE, REACH, TOUCH DOWN',9,[(1,'FLARE FROM CRUISE'),(3,'BRAKING DOWNSTROKE'),
+                  (7,'NECK OUT · LEGS FORWARD'),(10,'TOUCHDOWN · WINGS HIGH'),(14,'WINGS FOLDING'),
+                  (20,'STANDING')],'art/heron-landing-preview.png')
+
+def contact_sheet(title,phase,ticks,path):
     sheet=Image.new('RGB',(1200,840),(239,243,234));d=ImageDraw.Draw(sheet)
-    d.text((30,20),'HERON TAKEOFF · THREE POWER STROKES',font=font(27,True),fill=(28,64,60))
-    for i,(tick,label) in enumerate([(2,'PLANTED ANTICIPATION'),(3,'WINGS RAISED'),(5,'FIRST DOWNSTROKE'),
-                                    (9,'RECOVERY STROKE'),(11,'SECOND DOWNSTROKE'),(17,'THIRD DOWNSTROKE')]):
-        data=g.pose(7,tick,time_ticks=104+tick,seed=0)
+    d.text((30,20),title,font=font(27,True),fill=(28,64,60))
+    for i,(tick,label) in enumerate(ticks):
+        data=g.pose(phase,tick,time_ticks=104+tick,seed=0)
         sheet.paste(g.preview(data,400,360,label),(i%3*400,70+i//3*370))
     ImageDraw.Draw(sheet).text((30,815),'Original Rivers and Roots grey heron and animation · Software preview',font=font(13),fill=(92,116,109))
-    sheet.save(ROOT/'art/heron-takeoff-preview.png')
+    sheet.save(ROOT/path)
 
 if __name__=='__main__':
-    content_sheet();takeoff()
-    print('Rendered restoration-content-preview.png and actual-pose takeoff PNG/GIF.')
+    content_sheet();takeoff();landing()
+    print('Rendered restoration-content-preview.png, actual-pose takeoff PNG/GIF and landing PNG.')

@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
 /** Interpolates independently randomized server plans, always within approved water columns. */
@@ -56,7 +57,9 @@ public final class FisheryAnimation {
     }
 
     /** Cache contains only reproducible curve geometry, never animation clocks or mutable simulation state. */
-    private record CurveKey(FisheryTrip trip, boolean transport) {}
+    private record CurveKey(FisheryTrip trip, int kind) {}
+
+    private static final int FISHING = 0, TRANSPORT = 1, ROAD = 2;
 
     private static final Map<CurveKey, SmoothRoute> CURVES = new LinkedHashMap<>(64, .75F, true) {
         @Override
@@ -65,18 +68,28 @@ public final class FisheryAnimation {
         }
     };
 
+    /** A trip planned with a road follows it; an older saved trip keeps the cell-by-cell curve it began on. */
     private static SmoothRoute curve(FisheryTrip trip) {
-        return curve(trip, false);
+        return curve(trip, trip.road().isEmpty() ? FISHING : ROAD);
     }
 
-    private static synchronized SmoothRoute curve(FisheryTrip trip, boolean transport) {
+    private static synchronized SmoothRoute curve(FisheryTrip trip, int kind) {
         return CURVES.computeIfAbsent(
-                new CurveKey(trip, transport),
-                key -> new SmoothRoute(key.trip().route(), key.trip().seed(), key.transport() ? .455 : .305));
+                new CurveKey(trip, kind),
+                key -> key.kind() == ROAD
+                        ? new SmoothRoute(
+                                WagonRoad.curve(key.trip().route(), key.trip().road()))
+                        : new SmoothRoute(
+                                key.trip().route(), key.trip().seed(), key.kind() == TRANSPORT ? .455 : .305));
     }
 
     public static double travelCost(List<BlockPos> route, long seed) {
         return new SmoothRoute(route, seed).cost;
+    }
+
+    /** The same curve cost as {@link #travelCost} for a wagon road: its length, plus extra time in its bends. */
+    public static double roadCost(List<BlockPos> route, List<Integer> road) {
+        return new SmoothRoute(WagonRoad.curve(route, road)).cost;
     }
 
     /** Begin a cancelled voyage's return at its actual position, without teleporting a real hull home. */
@@ -105,7 +118,7 @@ public final class FisheryAnimation {
 
     /** A larger cargo hull follows the same saved voyage with bends inset for its full footprint. */
     public static Pose transportPose(FisheryTrip trip, float ticks, float mooringYaw) {
-        return pose(trip, ticks, mooringYaw, curve(trip, true));
+        return pose(trip, ticks, mooringYaw, curve(trip, trip.road().isEmpty() ? TRANSPORT : ROAD));
     }
 
     /**
@@ -187,6 +200,11 @@ public final class FisheryAnimation {
         return (fraction - edge / 2) / (1 - edge);
     }
 
+    /** One tick's turn from {@code from} towards {@code to}, the short way round, at most {@code rate} degrees. */
+    static float turnToward(float from, float to, float rate) {
+        return from + MathHelper.clamp(MathHelper.wrapDegrees(to - from), -rate, rate);
+    }
+
     private static float yaw(Vec3d tangent) {
         return (float) Math.toDegrees(Math.atan2(-tangent.x, -tangent.z));
     }
@@ -211,6 +229,33 @@ public final class FisheryAnimation {
 
         SmoothRoute(List<BlockPos> route, long seed) {
             this(route, seed, .305);
+        }
+
+        /** Densely sampled points and their directions, such as a {@link WagonRoad}. */
+        SmoothRoute(List<Vec3d[]> samples) {
+            int count = Math.max(1, samples.size());
+            points = new Vec3d[count];
+            tangents = new Vec3d[count];
+            costs = new double[count];
+            lengths = new double[count];
+            if (samples.isEmpty()) {
+                points[0] = Vec3d.ZERO;
+                tangents[0] = new Vec3d(0, 0, -1);
+                cost = length = 0;
+                return;
+            }
+            for (int i = 0; i < count; i++) {
+                points[i] = samples.get(i)[0];
+                tangents[i] = samples.get(i)[1];
+                if (i > 0) {
+                    double distance = points[i].distanceTo(points[i - 1]);
+                    double angle = Math.acos(Math.clamp(tangents[i].dotProduct(tangents[i - 1]), -1, 1));
+                    lengths[i] = lengths[i - 1] + distance;
+                    costs[i] = costs[i - 1] + distance + angle * .60;
+                }
+            }
+            length = lengths[count - 1];
+            cost = costs[count - 1];
         }
 
         SmoothRoute(List<BlockPos> route, long seed, double inset) {

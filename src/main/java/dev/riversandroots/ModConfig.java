@@ -38,8 +38,17 @@ public final class ModConfig {
     public boolean heronNestingEnabled = true;
     public int heronEggHatchTicks = 6000;
     public int heronChickGrowthTicks = 12000;
-    // Legacy config field retained; the 1.15 resident limit is four per chunk.
+    /**
+     * The most herons within 24 blocks of each other (besides the limit of four per chunk). Nesting, hatching and
+     * natural spawns stop at this many, and above it the birds that arrived last move on or leave.
+     */
     public int maxNearbyNestingHerons = 4;
+    /**
+     * White-tailed eagles come to rivers where herons crowd, one to each 96 blocks, and take only the herons above
+     * {@code maxNearbyNestingHerons}. Off, no new eagles arrive; eggs still work.
+     */
+    public boolean whiteTailedEaglesEnabled = true;
+
     public boolean habitatParticlesEnabled = true;
     /** Legacy 1.3 setting retained for old configuration files; table challenges use no hold timer. */
     public int restorationHoldTicks = 6000;
@@ -65,6 +74,11 @@ public final class ModConfig {
     public boolean deliveryChunkLoading = true;
     /** Most chunks all delivery routes may keep loaded in one world at once. */
     public int deliveryMaxLoadedChunks = 64;
+    /**
+     * Let regular wagon and porter traffic wear ruts and footprints into grass, dirt, sand and gravel. The marks are
+     * a thin overlay that grows back once the traffic stops; the ground block itself never changes.
+     */
+    public boolean pathWear = true;
 
     public static ModConfig load() {
         return load(FabricLoader.getInstance().getConfigDir().resolve("riversandroots.json"));

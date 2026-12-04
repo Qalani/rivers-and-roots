@@ -64,11 +64,17 @@ public abstract class RiverkeeperStructureBlock extends Block implements Waterlo
         builder.add(FACING, partProperty(), WATERLOGGED);
     }
 
+    /** Where the core goes for a structure placed at {@code clicked}; by default the clicked cell itself. */
+    public BlockPos placementCore(BlockPos clicked, Direction facing) {
+        return clicked;
+    }
+
     @Override
     public @Nullable BlockState getPlacementState(ItemPlacementContext context) {
         Direction facing = context.getHorizontalPlayerFacing().getOpposite();
-        return canPlaceStructure(context.getWorld(), context.getBlockPos(), facing, context.getPlayer())
-                ? partState(0, facing, context.getWorld().getBlockState(context.getBlockPos()))
+        BlockPos core = placementCore(context.getBlockPos(), facing);
+        return canPlaceStructure(context.getWorld(), core, facing, context.getPlayer())
+                ? partState(0, facing, context.getWorld().getBlockState(core))
                 : null;
     }
 
@@ -130,6 +136,11 @@ public abstract class RiverkeeperStructureBlock extends Block implements Waterlo
             if (player != null && !world.canPlayerModifyAt(player, pos)) return false;
             if (!world.canPlace(partState(part, facing, previous), pos, ShapeContext.absent())) return false;
         }
+        return isCarried(world, core, facing, player);
+    }
+
+    /** Whether the structure would stand where it is put; checked last, so it may tell the player why not. */
+    protected boolean isCarried(World world, BlockPos core, Direction facing, @Nullable PlayerEntity player) {
         return true;
     }
 

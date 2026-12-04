@@ -391,11 +391,26 @@ public final class TransportRoundTripControlGameTests implements FabricGameTest 
                         action.equals(TransportActionPayload.CODEC.decode(buffer)),
                         "Every actual direction command roundtrips without a client-supplied stack");
             }
-            // {action, inventory slot, sample slot}: SAMPLE is the last action and the only one that may name a
-            // main-inventory slot; its sample slot must be one of the twelve Send and Bring back slots.
+            // ROUTE is the last action; it carries the route to show in the sample slot.
+            buffer.clear();
+            var route = new TransportActionPayload(
+                    id,
+                    a,
+                    TransportActionPayload.ROUTE,
+                    a,
+                    id,
+                    BlockPos.ORIGIN,
+                    TransportActionPayload.NONE,
+                    TransportActionPayload.NONE,
+                    0,
+                    2);
+            TransportActionPayload.CODEC.encode(buffer, route);
+            test.assertTrue(route.equals(TransportActionPayload.CODEC.decode(buffer)), "A route choice roundtrips");
+            // {action, inventory slot, sample slot}: SAMPLE is the only action that may name a main-inventory
+            // slot; its sample slot must be one of the twelve Send and Bring back slots.
             for (int[] invalid : new int[][] {
                 {-1, -1, 0},
-                {TransportActionPayload.SAMPLE + 1, -1, 0},
+                {TransportActionPayload.ROUTE + 1, -1, 0},
                 {TransportActionPayload.RETURN_FILTER, -2, 0},
                 {TransportActionPayload.RETURN_FILTER, 9, 0},
                 {TransportActionPayload.SAMPLE, TransportActionPayload.INVENTORY_SLOTS, 0},

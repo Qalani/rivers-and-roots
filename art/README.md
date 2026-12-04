@@ -81,10 +81,28 @@ at render time and blends in each bird's attention, blinking and movement.
 The original phase IDs 0–6 and fishing timings remain compatible with 1.1.0
 and 1.2.0. New phases 7–14 cover flight, rest, weather and nesting.
 
-Flight retracts the neck, spreads the existing wings, alternates broad wing
-strokes with a stable glide, and trails the legs. Takeoff and landing meet the
-flight pose continuously. Takeoff uses a phase-locked six-tick power stroke, delivering three clear downstrokes in its first second even when the independent cruise clock is gliding. A three-tick planted crouch precedes real ascent; the legs tuck after push-off, then the wings blend into cruise over the last four ticks. Rest folds one existing ankle joint while the other
-foot stays planted. Sleep closes both eyelids and turns the head down; the client
+Flight retracts the neck into an S, spreads the wings, alternates broad wing
+strokes with a stable glide, and trails the legs with the toes closed along the
+shanks. Takeoff and landing meet the flight pose continuously.
+
+- **Takeoff** (one second) uses a phase-locked six-tick power stroke, delivering
+  three clear downstrokes even when the independent cruise clock is gliding. A
+  three-tick planted crouch precedes real ascent. On push-off the neck stretches
+  forward with the bill level and the legs hang below the bird, toes drooping;
+  the body tilts forward in two stages as it climbs; only in the second half do
+  the legs swing back to trail and the neck fold into the S.
+- **Landing** (one second) is front-loaded around touchdown at its midpoint: the
+  body flares up past its standing angle, the neck stretches towards the landing
+  spot, the tail spreads down as a brake and the legs swing forward to meet the
+  ground, under quick braking strokes that start and end with the wings raised.
+  From touchdown the feet stand on the ground, the legs give under the bird's
+  weight, and the raised wings fold. `HeronEntity` brakes the final descent to
+  match: it slows from cruising speed over the last block or so and its last step
+  ends exactly on the landing point, so the bird touches down as the legs arrive
+  (ticks 9–11 in simulation) instead of stopping in the air above it.
+
+Rest folds one existing ankle joint, with the toes curled under the tucked foot,
+while the other foot stays planted. Sleep closes both eyelids and turns the head down; the client
 blends waking poses over eight ticks. That last transition uses each rendered
 bird's prior pose, so it is a client blend rather than a standalone clip.
 
@@ -128,7 +146,7 @@ adult proportions at the same camera scale. `heron-wading-preview.gif` isolates
 the slow gait. `heron-walk-side-preview.gif` exposes the joint articulation and
 head cycle from the side; `heron-walk-contact-sheet.png` shows eight stride
 positions. Both are reproduced by the generator's `walking_preview()` helper.
-`heron-takeoff-preview.gif` isolates the faster one-second launch at 20 fps; `heron-takeoff-preview.png` shows six actual points on that curve. Neither adds fabricated world movement to the model render.
+`heron-takeoff-preview.gif` isolates the faster one-second launch at 20 fps; `heron-takeoff-preview.png` shows six actual points on that curve, and `heron-landing-preview.png` six points on the landing (`python3 art/restoration_preview.py` writes all three). None adds fabricated world movement to the model render.
 
 These are textured software renders of the actual model and shared pose curves,
 **not Minecraft screenshots**. The renderer in `render_heron.py` uses the model's
@@ -137,10 +155,14 @@ is approximate. The software previews show the heron model; the separate vanilla
 salmon item feature, habitat particles, world movement, nest block and journal
 screen are not included in those model previews.
 
-Sixteen pose regression tests cover fishing and flight boundaries, return to idle,
+The pose regression tests (`HeronAnimationTest`) cover fishing and flight boundaries, return to idle,
 large per-bird seeds, visible motion, stable gliding, eyelid closure, the bent
 thigh/ankle/foot/talon contact chain, continuous ankle folding without ground
-penetration, readable nest/feeding gestures, and long-running rest poses. The new checks also require three pronounced takeoff downstrokes, a planted anticipation pose and delayed leg tuck.
+penetration, readable nest/feeding gestures, and long-running rest poses. The new checks also require three pronounced takeoff downstrokes, a planted anticipation pose and delayed leg tuck,
+a stretched neck with a level bill and hanging legs while climbing, landing legs
+that reach forward before touchdown and stand on the ground from it, braking
+strokes before touchdown, and closed toes in flight. The flight game test checks
+that the bird really touches down in the middle of the landing animation.
 For the grey heron, `HeronAnimationTest`'s independent leg kinematics agree with
 the generated foot-planting solver that planted feet rest exactly on the ground
 (model y 24) in every tested pose, and the generator's own checks confirm that

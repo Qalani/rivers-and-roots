@@ -25,12 +25,13 @@ import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The Carrier's Hut menu. Every edit goes through this live server-side menu; a client only names one of the
- * destinations it was offered when the menu opened, never a position. The sample slots are ghost slots over the
- * hut's own filters, which the Transport Hub's Cargo tab edits too.
+ * The Porter Hut menu. Every edit goes through this live server-side menu; a client only names one of the
+ * destinations it was offered when the menu opened, never a position. The menu shows one of the hut's routes at a
+ * time, chosen by its viewer with the Route button; the sample slots are ghost slots over that route's filters, which
+ * the Transport Hub's Cargo tab edits too.
  */
 public final class CarrierHutScreenHandler extends ScreenHandler {
-    public static final int PROPERTY_COUNT = 8;
+    public static final int PROPERTY_COUNT = 12;
     public static final int SEND_SLOT = 36, BACK_SLOT = SEND_SLOT + CargoFilter.SLOTS, SLOT_END = BACK_SLOT + 6;
     /** Menu-local layout, shared with the client screen. */
     public static final int WIDTH = 256,
@@ -41,10 +42,10 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
             INVENTORY_X = 48,
             INVENTORY_Y = 152;
 
-    public static final int PAUSE = 0, RECALL = 1, UNLINK = 2, BRING_BACK = 3, DISMISS = 4, LINK = 100;
+    public static final int PAUSE = 0, RECALL = 1, UNLINK = 2, BRING_BACK = 3, DISMISS = 4, NEXT_ROUTE = 5, LINK = 100;
 
-    /** One hut this one could carry to, as offered when the menu opened. */
-    public record Option(BlockPos pos, String name, int distance, String serves, boolean linked) {
+    /** One hut this one could carry to, as offered when the menu opened, and which route carries there (or -1). */
+    public record Option(BlockPos pos, String name, int distance, String serves, int route) {
         static final PacketCodec<RegistryByteBuf, Option> CODEC = PacketCodec.tuple(
                 BlockPos.PACKET_CODEC,
                 Option::pos,
@@ -54,8 +55,8 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
                 Option::distance,
                 PacketCodecs.string(64),
                 Option::serves,
-                PacketCodecs.BOOL,
-                Option::linked,
+                PacketCodecs.VAR_INT,
+                Option::route,
                 Option::new);
     }
 
@@ -86,6 +87,8 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
     private final UUID hutGeneration;
 
     private final List<BlockPos> offered = new ArrayList<>();
+    /** The route this viewer is looking at; server side only, synced to the client as a property. */
+    private int route;
 
     /** Client side: the layout and destinations come from the opening data, the rest from synced properties. */
     public CarrierHutScreenHandler(int syncId, PlayerInventory player, Opening opening) {
@@ -93,16 +96,17 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
     }
 
     CarrierHutScreenHandler(int syncId, PlayerInventory player, CarrierHutBlockEntity hut) {
-        this(syncId, player, hut.getScreenOpeningData((ServerPlayerEntity) player.player), hut.properties(), hut);
+        this(syncId, player, hut.getScreenOpeningData((ServerPlayerEntity) player.player), null, hut);
     }
 
     private CarrierHutScreenHandler(
             int syncId,
             PlayerInventory player,
             Opening opening,
-            PropertyDelegate properties,
+            @Nullable PropertyDelegate properties,
             @Nullable CarrierHutBlockEntity hut) {
         super(CarrierContent.SCREEN_HANDLER, syncId);
+        if (properties == null) properties = hut.properties(() -> route);
         checkDataCount(properties, PROPERTY_COUNT);
         this.opening = opening;
         this.properties = properties;
@@ -124,7 +128,7 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
                 : new SimpleInventory(CargoFilter.SLOTS) {
                     @Override
                     public ItemStack getStack(int slot) {
-                        return (returning ? hut.returnCargoFilter() : hut.cargoFilter()).sample(slot);
+                        return (returning ? hut.returnCargoFilter(route) : hut.cargoFilter(route)).sample(slot);
                     }
                 };
         for (int i = 0; i < CargoFilter.SLOTS; i++)
@@ -177,6 +181,25 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
         return properties.get(6) != 0;
     }
 
+    /** The route this menu shows, 0 to 2. */
+    public int route() {
+        return properties.get(8);
+    }
+
+    public int linkedRoutes() {
+        return properties.get(9);
+    }
+
+    /** Whether the route shown has a Cogling of its own. */
+    public boolean staffed() {
+        return properties.get(10) != 0;
+    }
+
+    /** Every Cogling out from this hut, on any route. */
+    public int awayFromHut() {
+        return properties.get(11);
+    }
+
     public boolean hasSamples(boolean returning) {
         return getSlot(returning ? BACK_SLOT : SEND_SLOT).hasStack();
     }
@@ -193,8 +216,8 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
         boolean returning = slotIndex >= BACK_SLOT;
         int slot = slotIndex - (returning ? BACK_SLOT : SEND_SLOT);
         ItemStack sample = actionType == SlotActionType.QUICK_MOVE || button == 1 ? ItemStack.EMPTY : getCursorStack();
-        if (returning) hut.setReturnFilter(hut.returnCargoFilter().withSlot(slot, sample));
-        else hut.setFilter(hut.cargoFilter().withSlot(slot, sample));
+        if (returning) hut.setReturnFilter(route, hut.returnCargoFilter(route).withSlot(slot, sample));
+        else hut.setFilter(route, hut.cargoFilter(route).withSlot(slot, sample));
     }
 
     private boolean editable(PlayerEntity player) {
@@ -222,26 +245,39 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
         String message;
         boolean accepted = true;
         switch (id) {
+            case NEXT_ROUTE -> {
+                route = (route + 1) % CarrierHutBlockEntity.MAX_ROUTES;
+                String to = hut.destinationName(route);
+                message = "Route " + (route + 1) + " of " + CarrierHutBlockEntity.MAX_ROUTES + ": "
+                        + (hut.destination(route) == null
+                                ? "not linked. Choose a hut to carry to."
+                                : "carries to " + (to.isEmpty() ? "another hut" : to) + ".")
+                        + (hut.destination(route) != null && !hut.staffed(route)
+                                ? " Hire another Cogling to run it."
+                                : "");
+            }
             case PAUSE -> {
-                hut.togglePaused();
-                message = hut.paused()
-                        ? "Paused. Coglings already out finish their trip and wait at home."
-                        : "Resumed. Coglings set out as soon as there is cargo.";
+                hut.togglePaused(route);
+                message = hut.paused(route)
+                        ? "Route " + (route + 1) + " paused. Coglings already out finish their trip and wait at home."
+                        : "Route " + (route + 1) + " resumed. Coglings set out as soon as there is cargo.";
             }
             case RECALL -> {
-                accepted = hut.recall();
-                message =
-                        accepted ? "Coglings are walking home with what they carry." : "Every Cogling is already home.";
+                accepted = hut.recall(route);
+                message = accepted
+                        ? "Coglings on route " + (route + 1) + " are walking home with what they carry."
+                        : "No Cogling is out on route " + (route + 1) + ".";
             }
             case UNLINK -> {
-                accepted = hut.clearRoute();
+                accepted = hut.clearRoute(route);
                 message = accepted
-                        ? "Link cleared. Coglings that are out walk home with what they carry."
-                        : "This hut is not linked.";
+                        ? "Route " + (route + 1)
+                                + " cleared. Coglings that are out on it walk home with what they carry."
+                        : "Route " + (route + 1) + " is not linked.";
             }
             case BRING_BACK -> {
-                hut.setReturnCargoEnabled(!hut.returnCargoEnabled());
-                message = hut.returnCargoEnabled()
+                hut.setReturnCargoEnabled(route, !hut.returnCargoEnabled(route));
+                message = hut.returnCargoEnabled(route)
                         ? "Bring back on: after unloading, Coglings carry the other hut's matching goods home."
                         : "Bring back off: Coglings walk home empty-handed.";
             }
@@ -254,12 +290,15 @@ public final class CarrierHutScreenHandler extends ScreenHandler {
                         ? "That hut is no longer there. Close and reopen the menu."
                         : !player.canModifyAt(world, other.getPos())
                                 ? "You cannot change that hut."
-                                : hut.link(world, other);
+                                : hut.link(route, world, other);
                 accepted = problem == null;
                 message = accepted
-                        ? "Linked to " + other.name() + ": a "
-                                + Math.max(0, hut.path().size() - 1)
-                                + "-step footpath. Coglings set out when there is cargo."
+                        ? "Route " + (route + 1) + " linked to " + other.name() + ": a "
+                                + Math.max(0, hut.path(route).size() - 1)
+                                + "-step footpath. "
+                                + (hut.staffed(route)
+                                        ? "Coglings set out when there is cargo."
+                                        : "Hire another Cogling: every route needs its own.")
                         : problem;
             }
         }

@@ -1,0 +1,468 @@
+{
+  "variants": {
+    "axis=x,shape=0": {
+      "model": "riversandroots:block/riverkeeper_deck_leg",
+      "y": 0
+    },
+    "axis=x,shape=1": {
+      "model": "riversandroots:block/riverkeeper_deck_web",
+      "y": 0
+    },
+    "axis=z,shape=0": {
+      "model": "riversandroots:block/riverkeeper_deck_leg",
+      "y": 90
+    },
+    "axis=z,shape=1": {
+      "model": "riversandroots:block/riverkeeper_deck_web",
+      "y": 90
+    },
+    "axis=x,shape=2": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m12_4",
+      "y": 0
+    },
+    "axis=z,shape=2": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m12_4",
+      "y": 90
+    },
+    "axis=x,shape=3": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m8_4",
+      "y": 0
+    },
+    "axis=z,shape=3": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m8_4",
+      "y": 90
+    },
+    "axis=x,shape=4": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m8_8",
+      "y": 0
+    },
+    "axis=z,shape=4": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m8_8",
+      "y": 90
+    },
+    "axis=x,shape=5": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m4_4",
+      "y": 0
+    },
+    "axis=z,shape=5": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m4_4",
+      "y": 90
+    },
+    "axis=x,shape=6": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m4_8",
+      "y": 0
+    },
+    "axis=z,shape=6": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m4_8",
+      "y": 90
+    },
+    "axis=x,shape=7": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m4_12",
+      "y": 0
+    },
+    "axis=z,shape=7": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_m4_12",
+      "y": 90
+    },
+    "axis=x,shape=8": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_4",
+      "y": 0
+    },
+    "axis=z,shape=8": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_4",
+      "y": 90
+    },
+    "axis=x,shape=9": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_8",
+      "y": 0
+    },
+    "axis=z,shape=9": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_8",
+      "y": 90
+    },
+    "axis=x,shape=10": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_12",
+      "y": 0
+    },
+    "axis=z,shape=10": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_12",
+      "y": 90
+    },
+    "axis=x,shape=11": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_16",
+      "y": 0
+    },
+    "axis=z,shape=11": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_0_16",
+      "y": 90
+    },
+    "axis=x,shape=12": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_m12",
+      "y": 0
+    },
+    "axis=z,shape=12": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_m12",
+      "y": 90
+    },
+    "axis=x,shape=13": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_m8",
+      "y": 0
+    },
+    "axis=z,shape=13": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_m8",
+      "y": 90
+    },
+    "axis=x,shape=14": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_m4",
+      "y": 0
+    },
+    "axis=z,shape=14": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_m4",
+      "y": 90
+    },
+    "axis=x,shape=15": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_0",
+      "y": 0
+    },
+    "axis=z,shape=15": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_0",
+      "y": 90
+    },
+    "axis=x,shape=16": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_4",
+      "y": 0
+    },
+    "axis=z,shape=16": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_4",
+      "y": 90
+    },
+    "axis=x,shape=17": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_8",
+      "y": 0
+    },
+    "axis=z,shape=17": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_8",
+      "y": 90
+    },
+    "axis=x,shape=18": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_12",
+      "y": 0
+    },
+    "axis=z,shape=18": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_12",
+      "y": 90
+    },
+    "axis=x,shape=19": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_16",
+      "y": 0
+    },
+    "axis=z,shape=19": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_16",
+      "y": 90
+    },
+    "axis=x,shape=20": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_20",
+      "y": 0
+    },
+    "axis=z,shape=20": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_4_20",
+      "y": 90
+    },
+    "axis=x,shape=21": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_m8",
+      "y": 0
+    },
+    "axis=z,shape=21": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_m8",
+      "y": 90
+    },
+    "axis=x,shape=22": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_m4",
+      "y": 0
+    },
+    "axis=z,shape=22": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_m4",
+      "y": 90
+    },
+    "axis=x,shape=23": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_0",
+      "y": 0
+    },
+    "axis=z,shape=23": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_0",
+      "y": 90
+    },
+    "axis=x,shape=24": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_4",
+      "y": 0
+    },
+    "axis=z,shape=24": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_4",
+      "y": 90
+    },
+    "axis=x,shape=25": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_8",
+      "y": 0
+    },
+    "axis=z,shape=25": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_8",
+      "y": 90
+    },
+    "axis=x,shape=26": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_12",
+      "y": 0
+    },
+    "axis=z,shape=26": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_12",
+      "y": 90
+    },
+    "axis=x,shape=27": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_16",
+      "y": 0
+    },
+    "axis=z,shape=27": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_16",
+      "y": 90
+    },
+    "axis=x,shape=28": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_20",
+      "y": 0
+    },
+    "axis=z,shape=28": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_20",
+      "y": 90
+    },
+    "axis=x,shape=29": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_24",
+      "y": 0
+    },
+    "axis=z,shape=29": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_8_24",
+      "y": 90
+    },
+    "axis=x,shape=30": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_m4",
+      "y": 0
+    },
+    "axis=z,shape=30": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_m4",
+      "y": 90
+    },
+    "axis=x,shape=31": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_0",
+      "y": 0
+    },
+    "axis=z,shape=31": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_0",
+      "y": 90
+    },
+    "axis=x,shape=32": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_4",
+      "y": 0
+    },
+    "axis=z,shape=32": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_4",
+      "y": 90
+    },
+    "axis=x,shape=33": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_8",
+      "y": 0
+    },
+    "axis=z,shape=33": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_8",
+      "y": 90
+    },
+    "axis=x,shape=34": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_12",
+      "y": 0
+    },
+    "axis=z,shape=34": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_12",
+      "y": 90
+    },
+    "axis=x,shape=35": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_16",
+      "y": 0
+    },
+    "axis=z,shape=35": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_16",
+      "y": 90
+    },
+    "axis=x,shape=36": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_20",
+      "y": 0
+    },
+    "axis=z,shape=36": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_20",
+      "y": 90
+    },
+    "axis=x,shape=37": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_24",
+      "y": 0
+    },
+    "axis=z,shape=37": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_24",
+      "y": 90
+    },
+    "axis=x,shape=38": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_28",
+      "y": 0
+    },
+    "axis=z,shape=38": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_12_28",
+      "y": 90
+    },
+    "axis=x,shape=39": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_0",
+      "y": 0
+    },
+    "axis=z,shape=39": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_0",
+      "y": 90
+    },
+    "axis=x,shape=40": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_4",
+      "y": 0
+    },
+    "axis=z,shape=40": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_4",
+      "y": 90
+    },
+    "axis=x,shape=41": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_8",
+      "y": 0
+    },
+    "axis=z,shape=41": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_8",
+      "y": 90
+    },
+    "axis=x,shape=42": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_12",
+      "y": 0
+    },
+    "axis=z,shape=42": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_12",
+      "y": 90
+    },
+    "axis=x,shape=43": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_16",
+      "y": 0
+    },
+    "axis=z,shape=43": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_16",
+      "y": 90
+    },
+    "axis=x,shape=44": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_20",
+      "y": 0
+    },
+    "axis=z,shape=44": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_20",
+      "y": 90
+    },
+    "axis=x,shape=45": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_24",
+      "y": 0
+    },
+    "axis=z,shape=45": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_24",
+      "y": 90
+    },
+    "axis=x,shape=46": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_28",
+      "y": 0
+    },
+    "axis=z,shape=46": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_28",
+      "y": 90
+    },
+    "axis=x,shape=47": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_32",
+      "y": 0
+    },
+    "axis=z,shape=47": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_16_32",
+      "y": 90
+    },
+    "axis=x,shape=48": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_4",
+      "y": 0
+    },
+    "axis=z,shape=48": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_4",
+      "y": 90
+    },
+    "axis=x,shape=49": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_8",
+      "y": 0
+    },
+    "axis=z,shape=49": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_8",
+      "y": 90
+    },
+    "axis=x,shape=50": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_12",
+      "y": 0
+    },
+    "axis=z,shape=50": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_12",
+      "y": 90
+    },
+    "axis=x,shape=51": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_16",
+      "y": 0
+    },
+    "axis=z,shape=51": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_20_16",
+      "y": 90
+    },
+    "axis=x,shape=52": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_24_8",
+      "y": 0
+    },
+    "axis=z,shape=52": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_24_8",
+      "y": 90
+    },
+    "axis=x,shape=53": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_24_12",
+      "y": 0
+    },
+    "axis=z,shape=53": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_24_12",
+      "y": 90
+    },
+    "axis=x,shape=54": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_24_16",
+      "y": 0
+    },
+    "axis=z,shape=54": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_24_16",
+      "y": 90
+    },
+    "axis=x,shape=55": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_28_12",
+      "y": 0
+    },
+    "axis=z,shape=55": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_28_12",
+      "y": 90
+    },
+    "axis=x,shape=56": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_28_16",
+      "y": 0
+    },
+    "axis=z,shape=56": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_28_16",
+      "y": 90
+    },
+    "axis=x,shape=57": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_32_16",
+      "y": 0
+    },
+    "axis=z,shape=57": {
+      "model": "riversandroots:block/riverkeeper_deck_arch_32_16",
+      "y": 90
+    }
+  }
+}

@@ -61,7 +61,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class FisherySkiffEntity extends PathAwareEntity implements Inventory, NamedScreenHandlerFactory {
     public static final int CARGO_SLOTS = 9;
-    private static final EntityDimensions TRANSPORT_DIMENSIONS =
+    static final EntityDimensions TRANSPORT_DIMENSIONS =
             EntityDimensions.fixed(.90F, .66F).withEyeHeight(.45F);
     private static final Direction[] CARDINALS = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     private static final TrackedData<Float> WHEEL =
@@ -199,6 +199,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     private static final double MAX_CLEARANCE_OFFSET = 4;
     private static final int MAX_CLEARANCE_NODES = 192;
     private @Nullable Vec3d audioPosition;
+    private final PathWear.Tracker wear = new PathWear.Tracker();
     private int paddleSoundDelay = -1, hullSoundDelay = -1;
     private boolean recoveringBerth;
 
@@ -508,6 +509,15 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
     /** Only a loaded server owner drives movement. Vanilla entity packets interpolate this position on clients. */
     /** Per-tick speed cap of a working delivery hull; above the planned cruise's eased peak (1.09 x 0.14). */
     static final double DELIVERY_CRUISE_STEP = .16;
+    /**
+     * No hull swings through a heading in one tick: where its pose changes facing at once (the stop's own facing on
+     * arrival, the way home on leaving) a wagon swings round at this many degrees a tick instead.
+     */
+    static final float WAGON_TURN_RATE = 12;
+    /** A skiff swings round under its paddles a little more slowly than a wagon on its wheels. */
+    static final float SKIFF_TURN_RATE = 8;
+    /** How far a skiff's hull reaches either side of its centre, as its water footprint is checked. */
+    static final double FISHING_HALF = .30;
 
     public boolean drivePose(FisheryAnimation.Pose pose, boolean docked) {
         if (!(getWorld() instanceof ServerWorld world) || !isAlive() || !hasCrew()) return false;
@@ -579,9 +589,11 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         double rolled = next.subtract(getPos()).horizontalLength();
         setPosition(settle(world, next));
         routeOffset = nextOffset;
-        setYaw(pose.yaw());
-        setBodyYaw(pose.yaw());
-        setHeadYaw(pose.yaw());
+        float yaw = finite(pose.yaw(), getYaw());
+        yaw = FisheryAnimation.turnToward(getYaw(), yaw, isWagon() ? WAGON_TURN_RATE : SKIFF_TURN_RATE);
+        setYaw(yaw);
+        setBodyYaw(yaw);
+        setHeadYaw(yaw);
         setVelocity(Vec3d.ZERO);
         // A wagon's wheels turn with the ground actually covered; a skiff's paddles follow the voyage curve.
         dataTracker.set(
@@ -595,6 +607,11 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
         dataTracker.set(DOCKED, docked && reached && routeOffset.horizontalLengthSquared() < .01);
         updateMooring();
         return reached;
+    }
+
+    /** True once the hull has swung round to face the way it was told to. */
+    public boolean facing(float yaw) {
+        return Math.abs(MathHelper.wrapDegrees(getYaw() - yaw)) < .5F;
     }
 
     /** A final curve point can fall inside a neighbour already tied to the dock row. That point is
@@ -1130,7 +1147,7 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
 
     private boolean clearWaterFootprint(ServerWorld world, Vec3d position) {
         if (isWagon()) return clearGroundFootprint(world, position);
-        double half = isTransportSkiff() ? getWidth() * .5 : .30;
+        double half = isTransportSkiff() ? getWidth() * .5 : FISHING_HALF;
         for (int x = -1; x <= 1; x += 2)
             for (int z = -1; z <= 1; z += 2)
                 if (!FisheryManager.navigableSurface(
@@ -1282,6 +1299,10 @@ public final class FisherySkiffEntity extends PathAwareEntity implements Invento
                 if (rest.y != getY()) setPosition(rest);
             }
             if (dataTracker.get(CATCH_PULSE) > 0) dataTracker.set(CATCH_PULSE, dataTracker.get(CATCH_PULSE) - 1);
+            // A working wagon's wheels wear ruts into the ground it crosses again and again.
+            if (isWagon() && owner != null && !collisionActive())
+                wear.moved((ServerWorld) getWorld(), getPos(), .05, PathWearBlock.Kind.RUTS);
+            else wear.reset();
             tickCollision((ServerWorld) getWorld());
             if (!collisionActive()) noticeOtherCrew((ServerWorld) getWorld());
             if (owner != null && getWorld().isChunkLoaded(owner)) {

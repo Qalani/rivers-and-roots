@@ -7,7 +7,7 @@
         "items": [
           {
             "items": [
-              "riversandroots:riverkeeper_boardwalk_corner"
+              "riversandroots:riverkeeper_boardwalk"
             ]
           }
         ]
@@ -21,7 +21,7 @@
   ],
   "rewards": {
     "recipes": [
-      "riversandroots:riverkeeper_boardwalk_from_corner"
+      "riversandroots:riverkeeper_railing"
     ]
   }
 }

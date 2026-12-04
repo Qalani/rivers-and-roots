@@ -28,6 +28,20 @@ Version 1.25 retains the 1.24 sound definitions and all licensed recordings unch
 | Annoyed look, pointing or shrug after a collision | Grumble | After getting up; all variants have a complete sound timeline |
 | Injury and death | Crew reaction voice | Minecraft's normal hurt/death timing with explicit independent packet seeds |
 | Player greeting/inspection and handing the catch to a player | Greeting or handover/grumble | Existing interaction gates prevent repeated-click noise |
+| Swaying and whistling | Two short whistled phrases, at the Cogling's own pitch, as the music notes drift up | Four original tunes; show-offs whistle a little louder; less likely in rain |
+| Sitting down for a rest | Clothing rustle, then a tap as it sits and as it gets up | Not chosen in rain |
+| Winding its own key | Rustle, three ratchet taps and a chuckle | All personalities |
+| Sneezing | Rustle as it winds up, surprised voice on the sneeze | A small puff of cloud particles on the client at the sneeze |
+| Swatting a fly | Two taps on the swats, then a chuckle or grumble | Variant decides whether it got the fly |
+| Dancing a jig | A tap on every step of the dance | Less likely in rain |
+| Stargazing | Rustle as it leans back, then a contented hum | Clear nights only |
+| Asking for room at a doorstep | Effort, greeting or chatter, by variant | Four request variants |
+| Stepping aside | Surprised, greeting or grumble, by variant | Four answer variants |
+| Hug and high five | Cheer | Hands meet the partner's |
+| Handshake | Greeting | Hands meet and pump |
+| Squabble | Grumble | Both sides |
+| Taking a load at the door | Effort from the giver, handover from the taker | The real stack moves once, at the moment the hands meet |
+| Rock, paper, scissors | One calls the throw; then each reacts in turn, the winner with a cheer and a loser (both, on a draw) with a grumble | Outcome decided on the server |
 
 The seven existing voice pools also include suitably raised-pitch vanilla villager events. The original licensed vocal recordings remain available. Minecraft's sound pitch changes both pitch and playback speed, and the small workers keep their existing stable per-identity voice variation. Clothing, footsteps and cargo use lightweight vanilla-event references with their own subtitles. Minecraft audio files are not redistributed.
 

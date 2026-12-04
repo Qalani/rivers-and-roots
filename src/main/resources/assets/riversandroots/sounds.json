@@ -896,5 +896,92 @@
         "attenuation_distance": 7
       }
     ]
+  },
+  "entity.fishery_crew.whistle": {
+    "subtitle": "subtitles.riversandroots.fishery_crew.whistle",
+    "sounds": [
+      {
+        "name": "riversandroots:crew/whistle_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "riversandroots:crew/whistle_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "riversandroots:crew/whistle_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "riversandroots:crew/whistle_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "entity.white_tailed_eagle.ambient": {
+    "subtitle": "subtitles.riversandroots.white_tailed_eagle.ambient",
+    "sounds": [
+      {
+        "name": "riversandroots:white_tailed_eagle/call_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "riversandroots:white_tailed_eagle/call_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "riversandroots:white_tailed_eagle/call_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.white_tailed_eagle.hurt": {
+    "subtitle": "subtitles.riversandroots.white_tailed_eagle.hurt",
+    "sounds": [
+      {
+        "name": "riversandroots:white_tailed_eagle/hurt_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "riversandroots:white_tailed_eagle/hurt_2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.white_tailed_eagle.strike": {
+    "subtitle": "subtitles.riversandroots.white_tailed_eagle.strike",
+    "sounds": [
+      {
+        "name": "riversandroots:white_tailed_eagle/strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.white_tailed_eagle.flap": {
+    "subtitle": "subtitles.riversandroots.white_tailed_eagle.flap",
+    "sounds": [
+      {
+        "name": "riversandroots:heron/flap_1",
+        "pitch": 0.78,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "riversandroots:heron/flap_2",
+        "pitch": 0.74,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.white_tailed_eagle.feed": {
+    "subtitle": "subtitles.riversandroots.white_tailed_eagle.feed",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.6,
+        "attenuation_distance": 8
+      }
+    ]
   }
 }

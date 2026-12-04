@@ -20,11 +20,13 @@ import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * All controls are validated by the current nearby server-side menu. The sample slots are ghost slots: clicking one
- * with an item copies that item into the cargo filter without taking it, and clicking with an empty hand clears it.
+ * All controls are validated by the current nearby server-side menu. The menu shows one of the stop's routes at a
+ * time, chosen by its viewer with the Route button, and every control edits that route. The sample slots are ghost
+ * slots: clicking one with an item copies that item into the route's cargo filter without taking it, and clicking
+ * with an empty hand clears it.
  */
 public final class RiverDeliveryScreenHandler extends ScreenHandler {
-    public static final int PROPERTY_COUNT = 23,
+    public static final int PROPERTY_COUNT = 27,
             FILTER_SLOT = 63,
             RETURN_FILTER_SLOT = FILTER_SLOT + CargoFilter.SLOTS,
             FILTER_END = RETURN_FILTER_SLOT + CargoFilter.SLOTS;
@@ -44,22 +46,27 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
 
     @Nullable
     private String sentDestinationName;
+    /** The route this viewer is looking at; server side only, synced to the client as a property. */
+    private int route;
+
+    public static final int PAUSE = 0, RETURN = 1, CLEAR = 2, ROTATE = 3, BRING_BACK = 4, NEXT_ROUTE = 5;
 
     public RiverDeliveryScreenHandler(int syncId, PlayerInventory player) {
         this(syncId, player, new SimpleInventory(27), new ArrayPropertyDelegate(PROPERTY_COUNT), null);
     }
 
     public RiverDeliveryScreenHandler(int syncId, PlayerInventory player, RiverDeliveryLandingBlockEntity landing) {
-        this(syncId, player, landing, landing.properties(), landing);
+        this(syncId, player, landing, null, landing);
     }
 
     private RiverDeliveryScreenHandler(
             int syncId,
             PlayerInventory player,
             Inventory inventory,
-            PropertyDelegate properties,
+            @Nullable PropertyDelegate properties,
             @Nullable RiverDeliveryLandingBlockEntity landing) {
         super(RiverDeliveryContent.SCREEN_HANDLER, syncId);
+        if (properties == null) properties = landing.properties(() -> route);
         checkSize(inventory, 27);
         checkDataCount(properties, PROPERTY_COUNT);
         this.inventory = inventory;
@@ -85,7 +92,7 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
                 : new SimpleInventory(CargoFilter.SLOTS) {
                     @Override
                     public ItemStack getStack(int slot) {
-                        return (returning ? landing.returnCargoFilter() : landing.cargoFilter()).sample(slot);
+                        return (returning ? landing.returnCargoFilter(route) : landing.cargoFilter(route)).sample(slot);
                     }
                 };
         for (int i = 0; i < CargoFilter.SLOTS; i++)
@@ -127,8 +134,9 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
         ItemStack sample = actionType == net.minecraft.screen.slot.SlotActionType.QUICK_MOVE || button == 1
                 ? ItemStack.EMPTY
                 : getCursorStack();
-        if (returning) landing.setReturnFilter(landing.returnCargoFilter().withSlot(slot, sample));
-        else landing.setFilter(landing.cargoFilter().withSlot(slot, sample));
+        if (returning)
+            landing.setReturnFilter(route, landing.returnCargoFilter(route).withSlot(slot, sample));
+        else landing.setFilter(route, landing.cargoFilter(route).withSlot(slot, sample));
     }
 
     /** Sends the destination's name with the usual menu updates, only when it changes. */
@@ -136,10 +144,29 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
     public void sendContentUpdates() {
         super.sendContentUpdates();
         if (landing == null || !(viewer instanceof ServerPlayerEntity player)) return;
-        String name = landing.destinationName();
+        String name = landing.destinationName(route);
         if (name.equals(sentDestinationName) || !ServerPlayNetworking.canSend(player, LandingRoutePayload.ID)) return;
         sentDestinationName = name;
         ServerPlayNetworking.send(player, new LandingRoutePayload(syncId, name));
+    }
+
+    /** The route this menu shows, counted from 0. */
+    public int route() {
+        return properties.get(23);
+    }
+
+    /** How many routes the Route button pages through: one per berth, plus any left linked past that. */
+    public int routeSlots() {
+        return Math.max(1, properties.get(24));
+    }
+
+    public int linkedRoutes() {
+        return properties.get(25);
+    }
+
+    /** Boats at this stop on every route; {@link #assignedBoats} counts the shown route's only. */
+    public int allBoats() {
+        return properties.get(26);
     }
 
     public int statusId() {
@@ -250,13 +277,17 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
                 || !canUse(player)
                 || !player.canModifyAt(player.getWorld(), landing.getPos())) return false;
         return switch (id) {
-            case 0 -> {
-                landing.togglePaused();
+            case PAUSE -> {
+                landing.togglePaused(route);
                 yield true;
             }
-            case 1 -> landing.requestReturn();
-            case 2 -> landing.clearRoute() || landing.requestClear();
-            case 3 -> {
+            case RETURN -> landing.requestReturn(route);
+            case CLEAR -> landing.clearRoute(route) || landing.requestClear(route);
+            case NEXT_ROUTE -> {
+                route = (route + 1) % Math.max(1, landing.visibleRoutes());
+                yield true;
+            }
+            case ROTATE -> {
                 String blocker = landing.rotationBlocker();
                 if (!blocker.isEmpty()) {
                     player.sendMessage(net.minecraft.text.Text.literal(blocker), true);
@@ -271,8 +302,8 @@ public final class RiverDeliveryScreenHandler extends ScreenHandler {
                         true);
                 yield rotated;
             }
-            case 4 -> {
-                landing.setReturnCargoEnabled(!landing.returnCargoEnabled());
+            case BRING_BACK -> {
+                landing.setReturnCargoEnabled(route, !landing.returnCargoEnabled(route));
                 yield true;
             }
             default -> false;

@@ -2,6 +2,7 @@ package dev.riversandroots.riverkeeper;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Set;
 import net.minecraft.block.*;
 import net.minecraft.entity.ai.pathing.NavigationType;
 import net.minecraft.fluid.FluidState;
@@ -20,6 +21,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import org.jetbrains.annotations.Nullable;
 
@@ -76,9 +78,31 @@ public final class RiverkeeperBoardwalkBlock extends Block implements Waterlogga
     public @Nullable BlockState getPlacementState(ItemPlacementContext context) {
         FluidState fluid = context.getWorld().getFluidState(context.getBlockPos());
         if (!fluid.isEmpty() && !(fluid.isIn(FluidTags.WATER) && fluid.isStill())) return null;
+        if (style != Style.CORNER
+                && !DeckSupports.reachable(context.getWorld(), Set.of(context.getBlockPos()), context.getPlayer()))
+            return null;
         return getDefaultState()
                 .with(FACING, context.getHorizontalPlayerFacing().getOpposite())
                 .with(WATERLOGGED, fluid.isIn(FluidTags.WATER));
+    }
+
+    /** Like scaffolding: with a boardwalk in hand a boardwalk can be built past, so the item sees the clicked one. */
+    @Override
+    protected boolean canReplace(BlockState state, ItemPlacementContext context) {
+        return style == Style.STRAIGHT && context.getStack().isOf(asItem());
+    }
+
+    /** Legs and arches follow the deck; see {@link DeckSupports}. */
+    @Override
+    protected void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState old, boolean notify) {
+        super.onBlockAdded(state, world, pos, old, notify);
+        if (!old.isOf(this) || old.get(FACING) != state.get(FACING)) DeckSupports.queue(world, pos);
+    }
+
+    @Override
+    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState next, boolean moved) {
+        if (!next.isOf(this) || next.get(FACING) != state.get(FACING)) DeckSupports.queue(world, pos);
+        super.onStateReplaced(state, world, pos, next, moved);
     }
 
     @Override

@@ -260,6 +260,19 @@ def footbridge():
     return accents + parts
 
 
+def railing_side():
+    """One edge of the standalone Railing, along the north edge: the footbridge's own rail, standing on the deck."""
+    parts, accents = [], []
+    for dx in (1.5, 13):
+        parts.append(box(f"rail_post_{dx}", [dx, 0, 0], [dx + 1.5, 12, 1], "wood"))
+        accents.append(box(f"post_cap_{dx}", [dx, 11, 0], [dx + 1.5, 12, 1], "patina"))
+        accents.append(box(f"post_binding_{dx}", [dx, 4, 0], [dx + 1.5, 5, 1], "rope"))
+    parts.append(box("handrail", [0, 9.6, 0], [16, 11, 1], "wood"))
+    for dx, height in [(0, 4.7), (4, 4.2), (8, 4.2), (12, 4.7)]:
+        parts.append(box(f"rope_rail_{dx}", [dx, height, .15], [dx + 4, height + .55, .85], "rope"))
+    return accents + parts
+
+
 def viewing_hide():
     parts, accents = [], []
     for z in (-16, 0, 16):
@@ -396,13 +409,13 @@ def loot(name, item=None, root_only=False):
         "conditions": conditions}]})
 
 
-def registered(name, elements, particle="wood", facing=True):
+def registered(name, elements, particle="wood", facing=True, drop=None):
     export(name, elements, particle)
     write(ASSETS / f"blockstates/{name}.json", {"variants": {
         "facing=" + f: {"model": "riversandroots:block/" + name, "y": r} for f, r in FACING}
         if facing else {"": {"model": "riversandroots:block/" + name}}})
     write(ASSETS / f"models/item/{name}.json", {"parent": "riversandroots:block/" + name})
-    loot(name)
+    loot(name, drop)
 
 
 def structure(name, raw, offsets, item_scale):
@@ -417,6 +430,15 @@ def structure(name, raw, offsets, item_scale):
     write(ASSETS / f"blockstates/{name}.json", {"variants": variants})
     write(ASSETS / f"models/item/{name}.json", model(miniature(elements, item_scale)))
     loot(name, root_only=True)
+
+
+def railing_loot():
+    """One railing back for each side the block holds."""
+    write(DATA / "loot_table/blocks/riverkeeper_railing.json", {"type": "minecraft:block", "pools": [{
+        "rolls": 1, "entries": [{"type": "minecraft:item", "name": "riversandroots:riverkeeper_railing"}],
+        "conditions": [{"condition": "minecraft:survives_explosion"},
+                       {"condition": "minecraft:block_state_property", "block": "riversandroots:riverkeeper_railing",
+                        "properties": {side: "true"}}]} for side in ("north", "east", "south", "west")]})
 
 
 def recipe(name, pattern, key, count=1, result=None, material="minecraft:stick"):
@@ -438,16 +460,12 @@ def recipes():
     planks, stick = {"tag": "minecraft:planks"}, item("minecraft:stick")
     board, reed = item("riversandroots:riverkeeper_boardwalk"), item("riversandroots:reed_bed")
     recipe("riverkeeper_boardwalk", ["SSS", "PPP"], {"S": stick, "P": planks}, 6)
-    recipe("riverkeeper_boardwalk_corner", ["BS", "B "], {"B": board, "S": item("minecraft:string")}, 2,
-           material="riversandroots:riverkeeper_boardwalk")
-    write(DATA / "recipe/riverkeeper_boardwalk_from_corner.json", {
-        "type": "minecraft:crafting_shapeless", "category": "building",
-        "ingredients": [item("riversandroots:riverkeeper_boardwalk_corner")],
-        "result": {"id": "riversandroots:riverkeeper_boardwalk", "count": 1}})
-    advancement("riverkeeper_boardwalk_from_corner", "riversandroots:riverkeeper_boardwalk_corner")
+    # The Boardwalk Corner is retired: it has no recipe, and old corners turn into straight boardwalks in game.
     recipe("riverkeeper_boardwalk_steps", ["B  ", "BB ", "BBB"], {"B": board}, 4,
            material="riversandroots:riverkeeper_boardwalk")
     recipe("riverkeeper_footbridge", ["S S", "BBB", "PPP"], {"S": stick, "B": board, "P": planks},
+           material="riversandroots:riverkeeper_boardwalk")
+    recipe("riverkeeper_railing", ["SSS", "STS"], {"S": stick, "T": item("minecraft:string")}, 4,
            material="riversandroots:riverkeeper_boardwalk")
     recipe("riverkeeper_viewing_hide", ["TTT", "P P", "BBB"],
            {"T": item("riversandroots:thatch"), "P": planks, "B": board}, material="riversandroots:thatch")
@@ -464,22 +482,28 @@ def recipes():
 def language():
     entries = {
         "block.riversandroots.riverkeeper_boardwalk": "Riverkeeper Boardwalk",
-        "block.riversandroots.riverkeeper_boardwalk_corner": "Riverkeeper Boardwalk Corner",
+        "block.riversandroots.riverkeeper_boardwalk_corner": "Riverkeeper Boardwalk",
         "block.riversandroots.riverkeeper_boardwalk_steps": "Riverkeeper Boardwalk Steps",
         "block.riversandroots.riverkeeper_footbridge": "Riverkeeper Footbridge",
         "block.riversandroots.riverkeeper_viewing_hide": "Riverkeeper Viewing Hide",
+        "block.riversandroots.riverkeeper_railing": "Riverkeeper Railing",
+        "block.riversandroots.riverkeeper_deck_support": "Riverkeeper Deck Support",
         "block.riversandroots.riverkeeper_marker_sign": "Riverkeeper Marker Sign",
         "block.riversandroots.riverkeeper_wall_marker_sign": "Riverkeeper Marker Sign",
         "block.riversandroots.riverkeeper_habitat_basket": "Riverkeeper Habitat Basket",
         "block.riversandroots.riverkeeper_lantern": "Riverkeeper Lantern",
         "block.riversandroots.riverkeeper_boardwalk.tip": "Waterloggable timber deck for riverside paths.",
-        "block.riversandroots.riverkeeper_boardwalk_corner.tip": "Turn your path with L-shaped timber joinery.",
+        "block.riversandroots.riverkeeper_boardwalk_corner.tip": "Becomes a straight boardwalk as soon as you carry it.",
+        "block.riversandroots.riverkeeper_boardwalk.extend": "Use on a boardwalk to lay the next plank at the far end; sneak to place normally.",
         "block.riversandroots.riverkeeper_boardwalk_steps.tip": "Four shallow treads; the low end faces you when placed.",
-        "block.riversandroots.riverkeeper_footbridge.tip": "One item places a 3-block bridge with rails. Needs 1 × 3 × 2 clear space.",
+        "block.riversandroots.riverkeeper_footbridge.tip": "Places a 3-block bridge with rails, from the block you aim at away from you. Needs 1 × 3 × 2 clear space.",
+        "block.riversandroots.riverkeeper_railing.tip": "Runs along the edge you aim at. Use again on the same block to rail another side.",
         "block.riversandroots.riverkeeper_viewing_hide.tip": "One item places a thatched hide. Needs 3 × 3 × 4 clear space; doorway faces you.",
         "block.riversandroots.riverkeeper_marker_sign.tip": "Write on either side; use dye, glow ink or honeycomb like a wooden sign.",
         "block.riversandroots.riverkeeper_habitat_basket.tip": "A planted wicker refuge for the water's edge. Can hold water.",
         "block.riversandroots.riverkeeper_lantern.tip": "A warm light in a timber-and-copper cage. Place or hang from a block.",
+        "message.riversandroots.deck_too_far":
+            "Too far out over deep water: a deck needs legs on the bed within %s decks.",
         "item.riversandroots.riverkeeper_boat_pennant": "Riverkeeper Boat Pennant",
         "item.riversandroots.riverkeeper_boat_pennant.tooltip": "Use on a fishery boat to attach; remove with shears.",
         "item.riversandroots.riverkeeper_boat_pennant.dye_hint": "Dye in a crafting grid to choose your crew's colours.",
@@ -496,10 +520,22 @@ def main():
     for name, geometry in [("riverkeeper_boardwalk", boardwalk()), ("riverkeeper_boardwalk_corner", corner()),
                            ("riverkeeper_boardwalk_steps", steps())]:
         editable(name, geometry)
-        registered(name, shell(geometry))
+        # A retired corner drops the straight boardwalk it turns into.
+        registered(name, shell(geometry), drop="riverkeeper_boardwalk" if name.endswith("_corner") else None)
     structure("riverkeeper_footbridge", footbridge(), BRIDGE_OFFSETS, .31)
     structure("riverkeeper_viewing_hide", viewing_hide(), HIDE_OFFSETS, .26)
     registered("riverkeeper_habitat_basket", habitat_basket(), "wicker", False)
+    railing = shell(railing_side())
+    editable("riverkeeper_railing", railing_side())
+    export("riverkeeper_railing_side", railing)
+    write(ASSETS / "blockstates/riverkeeper_railing.json", {"multipart": [
+        {"when": {f: "true"}, "apply": {"model": "riversandroots:block/riverkeeper_railing_side", "y": r}}
+        for f, r in FACING]})
+    # In the hand, one length of railing seen side on, centred.
+    write(ASSETS / "models/item/riverkeeper_railing.json",
+          model([{**e, "from": [e["from"][0], e["from"][1], e["from"][2] + 7.5],
+                  "to": [e["to"][0], e["to"][1], e["to"][2] + 7.5]} for e in railing]))
+    railing_loot()
     export("riverkeeper_lantern", lantern())
     export("riverkeeper_lantern_hanging", lantern(True))
     write(ASSETS / "blockstates/riverkeeper_lantern.json", {"variants": {

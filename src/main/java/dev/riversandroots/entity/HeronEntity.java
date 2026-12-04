@@ -25,8 +25,10 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.EntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.MovementType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
@@ -57,6 +59,8 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameRules;
+import net.minecraft.world.LocalDifficulty;
+import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
 import org.jetbrains.annotations.Nullable;
@@ -87,6 +91,11 @@ public final class HeronEntity extends PathAwareEntity {
             WATCHING = HeronAnimation.WATCHING,
             BILL_WIPING = HeronAnimation.BILL_WIPING;
     public static final int TAKEOFF_TICKS = 20, LANDING_TICKS = 20, FEEDING_TICKS = 40, BUILDING_TICKS = 60;
+    /** A pair nests again three days after laying; a young bird first nests two days after growing up. */
+    public static final int NESTING_COOLDOWN = 72000, MATURING_COOLDOWN = 48000;
+    /** A departing bird with no player this close just goes; nearer, it is seen to fly away. */
+    private static final double DEPARTURE_UNSEEN = 48;
+
     public static final int SCAN_TICKS = HeronAnimation.SCAN_TICKS;
     public static final int STRIKE_TICKS = HeronAnimation.STRIKE_TICKS;
     public static final int RECOVERY_TICKS = HeronAnimation.RECOVERY_TICKS;
@@ -155,6 +164,12 @@ public final class HeronEntity extends PathAwareEntity {
     private boolean newcomer = true;
     private boolean dispersalRequired;
     private int nextPopulationCheckAge = 30;
+    /** Set by a spawn egg, dispenser or command: a bird a player chose to put here never moves on by itself. */
+    private boolean placed;
+    /** Population checks in a row that found this bird surplus; a passing crowd does not move anyone on. */
+    private int crowdedChecks;
+    /** Surplus with no free river to go to: the bird leaves the area. */
+    private boolean departing;
 
     @Nullable
     private HeronPopulation.Route migrationRoute;
@@ -229,6 +244,7 @@ public final class HeronEntity extends PathAwareEntity {
         goalSelector.add(0, new FlightGoal());
         goalSelector.add(1, new NestDefenceGoal());
         goalSelector.add(2, new MigrationGoal());
+        goalSelector.add(2, new DepartureGoal());
         goalSelector.add(3, new DeepWaterRescueGoal());
         goalSelector.add(4, new ChickGoal());
         goalSelector.add(5, new FamilyReturnGoal());
@@ -279,15 +295,29 @@ public final class HeronEntity extends PathAwareEntity {
                 defendedNest = null;
                 setTarget(null);
             }
-            if (!isAiDisabled() && age >= nextPopulationCheckAge && getWorld() instanceof ServerWorld server) {
+            // A bird already flying away is committed to it; counting from up in the air would see nobody.
+            if (!isAiDisabled()
+                    && age >= nextPopulationCheckAge
+                    && !(departing && isFlying())
+                    && getWorld() instanceof ServerWorld server) {
                 nextPopulationCheckAge = age + 200 + random.nextInt(80);
                 dispersalRequired |= HeronPopulation.needsMigration(this, newcomer);
+                boolean surplus = migrationTarget == null && HeronPopulation.surplus(this);
+                crowdedChecks = surplus ? crowdedChecks + 1 : 0;
+                // Crowded at two checks in a row: move on along the river, or leave if it is full.
+                if (crowdedChecks >= 2) dispersalRequired = true;
                 if (migrationTarget == null && dispersalRequired) {
                     migrationRoute = HeronPopulation.findRoute(server, getBlockPos(), this);
                     if (migrationRoute != null) {
                         migrationTarget = migrationRoute.landing();
                         pendingFlight = null;
                     }
+                }
+                departing = crowdedChecks >= 2 && migrationTarget == null && !anchored();
+                // Out of sight a bird simply goes; in view it flies off (DepartureGoal).
+                if (departing && !server.isPlayerInRange(getX(), getY(), getZ(), DEPARTURE_UNSEEN)) {
+                    discard();
+                    return;
                 }
                 newcomer = false;
             }
@@ -323,7 +353,7 @@ public final class HeronEntity extends PathAwareEntity {
             if (breedingCooldown > 0) breedingCooldown--;
             if (growingTicks > 0) {
                 growingTicks--;
-                if (growingTicks == 0) breedingCooldown = 12000;
+                if (growingTicks == 0) breedingCooldown = MATURING_COOLDOWN;
                 if (growingTicks % 20 == 0 || growingTicks == 0) syncGrowth();
             }
             if (heldFishTicks > 0 && --heldFishTicks == 0) clearHeldFish();
@@ -436,6 +466,34 @@ public final class HeronEntity extends PathAwareEntity {
 
     public boolean isMigrating() {
         return migrationTarget != null;
+    }
+
+    /** Leaving the area because its stretch of river is full. */
+    public boolean isDeparting() {
+        return departing;
+    }
+
+    /**
+     * Birds that keep their place whatever the crowding: named, leashed, riding, placed by a player, still growing,
+     * or raising eggs or chicks.
+     */
+    public boolean anchored() {
+        return hasCustomName() || isLeashed() || hasVehicle() || placed || isBaby() || raisingFamily();
+    }
+
+    private boolean raisingFamily() {
+        if (nestPos == null || !(getWorld() instanceof ServerWorld server)) return false;
+        if (!server.isChunkLoaded(nestPos)) return true;
+        BlockState nest = server.getBlockState(nestPos);
+        return nest.isOf(Nesting.HERON_NEST) && nest.get(HeronNestBlock.EGGS) > 0 || Nesting.hasChicks(server, nestPos);
+    }
+
+    @Override
+    public @Nullable EntityData initialize(
+            ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason reason, @Nullable EntityData data) {
+        if (reason == SpawnReason.SPAWN_EGG || reason == SpawnReason.DISPENSER || reason == SpawnReason.COMMAND)
+            placed = true;
+        return super.initialize(world, difficulty, reason, data);
     }
 
     @Nullable
@@ -773,7 +831,7 @@ public final class HeronEntity extends PathAwareEntity {
 
     public void claimNest(BlockPos home) {
         nestPos = home.toImmutable();
-        breedingCooldown = 24000;
+        breedingCooldown = NESTING_COOLDOWN;
         loveTicks = 0;
         lastNestVisitAge = age;
         setPersistent();
@@ -783,7 +841,7 @@ public final class HeronEntity extends PathAwareEntity {
         if (!isBaby() || age - lastParentFeedAge < 200) return false;
         lastParentFeedAge = age;
         growingTicks = Math.max(0, growingTicks - 200);
-        if (growingTicks == 0) breedingCooldown = 12000;
+        if (growingTicks == 0) breedingCooldown = MATURING_COOLDOWN;
         syncGrowth();
         heal(1.0F);
         if (getWorld() instanceof ServerWorld server)
@@ -818,7 +876,7 @@ public final class HeronEntity extends PathAwareEntity {
             if (age - lastParentFeedAge < 20) return ActionResult.CONSUME;
             lastParentFeedAge = age;
             growingTicks = Math.max(0, growingTicks - 600);
-            if (growingTicks == 0) breedingCooldown = 12000;
+            if (growingTicks == 0) breedingCooldown = MATURING_COOLDOWN;
             syncGrowth();
             heal(2);
         } else {
@@ -828,6 +886,13 @@ public final class HeronEntity extends PathAwareEntity {
                                 breedingCooldown > 0
                                         ? "This heron is resting before nesting again."
                                         : "This heron is already ready to find a partner."),
+                        true);
+                return ActionResult.CONSUME;
+            }
+            if (getWorld() instanceof ServerWorld server && !HeronPopulation.canAdd(server, getBlockPos())) {
+                player.sendMessage(
+                        Text.literal(
+                                "This stretch of river is full: no more herons will nest here until there is room."),
                         true);
                 return ActionResult.CONSUME;
             }
@@ -855,6 +920,7 @@ public final class HeronEntity extends PathAwareEntity {
         nbt.putBoolean("RRNeedsMigration", dispersalRequired || migrationTarget != null);
         if (migrationTarget != null) nbt.putLong("RRMigrationTarget", migrationTarget.asLong());
         if (nestPos != null) nbt.putLong("RRNest", nestPos.asLong());
+        if (placed) nbt.putBoolean("RRPlaced", true);
         // A saved bird resumes safely under gravity, never frozen in mid-flight.
         if (isFlying()) nbt.putBoolean("NoGravity", false);
     }
@@ -865,13 +931,14 @@ public final class HeronEntity extends PathAwareEntity {
         growingTotal = Math.clamp(
                 nbt.contains("RRChickTotal") ? nbt.getInt("RRChickTotal") : Nesting.growthTicks(), 20, 144000);
         growingTicks = Math.clamp(nbt.getInt("RRChickAge"), 0, growingTotal);
-        breedingCooldown = Math.clamp(nbt.getInt("RRBreedingCooldown"), 0, 24000);
+        breedingCooldown = Math.clamp(nbt.getInt("RRBreedingCooldown"), 0, NESTING_COOLDOWN);
         loveTicks = Math.clamp(nbt.getInt("RRLoveTicks"), 0, 1200);
         nextFlightAge = age + Math.clamp(nbt.contains("RRNextFlight") ? nbt.getInt("RRNextFlight") : 1200, 20, 6000);
         nextFisheryRaidAge =
                 age + Math.clamp(nbt.contains("RRNextFisheryRaid") ? nbt.getInt("RRNextFisheryRaid") : 200, 20, 2400);
         restoredRaidSchedule = nbt.contains("RRNextFisheryRaid");
         nestPos = nbt.contains("RRNest") ? BlockPos.fromLong(nbt.getLong("RRNest")) : null;
+        placed = nbt.getBoolean("RRPlaced");
         populationArrival = nbt.contains("RRPopulationArrival")
                 ? nbt.getLong("RRPopulationArrival")
                 : getWorld().getTime() - 24000;
@@ -1024,6 +1091,30 @@ public final class HeronEntity extends PathAwareEntity {
 
     private record FlightPlan(BlockPos target, Vec3d rise, Vec3d across, Vec3d landing) {}
 
+    /**
+     * Landing starts this far (squared, in blocks) from the landing point. The braking descent below then
+     * touches down about halfway through the landing animation, as the legs reach the ground (HeronAnimation).
+     */
+    private static final double LANDING_REACH_SQUARED = 1.44;
+
+    /** The final descent slows from cruising speed to a gentle touchdown over its last block or so. */
+    private static double brakingSpeed(double cruise, double distance) {
+        return Math.min(cruise, .05 + .11 * distance);
+    }
+
+    /** A step that would pass the landing point ends on it instead, so the bird stands on the ground. */
+    private static Vec3d stopAt(Vec3d velocity, Vec3d difference) {
+        return velocity.lengthSquared() > difference.lengthSquared() ? difference : velocity;
+    }
+
+    private boolean touchedDown(Vec3d difference) {
+        return difference.lengthSquared() < .0004 || isOnGround() && difference.lengthSquared() < .25;
+    }
+
+    private boolean landingAnimationDone() {
+        return getFishingPhase() == LANDING && getPhaseTicks(0) >= LANDING_TICKS;
+    }
+
     @Nullable
     private BlockPos approachNest(BlockPos nest) {
         BlockPos best = null;
@@ -1162,18 +1253,19 @@ public final class HeronEntity extends PathAwareEntity {
                 target = plan.landing();
                 difference = target.subtract(getPos());
             }
-            if (stage == 2 && difference.lengthSquared() < 1.44 && getFishingPhase() != LANDING)
+            if (stage == 2 && difference.lengthSquared() < LANDING_REACH_SQUARED && getFishingPhase() != LANDING)
                 setPhase(LANDING, false);
-            if (stage == 2 && difference.lengthSquared() < .045) {
+            if (stage == 2 && (landedTicks > 0 || touchedDown(difference))) {
                 setVelocity(Vec3d.ZERO);
-                if (++landedTicks >= LANDING_TICKS) finished = true;
+                if (++landedTicks >= LANDING_TICKS || landingAnimationDone()) finished = true;
                 return;
             }
-            double speed = stage == 0 ? .21 : stage == 1 ? .26 : .16;
+            double speed = stage == 0 ? .21 : stage == 1 ? .26 : brakingSpeed(.16, difference.length());
             Vec3d desired = difference.lengthSquared() < .0001
                     ? Vec3d.ZERO
                     : difference.normalize().multiply(Math.min(speed, difference.length()));
             Vec3d velocity = getVelocity().lerp(desired, .35);
+            if (stage == 2) velocity = stopAt(velocity, difference);
             if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && ticks > 4) {
                 finished = true;
                 return;
@@ -1500,10 +1592,11 @@ public final class HeronEntity extends PathAwareEntity {
                         route.landing().getX() + .5,
                         route.landing().getY() + .025,
                         route.landing().getZ() + .5);
-                if (getPos().squaredDistanceTo(target) < 1.44 && getFishingPhase() != LANDING) setPhase(LANDING, false);
-                if (getPos().squaredDistanceTo(target) < .045) {
+                if (getPos().squaredDistanceTo(target) < LANDING_REACH_SQUARED && getFishingPhase() != LANDING)
+                    setPhase(LANDING, false);
+                if (landed > 0 || touchedDown(target.subtract(getPos()))) {
                     setVelocity(Vec3d.ZERO);
-                    if (++landed >= LANDING_TICKS) {
+                    if (++landed >= LANDING_TICKS || landingAnimationDone()) {
                         success = true;
                         finished = true;
                     }
@@ -1511,11 +1604,12 @@ public final class HeronEntity extends PathAwareEntity {
                 }
             }
             Vec3d delta = target.subtract(getPos());
-            double speed = stage == 0 ? .21 : stage == 1 ? .30 : .15;
+            double speed = stage == 0 ? .21 : stage == 1 ? .30 : brakingSpeed(.15, delta.length());
             Vec3d desired = delta.lengthSquared() < .0001
                     ? Vec3d.ZERO
                     : delta.normalize().multiply(Math.min(speed, delta.length()));
             Vec3d velocity = getVelocity().lerp(desired, .45);
+            if (stage == 2) velocity = stopAt(velocity, delta);
             if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && ticks > 4) {
                 abort();
                 return;
@@ -1552,6 +1646,117 @@ public final class HeronEntity extends PathAwareEntity {
                 populationArrival = getWorld().getTime();
             }
             nextPopulationCheckAge = age + (success ? 400 : 200);
+            nextRoutineAge = age + 20;
+            nextFlightAge = age + 1200;
+        }
+    }
+
+    /**
+     * A surplus bird with no free river to move on to flies up and away from the area, then is gone: emigration,
+     * which is how a crowded stretch of river loses its extra birds.
+     */
+    private final class DepartureGoal extends Goal {
+        private static final int FLIGHT_TICKS = 200;
+        private int ticks;
+        private Vec3d rise, heading;
+
+        DepartureGoal() {
+            setControls(EnumSet.of(Control.MOVE, Control.LOOK, Control.JUMP));
+        }
+
+        @Override
+        public boolean canStart() {
+            if (!departing
+                    || !flightEnabled()
+                    || isFlying()
+                    || hasVehicle()
+                    || isSubmergedInWater()
+                    || isDefendingNest()
+                    || age < forcedFleeUntil
+                    || !(isOnGround() || isTouchingWater())) return false;
+            rise = getPos().add(0, 3.2, 0);
+            if (!clearFlightSegment(getPos(), rise)) return false;
+            // Away from whoever is watching, or any way at all.
+            PlayerEntity watcher = getWorld().getClosestPlayer(HeronEntity.this, 64);
+            Vec3d away = watcher == null
+                    ? Vec3d.ZERO
+                    : getPos().subtract(watcher.getPos()).multiply(1, 0, 1);
+            if (away.lengthSquared() < .01) away = Vec3d.fromPolar(0, random.nextFloat() * 360);
+            heading = away.normalize();
+            return true;
+        }
+
+        @Override
+        public void start() {
+            ticks = 0;
+            getNavigation().stop();
+            clearHeldFish();
+            setVelocity(Vec3d.ZERO);
+            setNoGravity(true);
+            dataTracker.set(AIRBORNE, true);
+            setPhase(TAKEOFF, false);
+            fallDistance = 0;
+        }
+
+        @Override
+        public boolean shouldRunEveryTick() {
+            return true;
+        }
+
+        @Override
+        public boolean shouldContinue() {
+            return departing && isAlive() && isFlying() && flightEnabled() && !hasVehicle();
+        }
+
+        @Override
+        public void tick() {
+            ticks++;
+            fallDistance = 0;
+            if (ticks >= FLIGHT_TICKS
+                    || ticks > TAKEOFF_TICKS * 2 && !getWorld().isPlayerInRange(getX(), getY(), getZ(), 64)) {
+                discard();
+                return;
+            }
+            Vec3d desired;
+            if (ticks <= TAKEOFF_TICKS) {
+                Vec3d delta = rise.subtract(getPos());
+                desired = delta.lengthSquared() < .0001
+                        ? Vec3d.ZERO
+                        : delta.normalize().multiply(Math.min(.21, delta.length()));
+            } else {
+                if (getFishingPhase() != FLYING) setPhase(FLYING, false);
+                desired = heading.multiply(.32).add(0, .1, 0);
+            }
+            Vec3d velocity = getVelocity().lerp(desired, .45);
+            // Flying on past the edge of the simulated world: the bird has gone, rather than hang there frozen.
+            if (getWorld() instanceof ServerWorld server
+                    && !server.shouldTickEntity(BlockPos.ofFloored(getPos().add(velocity.multiply(4))))) {
+                discard();
+                return;
+            }
+            if (!clearFlightSegment(getPos(), getPos().add(velocity))) {
+                // Something in the way: climb over it, or wheel round and try another way.
+                Vec3d climb = new Vec3d(0, .2, 0);
+                velocity = clearFlightSegment(getPos(), getPos().add(climb)) ? climb : Vec3d.ZERO;
+                if (velocity == Vec3d.ZERO) heading = heading.rotateY((float) Math.PI / 2);
+            }
+            setVelocity(velocity);
+            if (velocity.horizontalLengthSquared() > .001) {
+                float yaw = (float) (Math.atan2(-velocity.x, velocity.z) * 180 / Math.PI);
+                setYaw(MathHelper.stepUnwrappedAngleTowards(getYaw(), yaw, 15));
+                setBodyYaw(getYaw());
+                setHeadYaw(getYaw());
+            }
+        }
+
+        @Override
+        public void stop() {
+            if (isRemoved()) return;
+            dataTracker.set(AIRBORNE, false);
+            setNoGravity(false);
+            fallDistance = 0;
+            setVelocity(getVelocity().multiply(.3, .1, .3));
+            setPhase(IDLE, false);
             nextRoutineAge = age + 20;
             nextFlightAge = age + 1200;
         }

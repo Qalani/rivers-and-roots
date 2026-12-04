@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.math.Direction;
 
 /** The normal BlockItem transaction, with one atomic footprint instead of one cell. */
 final class RiverkeeperStructureItem extends BlockItem {
@@ -17,12 +18,10 @@ final class RiverkeeperStructureItem extends BlockItem {
 
     @Override
     protected boolean place(ItemPlacementContext context, BlockState state) {
-        return ((RiverkeeperStructureBlock) getBlock())
-                .placeStructure(
-                        context.getWorld(),
-                        context.getBlockPos(),
-                        state.get(RiverkeeperStructureBlock.FACING),
-                        context.getPlayer());
+        var block = (RiverkeeperStructureBlock) getBlock();
+        Direction facing = state.get(RiverkeeperStructureBlock.FACING);
+        return block.placeStructure(
+                context.getWorld(), block.placementCore(context.getBlockPos(), facing), facing, context.getPlayer());
     }
 
     @Override

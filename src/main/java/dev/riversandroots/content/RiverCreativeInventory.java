@@ -53,9 +53,9 @@ public final class RiverCreativeInventory {
             "fishery_scanner",
             "fishery_catch_store",
             "riverkeeper_boardwalk",
-            "riverkeeper_boardwalk_corner",
             "riverkeeper_boardwalk_steps",
             "riverkeeper_footbridge",
+            "riverkeeper_railing",
             "riverkeeper_viewing_hide",
             "riverkeeper_marker_sign",
             "riverkeeper_habitat_basket",
@@ -95,7 +95,8 @@ public final class RiverCreativeInventory {
                                 "sustainable_fishery_2",
                                 "sustainable_fishery_3",
                                 "sustainable_fishery_4",
-                                "river_waybill")
+                                "river_waybill",
+                                "riverkeeper_boardwalk_corner")
                         .contains(Registries.ITEM.getId(item).getPath());
     }
 
