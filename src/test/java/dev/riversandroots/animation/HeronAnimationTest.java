@@ -427,6 +427,65 @@ final class HeronAnimationTest {
         assertTrue(travel > 5, "Landing must have a visibly energetic wing sweep even during the cruise glide period");
     }
 
+    @Test
+    void landingReachesForTheGroundAndIsPlantedFromTouchdown() {
+        Pose trailing = actionPose(LANDING, 0, false), reaching = actionPose(LANDING, 8, false);
+        assertTrue(trailing.get(LEFT_LEG, PITCH) > 1.0F, "Landing starts from flight's trailing legs");
+        assertTrue(
+                reaching.get(LEFT_LEG, PITCH) < -.2F && reaching.get(RIGHT_LEG, PITCH) < -.2F,
+                "Before touchdown the legs swing down and forward to meet the ground");
+        assertTrue(
+                reaching.get(BODY, PITCH) < 0,
+                "The body flares up past its standing angle to brake, rather than staying level as in flight");
+        assertTrue(
+                reaching.get(LOWER_NECK, PITCH) > trailing.get(LOWER_NECK, PITCH) + 1.5F,
+                "The neck stretches out of flight's S towards the landing spot");
+        // HeronEntity's braking descent touches down about halfway through (tick 10), so from then on the feet
+        // must stand on the ground: not hang in the air in a planted pose, nor sink into it.
+        for (float t = 10; t <= LANDING_TICKS; t += .5F) {
+            Pose pose = actionPose(LANDING, t, false);
+            assertEquals(GROUND_Y, footBottom(pose, LEFT_LEG), .0001, "left foot at landing tick " + t);
+            assertEquals(GROUND_Y, footBottom(pose, RIGHT_LEG), .0001, "right foot at landing tick " + t);
+        }
+        Pose touchdown = sample(LANDING, 10, 107, 0, 0, 0, 0, 0, false);
+        assertTrue(
+                touchdown.get(LEFT_WING, ROLL) < -1.9F && touchdown.get(RIGHT_WING, ROLL) > 1.9F,
+                "The wings are held up at touchdown and only then fold");
+    }
+
+    @Test
+    void takeoffStretchesTheNeckAndLetsTheLegsHangBeforeTheyTrail() {
+        Pose standing = actionPose(TAKEOFF, 0, false),
+                climbing = actionPose(TAKEOFF, 9, false),
+                flying = actionPose(TAKEOFF, TAKEOFF_TICKS, false);
+        assertTrue(
+                climbing.get(LOWER_NECK, PITCH) > standing.get(LOWER_NECK, PITCH) + .5F,
+                "The neck stretches forward as the bird leaves the ground");
+        assertTrue(
+                flying.get(LOWER_NECK, PITCH) < standing.get(LOWER_NECK, PITCH) - .5F,
+                "It is folded back into flight's S by the end of take-off");
+        float neckTilt = climbing.get(BODY, PITCH)
+                + climbing.get(LOWER_NECK, PITCH)
+                + climbing.get(UPPER_NECK, PITCH)
+                + climbing.get(HEAD, PITCH);
+        assertEquals(0, neckTilt, .05F, "The bill stays level while the body tilts ahead of the neck");
+        assertTrue(
+                climbing.get(LEFT_LEG, PITCH) > 0 && climbing.get(LEFT_LEG, PITCH) < .6F,
+                "Just off the ground the legs hang below the bird, not yet trailing");
+        assertTrue(
+                climbing.get(BODY, PITCH) > .15F && climbing.get(BODY, PITCH) < .55F,
+                "The climbing body is tilted part way between standing and level flight");
+    }
+
+    @Test
+    void airborneToesCloseAlongTheShanksInsteadOfStandingOut() {
+        Pose glide = sample(FLYING, 60, 104, 0, 0, 0, 0, 0, false);
+        for (int foot : new int[] {MESH_LEFT_FOOT, MESH_RIGHT_FOOT})
+            assertTrue(glide.get(foot, PITCH) < -1.0F, "Front toes point back along the trailing shank");
+        for (int toe : new int[] {MESH_LEFT_TALON, MESH_RIGHT_TALON})
+            assertTrue(glide.get(toe, PITCH) > 1.0F, "The hind toe closes up along the shank too");
+    }
+
     private static double[] rotate3(double[] v, double pitch, double yaw, double roll) {
         double x = v[0],
                 y = v[1] * Math.cos(pitch) - v[2] * Math.sin(pitch),

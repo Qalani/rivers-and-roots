@@ -93,10 +93,22 @@ public final class HeronAnimation {
     private static final float HAND_FLICK_RATE = 0.25F;
     private static final float HAND_STILL_RATE = 0.06F;
     private static final float HAND_GLIDE_BOW = 0.16F;
-    private static final float HAND_FOLD_DROOP = 0.7F;
+    private static final float HAND_FOLD_DROOP = 0.45F;
     private static final float HAND_FLICK_LIFT = 0.22F;
     private static final float HAND_FOLD_SWEEP = 0.55F;
     private static final float TAIL_FLIGHT_FOLD = -0.3926991F;
+    private static final float REACH_LOWER_NECK = 0.9F;
+    private static final float REACH_UPPER_NECK = -0.6F;
+    private static final float REACH_HEAD = -0.3F;
+    private static final float REACH_BODY = -0.15F;
+    private static final float REACH_TAIL = 0.2F;
+    private static final float REACH_LEG = -0.45F;
+    private static final float REACH_DANGLE = 0.3F;
+    private static final float FLIGHT_BODY_PITCH = 0.7F;
+    private static final float TOE_TRAIL_FRONT = -1.3F;
+    private static final float TOE_TRAIL_HIND = 1.4F;
+    private static final float REST_TOE_CURL_FRONT = 1.0F;
+    private static final float REST_TOE_CURL_HIND = -0.5F;
     private static final float SLEEP_LOWER_NECK_PITCH = -2.01F;
     private static final float SLEEP_LOWER_NECK_YAW = 0.61F;
     private static final float SLEEP_UPPER_NECK_PITCH = -0.78F;
@@ -315,9 +327,10 @@ public final class HeronAnimation {
     };
     private static final float[] GAIT_SWING = {0.0F, 0.0F, 0.5F, 0.0F, 0.6F, 1.0F, 0.9F, 1.0F, 1.0F, 0.0F};
     private static final float[] GAIT_TOE = {0.0F, 0.0F, 0.5F, 0.0F, 0.68F, -0.3F, 0.82F, -0.15F, 1.0F, 0.0F};
-    private static final float[] FLAP = {0.0F, -1.45F, 0.2F, -2.2F, 0.48F, -0.55F, 0.72F, -1.42F, 1.0F, -1.45F};
+    private static final float[] FLAP = {0.0F, -1.45F, 0.2F, -2.2F, 0.48F, -0.85F, 0.72F, -1.42F, 1.0F, -1.45F};
     private static final float[] TAKEOFF_FLAP = {0.0F, -2.35F, 0.17F, -2.6F, 0.5F, -0.24F, 0.66F, -0.42F, 1.0F, -2.35F};
     private static final float[] TAKEOFF_CROUCH = {0.0F, 0.0F, 0.1F, 0.9F, 0.23F, 0.0F, 1.0F, 0.0F};
+    private static final float[] LANDING_CROUCH = {0.0F, 0.0F, 0.46F, 0.0F, 0.56F, 0.8F, 0.84F, 0.0F, 1.0F, 0.0F};
 
     private HeronAnimation() {}
 
@@ -495,17 +508,7 @@ public final class HeronAnimation {
         float air = phase == TAKEOFF || phase == FLYING || phase == LANDING ? action : 0.0F;
         float legAir = air;
         if (air > 0.0F) {
-            if (phase == TAKEOFF) {
-                float stance = smooth((progress - 0.10F) / 0.55F);
-                legAir = smooth((progress - 0.18F) / 0.65F);
-                for (float[] track : FLIGHT_STANCE) {
-                    int part = (int) track[0];
-                    float weight = part == LEFT_LEG || part == RIGHT_LEG
-                            ? legAir
-                            : part == LEFT_WING || part == RIGHT_WING ? air : stance;
-                    out.add(part, (int) track[1], sampleTrack(0.0F, track, 3) * weight);
-                }
-            } else apply(out, FLIGHT_STANCE, 0.0F, air, 1.0F);
+            legAir = airborneStance(out, phase, progress, air);
             float roll = wingRoll(phase, phaseTicks, timeTicks, visualSeed, progress);
             orientFlightWing(out, LEFT_WING, MESH_LEFT_WING, roll * air, air, 0.0349066F);
             orientFlightWing(out, RIGHT_WING, MESH_RIGHT_WING, -roll * air, air, -0.0349066F);
@@ -514,12 +517,13 @@ public final class HeronAnimation {
             float rising = wingRoll(phase, phaseTicks - 0.5F, timeTicks - 0.5F, visualSeed, progress)
                     - wingRoll(phase, phaseTicks + 0.5F, timeTicks + 0.5F, visualSeed, progress);
             flexWingHands(out, rising, air);
-            // The tail fan folds in line with the tail: linearly over takeoff, held in flight and landing.
-            float fold = air * (phase == TAKEOFF ? progress : 1.0F);
+            // The tail fan folds in line with the tail over takeoff and spreads again as a brake for landing.
+            float fold =
+                    air * (phase == TAKEOFF ? progress : phase == LANDING ? 1.0F - smooth(progress / 0.40F) : 1.0F);
             out.add(MESH_TAIL_LEFT, PITCH, TAIL_FLIGHT_FOLD * fold);
             out.add(MESH_TAIL_RIGHT, PITCH, TAIL_FLIGHT_FOLD * fold);
-            if (phase == TAKEOFF) {
-                float crouch = sampleTrack(progress, TAKEOFF_CROUCH, 0);
+            if (phase == TAKEOFF || phase == LANDING) {
+                float crouch = sampleTrack(progress, phase == TAKEOFF ? TAKEOFF_CROUCH : LANDING_CROUCH, 0);
                 out.add(BODY, Y, crouch);
                 out.add(LEFT_LEG, PITCH, -0.14F * crouch);
                 out.add(RIGHT_LEG, PITCH, -0.14F * crouch);
@@ -530,6 +534,10 @@ public final class HeronAnimation {
             out.add(leg, PITCH, -0.60F * action);
             out.add(leg, Y, -2.2F * action);
             out.add(side > 0.0F ? MESH_LEFT_ANKLE : MESH_RIGHT_ANKLE, PITCH, 2.3F * action);
+            // The tucked foot curls its toes in under it as it settles into the belly feathers.
+            float curl = action * action;
+            out.add(side > 0.0F ? MESH_LEFT_FOOT : MESH_RIGHT_FOOT, PITCH, REST_TOE_CURL_FRONT * curl);
+            out.add(side > 0.0F ? MESH_LEFT_TALON : MESH_RIGHT_TALON, PITCH, REST_TOE_CURL_HIND * curl);
             out.add(BODY, X, -0.4F * side * action);
             out.add(BODY, ROLL, -0.025F * side * action);
             out.add(BODY, Y, -0.06F * (float) Math.sin(timeTicks * Math.PI / 40.0F) * action);
@@ -602,6 +610,66 @@ public final class HeronAnimation {
                         * (1.0F - sampleTrack(positiveModulo(gait + .5F, 1), GAIT_SWING, 0) * moving));
     }
 
+    /**
+     * Body, neck, tail and legs off the ground; returns how far the feet have left it (0 planted, 1 airborne).
+     * Each part blends flight's stance (FLIGHT_STANCE) with the reach for the ground (REACH_*) by its own
+     * weights. Take-off: the body tilts forward in two stages as it climbs, the neck stretches out and then
+     * folds back, and the legs hang below until they swing back to trail. Landing: everything reaches for the
+     * ground by touchdown, halfway through, where HeronEntity's braking descent puts the bird on it.
+     */
+    private static float airborneStance(Pose out, int phase, float progress, float air) {
+        float body, neck, legs, reachBody, reachNeck, reachLegs, dangle, toes, legAir;
+        if (phase == TAKEOFF) {
+            float lift = smooth((progress - 0.20F) / 0.15F), trail = smooth((progress - 0.40F) / 0.50F);
+            float stretch = smooth((progress - 0.08F) / 0.20F), retract = smooth((progress - 0.55F) / 0.40F);
+            body = 0.45F * smooth((progress - 0.12F) / 0.30F) + 0.55F * smooth((progress - 0.50F) / 0.45F);
+            neck = retract;
+            legs = trail;
+            reachBody = 0.0F;
+            reachNeck = stretch * (1.0F - retract);
+            reachLegs = 0.0F;
+            dangle = lift * (1.0F - trail);
+            toes = lift;
+            legAir = lift;
+        } else if (phase == LANDING) {
+            float flare = smooth(progress / 0.42F), reach = smooth((progress - 0.05F) / 0.35F);
+            body = neck = (1.0F - flare) * air;
+            legs = (1.0F - reach) * air;
+            reachBody = reachNeck = flare * air;
+            reachLegs = reach * air;
+            dangle = 0.0F;
+            toes = (1.0F - reach) * air;
+            legAir = (1.0F - smooth((progress - 0.42F) / 0.08F)) * air;
+        } else {
+            body = neck = legs = toes = legAir = air;
+            reachBody = reachNeck = reachLegs = dangle = 0.0F;
+        }
+        for (float[] track : FLIGHT_STANCE) {
+            int part = (int) track[0];
+            float weight = part == LEFT_LEG || part == RIGHT_LEG
+                    ? legs
+                    : part == LOWER_NECK || part == UPPER_NECK || part == HEAD ? neck : body;
+            out.add(part, (int) track[1], sampleTrack(0.0F, track, 3) * weight);
+        }
+        out.add(BODY, PITCH, REACH_BODY * reachBody);
+        out.add(TAIL, PITCH, REACH_TAIL * reachBody);
+        out.add(LOWER_NECK, PITCH, REACH_LOWER_NECK * reachNeck);
+        out.add(UPPER_NECK, PITCH, REACH_UPPER_NECK * reachNeck);
+        out.add(HEAD, PITCH, REACH_HEAD * reachNeck);
+        // Flight's neck holds the bill level on the tilted body; while the body tilts ahead of it, so does the head.
+        out.add(HEAD, PITCH, -FLIGHT_BODY_PITCH * (body - neck));
+        float swing = REACH_LEG * reachLegs + REACH_DANGLE * dangle;
+        // Toes close along the shank in the air; planted again they lie flat under a leg still reaching forward.
+        float flat = -swing * (1.0F - legAir);
+        out.add(LEFT_LEG, PITCH, swing);
+        out.add(RIGHT_LEG, PITCH, swing);
+        out.add(MESH_LEFT_FOOT, PITCH, TOE_TRAIL_FRONT * toes + flat);
+        out.add(MESH_RIGHT_FOOT, PITCH, TOE_TRAIL_FRONT * toes + flat);
+        out.add(MESH_LEFT_TALON, PITCH, TOE_TRAIL_HIND * toes + flat);
+        out.add(MESH_RIGHT_TALON, PITCH, TOE_TRAIL_HIND * toes + flat);
+        return legAir;
+    }
+
     /** Compensate the torso rotation before spreading the wings in world-horizontal space.
      * Simply subtracting the mesh pitch on the rolled parent was wrong because rotations do not commute.
      */
@@ -621,9 +689,10 @@ public final class HeronAnimation {
             roll = power + (roll - power) * handoff;
         }
         if (phase == LANDING) {
-            // Rapid braking strokes are tied to descent, never the cruise glide clock.
-            float brake = level + .72F * (float) Math.sin(phaseTicks * Math.PI / 3.0F);
-            float blend = smooth(progress / .15F);
+            // Quick braking strokes tied to the descent, never the cruise glide clock: from wings raised,
+            // ending raised at touchdown (tick 10), where they stay as they fold.
+            float brake = level - .72F * (float) Math.cos(Math.min(phaseTicks, 10.0F) * Math.PI * 2.0 / 5.0);
+            float blend = smooth(progress / .10F);
             roll += (brake - roll) * blend;
         }
         return roll;
@@ -706,7 +775,7 @@ public final class HeronAnimation {
                     * (1.0F - smooth((progress - 0.80F) / 0.20F));
             case TAKEOFF -> smooth(progress / 0.25F);
             case FLYING -> 1.0F;
-            case LANDING -> 1.0F - smooth((progress - .60F) / .40F);
+            case LANDING -> 1.0F - smooth((progress - .50F) / .45F);
             case RESTING, SLEEPING, SHELTERING -> smooth(progress / 0.125F);
             default -> 0.0F;
         };

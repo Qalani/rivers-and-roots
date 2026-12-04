@@ -1091,6 +1091,30 @@ public final class HeronEntity extends PathAwareEntity {
 
     private record FlightPlan(BlockPos target, Vec3d rise, Vec3d across, Vec3d landing) {}
 
+    /**
+     * Landing starts this far (squared, in blocks) from the landing point. The braking descent below then
+     * touches down about halfway through the landing animation, as the legs reach the ground (HeronAnimation).
+     */
+    private static final double LANDING_REACH_SQUARED = 1.44;
+
+    /** The final descent slows from cruising speed to a gentle touchdown over its last block or so. */
+    private static double brakingSpeed(double cruise, double distance) {
+        return Math.min(cruise, .05 + .11 * distance);
+    }
+
+    /** A step that would pass the landing point ends on it instead, so the bird stands on the ground. */
+    private static Vec3d stopAt(Vec3d velocity, Vec3d difference) {
+        return velocity.lengthSquared() > difference.lengthSquared() ? difference : velocity;
+    }
+
+    private boolean touchedDown(Vec3d difference) {
+        return difference.lengthSquared() < .0004 || isOnGround() && difference.lengthSquared() < .25;
+    }
+
+    private boolean landingAnimationDone() {
+        return getFishingPhase() == LANDING && getPhaseTicks(0) >= LANDING_TICKS;
+    }
+
     @Nullable
     private BlockPos approachNest(BlockPos nest) {
         BlockPos best = null;
@@ -1229,18 +1253,19 @@ public final class HeronEntity extends PathAwareEntity {
                 target = plan.landing();
                 difference = target.subtract(getPos());
             }
-            if (stage == 2 && difference.lengthSquared() < 1.44 && getFishingPhase() != LANDING)
+            if (stage == 2 && difference.lengthSquared() < LANDING_REACH_SQUARED && getFishingPhase() != LANDING)
                 setPhase(LANDING, false);
-            if (stage == 2 && difference.lengthSquared() < .045) {
+            if (stage == 2 && (landedTicks > 0 || touchedDown(difference))) {
                 setVelocity(Vec3d.ZERO);
-                if (++landedTicks >= LANDING_TICKS) finished = true;
+                if (++landedTicks >= LANDING_TICKS || landingAnimationDone()) finished = true;
                 return;
             }
-            double speed = stage == 0 ? .21 : stage == 1 ? .26 : .16;
+            double speed = stage == 0 ? .21 : stage == 1 ? .26 : brakingSpeed(.16, difference.length());
             Vec3d desired = difference.lengthSquared() < .0001
                     ? Vec3d.ZERO
                     : difference.normalize().multiply(Math.min(speed, difference.length()));
             Vec3d velocity = getVelocity().lerp(desired, .35);
+            if (stage == 2) velocity = stopAt(velocity, difference);
             if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && ticks > 4) {
                 finished = true;
                 return;
@@ -1567,10 +1592,11 @@ public final class HeronEntity extends PathAwareEntity {
                         route.landing().getX() + .5,
                         route.landing().getY() + .025,
                         route.landing().getZ() + .5);
-                if (getPos().squaredDistanceTo(target) < 1.44 && getFishingPhase() != LANDING) setPhase(LANDING, false);
-                if (getPos().squaredDistanceTo(target) < .045) {
+                if (getPos().squaredDistanceTo(target) < LANDING_REACH_SQUARED && getFishingPhase() != LANDING)
+                    setPhase(LANDING, false);
+                if (landed > 0 || touchedDown(target.subtract(getPos()))) {
                     setVelocity(Vec3d.ZERO);
-                    if (++landed >= LANDING_TICKS) {
+                    if (++landed >= LANDING_TICKS || landingAnimationDone()) {
                         success = true;
                         finished = true;
                     }
@@ -1578,11 +1604,12 @@ public final class HeronEntity extends PathAwareEntity {
                 }
             }
             Vec3d delta = target.subtract(getPos());
-            double speed = stage == 0 ? .21 : stage == 1 ? .30 : .15;
+            double speed = stage == 0 ? .21 : stage == 1 ? .30 : brakingSpeed(.15, delta.length());
             Vec3d desired = delta.lengthSquared() < .0001
                     ? Vec3d.ZERO
                     : delta.normalize().multiply(Math.min(speed, delta.length()));
             Vec3d velocity = getVelocity().lerp(desired, .45);
+            if (stage == 2) velocity = stopAt(velocity, delta);
             if (!clearFlightSegment(getPos(), getPos().add(velocity)) || horizontalCollision && ticks > 4) {
                 abort();
                 return;

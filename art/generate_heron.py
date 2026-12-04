@@ -248,12 +248,24 @@ FLIGHT_STANCE = [
     track('rightLeg','y',(0,-2.85),(1,-2.85)),
     track('rightLeg','z',(0,2.6),(1,2.6)),
 ]
-FLAP = [(0,-1.45),(.20,-2.20),(.48,-.55),(.72,-1.42),(1,-1.45)]
+FLAP = [(0,-1.45),(.20,-2.20),(.48,-.85),(.72,-1.42),(1,-1.45)]
 # A phase-locked power stroke: brisk downstroke, recovery and another stroke.
 # Six ticks per beat keeps takeoff energetic even if the shared cruise clock
 # happens to be in its long glide interval when this bird leaves the bank.
 TAKEOFF_FLAP = [(0,-2.35),(.17,-2.60),(.50,-.24),(.66,-.42),(1,-2.35)]
 TAKEOFF_CROUCH = [(0,0),(.10,.9),(.23,0),(1,0)]
+# Touchdown comes about halfway through landing (HeronEntity brakes the descent to match); the legs give
+# under the bird's weight as it arrives.
+LANDING_CROUCH = [(0,0),(.46,0),(.56,.8),(.84,0),(1,0)]
+# Reaching for the ground (deltas on the standing pose): the neck stretches forward and up, the body tilts
+# up past standing, the tail spreads down as a brake and the legs swing forward under it. Take-off uses the
+# same neck: it leads the bird off the ground before folding back into flight's S.
+REACH = {'LOWER_NECK':.90,'UPPER_NECK':-.60,'HEAD':-.30,'BODY':-.15,'TAIL':.20,'LEG':-.45,'DANGLE':.30}
+FLIGHT_BODY_PITCH = next(ks[0][1] for b,c,_,ks in FLIGHT_STANCE if (b,c)==('body','pitch'))
+# Airborne toes close and point back along the shanks (front toes, hind toe).
+TOE_TRAIL = (-1.30, 1.40)
+# The foot a resting heron tucks up curls its toes in under it (front toes, hind toe).
+REST_TOE_CURL = (1.0, -.5)
 FEED = [
     track('body','pitch',(0,0),(.28,.08),(.72,.08),(1,0)),
     track('lowerNeck','pitch',(0,0),(.28,.65),(.45,.55),(.62,.68),(.80,.35),(1,0)),
@@ -322,7 +334,7 @@ def action_weight(phase,p):
     if phase in (4,5,6,13,14,15,16):return smooth(p/.20)*(1-smooth((p-.80)/.20))
     if phase==7:return smooth(p/.25)
     if phase==8:return 1
-    if phase==9:return 1-smooth((p-.60)/.40)
+    if phase==9:return 1-smooth((p-.50)/.45)
     if phase in (10,11,12):return smooth(p/.125)
     return 0
 
@@ -340,15 +352,16 @@ def wing_roll(phase,phase_ticks,time_ticks,seed,p):
         handoff=smooth((p-.80)/.20)
         roll=power+(roll-power)*handoff
     if phase==9:
-        brake=level+.72*math.sin(phase_ticks*math.pi/3)
-        roll+=(brake-roll)*smooth(p/.15)
+        # Quick braking strokes from wings raised, ending raised at touchdown, where they stay as they fold.
+        brake=level-.72*math.cos(min(phase_ticks,10)*math.pi*2/5)
+        roll+=(brake-roll)*smooth(p/.10)
     return roll
 
 # Wrist flex in flight: rates are wing rising speeds in radians per tick.
 # Blockbench X +22.5 degrees on each tail fan plate (keyframes use -180/pi on pitch).
 TAIL_FLIGHT_FOLD = -math.radians(22.5)
 HAND = {'FOLD_RATE':.15,'FLICK_RATE':.25,'STILL_RATE':.06,'GLIDE_BOW':.16,
-        'FOLD_DROOP':.70,'FLICK_LIFT':.22,'FOLD_SWEEP':.55}
+        'FOLD_DROOP':.45,'FLICK_LIFT':.22,'FOLD_SWEEP':.55}
 
 def flex_wing_hands(out,rising,air):
     """Fold back and droop on the upstroke, flick the tips up after a downstroke, bow in a glide."""
@@ -366,6 +379,44 @@ def flex_wing_hands(out,rising,air):
 # Yaw, roll and the wing terms mirror per bird.
 SLEEP={'LOWER_NECK_PITCH':-2.01,'LOWER_NECK_YAW':.61,'UPPER_NECK_PITCH':-.78,'UPPER_NECK_YAW':-.78,
        'HEAD_PITCH':-.37,'HEAD_YAW':1.17,'HEAD_ROLL':1.05,'WING_ROLL':-.35,'WING_OUT':.83}
+
+def airborne_stance(out,phase,p,air):
+    """Body, neck, tail and legs off the ground; returns how far the feet have left it (0 planted, 1 airborne).
+
+    Each part blends flight's stance (FLIGHT_STANCE) with the reach for the ground (REACH) by its own weights.
+    Take-off: the body tilts forward in two stages as it climbs, the neck stretches out and then folds back, and
+    the legs hang below until they swing back to trail. Landing: everything reaches for the ground by touchdown.
+    """
+    if phase==7:
+        lift=smooth((p-.20)/.15);trail=smooth((p-.40)/.50)
+        body=.45*smooth((p-.12)/.30)+.55*smooth((p-.50)/.45)
+        stretch=smooth((p-.08)/.20);retract=smooth((p-.55)/.40)
+        flight={'body':body,'tail':body,'neck':retract,'legs':trail}
+        reach={'body':0,'tail':0,'neck':stretch*(1-retract),'legs':0}
+        dangle=lift*(1-trail);toes=lift;leg_air=lift
+    elif phase==9:
+        flare=smooth(p/.42);legs=smooth((p-.05)/.35)
+        flight={'body':(1-flare)*air,'tail':(1-flare)*air,'neck':(1-flare)*air,'legs':(1-legs)*air}
+        reach={'body':flare*air,'tail':flare*air,'neck':flare*air,'legs':legs*air}
+        dangle=0;toes=(1-legs)*air;leg_air=(1-smooth((p-.42)/.08))*air
+    else:
+        flight={'body':air,'tail':air,'neck':air,'legs':air};reach={'body':0,'tail':0,'neck':0,'legs':0}
+        dangle=0;toes=air;leg_air=air
+    group={'body':'body','tail':'tail','lowerNeck':'neck','upperNeck':'neck','head':'neck','leftLeg':'legs','rightLeg':'legs'}
+    for b,c,_,ks in FLIGHT_STANCE:
+        out[INDEX[b]][CHANNELS.index(c)]+=sample(0,ks)*flight[group[b]]
+    for b,key in [('body','BODY'),('tail','TAIL'),('lowerNeck','LOWER_NECK'),('upperNeck','UPPER_NECK'),('head','HEAD')]:
+        out[INDEX[b]][0]+=REACH[key]*reach[group[b]]
+    # Flight's neck holds the bill level on the tilted body; while the body tilts ahead of it, so does the head.
+    out[INDEX['head']][0]-=FLIGHT_BODY_PITCH*(flight['body']-flight['neck'])
+    for side in ('left','right'):
+        leg=out[INDEX[side+'Leg']]
+        swing=REACH['LEG']*reach['legs']+REACH['DANGLE']*dangle
+        leg[0]+=swing
+        # Toes close along the shank in the air; planted again they lie flat under a leg still reaching forward.
+        out[INDEX['mesh_'+side+'Foot']][0]+=TOE_TRAIL[0]*toes-swing*(1-leg_air)
+        out[INDEX['mesh_'+side+'Talon']][0]+=TOE_TRAIL[1]*toes-swing*(1-leg_air)
+    return leg_air
 
 def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
          limb_distance=0, head_yaw=0, head_pitch=0, struck=True, base=True):
@@ -396,19 +447,13 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
     air=action if phase in (7,8,9) else 0
     leg_air=air
     if air>0:
-        if phase==7:
-            stance=smooth((p-.10)/.55)
-            leg_air=smooth((p-.18)/.65)
-            for b,c,sided,ks in FLIGHT_STANCE:
-                weight=leg_air if b in ('leftLeg','rightLeg') else air if b in ('leftWing','rightWing') else stance
-                out[INDEX[b]][CHANNELS.index(c)]+=sample(0,ks)*weight
-        else:apply(out,FLIGHT_STANCE,0,air)
+        leg_air=airborne_stance(out,phase,p,air)
         roll=wing_roll(phase,phase_ticks,time_ticks,seed,p)
         # Only the clocks move; blend weights stay at this moment so phase handoffs match exactly.
         flex_wing_hands(out,wing_roll(phase,phase_ticks-.5,time_ticks-.5,seed,p)
                         -wing_roll(phase,phase_ticks+.5,time_ticks+.5,seed,p),air)
-        # The tail fan folds in line with the tail: linearly over takeoff, held in flight and landing.
-        fold=air*(p if phase==7 else 1)
+        # The tail fan folds in line with the tail over takeoff and spreads again as a brake for landing.
+        fold=air*(p if phase==7 else 1-smooth(p/.40) if phase==9 else 1)
         for b in ('mesh_tailLeft','mesh_tailRight'):out[INDEX[b]][0]+=TAIL_FLIGHT_FOLD*fold
         for control,mesh,spread,rest_roll in [('leftWing','mesh_leftWing',roll*air,WING_REST_ROLL),('rightWing','mesh_rightWing',-roll*air,-WING_REST_ROLL)]:
             body=out[INDEX['body']][0];c=math.cos(body);ss=math.sin(body);cr=math.cos(spread);sr=math.sin(spread)
@@ -417,8 +462,8 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
             out[INDEX[control]][2]=math.atan2(c*sr,cr)
             out[INDEX[mesh]][0]-=WING_REST_PITCH*air
             out[INDEX[mesh]][2]-=rest_roll*air
-        if phase==7:
-            crouch=sample(p,TAKEOFF_CROUCH)
+        if phase in (7,9):
+            crouch=sample(p,TAKEOFF_CROUCH if phase==7 else LANDING_CROUCH)
             out[INDEX['body']][4]+=crouch
             out[INDEX['leftLeg']][0]-=.14*crouch
             out[INDEX['rightLeg']][0]-=.14*crouch
@@ -427,6 +472,10 @@ def pose(phase=0, phase_ticks=0, time_ticks=0, seed=0, limb_angle=0,
         out[INDEX[leg]][0]-=.60*action
         out[INDEX[leg]][4]-=2.2*action
         out[INDEX['mesh_leftAnkle' if side>0 else 'mesh_rightAnkle']][0]+=2.3*action
+        # The tucked foot curls its toes in under it as it settles into the belly feathers.
+        curl=action*action
+        out[INDEX['mesh_leftFoot' if side>0 else 'mesh_rightFoot']][0]+=REST_TOE_CURL[0]*curl
+        out[INDEX['mesh_leftTalon' if side>0 else 'mesh_rightTalon']][0]+=REST_TOE_CURL[1]*curl
         out[INDEX['body']][3]-=.4*side*action
         out[INDEX['body']][2]-=.025*side*action
         out[INDEX['body']][4]-=.06*math.sin(time_ticks*math.pi/40)*action
@@ -496,6 +545,10 @@ def java_animation():
     arrays=['    private static final float FOOT_REST_Y = '+f(FOOT_REST_Y)+';\n    private static final float[][] FOOT_CONTACT_POINTS = {\n'+',\n'.join('        {'+', '.join(f(x) for x in p)+'}' for p in FOOT_CONTACT_POINTS)+'\n    };']
     arrays.append('\n'.join(f'    private static final float HAND_{k} = {f(v)};' for k,v in HAND.items()))
     arrays.append('    private static final float TAIL_FLIGHT_FOLD = '+f(TAIL_FLIGHT_FOLD)+';')
+    arrays.append('\n'.join(f'    private static final float REACH_{k} = {f(v)};' for k,v in REACH.items()))
+    arrays.append('\n'.join(f'    private static final float {k} = {f(v)};' for k,v in [
+        ('FLIGHT_BODY_PITCH',FLIGHT_BODY_PITCH),('TOE_TRAIL_FRONT',TOE_TRAIL[0]),('TOE_TRAIL_HIND',TOE_TRAIL[1]),
+        ('REST_TOE_CURL_FRONT',REST_TOE_CURL[0]),('REST_TOE_CURL_HIND',REST_TOE_CURL[1])]))
     arrays.append('\n'.join(f'    private static final float SLEEP_{k} = {f(v)};' for k,v in SLEEP.items()))
     leg={b[0]:b for b in BONES}
     assert leg['mesh_leftFoot'][2][2]==0 and leg['mesh_leftAnkle'][2][2]==0, 'the contact solver assumes in-line joints'
@@ -512,7 +565,7 @@ def java_animation():
             values=[INDEX[bone],CHANNELS.index(channel),1 if sided else 0]+[v for pair in points for v in pair]
             rows.append('        {'+', '.join(f(v) for v in values)+'}')
         arrays.append('    private static final float[][] '+name+' = {\n'+',\n'.join(rows)+'\n    };')
-    for name,points in [('BLINK',BLINK),('GAIT_PITCH',GAIT_PITCH),('GAIT_LIFT',GAIT_LIFT),('GAIT_THIGH',GAIT_THIGH),('GAIT_ANKLE',GAIT_ANKLE),('GAIT_SWING',GAIT_SWING),('GAIT_TOE',GAIT_TOE),('FLAP',FLAP),('TAKEOFF_FLAP',TAKEOFF_FLAP),('TAKEOFF_CROUCH',TAKEOFF_CROUCH)]:
+    for name,points in [('BLINK',BLINK),('GAIT_PITCH',GAIT_PITCH),('GAIT_LIFT',GAIT_LIFT),('GAIT_THIGH',GAIT_THIGH),('GAIT_ANKLE',GAIT_ANKLE),('GAIT_SWING',GAIT_SWING),('GAIT_TOE',GAIT_TOE),('FLAP',FLAP),('TAKEOFF_FLAP',TAKEOFF_FLAP),('TAKEOFF_CROUCH',TAKEOFF_CROUCH),('LANDING_CROUCH',LANDING_CROUCH)]:
         arrays.append('    private static final float[] '+name+' = {'+', '.join(f(v) for p in points for v in p)+'};')
     template=(ART/'heron_animation.java.in').read_text()
     java=template.replace('/* CONSTANTS */',constants).replace('/* KEYFRAMES */','\n'.join(arrays))
