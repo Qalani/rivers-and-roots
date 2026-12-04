@@ -175,17 +175,18 @@ public final class EaglePose {
 
     /**
      * Blends the wing in {@code p} toward the one in {@code open}, {@code t} from 0 to 1, the way a bird opens its
-     * wing: the arm swings out first, lifting as it goes so the hand hanging from it clears the ground, then the hand
-     * flicks out from the wrist. Run backwards it folds the wing the same way.
+     * wing. First the folded wing rolls up off the flank about the forearm, hinged at its leading edge, so the hand
+     * folded under it comes to lie level, pointing back. Then the arm swings out, lifting, and the hand opens with it,
+     * sweeping from back to out without ever hanging below the body. Run backwards it folds the wing the same way.
      */
     private static void unfold(float[][] p, float[][] open, float t) {
-        float arm = smooth(t / .75F), hand = smooth((t - .25F) / .75F);
+        float turn = smooth(t / .45F), spread = smooth((t - .2F) / .8F);
         for (Part part : WING) {
-            float u = part == Part.WING ? arm : hand;
             float[] from = p[part.ordinal()], to = open[part.ordinal()];
-            for (int n = 0; n < 6; n++) from[n] = MathHelper.lerp(u, from[n], to[n]);
+            for (int n = 0; n < 6; n++)
+                from[n] = MathHelper.lerp(part == Part.WING && n == PITCH ? turn : spread, from[n], to[n]);
         }
-        p[Part.WING.ordinal()][ROLL] -= .8F * MathHelper.sin(MathHelper.PI * arm);
+        p[Part.WING.ordinal()][ROLL] -= .5F * MathHelper.sin(MathHelper.PI * spread);
     }
 
     private static float smooth(float t) {

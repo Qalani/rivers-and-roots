@@ -123,6 +123,21 @@ final class EaglePoseTest {
         }
     }
 
+    /**
+     * Opening for take-off or folding after landing, the hand swings from along the tail to out at the side. It should
+     * sweep level with the back or above it, never hang down below the body as a flat panel on the way.
+     */
+    @Test
+    void theHandNeverHangsAsTheWingsOpenOrClose() {
+        for (int step = 0; step <= 40; step++) {
+            float flight = step / 100F;
+            Skeleton s = new Skeleton(EaglePose.pose(new EaglePose.Input(flight, 0, 0, 0, 0, 0, 0, 0, 0, 0)));
+            Vector3f hand = s.inBody(EaglePose.Part.HAND, 1, 0, 0);
+            assertTrue(hand.y < .2F, "flight " + flight + ": the hand points " + hand + " in the body's frame");
+            assertTrue(s.lowestWingPoint() <= Skeleton.GROUND, "flight " + flight + ": a wing is in the ground");
+        }
+    }
+
     /** Writes the sample poses where art previews can read them: build/eagle-poses.json. */
     @Test
     void samplesForPreviews() throws Exception {
