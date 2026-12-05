@@ -1,0 +1,52 @@
+{
+    Baselines: [
+        {
+            form: "meadow",
+            quality: 0,
+            version: 1,
+            water_columns: 0
+        },
+        {
+            form: "woodland",
+            quality: 17,
+            version: 1,
+            water_columns: 43
+        },
+        {
+            form: "gravel",
+            quality: 34,
+            version: 1,
+            water_columns: 86
+        },
+        {
+            form: "wetland",
+            quality: 51,
+            version: 1,
+            water_columns: 129
+        },
+        {
+            form: "cold",
+            quality: 68,
+            version: 1,
+            water_columns: 172
+        },
+        {
+            form: "dry",
+            quality: 85,
+            version: 1,
+            water_columns: 215
+        },
+        {
+            form: "meadow",
+            quality: 0,
+            version: 1,
+            water_columns: 0
+        },
+        {
+            form: "wetland",
+            quality: 100,
+            version: 1,
+            water_columns: 256
+        }
+    ]
+}

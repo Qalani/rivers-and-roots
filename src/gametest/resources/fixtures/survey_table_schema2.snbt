@@ -1,0 +1,90 @@
+{
+    Plan: {
+        Goals: [
+            {
+                Anchor: 265257188544573L,
+                Key: "channel_965_2037",
+                Kind: "CHANNEL",
+                Radius: 3,
+                Required: 1
+            },
+            {
+                Anchor: 267731089678398L,
+                Key: "biodiversity_974_2030",
+                Kind: "BIODIVERSITY",
+                Radius: 4,
+                Required: 4
+            },
+            {
+                Anchor: 270204990812223L,
+                Key: "riffle_983_2023",
+                Kind: "RIFFLE",
+                Radius: 5,
+                Required: 7
+            },
+            {
+                Anchor: 272678891946045L,
+                Key: "deep_refuge_992_2016",
+                Kind: "DEEP_REFUGE",
+                Radius: 6,
+                Required: 10
+            },
+            {
+                Anchor: 275152793079870L,
+                Key: "side_pool_1001_2009",
+                Kind: "SIDE_POOL",
+                Radius: 7,
+                Required: 13
+            },
+            {
+                Anchor: 277626694213695L,
+                Key: "brushwood_1010_2002",
+                Kind: "BRUSHWOOD",
+                Radius: 8,
+                Required: 16
+            },
+            {
+                Anchor: 280100595347517L,
+                Key: "living_reach",
+                Kind: "BALANCE",
+                Radius: 9,
+                Required: 19
+            },
+            {
+                Anchor: 282574496481342L,
+                Key: "aquatic_plants_1028_1988",
+                Kind: "AQUATIC_PLANTS",
+                Radius: 10,
+                Required: 22
+            },
+            {
+                Anchor: 285048397615167L,
+                Key: "flower_bank_1037_1981",
+                Kind: "FLOWER_BANK",
+                Radius: 11,
+                Required: 25
+            },
+            {
+                Anchor: 287522298748989L,
+                Key: "canopy_1046_1974",
+                Kind: "CANOPY",
+                Radius: 12,
+                Required: 28
+            },
+            {
+                Anchor: 289996199882814L,
+                Key: "planted_margin_1055_1967",
+                Kind: "PLANTED_MARGIN",
+                Radius: 13,
+                Required: 31
+            }
+        ],
+        Range: 175,
+        Seed: 276252304699454L
+    },
+    Revision: 17L,
+    RewardFootprint: [L;536870912062L,536870912063L,545460846651L,498216206408L],
+    SelectedRange: 175,
+    SurveySchema: 2,
+    SurveySeed: 276252304699454L
+}

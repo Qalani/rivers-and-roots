@@ -1,0 +1,301 @@
+{
+    Players: [
+        {
+            Completed: [
+                "minecraft:overworld:8589934594",
+                "minecraft:the_nether:99"
+            ],
+            Discoveries: [
+                "heron",
+                "beaver",
+                "water_vole"
+            ],
+            History: [
+                {
+                    Barriers: 1,
+                    Dimension: "minecraft:overworld",
+                    Open: 31,
+                    Score: 0.34375d,
+                    State: "Normal",
+                    Time: 1000L,
+                    Vegetation: 11,
+                    Water: 41,
+                    X: 1,
+                    Z: -1
+                },
+                {
+                    Barriers: 2,
+                    Dimension: "minecraft:overworld",
+                    Open: 32,
+                    Score: 0.375d,
+                    State: "Thriving",
+                    Time: 2000L,
+                    Vegetation: 12,
+                    Water: 42,
+                    X: 2,
+                    Z: -2
+                },
+                {
+                    Barriers: 3,
+                    Dimension: "minecraft:overworld",
+                    Open: 33,
+                    Score: 0.40625d,
+                    State: "Sparse",
+                    Time: 3000L,
+                    Vegetation: 13,
+                    Water: 43,
+                    X: 3,
+                    Z: -3
+                },
+                {
+                    Barriers: 0,
+                    Dimension: "minecraft:overworld",
+                    Open: 34,
+                    Score: 0.4375d,
+                    State: "Normal",
+                    Time: 4000L,
+                    Vegetation: 14,
+                    Water: 44,
+                    X: 4,
+                    Z: -4
+                },
+                {
+                    Barriers: 1,
+                    Dimension: "minecraft:overworld",
+                    Open: 35,
+                    Score: 0.46875d,
+                    State: "Thriving",
+                    Time: 5000L,
+                    Vegetation: 15,
+                    Water: 45,
+                    X: 5,
+                    Z: -5
+                },
+                {
+                    Barriers: 2,
+                    Dimension: "minecraft:overworld",
+                    Open: 36,
+                    Score: 0.5d,
+                    State: "Sparse",
+                    Time: 6000L,
+                    Vegetation: 16,
+                    Water: 46,
+                    X: 6,
+                    Z: -6
+                },
+                {
+                    Barriers: 3,
+                    Dimension: "minecraft:overworld",
+                    Open: 37,
+                    Score: 0.53125d,
+                    State: "Normal",
+                    Time: 7000L,
+                    Vegetation: 17,
+                    Water: 47,
+                    X: 7,
+                    Z: -7
+                },
+                {
+                    Barriers: 0,
+                    Dimension: "minecraft:overworld",
+                    Open: 38,
+                    Score: 0.5625d,
+                    State: "Thriving",
+                    Time: 8000L,
+                    Vegetation: 18,
+                    Water: 48,
+                    X: 8,
+                    Z: -8
+                },
+                {
+                    Barriers: 1,
+                    Dimension: "minecraft:overworld",
+                    Open: 39,
+                    Score: 0.59375d,
+                    State: "Sparse",
+                    Time: 9000L,
+                    Vegetation: 19,
+                    Water: 49,
+                    X: 9,
+                    Z: -9
+                },
+                {
+                    Barriers: 2,
+                    Dimension: "minecraft:overworld",
+                    Open: 40,
+                    Score: 0.625d,
+                    State: "Normal",
+                    Time: 10000L,
+                    Vegetation: 20,
+                    Water: 50,
+                    X: 10,
+                    Z: -10
+                },
+                {
+                    Barriers: 3,
+                    Dimension: "minecraft:overworld",
+                    Open: 41,
+                    Score: 0.65625d,
+                    State: "Thriving",
+                    Time: 11000L,
+                    Vegetation: 21,
+                    Water: 51,
+                    X: 11,
+                    Z: -11
+                },
+                {
+                    Barriers: 0,
+                    Dimension: "minecraft:overworld",
+                    Open: 42,
+                    Score: 0.6875d,
+                    State: "Sparse",
+                    Time: 12000L,
+                    Vegetation: 22,
+                    Water: 52,
+                    X: 12,
+                    Z: -12
+                }
+            ],
+            Project: {
+                Chunk: -12884901881L,
+                Dimension: "minecraft:overworld",
+                Green: 1b,
+                Held: 1200,
+                InitialScore: 0.3125d,
+                LastObserved: 36000L,
+                Open: 0b,
+                Started: 24000L
+            },
+            RestorationCreditRemainder: 37,
+            RestorationMarks: 1234,
+            RestorationMarksEarned: 5678,
+            RestorationRewards: [
+                {
+                    Site: "minecraft:overworld:42",
+                    Tiers: 5
+                }
+            ],
+            RewardPatches: [
+                {
+                    Baseline: 41,
+                    Completed: 1b,
+                    CreditedUnits: 12345L,
+                    Patch: "minecraft:overworld:-12884901881",
+                    WaterMask: [L;71777214294589695L,71777214294589695L,71777214294589695L,71777214294589695L]
+                },
+                {
+                    Baseline: 63,
+                    Completed: 0b,
+                    CreditedUnits: 0L,
+                    Patch: "minecraft:overworld:-12884901880",
+                    WaterMask: [L;1L,0L,0L,-9223372036854775808L]
+                },
+                {
+                    Baseline: 100,
+                    Completed: 0b,
+                    CreditedUnits: 25600L,
+                    Patch: "minecraft:the_nether:4294967295",
+                    WaterMask: [L;-1L,-1L,-1L,-1L]
+                }
+            ],
+            RewardedTasks: [
+                "minecraft:overworld:CHANNEL:100:-60",
+                "minecraft:overworld:BIODIVERSITY:104:-59",
+                "minecraft:overworld:RIFFLE:108:-58",
+                "minecraft:overworld:DEEP_REFUGE:112:-57",
+                "minecraft:overworld:SIDE_POOL:116:-56",
+                "minecraft:overworld:BRUSHWOOD:120:-55",
+                "minecraft:overworld:BALANCE:124:-54",
+                "minecraft:overworld:AQUATIC_PLANTS:128:-53",
+                "minecraft:overworld:FLOWER_BANK:132:-52",
+                "minecraft:overworld:CANOPY:136:-51",
+                "minecraft:overworld:PLANTED_MARGIN:140:-50",
+                "minecraft:overworld:RIFFLE:120:-48",
+                "minecraft:the_nether:CANOPY:-5:7"
+            ],
+            TaskRewardPatches: [
+                {
+                    Kinds: [
+                        {
+                            Columns: [L;-6241791038030612775L,8631215664382550167L,878464552347158408L,649082501106694468L],
+                            Kind: "CHANNEL"
+                        },
+                        {
+                            Columns: [L;2593016299365325984L,2893901972042413190L,2882903741118523527L,3196935796127592601L],
+                            Kind: "BIODIVERSITY"
+                        },
+                        {
+                            Columns: [L;-8840103271914752417L,-5239571865969732132L,-2333225399229845350L,6298936788852429180L],
+                            Kind: "RIFFLE"
+                        },
+                        {
+                            Columns: [L;5110991366226525394L,1019179298302429041L,2374038453795160282L,-2832782666807119954L],
+                            Kind: "DEEP_REFUGE"
+                        },
+                        {
+                            Columns: [L;-264586279421713137L,1548489158788698772L,3374143510868813812L,1603389702933977255L],
+                            Kind: "SIDE_POOL"
+                        },
+                        {
+                            Columns: [L;1125770170757355261L,-7096236973067705981L,827967308548243627L,3321762777234871824L],
+                            Kind: "BRUSHWOOD"
+                        },
+                        {
+                            Columns: [L;1352956135131722712L,8547018949048855028L,-5182539522021203885L,5524117926490832969L],
+                            Kind: "BALANCE"
+                        },
+                        {
+                            Columns: [L;2584438931734719663L,7302247305930221455L,841733141005538648L,-7724678107279466268L],
+                            Kind: "AQUATIC_PLANTS"
+                        },
+                        {
+                            Columns: [L;-8286998873319970586L,-1140556848971635086L,-958294720810306123L,-3690006113554062040L],
+                            Kind: "FLOWER_BANK"
+                        },
+                        {
+                            Columns: [L;8842065788622978229L,-6800830213810594388L,9043256839832452477L,2608955979373207695L],
+                            Kind: "CANOPY"
+                        },
+                        {
+                            Columns: [L;6779106186106711974L,4445956108597041602L,4873209824032832854L,5668638215239262024L],
+                            Kind: "PLANTED_MARGIN"
+                        }
+                    ],
+                    Patch: "minecraft:overworld:-12884901881"
+                },
+                {
+                    Kinds: [
+                        {
+                            Columns: [L;5895824941896028955L,-7640758346851567828L,5124603945471662329L,-2315561471591348043L],
+                            Kind: "CHANNEL"
+                        },
+                        {
+                            Columns: [L;-6623719850576025403L,1982159876659358937L,-5649139514904504908L,5575356847523402222L],
+                            Kind: "BIODIVERSITY"
+                        },
+                        {
+                            Columns: [L;8701680790601636143L,770041262184883879L,8883712142844066024L,4259017599043993661L],
+                            Kind: "RIFFLE"
+                        }
+                    ],
+                    Patch: "minecraft:overworld:-12884901880"
+                }
+            ],
+            Uuid: [I;1864174622,708529245,-1902179813,742215263]
+        },
+        {
+            Completed: [],
+            Discoveries: [],
+            History: [],
+            RestorationCreditRemainder: 0,
+            RestorationMarks: 7,
+            RestorationMarksEarned: 7,
+            RestorationRewards: [],
+            RewardPatches: [],
+            RewardedTasks: [],
+            TaskRewardPatches: [],
+            Uuid: [I;192842258,1438928190,-1710195605,1514747943]
+        }
+    ],
+    Schema: 1
+}

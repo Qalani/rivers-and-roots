@@ -109,7 +109,8 @@
       "dev.riversandroots.fishery.DeliveryCargoLedgerGameTests",
       "dev.riversandroots.fishery.WagonDeliveryGameTests",
       "dev.riversandroots.riverkeeper.BoardwalkGameTests",
-      "dev.riversandroots.riverkeeper.DeckSupportGameTests"
+      "dev.riversandroots.riverkeeper.DeckSupportGameTests",
+      "dev.riversandroots.test.RestorationSaveFixtureGameTests"
     ]
   },
   "mixins": [
