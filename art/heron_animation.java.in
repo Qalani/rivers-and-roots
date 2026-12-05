@@ -1,0 +1,412 @@
+package dev.riversandroots.animation;
+
+import java.util.Arrays;
+
+/**
+ * Pure pose calculator shared with the editable Blockbench animations and previews.
+ * Generated from the declarative curves in art/generate_heron.py. Values are deltas
+ * from the model's rest transforms, except scale channels, which start at one.
+ */
+public final class HeronAnimation {
+/* CONSTANTS */
+    public static final int PITCH = 0, YAW = 1, ROLL = 2, X = 3, Y = 4, Z = 5,
+            SCALE_X = 6, SCALE_Y = 7, SCALE_Z = 8;
+
+/* KEYFRAMES */
+
+    private HeronAnimation() {}
+
+    /** Mutable buffer: the renderer reuses one per model instead of allocating per frame. */
+    public static final class Pose {
+        private final float[] values = new float[PART_COUNT * 9];
+        public Pose() { reset(); }
+        private void reset() {
+            Arrays.fill(values, 0.0F);
+            for (int part = 0; part < PART_COUNT; part++) {
+                values[part * 9 + SCALE_X] = 1.0F;
+                values[part * 9 + SCALE_Y] = 1.0F;
+                values[part * 9 + SCALE_Z] = 1.0F;
+            }
+        }
+        public float get(int part, int channel) { return values[part * 9 + channel]; }
+        public void copyFrom(Pose other) { System.arraycopy(other.values, 0, values, 0, values.length); }
+        public void blendFrom(Pose from, float amount) {
+            amount = clamp(amount);
+            for (int i = 0; i < values.length; i++) values[i] = from.values[i] + (values[i] - from.values[i]) * amount;
+        }
+        private void add(int part, int channel, float value) { values[part * 9 + channel] += value; }
+        private void set(int part, int channel, float value) { values[part * 9 + channel] = value; }
+    }
+
+    public static int duration(int phase) {
+        return switch (phase) {
+            case SCANNING -> SCAN_TICKS;
+            case STRIKING -> STRIKE_TICKS;
+            case RECOVERING -> RECOVERY_TICKS;
+            case PREENING -> PREEN_TICKS;
+            case STRETCHING -> STRETCH_TICKS;
+            case SHAKING -> SHAKE_TICKS;
+            case TAKEOFF -> TAKEOFF_TICKS;
+            case FLYING -> FLIGHT_CYCLE_TICKS;
+            case LANDING -> LANDING_TICKS;
+            case RESTING, SLEEPING, SHELTERING -> REST_CYCLE_TICKS;
+            case FEEDING -> FEED_TICKS;
+            case BUILDING -> BUILD_TICKS;
+            case WATCHING -> WATCH_TICKS;
+            case BILL_WIPING -> BILL_WIPE_TICKS;
+            default -> 1;
+        };
+    }
+
+    public static Pose sample(int phase, float phaseTicks, float timeTicks, int visualSeed,
+                              float limbAngle, float limbDistance, float headYaw, float headPitch,
+                              boolean recoveryFromStrike) {
+        Pose out = new Pose();
+        fill(out, phase, phaseTicks, timeTicks, visualSeed, limbAngle, limbDistance,
+                headYaw, headPitch, recoveryFromStrike);
+        return out;
+    }
+
+    /** Pure action deltas, also useful for animation-boundary regression tests. */
+    public static Pose actionPose(int phase, float phaseTicks, boolean recoveryFromStrike) {
+        Pose out = new Pose();
+        calculate(out, phase, phaseTicks, 0, 0, 0, 0, 0, 0, recoveryFromStrike, false);
+        return out;
+    }
+
+    public static void fill(Pose out, int phase, float phaseTicks, float timeTicks, int visualSeed,
+                            float limbAngle, float limbDistance, float headYaw, float headPitch,
+                            boolean recoveryFromStrike) {
+        calculate(out, phase, phaseTicks, timeTicks, visualSeed, limbAngle, limbDistance,
+                headYaw, headPitch, recoveryFromStrike, true);
+    }
+
+    private static void calculate(Pose out, int phase, float phaseTicks, float timeTicks, int visualSeed,
+                                   float limbAngle, float limbDistance, float headYaw, float headPitch,
+                                   boolean recoveryFromStrike, boolean base) {
+        out.reset();
+        out.set(STANCE, SCALE_X, 0.8F);
+        out.set(STANCE, SCALE_Y, 0.8F);
+        out.set(STANCE, SCALE_Z, 0.8F);
+        out.set(EYELID_LEFT, SCALE_Z, /* EYELID_OPEN_Z */);
+        out.set(EYELID_RIGHT, SCALE_Z, /* EYELID_OPEN_Z */);
+        float progress = clamp(phaseTicks / duration(phase));
+        float action = actionWeight(phase, progress);
+        float moving = clamp(limbDistance * 5.0F);
+        // Bound the UUID offset before converting to a float; huge seeds must not
+        // erase the small time increments responsible for visible idle motion.
+        float idle = positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), 160.0F) / 160.0F;
+        float side = Math.floorMod(visualSeed, 2) == 0 ? 1.0F : -1.0F;
+        if (base) {
+            apply(out, IDLE_POSE, idle, 1.0F - action, 1.0F);
+            float attention = phase == RESTING || phase == SHELTERING ? 1.0F - 0.70F * action : 1.0F - action;
+            out.add(ATLAS, YAW, clamp(headYaw, -0.65F, 0.65F) * attention);
+            out.add(ATLAS, PITCH, clamp(headPitch, -0.18F, 0.22F) * attention);
+        }
+        float blink = base ? sampleTrack(idle, BLINK, 0) : 0.0F;
+        if (phase == SLEEPING) blink = Math.max(blink, action);
+        out.add(EYELID_LEFT, SCALE_Y, /* EYELID_CLOSE_Y */ * blink);
+        out.add(EYELID_RIGHT, SCALE_Y, /* EYELID_CLOSE_Y */ * blink);
+        float[][] clip = switch (phase) {
+            case SCANNING -> SCAN;
+            case STRIKING -> STRIKE;
+            case RECOVERING -> recoveryFromStrike ? RECOVER_STRIKE : RECOVER_SCAN;
+            case PREENING -> PREEN;
+            case STRETCHING -> STRETCH;
+            case SHAKING -> SHAKE;
+            case FEEDING -> FEED;
+            case BUILDING -> BUILD;
+            case WATCHING -> WATCH;
+            case BILL_WIPING -> BILL_WIPE;
+            default -> null;
+        };
+        if (clip != null) apply(out, clip, progress, 1.0F, side);
+        if (phase == PREENING && side < 0.0F) {
+            float left = out.get(SHOULDER_LEFT, ROLL), right = out.get(SHOULDER_RIGHT, ROLL);
+            out.set(SHOULDER_LEFT, ROLL, -right);
+            out.set(SHOULDER_RIGHT, ROLL, -left);
+        }
+        float air = phase == TAKEOFF || phase == FLYING || phase == LANDING ? action : 0.0F;
+        float legAir = air;
+        if (air > 0.0F) {
+            legAir = airborneStance(out, phase, progress, air);
+            float roll = wingRoll(phase, phaseTicks, timeTicks, visualSeed, progress);
+            orientFlightWing(out, SHOULDER_LEFT, INNER_WING_LEFT, roll * air, air, 1.0F);
+            orientFlightWing(out, SHOULDER_RIGHT, INNER_WING_RIGHT, -roll * air, air, -1.0F);
+            // Rising speed of the wings (radians per tick) drives the flex at the wrists.
+            // Only the clocks move; blend weights stay at this moment so phase handoffs match exactly.
+            float rising = wingRoll(phase, phaseTicks - 0.5F, timeTicks - 0.5F, visualSeed, progress)
+                    - wingRoll(phase, phaseTicks + 0.5F, timeTicks + 0.5F, visualSeed, progress);
+            flexWingHands(out, rising, air);
+            // The tail fan folds in line with the tail over takeoff and spreads again as a brake for landing.
+            float fold = air * (phase == TAKEOFF ? progress : phase == LANDING ? 1.0F - smooth(progress / 0.40F) : 1.0F);
+            out.add(TAIL_FAN_LEFT, PITCH, TAIL_FLIGHT_FOLD * fold);
+            out.add(TAIL_FAN_RIGHT, PITCH, TAIL_FLIGHT_FOLD * fold);
+            if (phase == TAKEOFF || phase == LANDING) {
+                float crouch = sampleTrack(progress, phase == TAKEOFF ? TAKEOFF_CROUCH : LANDING_CROUCH, 0);
+                out.add(TRUNK, Y, crouch);
+                out.add(HIP_LEFT, PITCH, -0.14F * crouch);
+                out.add(HIP_RIGHT, PITCH, -0.14F * crouch);
+            }
+        }
+        if (phase == RESTING || phase == SLEEPING) {
+            int leg = side > 0.0F ? HIP_LEFT : HIP_RIGHT;
+            out.add(leg, PITCH, -0.60F * action);
+            out.add(leg, Y, -2.2F * action);
+            out.add(side > 0.0F ? TARSUS_LEFT : TARSUS_RIGHT, PITCH, 2.3F * action);
+            // The tucked foot curls its toes in under it as it settles into the belly feathers.
+            float curl = action * action;
+            out.add(side > 0.0F ? TOES_LEFT : TOES_RIGHT, PITCH, REST_TOE_CURL_FRONT * curl);
+            out.add(side > 0.0F ? HIND_TOE_LEFT : HIND_TOE_RIGHT, PITCH, REST_TOE_CURL_HIND * curl);
+            out.add(TRUNK, X, -0.4F * side * action);
+            out.add(TRUNK, ROLL, -0.025F * side * action);
+            out.add(TRUNK, Y, -0.06F * (float) Math.sin(timeTicks * Math.PI / 40.0F) * action);
+            if (phase == SLEEPING) {
+                // Neck folded back into the shoulder feathers, head along the flank with the bill pointing back,
+                // tucked under that side's wing, which rolls out a little and stands slightly off the body.
+                // Staged so nothing passes through the wing or body on the way in: the neck folds back first, the
+                // head turns aside a little later, and the wing lifts early, briefly higher, then settles.
+                float fold = Math.min(1.0F, action * 1.1F), turn = clamp((action - 0.2F) / 0.8F);
+                float lift = Math.min(1.0F, action * 2.0F) + 4.0F * action * (1.0F - action);
+                out.add(NECK_ROOT, PITCH, SLEEP_NECK_ROOT_PITCH * fold);
+                out.add(NECK_ROOT, YAW, SLEEP_NECK_ROOT_YAW * side * turn);
+                out.add(NECK_KINK, PITCH, SLEEP_NECK_KINK_PITCH * fold);
+                out.add(NECK_KINK, YAW, SLEEP_NECK_KINK_YAW * side * turn);
+                out.add(ATLAS, PITCH, SLEEP_ATLAS_PITCH * fold);
+                out.add(ATLAS, YAW, SLEEP_ATLAS_YAW * side * turn);
+                out.add(ATLAS, ROLL, SLEEP_ATLAS_ROLL * side * turn);
+                int wing = side > 0.0F ? SHOULDER_LEFT : SHOULDER_RIGHT;
+                out.add(wing, ROLL, SLEEP_WING_ROLL * side * lift);
+                out.add(wing, X, SLEEP_WING_OUT * side * lift);
+            }
+        }
+        if (phase == SHELTERING) {
+            // Shelter can legitimately last for a whole storm. Continue quiet
+            // breathing, alert head turns and a small feather adjustment after
+            // the phase timer has saturated; keep both feet on their contacts.
+            float clock = idle * (float)(Math.PI * 2);
+            float breathing = (float)Math.sin(clock * 2);
+            out.add(TRUNK, Y, (0.6F + 0.08F * breathing) * action);
+            out.add(NECK_ROOT, PITCH, (0.45F + 0.025F * breathing) * action);
+            out.add(ATLAS, PITCH, (0.25F - 0.025F * breathing) * action);
+            out.add(ATLAS, YAW, 0.13F * (float)Math.sin(clock) * action);
+            out.add(ATLAS, ROLL, 0.025F * (float)Math.cos(clock) * action);
+            float feathers = (0.14F + 0.012F * breathing) * action;
+            out.add(SHOULDER_LEFT, ROLL, -feathers);
+            out.add(SHOULDER_RIGHT, ROLL, feathers);
+        }
+        float gait = positiveModulo(limbAngle * 0.22F, 1.0F);
+        moving *= 1.0F - 0.85F * action;
+        if (phase >= TAKEOFF) moving *= 1.0F - action;
+        if (moving > 0.0F) {
+            if (base) {
+                for (float[] track : IDLE_POSE) {
+                    int part = (int) track[0];
+                    if (part == HIP_LEFT || part == HIP_RIGHT || part == TRUNK
+                            || (part == NECK_ROOT || part == ATLAS) && (int) track[1] == PITCH) {
+                        out.add(part, (int) track[1], -sampleTrack(idle, track, 3) * (1.0F - action) * moving);
+                    }
+                }
+            }
+            applyLeg(out, HIP_LEFT, gait, moving);
+            applyLeg(out, HIP_RIGHT, positiveModulo(gait + 0.5F, 1.0F), moving);
+            apply(out, GAIT_BODY, gait, moving, 1.0F);
+        }
+        // The neck now inherits torso motion through its empty parent control.
+        float rest = phase == RESTING || phase == SLEEPING ? action : 0.0F;
+        keepFootPlanted(out, HIP_LEFT, (1.0F - legAir) * (side > 0.0F ? 1.0F - rest : 1.0F)
+                * (1.0F-sampleTrack(gait,GAIT_SWING,0)*moving));
+        keepFootPlanted(out, HIP_RIGHT, (1.0F - legAir) * (side < 0.0F ? 1.0F - rest : 1.0F)
+                * (1.0F-sampleTrack(positiveModulo(gait+.5F,1),GAIT_SWING,0)*moving));
+    }
+
+    /**
+     * Body, neck, tail and legs off the ground; returns how far the feet have left it (0 planted, 1 airborne).
+     * Each part blends flight's stance (FLIGHT_STANCE) with the reach for the ground (REACH_*) by its own
+     * weights. Take-off: the body tilts forward in two stages as it climbs, the neck stretches out and then
+     * folds back, and the legs hang below until they swing back to trail. Landing: everything reaches for the
+     * ground by touchdown, halfway through, where HeronEntity's braking descent puts the bird on it.
+     */
+    private static float airborneStance(Pose out, int phase, float progress, float air) {
+        float trunk, neck, legs, reachTrunk, reachNeck, reachLegs, dangle, toes, legAir;
+        if (phase == TAKEOFF) {
+            float lift = smooth((progress - 0.20F) / 0.15F), trail = smooth((progress - 0.40F) / 0.50F);
+            float stretch = smooth((progress - 0.08F) / 0.20F), retract = smooth((progress - 0.55F) / 0.40F);
+            trunk = 0.45F * smooth((progress - 0.12F) / 0.30F) + 0.55F * smooth((progress - 0.50F) / 0.45F);
+            neck = retract;
+            legs = trail;
+            reachTrunk = 0.0F;
+            reachNeck = stretch * (1.0F - retract);
+            reachLegs = 0.0F;
+            dangle = lift * (1.0F - trail);
+            toes = lift;
+            legAir = lift;
+        } else if (phase == LANDING) {
+            float flare = smooth(progress / 0.42F), reach = smooth((progress - 0.05F) / 0.35F);
+            trunk = neck = (1.0F - flare) * air;
+            legs = (1.0F - reach) * air;
+            reachTrunk = reachNeck = flare * air;
+            reachLegs = reach * air;
+            dangle = 0.0F;
+            toes = (1.0F - reach) * air;
+            legAir = (1.0F - smooth((progress - 0.42F) / 0.08F)) * air;
+        } else {
+            trunk = neck = legs = toes = legAir = air;
+            reachTrunk = reachNeck = reachLegs = dangle = 0.0F;
+        }
+        for (float[] track : FLIGHT_STANCE) {
+            int part = (int) track[0];
+            float weight = part == HIP_LEFT || part == HIP_RIGHT || part == TARSUS_LEFT || part == TARSUS_RIGHT ? legs
+                    : part == NECK_ROOT || part == NECK_KINK || part == ATLAS ? neck : trunk;
+            out.add(part, (int) track[1], sampleTrack(0.0F, track, 3) * weight);
+        }
+        out.add(TRUNK, PITCH, REACH_TRUNK * reachTrunk);
+        out.add(RUMP, PITCH, REACH_RUMP * reachTrunk);
+        out.add(NECK_ROOT, PITCH, REACH_NECK_ROOT * reachNeck);
+        out.add(NECK_KINK, PITCH, REACH_NECK_KINK * reachNeck);
+        out.add(ATLAS, PITCH, REACH_ATLAS * reachNeck);
+        // Flight's neck holds the bill level on the tilted body; while the body tilts ahead of it, so does the head.
+        out.add(ATLAS, PITCH, -FLIGHT_TRUNK_PITCH * (trunk - neck));
+        float swing = REACH_LEG * reachLegs + REACH_DANGLE * dangle;
+        // Toes close along the shank in the air; planted again they lie flat under a leg still reaching forward.
+        float flat = -swing * (1.0F - legAir);
+        out.add(HIP_LEFT, PITCH, swing);
+        out.add(HIP_RIGHT, PITCH, swing);
+        out.add(TOES_LEFT, PITCH, TOE_TRAIL_FRONT * toes + flat);
+        out.add(TOES_RIGHT, PITCH, TOE_TRAIL_FRONT * toes + flat);
+        out.add(HIND_TOE_LEFT, PITCH, TOE_TRAIL_HIND * toes + flat);
+        out.add(HIND_TOE_RIGHT, PITCH, TOE_TRAIL_HIND * toes + flat);
+        return legAir;
+    }
+
+    /** Compensate the torso rotation before spreading the wings in world-horizontal space.
+     * Simply subtracting the mesh pitch on the rolled parent was wrong because rotations do not commute.
+     */
+    /** Wing elevation about the shoulder in flight; more negative is higher. */
+    private static float wingRoll(int phase, float phaseTicks, float timeTicks, int visualSeed, float progress) {
+        float cycle = positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), 160.0F) / 160.0F;
+        float glide = smooth((cycle - 0.45F) / 0.10F) * (1.0F - smooth((cycle - 0.86F) / 0.14F));
+        float flap = sampleTrack(positiveModulo(timeTicks + Math.floorMod(visualSeed, 997), FLIGHT_CYCLE_TICKS) / FLIGHT_CYCLE_TICKS, FLAP, 0);
+        float level = -(float)Math.PI / 2;
+        float roll = level + (flap - level) * (1.0F - glide);
+        if (phase == TAKEOFF) {
+            float power = sampleTrack(positiveModulo(Math.max(0.0F, phaseTicks - 2.0F), 6.0F) / 6.0F, TAKEOFF_FLAP, 0);
+            float handoff = smooth((progress - 0.80F) / 0.20F);
+            roll = power + (roll - power) * handoff;
+        }
+        if (phase == LANDING) {
+            // Quick braking strokes tied to the descent, never the cruise glide clock: from wings raised,
+            // ending raised at touchdown (tick 10), where they stay as they fold.
+            float brake = level - .72F * (float)Math.cos(Math.min(phaseTicks, 10.0F) * Math.PI * 2.0 / 5.0);
+            float blend = smooth(progress / .10F);
+            roll += (brake - roll) * blend;
+        }
+        return roll;
+    }
+
+    /**
+     * Bends each wing at the wrist: folded back and drooping while the wing rises,
+     * extended with the tips flicking up as a downstroke ends, and gently bowed
+     * when gliding, so the wings never move as flat boards.
+     */
+    private static void flexWingHands(Pose out, float rising, float air) {
+        float fold = smooth(rising / HAND_FOLD_RATE);
+        float flick = smooth(-rising / HAND_FLICK_RATE);
+        float bow = HAND_GLIDE_BOW * (1.0F - smooth(Math.abs(rising) / HAND_STILL_RATE));
+        float droop = (HAND_FOLD_DROOP * fold - HAND_FLICK_LIFT * flick + bow) * air;
+        float sweep = HAND_FOLD_SWEEP * fold * air;
+        out.add(OUTER_WING_LEFT, ROLL, droop);
+        out.add(OUTER_WING_RIGHT, ROLL, -droop);
+        out.add(OUTER_WING_LEFT, PITCH, sweep);
+        out.add(OUTER_WING_RIGHT, PITCH, sweep);
+    }
+
+    private static void orientFlightWing(Pose out, int joint, int shape, float spread, float air, float mirror) {
+        double trunk = out.get(TRUNK, PITCH), c = Math.cos(trunk), s = Math.sin(trunk);
+        double cr = Math.cos(spread), sr = Math.sin(spread);
+        // Z-Y-X Euler decomposition of Rx(-trunkPitch) * Rz(spread).
+        out.set(joint, PITCH, (float)Math.atan2(-s * cr, c));
+        out.set(joint, YAW, (float)Math.asin(Math.max(-1, Math.min(1, s * sr))));
+        out.set(joint, ROLL, (float)Math.atan2(c * sr, cr));
+        // Cancelling every rest angle leaves the wing as modelled, hanging straight down the shoulder;
+        // the joint then spreads it.
+        out.add(shape, PITCH, -WING_REST_PITCH * air);
+        out.add(shape, YAW, -WING_REST_YAW * mirror * air);
+        out.add(shape, ROLL, -WING_REST_ROLL * mirror * air);
+    }
+
+    private static void applyLeg(Pose out, int part, float progress, float amount) {
+        out.add(part, PITCH, sampleTrack(progress, GAIT_PITCH, 0) * amount);
+        out.add(part, Y, -sampleTrack(progress, GAIT_LIFT, 0) * amount);
+        boolean left=part==HIP_LEFT;
+        float shin=sampleTrack(progress,GAIT_SHIN,0)*amount,tarsus=sampleTrack(progress,GAIT_TARSUS,0)*amount;
+        out.add(left?SHIN_LEFT:SHIN_RIGHT,PITCH,shin);
+        out.add(left?TARSUS_LEFT:TARSUS_RIGHT,PITCH,tarsus);
+        float toe=-(out.get(part,PITCH)+shin+tarsus)*(1-sampleTrack(progress,GAIT_SWING,0))*amount
+                +sampleTrack(progress,GAIT_TOE,0)*amount;
+        out.add(left?TOES_LEFT:TOES_RIGHT,PITCH,toe);
+        out.add(left?HIND_TOE_LEFT:HIND_TOE_RIGHT,PITCH,toe);
+    }
+
+    private static void keepFootPlanted(Pose out, int part, float weight) {
+        boolean left=part==HIP_LEFT;
+        float shin=SHIN_REST_PITCH+out.get(left?SHIN_LEFT:SHIN_RIGHT,PITCH);
+        float tarsus=TARSUS_REST_PITCH+out.get(left?TARSUS_LEFT:TARSUS_RIGHT,PITCH);
+        float lowest = -Float.MAX_VALUE;
+        for(float[] point:FOOT_LOCAL_POINTS){
+            boolean hind=point[0]>0;
+            int toePart=hind?(left?HIND_TOE_LEFT:HIND_TOE_RIGHT):(left?TOES_LEFT:TOES_RIGHT);
+            float toe=(hind?HIND_TOE_REST_PITCH:TOES_REST_PITCH)+out.get(toePart,PITCH);
+            float y=point[1]*(float)Math.cos(toe)-point[2]*(float)Math.sin(toe)+TOE_JOINT_Y;
+            float z=point[1]*(float)Math.sin(toe)+point[2]*(float)Math.cos(toe)+(hind?HIND_TOE_JOINT_Z:0);
+            float nextY=y*(float)Math.cos(tarsus)-z*(float)Math.sin(tarsus)+HOCK_Y;
+            z=y*(float)Math.sin(tarsus)+z*(float)Math.cos(tarsus);y=nextY;
+            nextY=y*(float)Math.cos(shin)-z*(float)Math.sin(shin);
+            z=y*(float)Math.sin(shin)+z*(float)Math.cos(shin);y=nextY;
+            lowest=Math.max(lowest,y*(float)Math.cos(out.get(part,PITCH))-z*(float)Math.sin(out.get(part,PITCH)));
+        }
+        out.add(part, Y, (FOOT_REST_Y - lowest) * weight);
+    }
+
+    private static float actionWeight(int phase, float progress) {
+        return switch (phase) {
+            case SCANNING -> smooth(progress / 0.28F);
+            case STRIKING -> 1.0F;
+            case RECOVERING -> 1.0F - smooth(progress);
+            case PREENING, STRETCHING, SHAKING, FEEDING, BUILDING, WATCHING, BILL_WIPING -> smooth(progress / 0.20F)
+                    * (1.0F - smooth((progress - 0.80F) / 0.20F));
+            case TAKEOFF -> smooth(progress / 0.25F);
+            case FLYING -> 1.0F;
+            case LANDING -> 1.0F - smooth((progress - .50F) / .45F);
+            case RESTING, SLEEPING, SHELTERING -> smooth(progress / 0.125F);
+            default -> 0.0F;
+        };
+    }
+
+    private static void apply(Pose out, float[][] tracks, float progress, float weight, float side) {
+        for (float[] track : tracks) {
+            out.add((int) track[0], (int) track[1], sampleTrack(progress, track, 3)
+                    * weight * (track[2] == 1.0F ? side : 1.0F));
+        }
+    }
+
+    private static float sampleTrack(float progress, float[] points, int first) {
+        progress = clamp(progress);
+        for (int i = first; i + 3 < points.length; i += 2) {
+            float start = points[i], end = points[i + 2];
+            if (progress <= end) {
+                float eased = smooth((progress - start) / (end - start));
+                return points[i + 1] + (points[i + 3] - points[i + 1]) * eased;
+            }
+        }
+        return points[points.length - 1];
+    }
+
+    private static float positiveModulo(float value, float divisor) {
+        return value - (float) Math.floor(value / divisor) * divisor;
+    }
+
+    private static float clamp(float value) { return clamp(value, 0.0F, 1.0F); }
+    private static float clamp(float value, float min, float max) { return Math.max(min, Math.min(max, value)); }
+    private static float smooth(float value) { value = clamp(value); return value * value * (3.0F - 2.0F * value); }
+}
