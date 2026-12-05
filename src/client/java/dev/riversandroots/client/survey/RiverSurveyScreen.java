@@ -22,8 +22,6 @@ public final class RiverSurveyScreen extends Screen {
             "Local tasks pay 5 Marks automatically; A living river reach pays 10. Each habitat task pays once. Quality uplift adds a separate bonus to collect. Your first 10 earned Marks also give beaver forage. Scroll for the Riverkeeper building collection: bundles from 1 Mark, also craftable.";
     private static final int INK = SurveyStyle.INK, MUTED = SurveyStyle.MUTED, GOLD = SurveyStyle.GOLD;
 
-    private record ReachSize(String name, int range) {}
-
     private enum Panel {
         CHALLENGES,
         REWARDS,
@@ -31,11 +29,6 @@ public final class RiverSurveyScreen extends Screen {
         FISH
     }
 
-    private static final List<ReachSize> SIZES = List.of(
-            new ReachSize("Small", 50),
-            new ReachSize("Medium", 100),
-            new ReachSize("Large", 175),
-            new ReachSize("Huge", 300));
     private final RestorationPayload opening;
     private final SurveyCameraInput cameraInput =
             new SurveyCameraInput(SurveyCameraController::view, this::updateButtons);
@@ -45,7 +38,7 @@ public final class RiverSurveyScreen extends Screen {
     private int actionCooldown;
     private boolean sizeMenuOpen, pendingBeaverRequest;
     private Panel panel = Panel.CHALLENGES;
-    private ButtonWidget refresh, claim, focus, track, size, challengesTab, rewardsTab, beaversTab, fishTab;
+    private ButtonWidget refresh, claim, focus, track, size, ecosystem, challengesTab, rewardsTab, beaversTab, fishTab;
 
     public RiverSurveyScreen(RestorationPayload payload) {
         super(Text.literal("River Survey Table"));
@@ -118,13 +111,16 @@ public final class RiverSurveyScreen extends Screen {
                         .tooltip(
                                 Tooltip.of(
                                         Text.literal(
-                                                "Choose Small (50), Medium (100), Large (175), or Huge (300). The survey follows connected water; changing size starts a new plan and clears tracking."))),
+                                                "Choose the project size. Each survey has its own sizes; changing size starts a new plan and clears tracking."))),
                 layout.size());
-        for (int i = 0; i < SIZES.size(); i++) {
-            ReachSize choice = SIZES.get(i);
+        for (int i = 0; i < Math.min(4, opening.sizes().size()); i++) {
+            final int index = i;
             var option = addButton(
-                    ButtonWidget.builder(Text.literal(choice.name + " · " + choice.range + " blocks"), button -> {
-                        SurveyCameraController.chooseRange(choice.range);
+                    ButtonWidget.builder(Text.literal(sizeLabel(opening.sizes().get(i))), button -> {
+                        var data = SurveyCameraController.data();
+                        if (data == null || index >= data.sizes().size()) return;
+                        SurveyCameraController.chooseRange(
+                                data.sizes().get(index).range());
                         setSizeMenu(false);
                         actionCooldown = 20;
                         scroll = 0;
@@ -134,6 +130,32 @@ public final class RiverSurveyScreen extends Screen {
             option.visible = false;
             sizeOptions.add(option);
         }
+        ecosystem = addDrawableChild(ButtonWidget.builder(Text.literal("Survey"), button -> nextEcosystem())
+                .tooltip(
+                        Tooltip.of(
+                                Text.literal(
+                                        "Switch what this table surveys. Each survey keeps its own size and plan; switching clears task tracking at this table.")))
+                .dimensions(sideX, 13, Math.max(60, Math.min(160, width - 12 - sideX)), 20)
+                .build());
+        updateButtons();
+    }
+
+    private static String sizeLabel(RestorationPayload.SizeOption option) {
+        return option.name() + " · " + option.range() + " blocks";
+    }
+
+    private void nextEcosystem() {
+        var data = SurveyCameraController.data();
+        if (data == null || data.ecosystems().size() < 2 || actionCooldown > 0) return;
+        int current = 0;
+        for (int i = 0; i < data.ecosystems().size(); i++)
+            if (data.ecosystems().get(i).id().equals(data.ecosystem())) current = i;
+        var next = data.ecosystems().get((current + 1) % data.ecosystems().size());
+        SurveyCameraController.chooseEcosystem(next.id());
+        setSizeMenu(false);
+        showPanel(Panel.CHALLENGES);
+        actionCooldown = 20;
+        scroll = 0;
         updateButtons();
     }
 
@@ -244,25 +266,56 @@ public final class RiverSurveyScreen extends Screen {
         track.visible = !mapPanel;
         track.active = actionCooldown == 0 && selected != null;
         track.setMessage(Text.literal(tracked ? "Untrack" : "Track task"));
-        ReachSize choice =
-                SIZES.stream().filter(s -> s.range == data.range()).findFirst().orElse(SIZES.getFirst());
-        size.setMessage(Text.literal("Size: " + choice.name + " (" + data.range() + ")"));
+        String sizeName = data.sizes().stream()
+                .filter(s -> s.range() == data.range())
+                .map(RestorationPayload.SizeOption::name)
+                .findFirst()
+                .orElse("Custom");
+        size.setMessage(Text.literal("Size: " + sizeName + " (" + data.range() + ")"));
         size.active = actionCooldown == 0;
-        for (int i = 0; i < sizeOptions.size(); i++)
-            sizeOptions.get(i).active = actionCooldown == 0 && SIZES.get(i).range != data.range();
+        for (int i = 0; i < sizeOptions.size(); i++) {
+            boolean known = i < data.sizes().size();
+            if (known)
+                sizeOptions
+                        .get(i)
+                        .setMessage(Text.literal(sizeLabel(data.sizes().get(i))));
+            sizeOptions.get(i).active =
+                    actionCooldown == 0 && known && data.sizes().get(i).range() != data.range();
+        }
+        String title = data.ecosystems().stream()
+                .filter(e -> e.id().equals(data.ecosystem()))
+                .map(RestorationPayload.Choice::title)
+                .findFirst()
+                .orElse(data.ecosystem());
+        ecosystem.setMessage(Text.literal("Survey: " + title));
+        ecosystem.visible = data.ecosystems().size() > 1;
+        ecosystem.active = actionCooldown == 0 && data.status() != RestorationPayload.SCANNING;
+        if (!data.riverTabs() && (panel == Panel.BEAVERS || panel == Panel.FISH)) {
+            panel = Panel.CHALLENGES;
+            SurveyBeaverSites.setVisible(false);
+            SurveyFishPatches.setVisible(false);
+        }
         cameraInput.refreshButtons();
         if (challengesTab != null) {
             challengesTab.active = panel != Panel.CHALLENGES;
             rewardsTab.active = panel != Panel.REWARDS;
             beaversTab.active = panel != Panel.BEAVERS;
             fishTab.active = panel != Panel.FISH;
+            setTabsVisible(!sizeMenuOpen, data.riverTabs());
         }
     }
 
     private void setSizeMenu(boolean open) {
         sizeMenuOpen = open;
         for (var button : sizeOptions) button.visible = open;
-        challengesTab.visible = rewardsTab.visible = beaversTab.visible = fishTab.visible = !open;
+        var data = SurveyCameraController.data();
+        setTabsVisible(!open, data == null || data.riverTabs());
+    }
+
+    /** The Beavers and Fish tabs read river evidence, so they are shown only for river surveys. */
+    private void setTabsVisible(boolean visible, boolean riverTabs) {
+        challengesTab.visible = rewardsTab.visible = visible;
+        beaversTab.visible = fishTab.visible = visible && riverTabs;
     }
 
     private void requestRefresh() {
@@ -307,12 +360,18 @@ public final class RiverSurveyScreen extends Screen {
         }
         context.fill(8, 8, width - 8, 39, 0xEA142D27);
         context.fill(8, 8, 11, 39, 0xFF72BA9C);
-        context.drawText(textRenderer, "RIVER SURVEY", 18, 14, INK, false);
+        context.drawText(textRenderer, data.surveyTitle(), 18, 14, INK, false);
+        boolean river = data.isRiver();
         String status = data.status() == RestorationPayload.SCANNING
-                ? "Following connected water..."
+                ? river ? "Following connected water..." : "Reading the wood..."
                 : data.status() == RestorationPayload.NO_WATER
-                        ? data.water().isEmpty() ? "No river found nearby" : "More river needs surveying"
-                        : data.water().size() + " water blocks · " + data.range() + "-block reach";
+                        ? data.water().isEmpty()
+                                ? river ? "No river found nearby" : "No woodland found nearby"
+                                : river ? "More river needs surveying" : "More wood needs surveying"
+                        : river
+                                ? data.water().size() + " " + data.unitLabel() + " · " + data.range() + "-block reach"
+                                : data.water().size() / 2 + " " + data.unitLabel() + " · chunks within " + data.range()
+                                        + " blocks";
         context.drawText(textRenderer, textRenderer.trimToWidth(status, sideX - 24), 18, 26, MUTED, false);
 
         context.fill(sideX, 45, width - 8, height - 8, SurveyStyle.PANEL);

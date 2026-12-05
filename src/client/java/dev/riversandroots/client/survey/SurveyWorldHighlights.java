@@ -90,7 +90,7 @@ public final class SurveyWorldHighlights {
                             || !context.world()
                                     .isChunkLoaded((int) Math.floor(edge.x1) >> 4, (int) Math.floor(edge.z1) >> 4))
                         continue;
-                    line(lines, matrix, camera, edge, SurveyHighlightPalette.alpha(SurveyHighlightPalette.RIVER, 218));
+                    line(lines, matrix, camera, edge, SurveyHighlightPalette.alpha(data.outlineColour(), 218));
                 }
                 draw(lines);
             }

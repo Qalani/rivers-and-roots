@@ -298,6 +298,29 @@ public final class WoodlandEcology {
         return (p.getX() >> 4) == chunk.x && (p.getZ() >> 4) == chunk.z;
     }
 
+    /** Whether any loaded cell within {@code radius} blocks has canopy. */
+    public static boolean canopyNear(ServerWorld world, BlockPos center, int radius) {
+        WoodlandReader.Access access = new WoodlandReader.Access() {
+            @Override
+            public @Nullable Chunk chunk(int chunkX, int chunkZ) {
+                return world.getChunkManager().getWorldChunk(chunkX, chunkZ);
+            }
+
+            @Override
+            public int bottomY() {
+                return world.getBottomY();
+            }
+        };
+        for (int dz = -radius; dz <= radius; dz++)
+            for (int x = (center.getX() - radius) & ~1; x <= center.getX() + radius; x += 2) {
+                int dx = x - center.getX();
+                if (dx * dx + dz * dz > radius * radius) continue;
+                var reading = WoodlandReader.read(access, x, center.getZ() + dz);
+                if (reading != null && reading.canopy() > 0) return true;
+            }
+        return false;
+    }
+
     // The generated baseline
 
     /** Called only in the new chunk SPAWN generation stage, after the river capture. */

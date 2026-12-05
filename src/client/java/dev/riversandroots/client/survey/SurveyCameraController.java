@@ -211,6 +211,19 @@ public final class SurveyCameraController {
                     active.data.session(), active.data.table(), RestorationActionPayload.SET_RANGE, range, ""));
     }
 
+    public static void chooseEcosystem(String ecosystem) {
+        SurveyBeaverSites.invalidate();
+        SurveyFishPatches.invalidate();
+        if (active != null && ClientPlayNetworking.canSend(RestorationActionPayload.ID))
+            ClientPlayNetworking.send(new RestorationActionPayload(
+                    active.data.session(),
+                    active.data.table(),
+                    RestorationActionPayload.SET_ECOSYSTEM,
+                    0,
+                    "",
+                    ecosystem));
+    }
+
     public static void trackingUpdated() {
         if (active != null) active.screen.updated();
     }

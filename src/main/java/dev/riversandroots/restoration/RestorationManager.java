@@ -148,11 +148,41 @@ public final class RestorationManager {
         forgetSession(player.getUuid());
         Session session = new Session(world, table);
         SESSIONS.put(player.getUuid(), session);
+        chooseDefaultEcosystem(world, table);
         requestSurvey(world, table.selected(), false);
         send(player, session, table, true);
         Tracking tracking = TRACKING.get(player.getUuid());
         if (tracking != null) sendTracking(player, tracking, table(tracking.session.world, tracking.session.table));
         return session.id;
+    }
+
+    /**
+     * A table that has never surveyed anything opens on rivers beside exposed freshwater, otherwise on woodland
+     * beside canopy, otherwise on rivers. A player's choice, or any survey, settles it.
+     */
+    static void chooseDefaultEcosystem(ServerWorld world, RiverSurveyTableBlockEntity table) {
+        if (!table.needsDefaultEcosystem()) return;
+        table.defaultEcosystemChosen();
+        if (exposedWaterNear(world, table.getPos(), 12)) return;
+        if (dev.riversandroots.restoration.woodland.WoodlandEcology.canopyNear(world, table.getPos(), 12))
+            table.select(Ecosystems.woodland());
+    }
+
+    private static boolean exposedWaterNear(ServerWorld world, BlockPos center, int radius) {
+        var pos = new BlockPos.Mutable();
+        for (int dx = -radius; dx <= radius; dx++)
+            for (int dz = -radius; dz <= radius; dz++) {
+                if (dx * dx + dz * dz > radius * radius) continue;
+                int x = center.getX() + dx, z = center.getZ() + dz;
+                var chunk = world.getChunkManager().getWorldChunk(x >> 4, z >> 4);
+                if (chunk == null) continue;
+                int y = chunk.sampleHeightmap(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+                var state = chunk.getBlockState(pos.set(x, y, z));
+                if (!state.getFluidState().isIn(net.minecraft.registry.tag.FluidTags.WATER)) continue;
+                var biome = chunk.getBiomeForNoiseGen(x >> 2, y >> 2, z >> 2);
+                if (!biome.isIn(net.minecraft.registry.tag.BiomeTags.IS_OCEAN)) return true;
+            }
+        return false;
     }
 
     public static boolean openNearby(ServerPlayerEntity player) {
@@ -391,7 +421,30 @@ public final class RestorationManager {
             sendBeaverSites(player, session, table);
             return;
         }
-        var project = table.selected();
+        if (action.action() == RestorationActionPayload.SET_ECOSYSTEM) {
+            var next = Ecosystems.get(action.ecosystem()).orElse(null);
+            if (next == null || table.selected().ecosystem() == next) return;
+            long now = session.world.getTime();
+            if (now >= session.lastAction && now - session.lastAction < 20) return;
+            session.lastAction = now;
+            // Both projects keep their plans; tracking on this table is cleared, as a size change does.
+            for (ServerPlayerEntity viewer : session.world.getPlayers()) {
+                Tracking t = TRACKING.get(viewer.getUuid());
+                if (t != null && t.session.table.equals(session.table) && t.session.world == session.world)
+                    clearTracking(viewer, "The table now shows another survey; choose an improvement there.");
+                Session other = SESSIONS.get(viewer.getUuid());
+                if (other != null && other.world == session.world && other.table.equals(session.table))
+                    other.pendingClaim = false;
+            }
+            table.select(next);
+            requestSurvey(session.world, table.selected(), false);
+            send(player, session, table, false);
+            return;
+        }
+        var project = action.ecosystem().isEmpty()
+                ? table.selected()
+                : Ecosystems.get(action.ecosystem()).map(table::project).orElse(null);
+        if (project == null) return;
         if (action.action() == RestorationActionPayload.TRACK) {
             if (taskView(project, action.taskKey()) == null) return;
             releaseTracking(player.getUuid());
@@ -410,9 +463,10 @@ public final class RestorationManager {
         if (now >= session.lastAction && now - session.lastAction < 20) return;
         session.lastAction = now;
         if (action.action() == RestorationActionPayload.SET_RANGE) {
-            boolean valid = false;
-            for (var tier : RestorationTier.values()) if (tier.range() == action.range()) valid = true;
-            if (!valid || action.range() == project.range()) return;
+            RestorationTier size = null;
+            for (var tier : RestorationTier.values())
+                if (project.ecosystem().tier(tier).range() == action.range()) size = tier;
+            if (size == null || action.range() == project.range()) return;
             cancelSurvey(session.world, project);
             // Beaver sites follow the river project's size only.
             if (project == table.river()) invalidateBeaverSites(session.world, session.table, action.range());
@@ -427,10 +481,10 @@ public final class RestorationManager {
                 if (other != null && other.world == session.world && other.table.equals(session.table))
                     other.pendingClaim = false;
             }
-            project.selectSize(RestorationTier.fromRange(action.range()));
+            project.selectSize(size);
             requestSurvey(session.world, project, true);
         } else if (action.action() == RestorationActionPayload.REFRESH) {
-            invalidateBeaverSites(session.world, session.table, table.selectedRange());
+            if (project == table.river()) invalidateBeaverSites(session.world, session.table, table.selectedRange());
             requestSurvey(session.world, project, true);
         } else if (action.action() == RestorationActionPayload.CLAIM) {
             session.pendingClaim = true;
@@ -671,6 +725,7 @@ public final class RestorationManager {
         if (!ServerPlayNetworking.canSend(player, RestorationPayload.ID)) return;
         awardTaskMarks(player, table);
         var project = table.selected();
+        var style = project.ecosystem().style();
         var reward = RiverkeeperRewardService.preview(player, project);
         var section = project.section();
         var assessment = project.assessment();
@@ -712,7 +767,9 @@ public final class RestorationManager {
                 project.message(),
                 section == null
                         ? List.of()
-                        : section.columns().stream().map(c -> c.pos()).toList(),
+                        : section.columns().stream()
+                                .flatMap(c -> c.columnsCovered().stream())
+                                .toList(),
                 taskViews(player, project),
                 eligible,
                 tierMessage,
@@ -722,13 +779,38 @@ public final class RestorationManager {
                 reward.balance(),
                 reward.baselineQuality(),
                 reward.uplift(),
-                reward.availableMarks());
+                reward.availableMarks(),
+                project.ecosystem().id(),
+                ecosystemChoices(),
+                sizeOptions(project.ecosystem()),
+                style.surveyTitle(),
+                style.unitLabel(),
+                style.outlineColour(),
+                style.showsRiverTabs());
         ServerPlayNetworking.send(player, payload);
-        dev.riversandroots.network.BeaverSurveyPayload.send(player, payload);
-        sendFishPatches(player, session, table);
+        // Beaver and fishery views read river evidence, so they are sent only while the river is shown.
+        boolean river = project == table.river();
+        if (river) {
+            dev.riversandroots.network.BeaverSurveyPayload.send(player, payload);
+            sendFishPatches(player, session, table);
+        }
         session.lastSent = session.world.getTime();
         session.lastRevision = table.revision();
-        if (session.sitesRequested) sendBeaverSites(player, session, table);
+        if (river && session.sitesRequested) sendBeaverSites(player, session, table);
+    }
+
+    private static List<RestorationPayload.Choice> ecosystemChoices() {
+        return Ecosystems.all().stream()
+                .map(e -> new RestorationPayload.Choice(e.id(), e.title()))
+                .toList();
+    }
+
+    private static List<RestorationPayload.SizeOption> sizeOptions(Ecosystem ecosystem) {
+        List<RestorationPayload.SizeOption> sizes = new ArrayList<>();
+        for (var size : RestorationTier.values())
+            sizes.add(new RestorationPayload.SizeOption(
+                    size.displayName(), ecosystem.tier(size).range()));
+        return sizes;
     }
 
     private static void sendFishPatches(ServerPlayerEntity player, Session session, RiverSurveyTableBlockEntity table) {
@@ -795,7 +877,9 @@ public final class RestorationManager {
                 project.scanning() && !live ? RestorationTrackingPayload.SCANNING : RestorationTrackingPayload.ACTIVE,
                 table.revision(),
                 message,
-                task);
+                task,
+                project.ecosystem().id(),
+                project.ecosystem().style().outlineColour());
     }
 
     private static void releaseTracking(UUID player) {

@@ -211,10 +211,15 @@ public final class SurveyTaskTracker {
         context.fill(x, y, x + width, y + height, SurveyStyle.PANEL);
         int accent = task != null && task.complete()
                 ? SurveyStyle.HEALTHY
-                : task == null ? SurveyStyle.GOLD : 0xFF000000 | task.color() & 0xFFFFFF;
+                : task == null
+                        ? tracking == null ? SurveyStyle.GOLD : 0xFF000000 | tracking.data.outlineColour() & 0xFFFFFF
+                        : 0xFF000000 | task.color() & 0xFFFFFF;
         context.fill(x, y, x + 3, y + height, accent);
         context.fill(x + 3, y + height - 1, x + width, y + height, SurveyStyle.BORDER);
-        context.drawText(text, "RIVER RESTORATION", x + 12, y + 8, SurveyStyle.GOLD, false);
+        String heading = tracking == null || tracking.data.ecosystem().isEmpty()
+                ? "RIVER RESTORATION"
+                : tracking.data.ecosystem().toUpperCase(java.util.Locale.ROOT) + " RESTORATION";
+        context.drawText(text, heading, x + 12, y + 8, SurveyStyle.GOLD, false);
         int lineY = y + 23;
         for (int i = 0; i < titleLines; i++) {
             context.drawText(text, title.get(i), x + 12, lineY, SurveyStyle.INK, false);

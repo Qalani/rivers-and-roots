@@ -38,6 +38,7 @@ public final class RiverSurveyTableBlockEntity extends BlockEntity {
     private final LinkedHashMap<String, NbtCompound> unknownProjects = new LinkedHashMap<>();
 
     private String selected = Ecosystems.RIVER;
+    private boolean defaultEcosystemChosen;
     private long revision;
 
     public RiverSurveyTableBlockEntity(BlockPos pos, BlockState state) {
@@ -68,10 +69,22 @@ public final class RiverSurveyTableBlockEntity extends BlockEntity {
     }
 
     public void select(Ecosystem ecosystem) {
+        defaultEcosystemChosen = true;
         if (!projects.containsKey(ecosystem.id()) || selected.equals(ecosystem.id())) return;
         selected = ecosystem.id();
         revision++;
         markDirty();
+    }
+
+    /** Whether this table has never surveyed or planned anything, and no ecosystem has been chosen for it. */
+    boolean needsDefaultEcosystem() {
+        if (defaultEcosystemChosen || !Ecosystems.RIVER.equals(selected)) return false;
+        for (var project : projects.values()) if (project.seed != null || project.plan != null) return false;
+        return true;
+    }
+
+    void defaultEcosystemChosen() {
+        defaultEcosystemChosen = true;
     }
 
     @Nullable
