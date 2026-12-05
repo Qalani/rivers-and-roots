@@ -1,0 +1,24 @@
+{
+  "title": "Open wood pasture",
+  "biomes": [
+    "minecraft:cherry_grove",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "#minecraft:is_savanna"
+  ],
+  "priority": 0,
+  "connection_gap": 12,
+  "targets": {
+    "canopy_min": 0.15,
+    "canopy_max": 0.40,
+    "glades": 0.10,
+    "understorey": 0.05,
+    "field_layer": 0.70,
+    "ground_layer": 0.05,
+    "species": 2,
+    "dead_wood": 0.10,
+    "veteran_trees": 0.15,
+    "soft_edges": 0.40
+  }
+}

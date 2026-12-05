@@ -1,0 +1,29 @@
+{
+  "title": "Broadleaf woodland",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "#minecraft:is_forest",
+    "#minecraft:is_jungle"
+  ],
+  "priority": 0,
+  "connection_gap": 4,
+  "targets": {
+    "canopy_min": 0.65,
+    "canopy_max": 0.85,
+    "glades": 0.05,
+    "understorey": 0.15,
+    "field_layer": 0.40,
+    "ground_layer": 0.20,
+    "species": 3,
+    "dead_wood": 0.08,
+    "veteran_trees": 0.05,
+    "soft_edges": 0.60
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Wet woodland",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "priority": 0,
+  "connection_gap": 4,
+  "targets": {
+    "canopy_min": 0.45,
+    "canopy_max": 0.75,
+    "glades": 0.06,
+    "understorey": 0.15,
+    "field_layer": 0.50,
+    "ground_layer": 0.35,
+    "species": 2,
+    "dead_wood": 0.15,
+    "veteran_trees": 0.04,
+    "soft_edges": 0.60
+  }
+}

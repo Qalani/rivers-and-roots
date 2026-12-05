@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#riversandroots:watershed_barriers",
+    "#minecraft:rails",
+    "minecraft:dirt_path",
+    "minecraft:farmland"
+  ]
+}

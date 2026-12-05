@@ -26,6 +26,7 @@ public final class ModWorldGeneration {
 
     public static void register() {
         RiverEcology.initialize();
+        dev.riversandroots.restoration.woodland.WoodlandEcology.initialize();
         Registry.register(Registries.FEATURE, RiversAndRoots.id("reed_bed_patch"), new ReedBedFeature());
         BiomeModifications.addFeature(
                 BiomeSelectors.includeByKey(BiomeKeys.SWAMP, BiomeKeys.MANGROVE_SWAMP),

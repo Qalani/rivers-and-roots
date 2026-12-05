@@ -1,0 +1,26 @@
+{
+  "title": "Conifer woodland",
+  "biomes": [
+    "minecraft:taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:windswept_forest",
+    "minecraft:grove",
+    "#minecraft:is_taiga"
+  ],
+  "priority": 0,
+  "connection_gap": 4,
+  "targets": {
+    "canopy_min": 0.55,
+    "canopy_max": 0.80,
+    "glades": 0.04,
+    "understorey": 0.10,
+    "field_layer": 0.35,
+    "ground_layer": 0.40,
+    "species": 2,
+    "dead_wood": 0.10,
+    "veteran_trees": 0.06,
+    "soft_edges": 0.50
+  }
+}

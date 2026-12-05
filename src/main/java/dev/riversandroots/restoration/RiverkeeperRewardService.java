@@ -97,10 +97,11 @@ public final class RiverkeeperRewardService {
 
     private static long[] mask(List<? extends HabitatColumn> cells) {
         long[] mask = new long[4];
-        for (var cell : cells) {
-            int bit = (cell.pos().getX() & 15) + ((cell.pos().getZ() & 15) << 4);
-            mask[bit >>> 6] |= 1L << (bit & 63);
-        }
+        for (var cell : cells)
+            for (var column : cell.columnsCovered()) {
+                int bit = (column.getX() & 15) + ((column.getZ() & 15) << 4);
+                mask[bit >>> 6] |= 1L << (bit & 63);
+            }
         return mask;
     }
 
@@ -113,7 +114,7 @@ public final class RiverkeeperRewardService {
             var registered = other.rewardPatches().get(key);
             if (registered == null) continue;
             if (kept == null) kept = new ArrayList<>(cells);
-            kept.removeIf(c -> registered.contains(c.pos().getX(), c.pos().getZ()));
+            kept.removeIf(c -> c.columnsCovered().stream().anyMatch(p -> registered.contains(p.getX(), p.getZ())));
         }
         return kept == null ? cells : kept;
     }
@@ -169,7 +170,7 @@ public final class RiverkeeperRewardService {
         for (long chunk : footprint) {
             var record = ledger.rewardPatches().get(patchKey(player, chunk));
             if (record == null) continue;
-            int columns = record.columnCount();
+            int columns = policy.units(record.columnCount());
             var present = chunks.getOrDefault(chunk, List.of()).stream()
                     .filter(c -> record.contains(c.pos().getX(), c.pos().getZ()))
                     .toList();

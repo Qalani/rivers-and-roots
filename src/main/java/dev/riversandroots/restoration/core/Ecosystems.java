@@ -1,17 +1,18 @@
 package dev.riversandroots.restoration.core;
 
 import dev.riversandroots.restoration.river.RiverEcosystem;
+import dev.riversandroots.restoration.woodland.WoodlandEcosystem;
 import java.util.List;
 import java.util.Optional;
 
 /** The registered ecosystems, in a fixed order with rivers first. */
 public final class Ecosystems {
-    public static final String RIVER = "river";
+    public static final String RIVER = "river", WOODLAND = "woodland";
 
     private Ecosystems() {}
 
     private static final class Registry {
-        static final List<Ecosystem> ALL = List.of(RiverEcosystem.INSTANCE);
+        static final List<Ecosystem> ALL = List.of(RiverEcosystem.INSTANCE, WoodlandEcosystem.INSTANCE);
     }
 
     public static List<Ecosystem> all() {
@@ -20,6 +21,10 @@ public final class Ecosystems {
 
     public static Ecosystem river() {
         return RiverEcosystem.INSTANCE;
+    }
+
+    public static Ecosystem woodland() {
+        return WoodlandEcosystem.INSTANCE;
     }
 
     public static Optional<Ecosystem> get(String id) {
