@@ -11,10 +11,14 @@ animations were built around.
 The heron's shape lives in `heron.bbmodel`, a Blockbench Generic Model, and is
 edited there. It has 115 cuboids: layered covert and primary feathers on each
 wing, breast plumes, a swept crest, a three-part tapering bill, and toes with a
-hind toe. Each wing has a wrist bone (`mesh_leftWingHand`/`mesh_rightWingHand`)
-halfway along it, carrying the outer half of the wing so the hands can flex.
-Empty control bones (`body`, `lowerNeck`, `upperNeck` at mid-neck, `head`, the
-wings, legs and `tail`) carry the animation; the shapes hang from them.
+hind toe. Ten empty, unrotated joints carry the animation: `stance` (the root,
+on the ground under the hip line), `trunk` (which turns about the hip line),
+`rump` (the root of the tail), `shoulder_left`/`shoulder_right`, a two-joint neck
+(`neck_root` low in the breast and `neck_kink` at the crook of the S), `atlas`
+(where the neck meets the back of the cranium) and `hip_left`/`hip_right`. The
+shapes hang from them and carry the rest pose: each wing splits at the wrist into
+`inner_wing_*` and `outer_wing_*` so the hands can flex, and each leg is a
+zig-zag of `shin_*`, `tarsus_*`, `toes_*` and `hind_toe_*`.
 
 `heron_design.py` reads the file, converts it to Minecraft model space, gives
 every cuboid a whole-pixel box-UV layout and paints an original 128×64 texture
@@ -131,11 +135,13 @@ Asleep, the heron folds its neck back into the shoulder feathers and lays its he
 along one flank with the bill pointing back, tucked under that side's wing. The
 wing rolls out about 20° and stands slightly off the body to cover it; which side
 is chosen per bird. The `SLEEP` constants in `generate_heron.py` were tuned
-against the actual cuboids: no head volume inside the wing, about 4% of the head
-nestled into the flank where the wing hides it, and roughly 87% of the head
+against the actual cuboids: no head volume inside the wing, about 6% of the head
+nestled into the flank where the wing hides it, and nearly all of the head
 covered by the wing seen from that side. Settling in is staged so the head never
 passes through the wing on the way: the neck folds first, the head turns aside a
-little later, and the wing lifts early and briefly higher before settling.
+little later, and the wing lifts early and briefly higher before settling. The
+generator's `validate()` checks the first and last of these with an exact
+box-overlap test at every quarter tick of settling in and when asleep.
 
 ## Previews and checks
 
