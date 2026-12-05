@@ -58,13 +58,13 @@ New package: `dev.riversandroots.restoration.core`. Every type below is ecosyste
 | `HabitatScorer` | `quality(section)` and `patchQuality(section, chunk)`, both 0–100, plus `dominantForm(section)`. |
 | `HabitatScanner` | `step(int budget)` returning the work used, `isDone()`, `result()`, `phaseName()`. Never loads chunks or adds tickets. |
 | `TaskKind` | A qualified task kind: ecosystem plus name (`river:riffle`, `woodland:deadwood`). Knows its Marks (5 for a local task, 10 for the whole-habitat goal), whether it is the whole-habitat goal, and its legacy save name (river only). |
-| `TaskPlanner` | `createPlan(section, tier)`, `assess(plan, section)`, and `rewardParts(goal, section)`: the physical evidence columns and their source columns that a receipt records. Also creates the small **fieldwork scanner** used to check one tracked task. |
+| `TaskPlanner` | `createPlan(section, range)`, `assess(plan, section)`, `plan(seed, range, goals)` and `goal(…)` (to rebuild a saved plan), and `evidence(section)`, whose `parts(goal)` are the physical evidence columns and their source columns that a receipt records. `newContribution(kind, parts, paid)` and `requiredEvidence(goal, tier)` decide whether unpaid evidence is enough for a receipt. |
 | `HabitatPlan`, `PlannedGoal`, `HabitatAssessment`, `AssessedTask` | Read-only views of a plan, its goals (`key`, `TaskKind`, `anchor`, `radius`, `required`) and their assessment (`quality`, `summary`, tasks with `current`, `required`, `complete`, `targets`, `colour`). |
-| `CreditPolicy` | `unitsPerMark()`, `maxColumnsPerPatch()`, `missingColumnRule()` (see [5.3](#53-missing-columns)), and `eligibleColumns(world, chunk, liveMask)`: which measured columns may enter a new uplift patch. Task Marks (5 and 10) are fixed in the core, not per ecosystem. |
+| `CreditPolicy` | A record: `unitsPerMark()`, `maxColumnsPerPatch()` and `zeroPatchWhenColumnMissing()` (see [5.3](#53-missing-columns)), with `maxRemainder()` and `currentQuality(quality, present, registered)`. Which measured columns may enter a new uplift patch is decided by `Ecosystem.register`. Task Marks (5 and 10) are fixed in `TaskKind`, not per ecosystem. |
 | `TierSpec` | The ecosystem's numbers for each of the shared Small, Medium, Large and Huge sizes: range, goal budget, scan capacity, minimum span, minimum measured columns, whole-habitat quality target, and the eligibility message. |
-| `BaselineSampler` | Reads the generated baseline for a chunk without loading it, and captures one in the SPAWN generation stage. Each ecosystem owns its own chunk attachment. |
-| `FieldOverlay` | Merges fresh local fieldwork observations over a saved survey to produce the live display section. This is the river-specific map logic that currently sits inside `LiveFieldwork.State`. |
-| `OverlayStyle` | Outline colour (from `SurveyHighlightPalette`), survey heading, unit label ("water blocks", "woodland cells"), whole-habitat goal title, reward description, and whether the river-only Beavers and Fish tabs apply. |
+| Baselines | `Ecosystem.captureGeneratedBaseline(world, chunk)` runs in the SPAWN generation stage, and `Ecosystem.register(world, section, chunk, columns)` reads the generated baseline when a patch is first registered. Each ecosystem owns its own chunk attachment. |
+| `FieldOverlay` | Merges fresh local fieldwork observations over a saved survey to produce the live display section: `reset(base, acceptedScanDuration)`, `clearObservations()`, `display()`, `scanner(world, centre, radius)` (the small fieldwork scanner for one tracked task) and `merge(world, fresh, centre, radius, now)`, which reports whether every chunk was loaded and whether any habitat changed. `LiveFieldwork` keeps the timing, budgets and verification. |
+| `SurveyStyle` | Outline colour, survey heading, unit label ("water blocks", "woodland cells"), quality noun, reward description, whether the river-only Beavers and Fish tabs apply, and the player-facing messages the table and manager show (idle, scanning, nothing found, busy, the exploration task, claiming before the survey is complete, and revisiting old evidence). |
 
 ### 2.2 Changes from the proposed shape, and why
 
@@ -73,7 +73,7 @@ The brief proposed a shape and invited adaptation. These are the changes:
 1. **`HabitatSection` is an interface, not a shared record.** `RiverSection` implements it directly, and its record components, constructors and methods stay exactly as they are. More than twenty call sites build or read `RiverSection` (the scanner, beavers, fisheries, deliveries, watershed, fieldwork and tests). Wrapping or replacing the record would rewrite river logic that the brief says to leave alone.
 2. **Plans, goals and assessments are interfaces as well.** `SurveyChallenges.Goal`, `Plan`, `Task` and `Assessment` implement them, and the river `Kind` enum stays. Each `Kind` maps to a `TaskKind` (`RIFFLE` ↔ `river:riffle`). The river planner, the table's saved plan format and the fishery's `table.assessment().quality()` all keep working unchanged.
 3. **No Java generics across the manager.** Each section knows its `Ecosystem`. An ecosystem's methods accept the base types, check that the section is their own and cast. The manager, the table and the payloads hold sections and plans for several ecosystems side by side, and generic wildcards would spread through all of them for little safety.
-4. **The ledger is nested per ecosystem, not one flat map with qualified keys.** See [7.1](#71-field-journal-fieldjournalstate). This makes per-ecosystem record limits natural, and leaves every existing river key and NBT field where it is. A qualified string form of a ledger key (`woodland@minecraft:overworld:<chunk>`) exists for diagnostics and cross-ecosystem lookups; a key with no `@` prefix reads as `river`.
+4. **The ledger is nested per ecosystem, not one flat map with qualified keys.** See [7.1](#71-field-journal-fieldjournalstate). This makes per-ecosystem record limits natural, and leaves every existing river key and NBT field where it is. Patch keys stay `<dimension>:<chunk>` inside each ledger, so a lookup in another ecosystem's ledger uses the same key.
 5. **Woodland's unit of account is a two-column cell, not every column.** See [4.2](#42-scanner).
 6. **Woodland surveys whole chunks.** Its footprint is every chunk whose centre lies within the selected range, so every surveyed chunk can register an uplift patch. See [4.2](#42-scanner).
 7. **The rule for missing columns is per ecosystem.** Rivers keep zeroing a whole patch; woodland scores missing cells as zero. See [5.3](#53-missing-columns).
@@ -85,7 +85,7 @@ The brief proposed a shape and invited adaptation. These are the changes:
 | --- | --- |
 | `RestorationCredit` | Pure arithmetic taking a `CreditPolicy`. The existing static methods remain and use the river policy, so every current caller and test is unchanged. |
 | `RiverkeeperRewardService` | `observe`, `preview`, `award`, `completeProject` and `completionClaimed` take an `Ecosystem` and work on that ecosystem's ledger. The shop, wallet, legacy-item exchange and forage milestones stay shared. |
-| `RestorationTaskRewards` | Works on `PlannedGoal`, `TaskKind` and `TaskPlanner.rewardParts`. River receipt keys keep their current format. |
+| `RestorationTaskRewards` | Works on `PlannedGoal`, `TaskKind` and `TaskPlanner.evidence`. River receipt keys keep their current format. |
 | `FieldJournalState` | One wallet per player plus one ledger per ecosystem ([7.1](#71-field-journal-fieldjournalstate)). |
 | `RiverSurveyTableBlockEntity` | One project slot per ecosystem; the river slot is the current fields ([7.2](#72-survey-table)). |
 | `RestorationManager` | Scan jobs keyed by table and ecosystem, in the same per-world queue and budget. Sessions and tracking carry the ecosystem. |
@@ -93,6 +93,17 @@ The brief proposed a shape and invited adaptation. These are the changes:
 | `RestorationTier` | Stays as the four shared sizes. Per-ecosystem numbers move to `TierSpec`; the river spec reproduces today's numbers and messages exactly. |
 
 **One wallet per player.** `RestorationMarks` and `RestorationMarksEarned` are shared. Marks earned from any ecosystem count towards the Beaver Forage Bundle milestones (10, then every 80), because `RestorationCredit.forageAwards` reads the shared earned counter.
+
+### 2.4 Phase 1 as built
+
+Phase 1 kept to this design, with these differences in detail:
+
+- **One river class.** `RiverEcosystem` is the river's `Ecosystem`, `HabitatScorer` and `TaskPlanner` in one thin class. It delegates to `RiverEcology`, `SurveyChallenges` and `TaskRewardEvidence`, so no separate `RiverScorer` or `RiverTaskPlanner` exists. `RiverFieldOverlay` holds the fieldwork maps that used to sit in `LiveFieldwork.State`.
+- **The fieldwork scanner belongs to the overlay**, not the planner: the overlay already knows the entrances to scan from.
+- **`SurveyProject`** holds one ecosystem's state on a table ([7.2](#72-survey-table)). Table-level calls in `RestorationManager` (`claimReward`, `taskViews`, `rewardPreview`) act on the table's selected project, and each has a `SurveyProject` overload. `requestSurvey(world, table, force)` still means the river, for the fishery. `awardTaskMarks(player, table)` pays every project on the table, since each pays only its own verified tasks.
+- **Saved table projects** sit under `Projects/<id>` rather than a compound named after one ecosystem, so a third ecosystem needs no new key.
+- **Rule 4 for tasks** ([6](#rule-4-a-column-is-paid-by-at-most-one-ecosystems-ledger)) is checked when evidence is counted: a column that any other ecosystem's task ledger has paid counts as already paid. For uplift, columns another ecosystem's ledger has registered in that chunk are removed before `Ecosystem.register` sees them. Both checks find nothing in a river-only journal.
+- **Tests added in Phase 1:** golden river scores at every size; the field journal, survey table and generated-baseline save fixtures; task kind names, receipt keys and credit arithmetic (`RestorationCoreTest`); ledger separation, limits, the `Ecosystems` save layout and unknown ledgers (`EcosystemLedgerTest`); and unknown table projects (`RestorationSaveFixtureGameTests`). Loading a known non-river ledger, and rule 4 between two real ecosystems, can only be tested once woodland is registered, so those tests come with Phase 2.
 
 ---
 
@@ -105,15 +116,15 @@ The brief proposed a shape and invited adaptation. These are the changes:
 | `HabitatColumn` | `RiverSection.WaterCell` | `WoodlandSection.Cell` |
 | Context cells | `RiverSection.BankCell` | `WoodlandSection.Context` (edge land and water) |
 | `HabitatForm` | `RiverForm` (the enum implements it) | `WoodlandForm` (a record loaded from data) |
-| `HabitatScorer` | `RiverScorer`, delegating to `RiverEcology.quality`, `patchQuality` and `dominantForm` | `WoodlandEcology` |
-| `HabitatScanner` | `ConnectedRiverScanner` implements it; `forFieldwork` becomes the planner's fieldwork scanner | `WoodlandScanner` |
-| `TaskPlanner` | `RiverTaskPlanner`, delegating to `SurveyChallenges` and `TaskRewardEvidence` | `WoodlandChallenges` and `WoodlandRewardEvidence` |
+| `HabitatScorer` | `RiverEcosystem`, delegating to `RiverEcology.quality`, `patchQuality` and `dominantForm` | `WoodlandEcology` |
+| `HabitatScanner` | `ConnectedRiverScanner` implements it; `forFieldwork` is the river overlay's fieldwork scanner | `WoodlandScanner` |
+| `TaskPlanner` | `RiverEcosystem`, delegating to `SurveyChallenges` and `TaskRewardEvidence` | `WoodlandChallenges` and `WoodlandRewardEvidence` |
 | `TaskKind` | Each `SurveyChallenges.Kind` becomes `river:<name>`; its save name stays the enum name | `woodland:<name>` |
 | `CreditPolicy` | 50 units per Mark, 256 columns per patch, zero the patch on a missing column, every measured water column eligible | 150 units per Mark (provisional), 128 cells per patch, missing cells score zero, generated-woodland eligibility |
-| `BaselineSampler` | `RiverEcology.captureGeneratedBaseline` and `generatedBaseline`; attachment `generated_river_baseline`, version 1 | `WoodlandBaseline`; attachment `generated_woodland_baseline`, version 1 |
+| Baselines | `RiverEcology.captureGeneratedBaseline` and `generatedBaseline`; attachment `generated_river_baseline`, version 1 | `WoodlandBaseline`; attachment `generated_woodland_baseline`, version 1 |
 | `TierSpec` | Today's `RestorationTier` numbers | The woodland size table in [4.5](#45-sizes) |
-| `FieldOverlay` | The water and bank maps moved verbatim out of `LiveFieldwork.State` | Woodland cell overlay |
-| `OverlayStyle` | `SurveyHighlightPalette.RIVER` (`0x68D5D0`), "RIVER SURVEY", "water blocks", "A living river reach" | New `WOODLAND` palette entry, "WOODLAND SURVEY", "woodland cells", "A living wood" |
+| `FieldOverlay` | `RiverFieldOverlay`: the water and bank maps moved verbatim out of `LiveFieldwork.State` | Woodland cell overlay |
+| `SurveyStyle` | `0x68D5D0` (the river palette colour), "RIVER SURVEY", "water blocks", and today's river messages, word for word | New `WOODLAND` palette entry, "WOODLAND SURVEY", "woodland cells", "A living wood" |
 
 The river consumers outside restoration (`BeaverRiverCondition`, `FisheryPolicy` and `SustainableFisheryBlockEntity`, `RiverHealthAppearance`, `WatershedManager`, the river generator) keep calling `RiverEcology` statics directly. They need no code change at all, and the golden tests cover the sections they build.
 
@@ -407,7 +418,7 @@ Ledgers are per player, as on rivers. Two players who both survey before working
 - `RewardedTasks`, `TaskRewardPatches` (with bare kind names such as `RIFFLE`) and `RewardPatches` (with the `WaterMask` field);
 - `Completed`, `RestorationRewards`, `History`, `Project` and `Discoveries`.
 
-In memory, `Notes` gains `ledger(Ecosystem)`. The river ledger is a view over the existing public fields, so current code and tests still compile and behave the same. `RewardPatch.waterMask` is renamed to `columnMask` and keeps a `waterMask()` accessor, and the river NBT field name stays `WaterMask`.
+In memory, `Notes` gains `ledger(Ecosystem)`. The river ledger is a view over the existing public fields, so current code and tests still compile and behave the same. `RewardPatch.waterMask` keeps its name, and `columnMask()` and `columnCount()` give the core an ecosystem-neutral view of it. The river NBT field name stays `WaterMask`; other ledgers save the same mask as `ColumnMask`.
 
 **New, per player:** an `Ecosystems` compound, written only when it is non-empty.
 
@@ -425,7 +436,7 @@ Ecosystems: {
 
 **Kind names.** `TaskRewardPatch.KINDS` is replaced by a lookup in the `TaskKind` registry. It accepts the eleven bare river names and any registered qualified name. A qualified river name such as `river:riffle` is stored as `RIFFLE`, so river NBT never changes. Unknown kinds are dropped on read, as now.
 
-**Unknown ecosystems.** Compounds under `Ecosystems` with an ID this build does not know are kept verbatim (at most eight) and written back. A future build with a third ecosystem can then be downgraded to this one without losing that data.
+**Unknown ecosystems.** Compounds under `Ecosystems` with an ID this build does not know are kept verbatim (at most eight) and written back. A `river` entry there is ignored: river records live only in the original fields. A future build with a third ecosystem can then be downgraded to this one without losing that data.
 
 **Record limits ([Q2](#q2-shared-or-per-ecosystem-ledger-limits)): per ecosystem.** Each ecosystem has its own limits:
 
@@ -441,10 +452,10 @@ The river checks keep reading the river collections, so river limits behave exac
 `SurveySchema` stays **2**. The river project keeps its keys: `SelectedRange`, `SurveySeed`, `RewardFootprint` and `Plan` (with bare `Kind` names). These are additive:
 
 - `Ecosystem`: the selected ecosystem ID. Written only when it is not `river`; when absent, the table reads as `river`.
-- `Woodland`: a compound with `Tier`, `Seed`, `RewardFootprint` and `Plan` (`Seed`, `Tier`, and `Goals` with `Key`, qualified `Kind`, `Anchor`, `Radius` and `Required`).
-- Unknown ecosystem compounds are kept verbatim, as in the journal.
+- `Projects`: one compound per other ecosystem, by ID, with `Tier`, `RewardFootprint`, `Seed` and `Plan` (`Seed`, and `Goals` with `Key`, qualified `Kind`, `Anchor`, `Radius` and `Required`; the plan's range is the project's `Tier`). A project is written only when it has a seed, a plan or a footprint, or is selected, so a river-only table saves exactly as before.
+- Unknown ecosystem projects under `Projects` are kept verbatim (at most eight), as in the journal. A saved selection of an unknown ecosystem reads as `river` and is not kept: it is a view setting, not progress.
 
-The river accessors (`plan()`, `section()`, `assessment()`, `selectedRange()`, `tier()`, `seed()` and `rewardFootprint()`) keep returning the river project, whichever ecosystem the table is showing. The fishery, deliveries and beaver site survey therefore keep their river evidence. The fishery keeps requesting river surveys through the existing `requestSurvey(world, table, force)`, which still means the river.
+In code, each ecosystem's state on a table is a `SurveyProject`: size, seed, plan, latest accepted survey, assessment, reward footprint and scan state. The table holds one per registered ecosystem and keeps one revision counter for all of them. The river accessors (`plan()`, `section()`, `assessment()`, `selectedRange()`, `tier()`, `seed()` and `rewardFootprint()`) keep returning the river project, whichever ecosystem the table is showing. The fishery, deliveries and beaver site survey therefore keep their river evidence. The fishery keeps requesting river surveys through the existing `requestSurvey(world, table, force)`, which still means the river.
 
 **Default ecosystem.** A table with a river seed or plan stays river. A table with neither is checked when it is next opened:
 
@@ -469,7 +480,7 @@ The player can switch at any time with the selector. Switching keeps both projec
 **Downgrading keeps all river data and the wallet; woodland data is lost.**
 
 - The journal and table schemas are unchanged, so an older build loads river data, the wallet (including Marks earned from woodland) and river tables normally.
-- The older build ignores `Ecosystems`, `Ecosystem` and `Woodland`, and drops them the next time it saves.
+- The older build ignores `Ecosystems`, `Ecosystem` and `Projects`, and drops them the next time it saves.
 - Fabric drops the unknown `generated_woodland_baseline` attachment from any chunk the older build saves.
 - After upgrading again:
   - woodland patches, receipts and remainders are gone, so woodland tasks and uplift could pay a second time;
