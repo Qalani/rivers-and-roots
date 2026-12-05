@@ -5,11 +5,18 @@ import static dev.riversandroots.util.Columns.column;
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
 import dev.riversandroots.restoration.RestorationTier;
+import dev.riversandroots.restoration.core.AssessedTask;
+import dev.riversandroots.restoration.core.Ecosystems;
+import dev.riversandroots.restoration.core.HabitatAssessment;
+import dev.riversandroots.restoration.core.HabitatPlan;
+import dev.riversandroots.restoration.core.PlannedGoal;
+import dev.riversandroots.restoration.core.TaskKind;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.util.math.BlockPos;
@@ -29,10 +36,28 @@ public final class SurveyChallenges {
         AQUATIC_PLANTS,
         FLOWER_BANK,
         CANOPY,
-        PLANTED_MARGIN
+        PLANTED_MARGIN;
+
+        private final TaskKind taskKind =
+                new TaskKind(Ecosystems.RIVER, name().toLowerCase(Locale.ROOT), name(), name().equals("BALANCE"));
+
+        /** The qualified kind, such as {@code river:riffle}; its saved name stays the enum name. */
+        public TaskKind taskKind() {
+            return taskKind;
+        }
+
+        public static Kind of(TaskKind kind) {
+            if (!Ecosystems.RIVER.equals(kind.ecosystem())) throw new IllegalArgumentException("Not a river task");
+            return valueOf(kind.saveName());
+        }
     }
 
-    public record Goal(String key, Kind kind, BlockPos anchor, int radius, int required) {
+    public record Goal(String key, Kind kind, BlockPos anchor, int radius, int required) implements PlannedGoal {
+        @Override
+        public TaskKind taskKind() {
+            return kind.taskKind();
+        }
+
         public Goal {
             anchor = anchor.toImmutable();
             radius = Math.clamp(radius, 1, 300);
@@ -40,7 +65,7 @@ public final class SurveyChallenges {
         }
     }
 
-    public record Plan(BlockPos seed, int range, List<Goal> goals) {
+    public record Plan(BlockPos seed, int range, List<Goal> goals) implements HabitatPlan {
         public Plan {
             seed = seed.toImmutable();
             range = Math.clamp(range, 8, 300);
@@ -56,7 +81,8 @@ public final class SurveyChallenges {
             int required,
             boolean complete,
             List<BlockPos> targets,
-            int color) {
+            int color)
+            implements AssessedTask {
         public Task {
             targets = List.copyOf(targets);
         }
@@ -72,11 +98,13 @@ public final class SurveyChallenges {
             int deepCells,
             int vegetatedCells,
             int openCells,
-            int barrierEdges) {
+            int barrierEdges)
+            implements HabitatAssessment {
         public Assessment {
             tasks = List.copyOf(tasks);
         }
 
+        @Override
         public boolean complete() {
             return !tasks.isEmpty() && tasks.stream().allMatch(Task::complete);
         }

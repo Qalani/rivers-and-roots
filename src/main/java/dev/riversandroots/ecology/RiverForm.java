@@ -1,9 +1,10 @@
 package dev.riversandroots.ecology;
 
+import dev.riversandroots.restoration.core.HabitatForm;
 import java.util.Locale;
 
 /** Habitat expectations describe river character, never a hidden health bonus. */
-public enum RiverForm {
+public enum RiverForm implements HabitatForm {
     MEADOW("Meadow river", .65, 3, .025, .16, .16),
     WOODLAND("Woodland river", .60, 3, .045, .12, .20),
     GRAVEL("Gravel river", .27, 2, .012, .25, .15),
@@ -24,10 +25,12 @@ public enum RiverForm {
         this.deep = deep;
     }
 
+    @Override
     public String id() {
         return name().toLowerCase(Locale.ROOT);
     }
 
+    @Override
     public String title() {
         return title;
     }

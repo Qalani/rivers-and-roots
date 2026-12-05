@@ -1,6 +1,11 @@
 package dev.riversandroots.restoration.survey;
 
 import dev.riversandroots.ecology.RiverForm;
+import dev.riversandroots.restoration.core.Ecosystem;
+import dev.riversandroots.restoration.core.HabitatColumn;
+import dev.riversandroots.restoration.core.HabitatSection;
+import dev.riversandroots.restoration.core.Observed;
+import dev.riversandroots.restoration.river.RiverEcosystem;
 import java.util.List;
 import net.minecraft.util.math.BlockPos;
 
@@ -16,7 +21,8 @@ public record RiverSection(
         int retainedWaterCells,
         int retainedBankCells,
         int missingColumns,
-        List<BlockPos> missingTargetPositions) {
+        List<BlockPos> missingTargetPositions)
+        implements HabitatSection {
     public RiverSection {
         seed = seed.toImmutable();
         water = List.copyOf(water);
@@ -57,7 +63,8 @@ public record RiverSection(
             RiverForm form,
             int intrinsicPlantMask,
             int generatedBaselineQuality,
-            int generatedWaterColumns) {
+            int generatedWaterColumns)
+            implements HabitatColumn {
         public WaterCell {
             pos = pos.toImmutable();
             form = form == null ? RiverForm.MEADOW : form;
@@ -101,6 +108,11 @@ public record RiverSection(
             this(pos, pathDistance, depth, open, plantMask, woodyCover, barrierEdges, riffleBed, -1);
         }
 
+        @Override
+        public int generatedColumns() {
+            return generatedWaterColumns;
+        }
+
         public WaterCell observedAt(long time) {
             return new WaterCell(
                     pos,
@@ -137,7 +149,8 @@ public record RiverSection(
     }
     /** Position is the exposed bank surface/planting cell, above its supporting ground. */
     public record BankCell(
-            BlockPos pos, int plantMask, boolean woodyCover, boolean barrier, boolean plantable, long observedAt) {
+            BlockPos pos, int plantMask, boolean woodyCover, boolean barrier, boolean plantable, long observedAt)
+            implements Observed {
         public BankCell {
             pos = pos.toImmutable();
         }
@@ -147,6 +160,29 @@ public record RiverSection(
         }
     }
 
+    @Override
+    public Ecosystem ecosystem() {
+        return RiverEcosystem.INSTANCE;
+    }
+
+    /** Measured water columns. */
+    @Override
+    public List<WaterCell> columns() {
+        return water;
+    }
+
+    /** Bank cells inform scoring but are never measured or paid as uplift. */
+    @Override
+    public List<BankCell> context() {
+        return banks;
+    }
+
+    @Override
+    public int retainedColumns() {
+        return retainedWaterCells;
+    }
+
+    @Override
     public int maxPathDistance() {
         return water.stream().mapToInt(WaterCell::pathDistance).max().orElse(0);
     }
@@ -155,6 +191,7 @@ public record RiverSection(
         return water.size();
     }
 
+    @Override
     public long oldestObservedAt() {
         long oldest = surveyedAt;
         for (var c : water) oldest = Math.min(oldest, c.observedAt() < 0 ? surveyedAt : c.observedAt());
@@ -162,11 +199,13 @@ public record RiverSection(
         return oldest;
     }
 
+    @Override
     public long maxObservationAge(long now) {
         long oldest = oldestObservedAt();
         return now < oldest ? Long.MAX_VALUE : now - oldest;
     }
 
+    @Override
     public boolean isFreshAt(BlockPos anchor, int radius, long now, long maxAge) {
         boolean found = false;
         for (var c : water)

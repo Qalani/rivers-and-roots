@@ -1,6 +1,6 @@
 package dev.riversandroots.mixin;
 
-import dev.riversandroots.ecology.RiverEcology;
+import dev.riversandroots.restoration.core.Ecosystems;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.util.collection.BoundedRegionArray;
 import net.minecraft.world.chunk.AbstractChunkHolder;
@@ -13,7 +13,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** SPAWN runs only on newly generated chunks; loading an old chunk never invents an original baseline. */
+/**
+ * SPAWN runs only on newly generated chunks; loading an old chunk never invents an original baseline. Every
+ * ecosystem records its own generated baseline here.
+ */
 @Mixin(ChunkGenerating.class)
 public abstract class RiverGenerationMixin {
     @Inject(method = "generateEntities", at = @At("HEAD"))
@@ -23,6 +26,6 @@ public abstract class RiverGenerationMixin {
             BoundedRegionArray<AbstractChunkHolder> chunks,
             Chunk chunk,
             CallbackInfoReturnable<CompletableFuture<Chunk>> callback) {
-        RiverEcology.captureGeneratedBaseline(context.world(), chunk);
+        for (var ecosystem : Ecosystems.all()) ecosystem.captureGeneratedBaseline(context.world(), chunk);
     }
 }

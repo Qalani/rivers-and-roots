@@ -6,6 +6,7 @@ import dev.riversandroots.beaver.engineering.BeaverDamOpeningBlock;
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
 import dev.riversandroots.restoration.RestorationTier;
+import dev.riversandroots.restoration.core.HabitatScanner;
 import java.util.*;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -30,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
  * bounded column, one frontier edge, or at most 29 in-memory neighbour entries.
  * No chunk tickets or forced terrain loading are created by this scanner.
  */
-public final class ConnectedRiverScanner {
+public final class ConnectedRiverScanner implements HabitatScanner {
     public static final int MAX_WATER_CELLS = 98304;
     private static final int MAX_DEPTH = 8;
     private static final int[][] CARDINAL = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -169,6 +170,7 @@ public final class ConnectedRiverScanner {
     }
 
     /** Returns consumed work units, never exceeding the requested/capped budget. */
+    @Override
     public int step(int budget) {
         int used = 0, allowed = Math.clamp(budget, 0, 256);
         while (phase != Phase.DONE && used < allowed) {
@@ -319,10 +321,12 @@ public final class ConnectedRiverScanner {
         return used;
     }
 
+    @Override
     public boolean isDone() {
         return phase == Phase.DONE;
     }
 
+    @Override
     public RiverSection result() {
         if (!isDone()) throw new IllegalStateException("Connected survey is still running");
         return result;
@@ -332,6 +336,7 @@ public final class ConnectedRiverScanner {
         return water.size();
     }
 
+    @Override
     public String phaseName() {
         return phase.name().toLowerCase(Locale.ROOT);
     }

@@ -2,6 +2,9 @@ package dev.riversandroots.restoration.survey;
 
 import static dev.riversandroots.util.Columns.column;
 
+import dev.riversandroots.restoration.core.EvidencePart;
+import dev.riversandroots.restoration.core.PlannedGoal;
+import dev.riversandroots.restoration.core.TaskPlanner;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -13,8 +16,8 @@ import net.minecraft.util.math.BlockPos;
  * Physical receipts derived only from already observed habitat. No terrain reads,
  * chunk requests or new scans are needed to decide which work has already paid.
  */
-public final class TaskRewardEvidence {
-    public record Part(BlockPos pos, int groups, List<BlockPos> sources) {
+public final class TaskRewardEvidence implements TaskPlanner.TaskEvidence {
+    public record Part(BlockPos pos, int groups, List<BlockPos> sources) implements EvidencePart {
         public Part {
             pos = pos.toImmutable();
             sources = List.copyOf(sources);
@@ -30,6 +33,11 @@ public final class TaskRewardEvidence {
         this.section = section;
         for (var cell : section.water()) water.put(column(cell.pos()), cell);
         for (var bank : section.banks()) banks.put(column(bank.pos()), bank);
+    }
+
+    @Override
+    public List<Part> parts(PlannedGoal goal) {
+        return parts((SurveyChallenges.Goal) goal);
     }
 
     public List<Part> parts(SurveyChallenges.Goal goal) {
@@ -89,7 +97,8 @@ public final class TaskRewardEvidence {
         return goal.kind() == SurveyChallenges.Kind.BIODIVERSITY ? List.copyOf(diversity.values()) : List.copyOf(parts);
     }
 
-    public static int newContribution(SurveyChallenges.Kind kind, List<Part> parts, Predicate<BlockPos> paid) {
+    public static int newContribution(
+            SurveyChallenges.Kind kind, List<? extends EvidencePart> parts, Predicate<BlockPos> paid) {
         int count = 0, groups = 0;
         for (var part : parts) {
             if (paid.test(part.pos()) || part.sources().stream().allMatch(paid)) continue;
