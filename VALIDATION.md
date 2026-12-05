@@ -2,7 +2,13 @@
 
 This release targets Minecraft Java 1.21.1, Fabric and Java 21. It starts route discovery when the Transport Hub opens, reuses a bounded per-world route cache, matches route strokes to the survey's fine luminous highlights, loads multiple physical parcels into the skiff's unlocked hold, and supports independent outward and return goods on the same boat.
 
-## Executed checks
+## Current source tree
+
+The heron has since been re-rigged with an original skeleton and animation. On the current tree, `./gradlew build` passes: Spotless formatting, compilation, **255/255 JUnit tests** and the complete Minecraft server GameTest suite, **513/513 passed**. Run `./gradlew build` to reproduce this.
+
+The 1.29.0 release packager's summary reports, `validation-evidence/validation.json` and `validation-evidence/compatibility/production-compatibility.json`, have been removed. They recorded the metadata and file hashes of heron assets that this tree no longer contains. The packager writes fresh reports when the next release is packaged. The 1.29.0 figures below remain supported by the retained JUnit and GameTest XML reports and logs in `validation-evidence/`.
+
+## Executed checks (1.29.0)
 
 | Check | Result |
 | --- | --- |
@@ -12,7 +18,7 @@ This release targets Minecraft Java 1.21.1, Fabric and Java 21. It starts route 
 | Focused transport, survey, route-cache, cargo and authority checks | **88/88 passed** |
 | Exact production JAR with original Lithium and C2ME | **211/211 selected gameplay cases passed** |
 
-These values are parsed from completed reports. Focused and compatibility runs repeat selected cases; they are not additional unique tests. The release packager checks declared test identities, failures/errors/skips, source freshness, original dependency hashes and the exact production JAR tested. Investigative runs are retained alongside final evidence.
+These values were parsed from completed reports. Focused and compatibility runs repeat selected cases; they are not additional unique tests. For 1.29.0 the release packager checked declared test identities, failures/errors/skips, source freshness, original dependency hashes and the exact production JAR tested; its summary reports have since been removed (see above). Investigative runs are retained alongside final evidence.
 
 ## Route discovery and measured work
 

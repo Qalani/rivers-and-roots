@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original Minecraft pixel assets for the river survey workstation/materials.
 
-Uses code-native 16px art. No imported heron pixels or existing shared files are
+Uses code-native 16px art. No heron pixels or existing shared files are
 modified. The merge fragment contains localization and shared tag additions.
 """
 from pathlib import Path

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original 16px pixel icons for the functional restoration reward tools.
 
-These code-native assets extend the existing mod art pipeline. No imported
+These code-native assets extend the existing mod art pipeline. No
 heron files or shared language/tag files are changed by this generator.
 """
 from pathlib import Path

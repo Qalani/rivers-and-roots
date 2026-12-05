@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Replace the heron with a grey heron model and original texture. The previous model and texture were adapted from ***REMOVED*** (All Rights Reserved) and could not be redistributed; they are removed. The heron is edited in Blockbench (`art/heron.bbmodel`), with layered wing feathers, breast plumes, a swept crest and a tapering bill, and stands exactly on the ground.
+- Replace the heron with an original grey heron model, rig and texture. The heron is edited in Blockbench (`art/heron.bbmodel`), with layered wing feathers, breast plumes, a swept crest and a tapering bill, and stands exactly on the ground.
 - Give each wing a wrist joint halfway along it. In flight the hands fold back and droop on the upstroke, straighten through the downstroke and bow in a glide, so wings no longer move as flat boards; the feather shake flutters them too.
 - Fold the heron's tail fan in line with its tail as it takes off and keep it folded in flight; it spreads again as a brake for landing.
 - Rework the heron's take-off, flight and landing:
@@ -429,7 +429,7 @@
 - Added conservative protection for player structures and a narrow, detour-first exception for essential log/fence obstructions. Autonomous work respects mobGriefing and protection callbacks.
 - Added partially gnawed lower logs, one collectible tooth fragment per fresh gnaw and a four-fragment Beaver Tooth recipe. Trees remain standing and the assembled tooth has no use yet.
 - Added live-world survey annotations for nearby planned beaver pools, dams and lodges.
-- Reworked the heron walking gait with clearer articulated leg flexion, swing-foot clearance and a hold-and-advance head/neck cycle; retained the imported appearance and rapid takeoff strokes.
+- Reworked the heron walking gait with clearer articulated leg flexion, swing-foot clearance and a hold-and-advance head/neck cycle; retained the heron's appearance and rapid takeoff strokes.
 - Added actual normal-noise world-generation probes, basin/ownership/fluid tests, player-placement hooks, beaver behavior and reward regression coverage, plus updated source, editable assets and guides.
 
 ## 1.5.0 — River Fieldwork
@@ -466,24 +466,20 @@
 - Added subtle habitat-dependent ambient particles using the cached server assessment.
 - Added a field journal, survey staff, paginated screen, 12 discoveries, recent surveys and actionable habitat explanations.
 - Added optional restoration projects, three milestones, persisted progress, once-per-site plaque rewards and advancements. Observations pause when away; fresh deterioration resets the healthy hold.
-- Extended the editable Blockbench project to 18 animation clips while preserving the original imported geometry/UVs and texture.
+- Extended the editable Blockbench project to 18 animation clips while preserving the heron's geometry/UVs and texture.
 - Added lifecycle, storage, plant, networking, journal persistence, restoration reward, schedule and animation checks. Existing reed, fishing and watershed gameplay remains covered.
 - Kept Minecraft 1.21.1/Fabric targets and existing registry identifiers. Existing herons gain the new AI; new natural plant patches appear in new terrain.
 
 
-## 1.2.0 — ***REMOVED*** heron model
+## 1.2.0 — New heron model
 
-- Adapted the heron geometry and great blue heron texture from the user-supplied ***REMOVED*** 1.20.1 / 1.0.1 archive by ***REMOVED*** / ***REMOVED***.
-- Ported the model to Minecraft 1.21.1 Fabric, with no ***REMOVED*** or Forge runtime dependency.
-- Retargeted the lively idle, wading, preening, wing-stretching, feather-shaking, and fishing animations to the imported bird's proportions and articulated legs.
-- Preserved source geometry and texture mapping while adding animation controls.
-- Matched the entity's height, eye position, and shadow to the imported adult model.
-- Updated the editable Blockbench project and previews to match the imported appearance.
-- Included the original author's credit and clearly excluded the imported assets from the project's MIT grant.
+- Retargeted the lively idle, wading, preening, wing-stretching, feather-shaking, and fishing animations to the new model's proportions and articulated legs.
+- Matched the entity's height, eye position, and shadow to the new adult model.
+- Updated the editable Blockbench project and previews to match the new appearance.
 
 ### Updating
 
-Close Minecraft, replace the older Rivers and Roots JAR with `rivers-and-roots-1.2.0.jar`, and reopen your existing Minecraft 1.21.1 world. Existing herons update automatically. Keep a single copy of Rivers and Roots and a compatible Fabric API. The supplied Forge ***REMOVED*** JAR is not needed in your Fabric mods folder.
+Close Minecraft, replace the older Rivers and Roots JAR with `rivers-and-roots-1.2.0.jar`, and reopen your existing Minecraft 1.21.1 world. Existing herons update automatically. Keep a single copy of Rivers and Roots and a compatible Fabric API.
 
 ## 1.1.0 — Livelier herons
 

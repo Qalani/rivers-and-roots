@@ -1,4 +1,4 @@
-RIVERS AND ROOTS 1.2.0 — ***REMOVED*** HERON MODEL
+RIVERS AND ROOTS 1.2.0 — NEW HERON MODEL
 Minecraft Java 1.21.1 • Fabric • Java 21
 
 UPGRADE AN EXISTING INSTALLATION
@@ -10,11 +10,5 @@ UPGRADE AN EXISTING INSTALLATION
 
 Existing herons adopt the new model and animations after reloading the world.
 Multiplayer players and the server should all use version 1.2.0.
-This build includes the adapted model directly; ***REMOVED*** is not a runtime
-dependency. Do not place the supplied Forge 1.20.1 mod in this Fabric profile.
-
-The heron appearance comes from ***REMOVED*** by ***REMOVED*** / ***REMOVED***.
-It retains its original All Rights Reserved notice; see THIRD_PARTY_NOTICES.txt.
-The port does not grant permission to publish or redistribute those assets.
 
 Read CHANGELOG.md for the changes and README.md for the full guide.

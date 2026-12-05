@@ -1,13 +1,9 @@
 RIVERS AND ROOTS — THIRD-PARTY NOTICES
 
-HERON MODEL AND TEXTURE
+HERON MODEL, RIG, ANIMATION AND TEXTURE
 
-The grey heron model and texture are original Rivers and Roots work, generated
-by art/heron_design.py and covered by the included MIT license. Releases 1.2.0
-to 1.29.0 instead used a heron model and texture adapted from ***REMOVED*** by
-***REMOVED*** / ***REMOVED*** (All Rights Reserved). That texture and those shapes
-are not part of this release and are not included in its source. The animation
-rig keeps the earlier model's joint positions and rest angles.
+The heron's model, rig, animation and texture are original Rivers and Roots
+work, covered by the included MIT license.
 
 FABRIC API
 

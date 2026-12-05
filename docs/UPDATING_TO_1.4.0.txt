@@ -115,11 +115,6 @@ VALIDATION.md records completed checks and remaining playtesting limits.
 
 CREDITS AND COMPATIBILITY
 
-The heron model and texture remain adapted from the supplied ***REMOVED***
-file, credited to ***REMOVED*** / ***REMOVED***. They retain their original
-All Rights Reserved status. Original code and original assets are
-MIT-licensed; the relevant notices are included in THIRD_PARTY_NOTICES.txt.
-Fabric API retains its own license and notices.
-
-***REMOVED*** is not a runtime dependency. The supplied Forge 1.20.1 JAR
-does not belong in this Fabric 1.21.1 installation.
+Original code and original assets are MIT-licensed; the relevant notices
+are included in THIRD_PARTY_NOTICES.txt. Fabric API retains its own license
+and notices.

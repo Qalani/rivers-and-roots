@@ -11,7 +11,7 @@ UPDATE AN EXISTING INSTALLATION
    Fabric Loader 0.16.14 is the tested loader; 0.16.14 or later is required.
 5. Update the server and every client to the same release for multiplayer.
 
-Do not install the source ZIP or the ***REMOVED*** Forge archive as a mod.
+Do not install the source ZIP as a mod.
 The full bundle includes the installable JAR, dependency, source and models.
 
 WHAT CHANGES IN YOUR EXISTING WORLD

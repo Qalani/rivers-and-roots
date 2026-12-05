@@ -2,7 +2,7 @@
 """Generate original wetland pixel textures, block models, recipes and loot.
 
 Requires Python and Pillow. Outputs are code-native 16px Minecraft assets.
-Does not modify imported heron assets, localization, or shared tag files.
+Does not modify heron assets, localization, or shared tag files.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw

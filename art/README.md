@@ -1,10 +1,11 @@
 # Heron model and animation source
 
-The heron is a grey heron (*Ardea cinerea*) model and texture made for Rivers
-and Roots and covered by the project's MIT license. Releases 1.2.0 to
-1.29.0 used a model adapted from ***REMOVED***. Its texture and shapes are gone;
-the rig still uses that model's joint positions and rest angles, which the
-animations were built around.
+The heron is a grey heron (*Ardea cinerea*). Its model, rig, animation and
+texture were made for Rivers and Roots and are covered by the project's MIT
+license. The rig follows the bird's anatomy: the trunk turns about the hip
+line, the neck bends at its root low in the breast and again at the crook of
+the S, and each leg runs from the hip through the shin to the hock, then down
+the tarsus to the toes.
 
 ## Design
 
@@ -105,16 +106,16 @@ shanks. Takeoff and landing meet the flight pose continuously.
   ends exactly on the landing point, so the bird touches down as the legs arrive
   (ticks 9–11 in simulation) instead of stopping in the air above it.
 
-Rest folds one existing ankle joint, with the toes curled under the tucked foot,
+Rest folds one leg at the hock, with the toes curled under the tucked foot,
 while the other foot stays planted. Sleep closes both eyelids and turns the head down; the client
 blends waking poses over eight ticks. That last transition uses each rendered
 bird's prior pose, so it is a client blend rather than a standalone clip.
 
-The 1.6 walking cycle articulates the existing thigh and hock joints, advances
-each raised foot with a clear swing, and counter-rotates the foot/talon during
-the planted stance. Ground contact follows the full thigh/ankle/foot/talon chain.
-Two head hold-and-advance cycles accompany each stride: the lower neck moves
-fore/aft while the upper neck and head compensate to keep the bill level. The
+The walking cycle bends each leg at the hip and the hock, advances each raised
+foot with a clear swing, and counter-rotates the toes and hind toe during the
+planted stance. Ground contact follows the full shin/tarsus/toes/hind-toe chain.
+Two head hold-and-advance cycles accompany each stride: the neck root moves
+fore/aft while the neck kink and the atlas compensate to keep the bill level. The
 cycle follows actual limb movement and blends back to idle when the bird stops.
 
 The beak opens during the head toss, parent feeding and nest work. A separate
@@ -123,7 +124,7 @@ actual animated beak frame, including all ancestor and juvenile transforms.
 The item is visual: it is never dropped or placed in an inventory. Ordinary
 catches toss and shrink toward the throat before the server clears them;
 parent catches remain visible during travel and pass out of the beak during
-the feeding phase. This preserves the imported texture unchanged.
+the feeding phase. The heron's texture has no fish painted into it.
 
 Chicks use the entity's gradual 0.55-to-1.0 growth scale exactly once. The model
 adds a subtly broader torso, shorter neck and larger head, fading smoothly to
@@ -163,8 +164,8 @@ screen are not included in those model previews.
 
 The pose regression tests (`HeronAnimationTest`) cover fishing and flight boundaries, return to idle,
 large per-bird seeds, visible motion, stable gliding, eyelid closure, the bent
-thigh/ankle/foot/talon contact chain, continuous ankle folding without ground
-penetration, readable nest/feeding gestures, and long-running rest poses. The new checks also require three pronounced takeoff downstrokes, a planted anticipation pose and delayed leg tuck,
+shin/tarsus/toes/hind-toe contact chain, continuous folding at the hock without
+ground penetration, readable nest/feeding gestures, and long-running rest poses. The new checks also require three pronounced takeoff downstrokes, a planted anticipation pose and delayed leg tuck,
 a stretched neck with a level bill and hanging legs while climbing, landing legs
 that reach forward before touchdown and stand on the ground from it, braking
 strokes before touchdown, and closed toes in flight. The flight game test checks

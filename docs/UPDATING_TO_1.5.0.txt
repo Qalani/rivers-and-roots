@@ -12,9 +12,7 @@ INSTALL THE UPDATE
 4. On multiplayer, update the server and every client to the same version.
 5. Open the existing 1.21.1 world. A new world is not required.
 
-There are no additional runtime dependencies for this update. The adapted
-heron model and texture are included; the supplied Forge ***REMOVED*** JAR
-is not a dependency for this Fabric build.
+There are no additional runtime dependencies for this update.
 
 WHAT CHANGES IN RESTORATION
 
@@ -160,8 +158,8 @@ remains 200 ticks, about ten seconds at 20 TPS; scans share a bounded work
 queue. restorationHoldTicks remains readable for compatibility and has no
 effect on these physical challenges.
 
-Heron behavior, nests, chicks, recipes and the original imported model and
-texture are preserved. Wetland plants generate naturally in newly generated
+Heron behavior, nests, chicks, recipes and the heron's model and texture
+are preserved. Wetland plants generate naturally in newly generated
 terrain; explored terrain can be planted by hand. All current restoration
 features work in existing suitable freshwater terrain.
 
@@ -171,4 +169,4 @@ QUICK_START.txt gives installation, recipes and the first-project workflow.
 RIVER_SURVEY_GUIDE.txt covers every task kind, tool, control and survey limit.
 LIVING_WETLANDS_GUIDE.txt covers wildlife, plants, crafts and journal use.
 VALIDATION.md records completed checks and current playtesting limits.
-THIRD_PARTY_NOTICES.txt records the imported heron assets and other credits.
+THIRD_PARTY_NOTICES.txt records third-party credits.

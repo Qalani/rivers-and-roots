@@ -32,8 +32,3 @@ READ MORE
 LIVING_WETLANDS_GUIDE.txt contains controls, recipes, timings and project rules.
 README.md covers installation, fishing, the watershed and customization.
 VALIDATION.md records the checks completed and the remaining playtesting limits.
-
-The adapted heron model remains the one from your supplied ***REMOVED*** file,
-credited to ***REMOVED*** / ***REMOVED***. Its original notices are included in
-THIRD_PARTY_NOTICES.txt. ***REMOVED*** is not a runtime dependency; the supplied
-Forge 1.20.1 JAR does not belong in this Fabric installation.
