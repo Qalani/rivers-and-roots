@@ -129,6 +129,58 @@ public final class RestorationSaveFixtureGameTests implements FabricGameTest {
         context.complete();
     }
 
+    /** A project saved by an ecosystem this build does not know is kept exactly, beside the river's records. */
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void aTableKeepsAProjectOfAnEcosystemItDoesNotKnow(TestContext context) {
+        var lookup = context.getWorld().getRegistryManager();
+        var reference = detachedTable();
+        reference.read(schemaTwoSample(), lookup);
+        NbtCompound riverOnly = reference.createNbt(lookup);
+        context.assertTrue(
+                !riverOnly.contains("Projects") && !riverOnly.contains("Ecosystem"),
+                "A river-only table writes no other projects and no selection: " + riverOnly);
+
+        BlockPos seed = TABLE.add(3, 1, -4);
+        NbtCompound moorland = new NbtCompound();
+        moorland.putString("Tier", "medium");
+        moorland.putLongArray("RewardFootprint", new long[] {new ChunkPos(TABLE).toLong()});
+        moorland.putLong("Seed", seed.asLong());
+        NbtCompound plan = new NbtCompound();
+        plan.putLong("Seed", seed.asLong());
+        NbtList goals = new NbtList();
+        NbtCompound goal = new NbtCompound();
+        goal.putString("Key", "bog_pool_1_2");
+        goal.putString("Kind", "moorland:bog_pool");
+        goal.putLong("Anchor", seed.add(4, 0, 4).asLong());
+        goal.putInt("Radius", 4);
+        goal.putInt("Required", 6);
+        goals.add(goal);
+        plan.put("Goals", goals);
+        moorland.put("Plan", plan);
+        moorland.putString("AddedLater", "kept");
+        NbtCompound projects = new NbtCompound();
+        projects.put("moorland", moorland);
+        projects.put("river", new NbtCompound());
+        NbtCompound input = riverOnly.copy();
+        input.put("Projects", projects);
+        input.putString("Ecosystem", "moorland");
+
+        var table = detachedTable();
+        table.read(input, lookup);
+        context.assertTrue(table.selected() == table.river(), "An unknown selection falls back to the river");
+        context.assertTrue(table.projects().size() == 1, "Only this build's ecosystems have projects");
+        NbtCompound saved = table.createNbt(lookup);
+        NbtCompound expected = new NbtCompound();
+        expected.put("moorland", moorland);
+        context.assertTrue(
+                expected.equals(saved.getCompound("Projects")),
+                "The unknown project is saved exactly as loaded: " + saved.getCompound("Projects"));
+        context.assertTrue(!saved.contains("Ecosystem"), "The river is selected and needs no saved selection");
+        saved.remove("Projects");
+        context.assertTrue(riverOnly.equals(saved), "The river project is unchanged: " + saved);
+        context.complete();
+    }
+
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     @SuppressWarnings("unchecked")
     public void aGeneratedRiverBaselineSurvivesAChunkSaveAndLoad(TestContext context) {

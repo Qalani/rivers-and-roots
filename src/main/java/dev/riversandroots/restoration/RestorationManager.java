@@ -2,13 +2,14 @@ package dev.riversandroots.restoration;
 
 import dev.riversandroots.RiversAndRoots;
 import dev.riversandroots.beaver.engineering.BeaverSiteSurvey;
-import dev.riversandroots.content.WetlandContent;
 import dev.riversandroots.network.BeaverSitesPayload;
 import dev.riversandroots.network.RestorationActionPayload;
 import dev.riversandroots.network.RestorationPayload;
 import dev.riversandroots.network.RestorationTrackingPayload;
-import dev.riversandroots.restoration.survey.ConnectedRiverScanner;
-import dev.riversandroots.restoration.survey.SurveyChallenges;
+import dev.riversandroots.restoration.core.Ecosystem;
+import dev.riversandroots.restoration.core.Ecosystems;
+import dev.riversandroots.restoration.core.HabitatScanner;
+import dev.riversandroots.restoration.core.Observed;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -23,7 +24,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ChunkTicketType;
 import net.minecraft.server.world.ServerWorld;
@@ -32,7 +32,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import org.jetbrains.annotations.Nullable;
 
-/** Bounded surveys, independent fieldwork tracking and server-verified cumulative tier rewards. */
+/**
+ * Bounded surveys, independent fieldwork tracking and server-verified cumulative tier rewards, for every ecosystem.
+ * Table-level calls act on the table's selected project; the {@link SurveyProject} overloads act on one project.
+ */
 public final class RestorationManager {
     public static final String EXPLORATION_KEY = "survey_frontier";
     public static final long MAX_FIELD_OBSERVATION_AGE = 6000;
@@ -45,16 +48,23 @@ public final class RestorationManager {
             SITE_WORLD_BUDGET = 512,
             SITE_JOB_BUDGET = 256;
     private static long nextSiteOrder;
-    // Only the table's own chunk is retained during nearby fieldwork. The river is explored normally.
+    // Only the table's own chunk is retained during nearby fieldwork. The habitat is explored normally.
     private static final ChunkTicketType<UUID> FIELDWORK_TICKET =
             ChunkTicketType.create("riversandroots_fieldwork", UUID::compareTo, 120);
 
-    private static final class Work {
-        final Map<Long, Job> jobs = new LinkedHashMap<>();
-        final ArrayDeque<Long> queue = new ArrayDeque<>();
+    /** All ecosystems' survey jobs share one queue and one column budget per world. */
+    private record JobKey(long table, String ecosystem) {
+        static JobKey of(SurveyProject project) {
+            return new JobKey(project.pos().asLong(), project.ecosystem().id());
+        }
     }
 
-    private record Job(RiverSurveyTableBlockEntity table, ConnectedRiverScanner scanner, int range) {}
+    private static final class Work {
+        final Map<JobKey, Job> jobs = new LinkedHashMap<>();
+        final ArrayDeque<JobKey> queue = new ArrayDeque<>();
+    }
+
+    private record Job(SurveyProject project, HabitatScanner scanner) {}
 
     private static final class Session {
         final UUID id = UUID.randomUUID();
@@ -82,11 +92,19 @@ public final class RestorationManager {
     private static final class Tracking {
         final Session session;
         final String key;
+        /** The ecosystem whose plan the tracked task belongs to. */
+        final String ecosystem;
+
         long lastSent = -100000, lastTicket = -100000, lastRevision = -1;
 
-        Tracking(Session session, String key) {
+        Tracking(Session session, String key, Ecosystem ecosystem) {
             this.session = session;
             this.key = key;
+            this.ecosystem = ecosystem.id();
+        }
+
+        SurveyProject project(RiverSurveyTableBlockEntity table) {
+            return Ecosystems.get(ecosystem).map(table::project).orElse(table.river());
         }
     }
 
@@ -130,7 +148,7 @@ public final class RestorationManager {
         forgetSession(player.getUuid());
         Session session = new Session(world, table);
         SESSIONS.put(player.getUuid(), session);
-        requestSurvey(world, table, false);
+        requestSurvey(world, table.selected(), false);
         send(player, session, table, true);
         Tracking tracking = TRACKING.get(player.getUuid());
         if (tracking != null) sendTracking(player, tracking, table(tracking.session.world, tracking.session.table));
@@ -185,40 +203,45 @@ public final class RestorationManager {
                 || player.getServerWorld() != tracking.session.world) return false;
         double dx = player.getX() - table.getPos().getX(),
                 dz = player.getZ() - table.getPos().getZ();
-        int distance = table.selectedRange() + 64;
+        int distance = tracking.project(table).range() + 64;
         return dx * dx + dz * dz <= (double) distance * distance;
     }
 
+    /** Requests the table's river survey, which the fishery and other river features read. */
     public static void requestSurvey(ServerWorld world, RiverSurveyTableBlockEntity table, boolean force) {
+        requestSurvey(world, table.river(), force);
+    }
+
+    public static void requestSurvey(ServerWorld world, SurveyProject project, boolean force) {
         long now = world.getTime();
+        var table = project.table();
         if (table.isRemoved() || !world.isChunkLoaded(table.getPos())) return;
         if (!force
-                && now >= table.lastRequest()
-                && now - table.lastRequest() < RiversAndRoots.CONFIG.restorationRescanTicks) return;
+                && now >= project.lastRequest()
+                && now - project.lastRequest() < RiversAndRoots.CONFIG.restorationRescanTicks) return;
         Work work = WORLDS.computeIfAbsent(world, ignored -> new Work());
-        long key = table.getPos().asLong();
+        JobKey key = JobKey.of(project);
         if (work.jobs.containsKey(key)) return;
         if (work.jobs.size() >= 32) {
-            table.cancelScan("Other river surveys are running. This table will try again shortly.");
+            project.cancelScan(project.ecosystem().style().busyMessage());
             return;
         }
-        int range = table.selectedRange();
-        table.beginScan(now);
+        project.beginScan(now);
         work.jobs.put(
                 key,
                 new Job(
-                        table,
-                        new ConnectedRiverScanner(world, table.getPos(), table.seed(), range, table.section()),
-                        range));
+                        project,
+                        project.ecosystem()
+                                .newSurvey(world, table.getPos(), project.seed(), project.range(), project.section())));
         work.queue.addLast(key);
     }
 
-    private static void cancelSurvey(ServerWorld world, BlockPos pos) {
+    private static void cancelSurvey(ServerWorld world, SurveyProject project) {
         Work work = WORLDS.get(world);
         if (work != null) {
-            long key = pos.asLong();
+            JobKey key = JobKey.of(project);
             work.jobs.remove(key);
-            work.queue.removeIf(p -> p == key);
+            work.queue.removeIf(key::equals);
         }
     }
 
@@ -227,13 +250,14 @@ public final class RestorationManager {
         if (work != null) {
             int budget = RiversAndRoots.CONFIG.restorationColumnsPerTick;
             while (budget > 0 && !work.queue.isEmpty()) {
-                long key = work.queue.removeFirst();
+                JobKey key = work.queue.removeFirst();
                 Job job = work.jobs.get(key);
                 if (job == null) {
                     budget--;
                     continue;
                 }
-                if (table(world, BlockPos.fromLong(key)) != job.table) {
+                var table = job.project.table();
+                if (table(world, BlockPos.fromLong(key.table())) != table) {
                     work.jobs.remove(key);
                     budget--;
                     continue;
@@ -241,37 +265,38 @@ public final class RestorationManager {
                 int used = job.scanner.step(Math.min(budget, 32));
                 budget -= Math.max(1, used);
                 if (job.scanner.isDone()) {
-                    job.table.accept(job.scanner.result(), job.range);
+                    job.project.accept(job.scanner.result());
                     work.jobs.remove(key);
                     for (ServerPlayerEntity player : world.getPlayers()) {
                         Session session = SESSIONS.get(player.getUuid());
                         if (session != null
                                 && session.world == world
-                                && session.table.asLong() == key
+                                && session.table.asLong() == key.table()
                                 && canUse(player, world, session.table)) {
-                            if (session.pendingClaim) {
+                            if (session.pendingClaim && table.selected() == job.project) {
                                 session.pendingClaim = false;
-                                claimReward(player, job.table);
+                                claimReward(player, table);
                             }
-                            send(player, session, job.table, false);
+                            send(player, session, table, false);
                         }
                         Tracking tracking = TRACKING.get(player.getUuid());
                         if (tracking != null
                                 && tracking.session.world == world
-                                && tracking.session.table.asLong() == key) sendTracking(player, tracking, job.table);
+                                && tracking.session.table.asLong() == key.table())
+                            sendTracking(player, tracking, table);
                     }
                 } else work.queue.addLast(key);
             }
             if (work.jobs.isEmpty()) WORLDS.remove(world);
         }
         // Local field changes must not wait behind cache indexing and traversal
-        // of an entire large basin. Refresh them before sending either UI.
+        // of an entire large habitat. Refresh them before sending either UI.
         for (ServerPlayerEntity player : world.getPlayers()) {
             Tracking tracking = TRACKING.get(player.getUuid());
             if (tracking == null || tracking.session.world != world) continue;
             var table = table(world, tracking.session.table);
             if (canTrack(player, tracking, table))
-                LiveFieldwork.watch(world, table, tracking.key, player.getBlockPos());
+                LiveFieldwork.watch(world, tracking.project(table), tracking.key, player.getBlockPos());
         }
         LiveFieldwork.tick(world);
         for (ServerPlayerEntity player : world.getPlayers()) {
@@ -298,7 +323,7 @@ public final class RestorationManager {
                 world.getChunkManager()
                         .addTicket(FIELDWORK_TICKET, new ChunkPos(tracking.session.table), 0, player.getUuid());
                 tracking.lastTicket = now;
-                requestSurvey(world, table, false);
+                requestSurvey(world, tracking.project(table), false);
             }
             if (table.revision() != tracking.lastRevision || now - tracking.lastSent >= 40 || now < tracking.lastSent)
                 sendTracking(player, tracking, table);
@@ -366,16 +391,17 @@ public final class RestorationManager {
             sendBeaverSites(player, session, table);
             return;
         }
+        var project = table.selected();
         if (action.action() == RestorationActionPayload.TRACK) {
-            if (taskView(table, action.taskKey()) == null) return;
+            if (taskView(project, action.taskKey()) == null) return;
             releaseTracking(player.getUuid());
-            Tracking next = new Tracking(session, action.taskKey());
+            Tracking next = new Tracking(session, action.taskKey(), project.ecosystem());
             TRACKING.put(player.getUuid(), next);
             session.world
                     .getChunkManager()
                     .addTicket(FIELDWORK_TICKET, new ChunkPos(session.table), 0, player.getUuid());
             next.lastTicket = session.world.getTime();
-            LiveFieldwork.watch(session.world, table, action.taskKey(), player.getBlockPos());
+            LiveFieldwork.watch(session.world, project, action.taskKey(), player.getBlockPos());
             sendTracking(player, next, table);
             send(player, session, table, false);
             return;
@@ -386,71 +412,65 @@ public final class RestorationManager {
         if (action.action() == RestorationActionPayload.SET_RANGE) {
             boolean valid = false;
             for (var tier : RestorationTier.values()) if (tier.range() == action.range()) valid = true;
-            if (!valid || action.range() == table.selectedRange()) return;
-            cancelSurvey(session.world, session.table);
-            invalidateBeaverSites(session.world, session.table, action.range());
+            if (!valid || action.range() == project.range()) return;
+            cancelSurvey(session.world, project);
+            // Beaver sites follow the river project's size only.
+            if (project == table.river()) invalidateBeaverSites(session.world, session.table, action.range());
             for (ServerPlayerEntity viewer : session.world.getPlayers()) {
                 Tracking t = TRACKING.get(viewer.getUuid());
-                if (t != null && t.session.table.equals(session.table) && t.session.world == session.world)
+                if (t != null
+                        && t.session.table.equals(session.table)
+                        && t.session.world == session.world
+                        && t.ecosystem.equals(project.ecosystem().id()))
                     clearTracking(viewer, "Project size changed; choose an improvement from the new survey.");
                 Session other = SESSIONS.get(viewer.getUuid());
                 if (other != null && other.world == session.world && other.table.equals(session.table))
                     other.pendingClaim = false;
             }
-            table.selectRange(action.range());
-            requestSurvey(session.world, table, true);
+            project.selectSize(RestorationTier.fromRange(action.range()));
+            requestSurvey(session.world, project, true);
         } else if (action.action() == RestorationActionPayload.REFRESH) {
             invalidateBeaverSites(session.world, session.table, table.selectedRange());
-            requestSurvey(session.world, table, true);
+            requestSurvey(session.world, project, true);
         } else if (action.action() == RestorationActionPayload.CLAIM) {
             session.pendingClaim = true;
-            requestSurvey(session.world, table, true);
+            requestSurvey(session.world, project, true);
         } else if (action.action() == RestorationActionPayload.REDEEM) redeemReward(player, table, action.taskKey());
         send(player, session, table, false);
     }
 
+    /** Claims the table's selected project. */
     public static boolean claimReward(ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
+        return claimReward(player, table.selected());
+    }
+
+    public static boolean claimReward(ServerPlayerEntity player, SurveyProject project) {
         ServerWorld world = player.getServerWorld();
+        var table = project.table();
         if (!canUse(player, world, table.getPos())
                 || table(world, table.getPos()) != table
-                || table.scanning()
-                || table.plan() == null
-                || table.section() == null
-                || table.assessment() == null) return false;
-        var section = table.section();
-        var eligible = table.tier().eligibility(section);
+                || project.scanning()
+                || project.plan() == null
+                || project.section() == null
+                || project.assessment() == null) return false;
+        var section = project.section();
+        var style = project.ecosystem().style();
+        var eligible = project.eligibility(section);
         if (!eligible.eligible() || section.missingColumns() > 0 || section.capacityLimited()) {
-            player.sendMessage(
-                    Text.literal("Finish surveying the selected reach before claiming. " + eligible.message()), true);
+            player.sendMessage(Text.literal(style.claimFirstMessage() + eligible.message()), true);
             return false;
         }
-        if (!sufficientlyRecent(table, world.getTime())) {
-            requestSurvey(world, table, true);
-            player.sendMessage(
-                    Text.literal(
-                            "Revisit older parts of the reach, then refresh. Field evidence must be recent; time spent running the survey is allowed."),
-                    true);
+        if (!sufficientlyRecent(project, world.getTime())) {
+            requestSurvey(world, project, true);
+            player.sendMessage(Text.literal(style.revisitMessage()), true);
             return false;
         }
         int awarded =
-                RestorationTaskRewards.awardVerified(player, table) + RiverkeeperRewardService.award(player, table);
+                RestorationTaskRewards.awardVerified(player, project) + RiverkeeperRewardService.award(player, project);
         // The plaque still celebrates a finished plan; Marks can be claimed during the work.
-        boolean completed = table.assessment().complete()
-                && RiverkeeperRewardService.completeProject(player, table, siteKey(world, table));
-        if (completed) {
-            ItemStack plaque = new ItemStack(WetlandContent.RIVER_STEWARD_PLAQUE.asItem());
-            if (!player.getInventory().insertStack(plaque)) player.dropItem(plaque, false);
-            for (String name : List.of("field_notes", "green_banks", "open_channel", "living_river")) {
-                var advancement =
-                        world.getServer().getAdvancementLoader().get(RiversAndRoots.id("restoration/" + name));
-                if (advancement != null) player.getAdvancementTracker().grantCriterion(advancement, "complete");
-            }
-            if (awarded <= 0)
-                player.sendMessage(
-                        Text.literal(
-                                "Restoration plan complete. Your River Steward Plaque is ready; previously earned Marks remain in your balance."),
-                        false);
-        }
+        boolean completed = project.assessment().complete()
+                && RiverkeeperRewardService.completeProject(player, project, siteKey(world, project));
+        if (completed) project.ecosystem().projectCompleted(player, awarded > 0);
         if (awarded <= 0 && !completed) {
             player.sendMessage(
                     Text.literal(
@@ -461,25 +481,31 @@ public final class RestorationManager {
         return true;
     }
 
+    /** The selected project's quality-uplift preview. */
     public static RiverkeeperRewardService.RewardPreview rewardPreview(
             ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
-        return RiverkeeperRewardService.preview(player, table);
+        return RiverkeeperRewardService.preview(player, table.selected());
     }
 
     public static int marks(ServerPlayerEntity player) {
         return RiverkeeperRewardService.marks(player);
     }
-    /** Award only from an authorized table interaction or ongoing fieldwork, never arbitrary remote tables. */
+
+    /**
+     * Award only from an authorized table interaction or ongoing fieldwork, never arbitrary remote tables. Every
+     * project on the table pays its own verified tasks.
+     */
     public static int awardTaskMarks(ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
         var world = player.getServerWorld();
         Tracking tracking = TRACKING.get(player.getUuid());
-        return table(world, table.getPos()) == table
-                        && (canUse(player, world, table.getPos())
-                                || tracking != null
-                                        && tracking.session.sourceTable == table
-                                        && canTrack(player, tracking, table))
-                ? RestorationTaskRewards.awardVerified(player, table)
-                : 0;
+        if (table(world, table.getPos()) != table
+                || !canUse(player, world, table.getPos())
+                        && (tracking == null
+                                || tracking.session.sourceTable != table
+                                || !canTrack(player, tracking, table))) return 0;
+        int awarded = 0;
+        for (var project : table.projects()) awarded += RestorationTaskRewards.awardVerified(player, project);
+        return awarded;
     }
 
     public static boolean redeemReward(ServerPlayerEntity player, RiverSurveyTableBlockEntity table, String key) {
@@ -488,35 +514,46 @@ public final class RestorationManager {
                 && RiverkeeperRewardService.redeem(player, key);
     }
 
+    /** Whether the river project's survey is recent enough to pay. */
     public static boolean sufficientlyRecent(RiverSurveyTableBlockEntity table, long now) {
-        var section = table.section();
+        return sufficientlyRecent(table.river(), now);
+    }
+
+    public static boolean sufficientlyRecent(SurveyProject project, long now) {
+        var section = project.section();
         if (section == null) return false;
         long age = now - section.surveyedAt();
         return age >= 0
                 && age <= 200
-                && section.maxObservationAge(now) <= MAX_FIELD_OBSERVATION_AGE + table.acceptedScanDuration();
+                && section.maxObservationAge(now) <= MAX_FIELD_OBSERVATION_AGE + project.acceptedScanDuration();
     }
 
-    private static String siteKey(ServerWorld world, RiverSurveyTableBlockEntity table) {
-        return world.getRegistryKey().getValue() + ":" + new ChunkPos(table.seed()).toLong();
+    private static String siteKey(ServerWorld world, SurveyProject project) {
+        return world.getRegistryKey().getValue() + ":" + new ChunkPos(project.seed()).toLong();
     }
 
     public static String rewardTitle(RestorationTier tier) {
         return "Restoration Marks";
     }
 
+    /** The river's reward description; each ecosystem's own is in its survey style. */
     public static String rewardDescription(RestorationTier tier) {
-        return "Each local task pays 5 Marks automatically once; A living river reach pays 10. Collect any quality-uplift bonus separately. The first 10 earned Marks also grant a Beaver Forage Bundle.";
+        return Ecosystems.river().style().rewardDescription();
     }
 
+    /** The selected project's tasks. */
     public static List<RestorationPayload.TaskView> taskViews(RiverSurveyTableBlockEntity table) {
-        var assessment = table.assessment();
-        if (assessment == null && table.plan() != null && table.section() != null)
-            assessment = SurveyChallenges.assess(table.plan(), table.section());
-        if (assessment == null) return List.of(exploration(table));
+        return taskViews(table.selected());
+    }
+
+    public static List<RestorationPayload.TaskView> taskViews(SurveyProject project) {
+        var assessment = project.assessment();
+        if (assessment == null && project.plan() != null && project.section() != null)
+            assessment = project.ecosystem().planner().assess(project.plan(), project.section());
+        if (assessment == null) return List.of(exploration(project));
         List<RestorationPayload.TaskView> tasks = new ArrayList<>(assessment.tasks().stream()
                 .map(t -> {
-                    var live = LiveFieldwork.task(table, t.goal().key());
+                    var live = LiveFieldwork.task(project, t.goal().key());
                     return live != null
                             ? live
                             : new RestorationPayload.TaskView(
@@ -530,81 +567,93 @@ public final class RestorationManager {
                                     t.targets());
                 })
                 .toList());
-        if (requiresFieldSurvey(table)) tasks.add(0, exploration(table));
+        if (requiresFieldSurvey(project)) tasks.add(0, exploration(project));
         return List.copyOf(tasks);
     }
 
     public static List<RestorationPayload.TaskView> taskViews(
             ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
-        return RestorationTaskRewards.decorate(player, table, taskViews(table));
+        return taskViews(player, table.selected());
+    }
+
+    public static List<RestorationPayload.TaskView> taskViews(ServerPlayerEntity player, SurveyProject project) {
+        return RestorationTaskRewards.decorate(player, project, taskViews(project));
     }
 
     @Nullable
-    private static RestorationPayload.TaskView taskView(RiverSurveyTableBlockEntity table, String key) {
-        if (EXPLORATION_KEY.equals(key)) return exploration(table);
-        return taskViews(table).stream()
+    private static RestorationPayload.TaskView taskView(SurveyProject project, String key) {
+        if (EXPLORATION_KEY.equals(key)) return exploration(project);
+        return taskViews(project).stream()
                 .filter(t -> t.key().equals(key))
                 .findFirst()
                 .orElse(null);
     }
 
-    private static RestorationPayload.TaskView exploration(RiverSurveyTableBlockEntity table) {
-        var section = table.section();
-        boolean complete = table.plan() != null && !requiresFieldSurvey(table);
-        int required = table.tier().minSpan();
+    private static RestorationPayload.TaskView exploration(SurveyProject project) {
+        var section = project.section();
+        var style = project.ecosystem().style();
+        boolean complete = project.plan() != null && !requiresFieldSurvey(project);
+        int required = project.tier().minSpan();
         int current = complete ? required : section == null ? 0 : Math.min(required - 1, section.maxPathDistance());
-        List<BlockPos> targets = section == null ? List.of(table.getPos()) : section.missingTargetPositions();
-        if (targets.isEmpty() && oldFieldEvidence(table)) targets = olderTargets(table);
+        List<BlockPos> targets = section == null ? List.of(project.pos()) : section.missingTargetPositions();
+        if (targets.isEmpty() && oldFieldEvidence(project)) targets = olderTargets(project);
         if (targets.isEmpty())
-            targets = section == null || section.water().isEmpty()
-                    ? List.of(table.getPos())
-                    : List.of(section.water().getLast().pos());
+            targets = section == null || section.columns().isEmpty()
+                    ? List.of(project.pos())
+                    : List.of(section.columns().getLast().pos());
         String instruction = complete
                 ? "Survey complete. Return to the table and choose a local improvement to track."
-                : (oldFieldEvidence(table)
+                : (oldFieldEvidence(project)
                                 ? "Some field observations are old. Track this task and revisit the marked sections, then return to the table. "
-                                : "Track this task, close the camera and walk along the highlighted connected river frontier. Surveyed sections stay recorded while you explore. ")
+                                : style.frontierInstruction())
                         + (section == null
                                 ? "Wait for the first scan."
-                                : table.tier().eligibility(section).message());
+                                : project.eligibility(section).message());
         return new RestorationPayload.TaskView(
-                EXPLORATION_KEY, "Survey this reach", instruction, current, required, complete, 0x68D5D0, targets);
+                EXPLORATION_KEY,
+                style.explorationTitle(),
+                instruction,
+                current,
+                required,
+                complete,
+                style.explorationColour(),
+                targets);
     }
 
-    private static long observationNow(RiverSurveyTableBlockEntity table) {
-        return table.getWorld() == null
-                ? table.section().surveyedAt()
-                : table.getWorld().getTime();
+    private static long observationNow(SurveyProject project) {
+        return project.world() == null
+                ? project.section().surveyedAt()
+                : project.world().getTime();
     }
 
-    private static boolean oldFieldEvidence(RiverSurveyTableBlockEntity table) {
-        return !table.scanning()
-                && table.section() != null
-                && table.section().maxObservationAge(observationNow(table))
-                        > MAX_FIELD_OBSERVATION_AGE + table.acceptedScanDuration();
+    private static boolean oldFieldEvidence(SurveyProject project) {
+        return !project.scanning()
+                && project.section() != null
+                && project.section().maxObservationAge(observationNow(project))
+                        > MAX_FIELD_OBSERVATION_AGE + project.acceptedScanDuration();
     }
 
-    private static boolean requiresFieldSurvey(RiverSurveyTableBlockEntity table) {
-        var section = table.section();
+    private static boolean requiresFieldSurvey(SurveyProject project) {
+        var section = project.section();
         return section == null
                 || section.missingColumns() > 0
                 || section.capacityLimited()
-                || !table.tier().eligibility(section).eligible()
-                || oldFieldEvidence(table);
+                || !project.eligibility(section).eligible()
+                || oldFieldEvidence(project);
     }
 
     private record OldSite(BlockPos pos, long observed) {}
 
-    private static List<BlockPos> olderTargets(RiverSurveyTableBlockEntity table) {
-        var section = table.section();
+    private static List<BlockPos> olderTargets(SurveyProject project) {
+        var section = project.section();
         Map<Long, OldSite> chunks = new HashMap<>();
-        long oldestAllowed = observationNow(table) - MAX_FIELD_OBSERVATION_AGE - table.acceptedScanDuration();
-        for (var c : section.water())
+        long oldestAllowed = observationNow(project) - MAX_FIELD_OBSERVATION_AGE - project.acceptedScanDuration();
+        for (Observed c : section.columns())
             offerOlder(chunks, c.pos(), c.observedAt() < 0 ? section.surveyedAt() : c.observedAt(), oldestAllowed);
-        for (var b : section.banks())
+        for (Observed b : section.context())
             offerOlder(chunks, b.pos(), b.observedAt() < 0 ? section.surveyedAt() : b.observedAt(), oldestAllowed);
         return chunks.values().stream()
-                .sorted(java.util.Comparator.comparingLong(OldSite::observed))
+                .sorted(Comparator.comparingLong(OldSite::observed))
                 .limit(16)
                 .map(OldSite::pos)
                 .toList();
@@ -621,19 +670,21 @@ public final class RestorationManager {
             ServerPlayerEntity player, Session session, RiverSurveyTableBlockEntity table, boolean open) {
         if (!ServerPlayNetworking.canSend(player, RestorationPayload.ID)) return;
         awardTaskMarks(player, table);
-        var reward = rewardPreview(player, table);
-        var section = table.section();
-        var assessment = table.assessment();
-        var eligibility = section == null ? null : table.tier().eligibility(section);
-        int status = table.scanning()
+        var project = table.selected();
+        var reward = RiverkeeperRewardService.preview(player, project);
+        var section = project.section();
+        var assessment = project.assessment();
+        var eligibility = section == null ? null : project.eligibility(section);
+        int status = project.scanning()
                 ? RestorationPayload.SCANNING
-                : section == null || section.water().size() < 4
+                : section == null || section.columns().size() < 4
                         ? RestorationPayload.NO_WATER
                         : RestorationPayload.READY;
         Tracking tracking = TRACKING.get(player.getUuid());
         String tracked = tracking != null
                         && tracking.session.world == session.world
                         && tracking.session.table.equals(session.table)
+                        && tracking.ecosystem.equals(project.ecosystem().id())
                 ? tracking.key
                 : "";
         boolean eligible = eligibility != null
@@ -643,30 +694,30 @@ public final class RestorationManager {
         String tierMessage = eligibility == null ? "Surveying this project size…" : eligibility.message();
         if (section != null && section.missingColumns() > 0)
             tierMessage += " Explore the unknown frontier to complete the selection.";
-        boolean completedClaim = table.seed() != null
-                && RiverkeeperRewardService.completionClaimed(player, table, siteKey(session.world, table));
+        boolean completedClaim = project.seed() != null
+                && RiverkeeperRewardService.completionClaimed(player, project, siteKey(session.world, project));
         var payload = new RestorationPayload(
                 session.id,
                 session.table,
-                table.seed() == null ? session.table : table.seed(),
-                table.selectedRange(),
+                project.seed() == null ? session.table : project.seed(),
+                project.range(),
                 status,
-                table.progress(),
-                LiveFieldwork.quality(table, assessment == null ? 0 : assessment.quality()),
+                project.progress(),
+                LiveFieldwork.quality(project, assessment == null ? 0 : assessment.quality()),
                 table.revision(),
                 open,
                 section != null && section.limited(),
-                section != null && (section.unloadedEdges() || section.retainedWaterCells() > 0),
+                section != null && (section.unloadedEdges() || section.retainedColumns() > 0),
                 completedClaim,
-                table.message(),
+                project.message(),
                 section == null
                         ? List.of()
-                        : section.water().stream().map(c -> c.pos()).toList(),
-                taskViews(player, table),
+                        : section.columns().stream().map(c -> c.pos()).toList(),
+                taskViews(player, project),
                 eligible,
                 tierMessage,
-                rewardTitle(table.tier()),
-                rewardDescription(table.tier()),
+                rewardTitle(project.size()),
+                project.ecosystem().style().rewardDescription(),
                 tracked,
                 reward.balance(),
                 reward.baselineQuality(),
@@ -691,7 +742,7 @@ public final class RestorationManager {
                 || !canTrack(player, tracking, table)
                 || !ServerPlayNetworking.canSend(player, RestorationTrackingPayload.ID)) return;
         awardTaskMarks(player, table);
-        RiverkeeperRewardService.observe(player, table);
+        RiverkeeperRewardService.observe(player, tracking.project(table));
         var payload = trackingSnapshot(player, tracking, table);
         if (payload == null) {
             clearTracking(player, "This plan changed. Choose another improvement at the table.");
@@ -713,34 +764,35 @@ public final class RestorationManager {
     @Nullable
     private static RestorationTrackingPayload trackingSnapshot(
             ServerPlayerEntity player, Tracking tracking, RiverSurveyTableBlockEntity table) {
-        var task = taskView(table, tracking.key);
+        var project = tracking.project(table);
+        var task = taskView(project, tracking.key);
         if (task == null) return null;
-        task = RestorationTaskRewards.decorate(player, table, List.of(task)).getFirst();
-        boolean live = LiveFieldwork.checked(table, tracking.key);
-        String message = task.complete() && (live || !table.scanning())
+        task = RestorationTaskRewards.decorate(player, project, List.of(task)).getFirst();
+        boolean live = LiveFieldwork.checked(project, tracking.key);
+        String message = task.complete() && (live || !project.scanning())
                 ? "Improvement complete — keep its habitat intact."
                 : live
                         ? "Live field progress — placements and habitat changes update automatically."
-                        : table.scanning()
+                        : project.scanning()
                                 ? "Checking nearby field progress…"
                                 : "Work at the marked blocks; the table checks your changes automatically.";
         if (!live
-                && !table.scanning()
-                && table.section() != null
+                && !project.scanning()
+                && project.section() != null
                 && !task.targets().isEmpty()
-                && !table.section()
+                && !project.section()
                         .isFreshAt(
                                 task.targets().getFirst(),
                                 8,
                                 tracking.session.world.getTime(),
-                                MAX_FIELD_OBSERVATION_AGE + table.acceptedScanDuration()))
+                                MAX_FIELD_OBSERVATION_AGE + project.acceptedScanDuration()))
             message = "Walk to the marked site to refresh its field observations.";
         return new RestorationTrackingPayload(
                 tracking.session.id,
                 tracking.session.table,
                 tracking.session.world.getRegistryKey().getValue(),
-                table.selectedRange(),
-                table.scanning() && !live ? RestorationTrackingPayload.SCANNING : RestorationTrackingPayload.ACTIVE,
+                project.range(),
+                project.scanning() && !live ? RestorationTrackingPayload.SCANNING : RestorationTrackingPayload.ACTIVE,
                 table.revision(),
                 message,
                 task);

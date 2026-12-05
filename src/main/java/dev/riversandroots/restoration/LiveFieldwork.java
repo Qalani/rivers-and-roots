@@ -1,12 +1,13 @@
 package dev.riversandroots.restoration;
 
-import static dev.riversandroots.util.Columns.column;
-
 import dev.riversandroots.network.RestorationPayload;
-import dev.riversandroots.restoration.survey.ConnectedRiverScanner;
-import dev.riversandroots.restoration.survey.RiverSection;
-import dev.riversandroots.restoration.survey.SurveyChallenges;
+import dev.riversandroots.restoration.core.FieldOverlay;
+import dev.riversandroots.restoration.core.HabitatPlan;
+import dev.riversandroots.restoration.core.HabitatScanner;
+import dev.riversandroots.restoration.core.HabitatSection;
+import dev.riversandroots.restoration.core.PlannedGoal;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
@@ -18,32 +19,43 @@ import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Small, loaded-terrain field checks run independently of the full river survey.
+ * Small, loaded-terrain field checks run independently of the full survey, for every ecosystem.
  * Local task awards use the freshly checked, loaded footprint. Quality-uplift
- * bonuses, whole-reach goals and fishery eligibility still use a full survey.
+ * bonuses, whole-habitat goals and fishery eligibility still use a full survey.
  */
 public final class LiveFieldwork {
     private static final int WORLD_BUDGET = 512, MAX_TABLES = 32, MAX_WATCHES = 32;
-    private static final Map<ServerWorld, LinkedHashMap<Long, State>> WORLDS = new IdentityHashMap<>();
+    private static final Map<ServerWorld, LinkedHashMap<Key, State>> WORLDS = new IdentityHashMap<>();
     private static final Map<ServerWorld, Integer> CURSORS = new IdentityHashMap<>();
 
     private LiveFieldwork() {}
 
+    /** One state per table and ecosystem. */
+    private record Key(long table, String ecosystem) {
+        static Key of(SurveyProject project) {
+            return new Key(project.pos().asLong(), project.ecosystem().id());
+        }
+    }
+
     private static final class Watch {
-        final SurveyChallenges.Goal goal;
+        final PlannedGoal goal;
         final LinkedHashMap<Long, BlockPos> pending = new LinkedHashMap<>();
         long seen, checked = -1, due;
         boolean loaded;
-        RiverSection verified;
+        HabitatSection verified;
 
-        Watch(SurveyChallenges.Goal goal, long now) {
+        Watch(PlannedGoal goal, long now) {
             this.goal = goal;
             seen = now;
             due = now;
         }
 
+        boolean wholeHabitat() {
+            return goal.taskKind().wholeHabitat();
+        }
+
         void offer(BlockPos pos) {
-            BlockPos center = goal.kind() == SurveyChallenges.Kind.BALANCE
+            BlockPos center = wholeHabitat()
                     ? new BlockPos(
                             Math.floorDiv(pos.getX(), 8) * 8 + 4,
                             goal.anchor().getY(),
@@ -53,64 +65,45 @@ public final class LiveFieldwork {
         }
 
         int radius() {
-            return goal.kind() == SurveyChallenges.Kind.BALANCE ? 8 : goal.radius();
+            return wholeHabitat() ? 8 : goal.radius();
         }
     }
 
-    private record Observation(
-            @Nullable RiverSection.WaterCell water, @Nullable RiverSection.BankCell bank, long time) {}
-
-    private record Job(Watch watch, BlockPos center, int radius, ConnectedRiverScanner scanner) {}
+    private record Job(Watch watch, BlockPos center, int radius, HabitatScanner scanner) {}
 
     private static final class State {
-        final RiverSurveyTableBlockEntity table;
+        final SurveyProject project;
+        final FieldOverlay overlay;
         final Map<String, Watch> watches = new LinkedHashMap<>();
-        final Map<Long, RiverSection.WaterCell> water = new LinkedHashMap<>();
-        final Map<Long, RiverSection.BankCell> banks = new LinkedHashMap<>();
-        final Map<Long, Observation> observations = new LinkedHashMap<>();
         final Map<String, RestorationPayload.TaskView> tasks = new HashMap<>();
-        RiverSection base;
-        SurveyChallenges.Plan plan;
+        HabitatSection base;
+        HabitatPlan plan;
         Job job;
         int quality;
 
-        State(RiverSurveyTableBlockEntity table) {
-            this.table = table;
+        State(SurveyProject project) {
+            this.project = project;
+            this.overlay = project.ecosystem().newFieldOverlay();
             sync();
         }
 
+        RiverSurveyTableBlockEntity table() {
+            return project.table();
+        }
+
         void sync() {
-            if (base == table.section() && plan == table.plan()) return;
+            if (base == project.section() && plan == project.plan()) return;
             job = null;
-            if (plan != table.plan()) {
-                observations.clear();
+            if (plan != project.plan()) {
+                overlay.clearObservations();
                 watches.clear();
                 tasks.clear();
                 job = null;
             }
-            base = table.section();
-            plan = table.plan();
-            water.clear();
-            banks.clear();
+            base = project.section();
+            plan = project.plan();
+            overlay.reset(plan == null ? null : base, project.acceptedScanDuration());
             if (base == null || plan == null) return;
-            for (var cell : base.water()) water.put(column(cell.pos()), cell);
-            for (var bank : base.banks()) banks.put(column(bank.pos()), bank);
-            // A large in-flight survey may finish after a newer local observation.
-            // Do not let its older column samples roll the visible count backwards.
-            observations.entrySet().removeIf(e -> {
-                var observation = e.getValue();
-                var cell = water.get(e.getKey());
-                var bank = banks.get(e.getKey());
-                long sampled = Math.max(
-                        cell == null ? Long.MIN_VALUE : observed(cell.observedAt(), base),
-                        bank == null ? Long.MIN_VALUE : observed(bank.observedAt(), base));
-                if (sampled >= observation.time
-                        || base.surveyedAt() - table.acceptedScanDuration() > observation.time) {
-                    return true;
-                }
-                apply(e.getKey(), observation);
-                return false;
-            });
             for (var watch : watches.values()) {
                 watch.due = 0;
                 watch.checked = -1;
@@ -120,28 +113,9 @@ public final class LiveFieldwork {
             recompute();
         }
 
-        void apply(long key, Observation observation) {
-            if (observation.water == null) water.remove(key);
-            else water.put(key, observation.water);
-            if (observation.bank == null) banks.remove(key);
-            else banks.put(key, observation.bank);
-        }
-
         void recompute() {
             if (base == null || plan == null) return;
-            RiverSection display = new RiverSection(
-                    base.seed(),
-                    new ArrayList<>(water.values()),
-                    new ArrayList<>(banks.values()),
-                    base.limited(),
-                    base.unloadedEdges(),
-                    base.surveyedAt(),
-                    base.capacityLimited(),
-                    0,
-                    0,
-                    base.missingColumns(),
-                    base.missingTargetPositions());
-            var assessed = SurveyChallenges.assess(plan, display);
+            var assessed = project.ecosystem().planner().assess(plan, overlay.display());
             Map<String, RestorationPayload.TaskView> next = new HashMap<>();
             for (var task : assessed.tasks())
                 next.put(
@@ -159,25 +133,30 @@ public final class LiveFieldwork {
                 tasks.clear();
                 tasks.putAll(next);
                 quality = assessed.quality();
-                table.fieldProgressChanged();
+                project.fieldProgressChanged();
             }
         }
     }
 
     /** Refreshed only by an already-authorized tracking session. */
     static void watch(ServerWorld world, RiverSurveyTableBlockEntity table, String key, BlockPos player) {
-        if (table.plan() == null || table.section() == null || RestorationManager.EXPLORATION_KEY.equals(key)) return;
-        var goal = table.plan().goals().stream()
+        watch(world, table.river(), key, player);
+    }
+
+    static void watch(ServerWorld world, SurveyProject project, String key, BlockPos player) {
+        if (project.plan() == null || project.section() == null || RestorationManager.EXPLORATION_KEY.equals(key))
+            return;
+        PlannedGoal goal = project.plan().goals().stream()
                 .filter(g -> g.key().equals(key))
                 .findFirst()
                 .orElse(null);
-        if (goal == null || goal.kind() != SurveyChallenges.Kind.BALANCE && goal.radius() > 16) return;
+        if (goal == null || !goal.taskKind().wholeHabitat() && goal.radius() > 16) return;
         var states = WORLDS.computeIfAbsent(world, ignored -> new LinkedHashMap<>());
-        State state = states.get(table.getPos().asLong());
-        if (state == null || state.table != table) {
+        State state = states.get(Key.of(project));
+        if (state == null || state.project != project) {
             if (states.size() >= MAX_TABLES) return;
-            state = new State(table);
-            states.put(table.getPos().asLong(), state);
+            state = new State(project);
+            states.put(Key.of(project), state);
         }
         state.sync();
         Watch watch = state.watches.get(key);
@@ -200,11 +179,9 @@ public final class LiveFieldwork {
         for (var state : states.values())
             for (var watch : state.watches.values()) {
                 if (world.getTime() - watch.seen > 40) continue;
-                int radius = watch.goal.kind() == SurveyChallenges.Kind.BALANCE
-                        ? state.table.selectedRange() + 3
-                        : watch.goal.radius() + 3;
+                int radius = watch.wholeHabitat() ? state.project.range() + 3 : watch.goal.radius() + 3;
                 if (near(pos, watch.goal.anchor(), radius)
-                        && (watch.goal.kind() == SurveyChallenges.Kind.BALANCE
+                        && (watch.wholeHabitat()
                                 || Math.abs(pos.getY() - watch.goal.anchor().getY()) <= 12)) {
                     watch.offer(pos);
                     watch.due = Math.min(watch.due, world.getTime() + 1);
@@ -218,16 +195,17 @@ public final class LiveFieldwork {
         long now = world.getTime();
         for (Iterator<State> it = states.values().iterator(); it.hasNext(); ) {
             State state = it.next();
-            if (state.table.isRemoved()
-                    || !world.isChunkLoaded(state.table.getPos())
-                    || world.getBlockEntity(state.table.getPos()) != state.table) {
+            var table = state.table();
+            if (table.isRemoved()
+                    || !world.isChunkLoaded(table.getPos())
+                    || world.getBlockEntity(table.getPos()) != table) {
                 it.remove();
                 continue;
             }
             state.sync();
             state.watches.values().removeIf(w -> now - w.seen > 40 || now < w.seen);
             if (state.watches.isEmpty()) {
-                state.table.fieldProgressChanged();
+                state.project.fieldProgressChanged();
                 it.remove();
             }
         }
@@ -259,112 +237,100 @@ public final class LiveFieldwork {
 
     private static void start(ServerWorld world, State state) {
         for (var watch : state.watches.values().stream()
-                .sorted(java.util.Comparator.comparingLong(w -> w.checked))
+                .sorted(Comparator.comparingLong(w -> w.checked))
                 .toList()) {
             if (watch.pending.isEmpty()) continue;
             Iterator<BlockPos> pending = watch.pending.values().iterator();
             BlockPos center = pending.next();
             pending.remove();
             int radius = watch.radius();
-            List<BlockPos> entrances = new ArrayList<>();
-            for (int x = center.getX() - radius - 3; x <= center.getX() + radius + 3; x++)
-                for (int z = center.getZ() - radius - 3; z <= center.getZ() + radius + 3; z++) {
-                    var water = state.water.get(column(x, z));
-                    if (water != null) entrances.add(water.pos());
-                }
-            // Excavating every old water cell must not permanently lose its entrances.
-            // Saved physical river positions remain candidates on the next local check.
-            if (entrances.isEmpty())
-                for (var cell : state.base.water()) if (near(cell.pos(), center, radius + 3)) entrances.add(cell.pos());
-            state.job = new Job(
-                    watch, center, radius, ConnectedRiverScanner.forFieldwork(world, center, radius, entrances));
+            state.job = new Job(watch, center, radius, state.overlay.scanner(world, center, radius));
             return;
         }
     }
 
     private static void finish(ServerWorld world, State state, Job job) {
         var result = job.scanner.result();
-        Map<Long, RiverSection.WaterCell> freshWater = new HashMap<>();
-        Map<Long, RiverSection.BankCell> freshBanks = new HashMap<>();
-        result.water().forEach(c -> freshWater.put(column(c.pos()), c));
-        result.banks().forEach(b -> freshBanks.put(column(b.pos()), b));
-        boolean loaded = true, changed = false;
         long now = world.getTime();
-        for (int x = job.center.getX() - job.radius; x <= job.center.getX() + job.radius; x++)
-            for (int z = job.center.getZ() - job.radius; z <= job.center.getZ() + job.radius; z++) {
-                if (world.getChunkManager().getWorldChunk(x >> 4, z >> 4) == null) {
-                    loaded = false;
-                    continue;
-                }
-                long key = column(x, z);
-                var water = freshWater.get(key);
-                var bank = freshBanks.get(key);
-                if (water == null && bank == null && !state.water.containsKey(key) && !state.banks.containsKey(key))
-                    continue;
-                changed |= !sameHabitat(state.water.get(key), water) || !sameHabitat(state.banks.get(key), bank);
-                // The outer context ring is intentionally not applied: its own context
-                // may lie outside this small survey. Inner columns have all three neighbours.
-                Observation observation = new Observation(water, bank, now);
-                state.apply(key, observation);
-                state.observations.put(key, observation);
-            }
-        while (state.observations.size() > 8192)
-            state.observations.remove(state.observations.keySet().iterator().next());
-        if (job.watch.checked < 0 || job.watch.loaded != loaded) state.table.fieldProgressChanged();
+        var merge = state.overlay.merge(world, result, job.center, job.radius, now);
+        if (job.watch.checked < 0 || job.watch.loaded != merge.loaded()) state.project.fieldProgressChanged();
         job.watch.checked = now;
-        job.watch.loaded = loaded;
+        job.watch.loaded = merge.loaded();
         job.watch.due = now + 20;
         job.watch.verified = result;
         // A timestamp heartbeat does not require indexing the entire cached
-        // basin again. Only changed physical conditions rebuild the display.
-        if (changed) state.recompute();
+        // habitat again. Only changed physical conditions rebuild the display.
+        if (merge.changed()) state.recompute();
     }
 
     @Nullable
     public static RestorationPayload.TaskView task(RiverSurveyTableBlockEntity table, String key) {
-        State state = state(table);
+        return task(table.river(), key);
+    }
+
+    @Nullable
+    public static RestorationPayload.TaskView task(SurveyProject project, String key) {
+        State state = state(project);
         return state == null ? null : state.tasks.get(key);
     }
 
     public static boolean checked(RiverSurveyTableBlockEntity table, String key) {
-        State state = state(table);
+        return checked(table.river(), key);
+    }
+
+    public static boolean checked(SurveyProject project, String key) {
+        State state = state(project);
         Watch watch = state == null ? null : state.watches.get(key);
         return watch != null && watch.checked >= 0 && watch.loaded;
     }
+
+    @Nullable
+    public static HabitatSection verified(RiverSurveyTableBlockEntity table, String key) {
+        return verified(table.river(), key);
+    }
+
     /** No stale completion can pay while a newer block change is queued or being checked. */
     @Nullable
-    public static RiverSection verified(RiverSurveyTableBlockEntity table, String key) {
-        State state = state(table);
+    public static HabitatSection verified(SurveyProject project, String key) {
+        State state = state(project);
         if (state != null) state.sync();
         Watch watch = state == null ? null : state.watches.get(key);
         if (watch == null
-                || watch.goal.kind() == SurveyChallenges.Kind.BALANCE
+                || watch.wholeHabitat()
                 || !watch.loaded
                 || watch.verified == null
                 || !watch.pending.isEmpty()
                 || state.job != null && state.job.watch == watch) return null;
-        long age = table.getWorld().getTime() - watch.checked;
+        long age = project.world().getTime() - watch.checked;
         return age >= 0 && age <= 40 && !watch.verified.capacityLimited() && watch.verified.missingColumns() == 0
                 ? watch.verified
                 : null;
     }
 
     public static boolean watching(RiverSurveyTableBlockEntity table, String key) {
-        State state = state(table);
+        return watching(table.river(), key);
+    }
+
+    public static boolean watching(SurveyProject project, String key) {
+        State state = state(project);
         return state != null && state.watches.containsKey(key);
     }
 
     public static int quality(RiverSurveyTableBlockEntity table, int fallback) {
-        State state = state(table);
+        return quality(table.river(), fallback);
+    }
+
+    public static int quality(SurveyProject project, int fallback) {
+        State state = state(project);
         return state == null ? fallback : state.quality;
     }
 
     @Nullable
-    private static State state(RiverSurveyTableBlockEntity table) {
-        if (!(table.getWorld() instanceof ServerWorld world)) return null;
+    private static State state(SurveyProject project) {
+        if (!(project.world() instanceof ServerWorld world)) return null;
         var states = WORLDS.get(world);
-        State state = states == null ? null : states.get(table.getPos().asLong());
-        return state != null && state.table == table && state.plan == table.plan() ? state : null;
+        State state = states == null ? null : states.get(Key.of(project));
+        return state != null && state.project == project && state.plan == project.plan() ? state : null;
     }
 
     static void unload(ServerWorld world) {
@@ -375,32 +341,6 @@ public final class LiveFieldwork {
     static void clear() {
         WORLDS.clear();
         CURSORS.clear();
-    }
-
-    private static long observed(long time, RiverSection section) {
-        return time < 0 ? section.surveyedAt() : time;
-    }
-
-    private static boolean sameHabitat(@Nullable RiverSection.WaterCell a, @Nullable RiverSection.WaterCell b) {
-        if (a == null || b == null) return a == b;
-        return a.pos().equals(b.pos())
-                && a.depth() == b.depth()
-                && a.open() == b.open()
-                && a.plantMask() == b.plantMask()
-                && a.woodyCover() == b.woodyCover()
-                && a.barrierEdges() == b.barrierEdges()
-                && a.riffleBed() == b.riffleBed()
-                && a.form() == b.form()
-                && a.intrinsicPlantMask() == b.intrinsicPlantMask();
-    }
-
-    private static boolean sameHabitat(@Nullable RiverSection.BankCell a, @Nullable RiverSection.BankCell b) {
-        if (a == null || b == null) return a == b;
-        return a.pos().equals(b.pos())
-                && a.plantMask() == b.plantMask()
-                && a.woodyCover() == b.woodyCover()
-                && a.barrier() == b.barrier()
-                && a.plantable() == b.plantable();
     }
 
     private static boolean near(BlockPos a, BlockPos b, int radius) {

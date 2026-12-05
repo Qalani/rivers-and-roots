@@ -2,10 +2,10 @@ package dev.riversandroots.restoration;
 
 import dev.riversandroots.beaver.BeaverContent;
 import dev.riversandroots.content.RestorationContent;
-import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.journal.FieldJournalState;
 import dev.riversandroots.journal.RiverJournal;
-import dev.riversandroots.restoration.survey.RiverSection;
+import dev.riversandroots.restoration.core.HabitatColumn;
+import dev.riversandroots.restoration.core.HabitatSection;
 import dev.riversandroots.riverkeeper.RiverkeeperBuildings;
 import dev.riversandroots.riverkeeper.RiverkeeperPennants;
 import java.util.ArrayList;
@@ -84,24 +84,18 @@ public final class RiverkeeperRewardService {
         return player.getServerWorld().getRegistryKey().getValue() + ":" + chunk;
     }
 
-    private static long chunk(RiverSection.WaterCell cell) {
+    private static long chunk(HabitatColumn cell) {
         return ChunkPos.toLong(cell.pos().getX() >> 4, cell.pos().getZ() >> 4);
     }
 
-    private static RiverSection patchSection(
-            RiverSection source, long chunk, List<RiverSection.WaterCell> cells, FieldJournalState.RewardPatch fixed) {
-        var water = fixed == null
-                ? cells
-                : cells.stream()
-                        .filter(c -> fixed.contains(c.pos().getX(), c.pos().getZ()))
-                        .toList();
-        var banks = source.banks().stream()
-                .filter(b -> ChunkPos.toLong(b.pos().getX() >> 4, b.pos().getZ() >> 4) == chunk)
-                .toList();
-        return new RiverSection(source.seed(), water, banks, false, false, source.surveyedAt());
+    private static Map<Long, List<HabitatColumn>> byChunk(HabitatSection section) {
+        Map<Long, List<HabitatColumn>> chunks = new HashMap<>();
+        for (var cell : section.columns())
+            chunks.computeIfAbsent(chunk(cell), ignored -> new ArrayList<>()).add(cell);
+        return chunks;
     }
 
-    private static long[] mask(List<RiverSection.WaterCell> cells) {
+    private static long[] mask(List<? extends HabitatColumn> cells) {
         long[] mask = new long[4];
         for (var cell : cells) {
             int bit = (cell.pos().getX() & 15) + ((cell.pos().getZ() & 15) << 4);
@@ -109,68 +103,85 @@ public final class RiverkeeperRewardService {
         }
         return mask;
     }
-    /** Register actual evidence before work, never resetting an existing spatial baseline. */
+
+    /** This chunk's columns that no other ecosystem's ledger has registered: one column never pays twice. */
+    private static List<HabitatColumn> unclaimed(
+            FieldJournalState.Notes notes, FieldJournalState.Ledger ledger, String key, List<HabitatColumn> cells) {
+        List<HabitatColumn> kept = null;
+        for (var other : notes.ledgers()) {
+            if (other == ledger) continue;
+            var registered = other.rewardPatches().get(key);
+            if (registered == null) continue;
+            if (kept == null) kept = new ArrayList<>(cells);
+            kept.removeIf(c -> registered.contains(c.pos().getX(), c.pos().getZ()));
+        }
+        return kept == null ? cells : kept;
+    }
+
     public static void observe(ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
-        var section = table.section();
-        if (section == null || section.water().isEmpty()) return;
+        observe(player, table.river());
+    }
+
+    /** Register actual evidence before work, never resetting an existing spatial baseline. */
+    public static void observe(ServerPlayerEntity player, SurveyProject project) {
+        var section = project.section();
+        if (section == null || section.columns().isEmpty()) return;
         var saved = RiverJournal.state(player.getServerWorld());
         var notes = saved.notes(player.getUuid());
         if (notes == null) return;
-        Map<Long, List<RiverSection.WaterCell>> chunks = new HashMap<>();
-        for (var cell : section.water())
-            chunks.computeIfAbsent(chunk(cell), ignored -> new ArrayList<>()).add(cell);
+        var ecosystem = project.ecosystem();
+        var ledger = notes.ledger(ecosystem);
         boolean changed = false;
-        for (var entry : chunks.entrySet()) {
+        for (var entry : byChunk(section).entrySet()) {
             String key = patchKey(player, entry.getKey());
-            if (notes.rewardPatches.containsKey(key) || notes.rewardPatches.size() >= 4096) continue;
-            var cells = entry.getValue();
-            var generated = RiverEcology.generatedBaseline(player.getServerWorld(), new ChunkPos(entry.getKey()));
-            int generatedQuality =
-                    generated.map(RiverEcology.GeneratedBaseline::quality).orElse(-1);
-            int generatedWater =
-                    generated.map(RiverEcology.GeneratedBaseline::waterColumns).orElse(-1);
-            for (var cell : cells)
-                if (cell.generatedBaselineQuality() >= 0) {
-                    generatedQuality = Math.max(generatedQuality, cell.generatedBaselineQuality());
-                    generatedWater = Math.max(generatedWater, cell.generatedWaterColumns());
-                }
-            // A boundary slice cannot stand in for a whole generated patch reference.
-            if (generatedWater > cells.size()) continue;
-            int current = RiverEcology.patchQuality(
-                    patchSection(section, entry.getKey(), cells, null), new ChunkPos(entry.getKey()));
-            notes.rewardPatches.put(
-                    key, new FieldJournalState.RewardPatch(Math.max(current, generatedQuality), mask(cells), 0));
+            if (ledger.rewardPatches().containsKey(key)
+                    || ledger.rewardPatches().size() >= FieldJournalState.MAX_REWARD_PATCHES) continue;
+            var cells = unclaimed(notes, ledger, key, entry.getValue());
+            if (cells.isEmpty()) continue;
+            var registration =
+                    ecosystem.register(player.getServerWorld(), section, new ChunkPos(entry.getKey()), cells);
+            if (registration == null || registration.columns().isEmpty()) continue;
+            ledger.rewardPatches()
+                    .put(
+                            key,
+                            new FieldJournalState.RewardPatch(
+                                    registration.baseline(), mask(registration.columns()), 0));
             changed = true;
         }
         if (changed) saved.markDirty();
     }
 
-    private static Evaluation evaluate(ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
-        observe(player, table);
-        var section = table.section();
+    private static Evaluation evaluate(ServerPlayerEntity player, SurveyProject project) {
+        observe(player, project);
+        var section = project.section();
         var notes = RiverJournal.state(player.getServerWorld()).existing(player.getUuid());
         if (section == null || notes == null)
             return new Evaluation(new RewardPreview(0, 0, 0, 0, marks(player)), 0, List.of());
-        Map<Long, List<RiverSection.WaterCell>> chunks = new HashMap<>();
-        for (var cell : section.water())
-            chunks.computeIfAbsent(chunk(cell), ignored -> new ArrayList<>()).add(cell);
-        var footprint = new LinkedHashSet<>(table.rewardFootprint());
+        var ecosystem = project.ecosystem();
+        var policy = ecosystem.credit();
+        var ledger = notes.ledger(ecosystem);
+        var chunks = byChunk(section);
+        var footprint = new LinkedHashSet<>(project.rewardFootprint());
         footprint.addAll(chunks.keySet());
         long baselineSum = 0, currentSum = 0, paid = 0, positiveUnpaid = 0;
         int weight = 0;
         List<PatchChange> changes = new ArrayList<>();
         for (long chunk : footprint) {
-            var record = notes.rewardPatches.get(patchKey(player, chunk));
+            var record = ledger.rewardPatches().get(patchKey(player, chunk));
             if (record == null) continue;
-            int columns = record.waterColumns();
-            var cells = chunks.getOrDefault(chunk, List.of());
-            var patch = patchSection(section, chunk, cells, record);
-            // Removing or disconnecting previously measured water loses quality rather than dropping its weight.
-            int current = patch.water().size() == columns ? RiverEcology.patchQuality(patch, new ChunkPos(chunk)) : 0;
+            int columns = record.columnCount();
+            var present = chunks.getOrDefault(chunk, List.of()).stream()
+                    .filter(c -> record.contains(c.pos().getX(), c.pos().getZ()))
+                    .toList();
+            // Removing or disconnecting previously measured habitat loses quality rather than dropping its weight.
+            boolean scored = present.size() == columns || (!policy.zeroPatchWhenColumnMissing() && !present.isEmpty());
+            int quality = scored ? ecosystem.patchQuality(section, new ChunkPos(chunk), present) : 0;
+            int current = policy.currentQuality(quality, present.size(), columns);
             baselineSum += (long) record.baselineQuality * columns;
             currentSum += (long) current * columns;
             weight += columns;
-            long unpaid = RestorationCredit.unpaidUnits(record.baselineQuality, current, columns, record.creditedUnits);
+            long unpaid = RestorationCredit.unpaidUnits(
+                    policy, record.baselineQuality, current, columns, record.creditedUnits);
             paid += record.creditedUnits;
             positiveUnpaid += unpaid;
             if (unpaid > 0) changes.add(new PatchChange(record, unpaid));
@@ -181,7 +192,7 @@ public final class RiverkeeperRewardService {
         int current = weight == 0 ? 0 : (int) Math.round(currentSum / (double) weight);
         int marks = Math.min(
                 1_000_000 - notes.restorationMarks,
-                RestorationCredit.marks(available, notes.restorationCreditRemainder));
+                RestorationCredit.marks(policy, available, ledger.creditRemainder()));
         return new Evaluation(
                 new RewardPreview(
                         baseline, current, RestorationCredit.uplift(baseline, current), marks, notes.restorationMarks),
@@ -190,51 +201,77 @@ public final class RiverkeeperRewardService {
     }
 
     public static RewardPreview preview(ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
-        return evaluate(player, table).preview;
+        return preview(player, table.river());
+    }
+
+    public static RewardPreview preview(ServerPlayerEntity player, SurveyProject project) {
+        return evaluate(player, project).preview;
     }
 
     public static boolean completionClaimed(ServerPlayerEntity player, RiverSurveyTableBlockEntity table, String site) {
+        return completionClaimed(player, table.river(), site);
+    }
+
+    public static boolean completionClaimed(ServerPlayerEntity player, SurveyProject project, String site) {
         var notes = RiverJournal.state(player.getServerWorld()).existing(player.getUuid());
         if (notes == null) return false;
-        if (notes.completedSites.contains(site) || notes.completedSites.size() >= 256) return true;
+        var ledger = notes.ledger(project.ecosystem());
+        if (ledger.completedSites().contains(site)
+                || ledger.completedSites().size() >= FieldJournalState.MAX_COMPLETED_SITES) return true;
         boolean observed = false;
-        for (long chunk : table.rewardFootprint()) {
-            var patch = notes.rewardPatches.get(patchKey(player, chunk));
+        for (long chunk : project.rewardFootprint()) {
+            var patch = ledger.rewardPatches().get(patchKey(player, chunk));
             if (patch == null) continue;
             observed = true;
             if (!patch.completed) return false;
         }
         return observed;
     }
-    /** Completion is independent of whole-Mark rounding, and follows habitat when a table moves. */
+
     public static boolean completeProject(ServerPlayerEntity player, RiverSurveyTableBlockEntity table, String site) {
-        observe(player, table);
+        return completeProject(player, table.river(), site);
+    }
+
+    /** Completion is independent of whole-Mark rounding, and follows habitat when a table moves. */
+    public static boolean completeProject(ServerPlayerEntity player, SurveyProject project, String site) {
+        observe(player, project);
         var saved = RiverJournal.state(player.getServerWorld());
         var notes = saved.notes(player.getUuid());
-        if (notes == null || notes.completedSites.contains(site) || notes.completedSites.size() >= 256) return false;
+        if (notes == null) return false;
+        var ledger = notes.ledger(project.ecosystem());
+        if (ledger.completedSites().contains(site)
+                || ledger.completedSites().size() >= FieldJournalState.MAX_COMPLETED_SITES) return false;
         var patches = new ArrayList<FieldJournalState.RewardPatch>();
-        for (long chunk : table.rewardFootprint()) {
-            var patch = notes.rewardPatches.get(patchKey(player, chunk));
+        for (long chunk : project.rewardFootprint()) {
+            var patch = ledger.rewardPatches().get(patchKey(player, chunk));
             if (patch != null) patches.add(patch);
         }
         if (patches.stream().allMatch(p -> p.completed)) return false;
-        notes.completedSites.add(site);
+        ledger.completedSites().add(site);
         patches.forEach(p -> p.completed = true);
         saved.markDirty();
         return true;
     }
-    /** Called only after RestorationManager has freshly verified the selected reach. */
+
     public static int award(ServerPlayerEntity player, RiverSurveyTableBlockEntity table) {
-        Evaluation evaluation = evaluate(player, table);
+        return award(player, table.river());
+    }
+
+    /** Called only after RestorationManager has freshly verified the selected project. */
+    public static int award(ServerPlayerEntity player, SurveyProject project) {
+        Evaluation evaluation = evaluate(player, project);
         int marks = evaluation.preview.availableMarks();
         if (marks <= 0) return 0;
         var saved = RiverJournal.state(player.getServerWorld());
         var notes = saved.notes(player.getUuid());
         if (notes == null) return 0;
+        var ecosystem = project.ecosystem();
+        var policy = ecosystem.credit();
+        var ledger = notes.ledger(ecosystem);
         // Cap allocation with the wallet; overflow evidence remains available for later claims.
         long limit = Math.min(
                 evaluation.availableUnits,
-                (long) marks * RestorationCredit.UNITS_PER_MARK + 49 - notes.restorationCreditRemainder);
+                (long) marks * policy.unitsPerMark() + policy.maxRemainder() - ledger.creditRemainder());
         long remaining = limit;
         for (var change : evaluation.changes) {
             long amount = Math.min(remaining, change.unpaid);
@@ -244,15 +281,15 @@ public final class RiverkeeperRewardService {
         }
         long allocated = limit - remaining;
         int before = notes.restorationMarksEarned;
-        notes.restorationCreditRemainder =
-                (int) ((notes.restorationCreditRemainder + allocated) % RestorationCredit.UNITS_PER_MARK);
+        ledger.creditRemainder((int) ((ledger.creditRemainder() + allocated) % policy.unitsPerMark()));
         notes.restorationMarks += marks;
         notes.restorationMarksEarned = Math.min(1_000_000, before + marks);
         saved.markDirty();
         int forage = RestorationCredit.forageAwards(before, notes.restorationMarksEarned);
         if (forage > 0) give(player, new ItemStack(BeaverContent.FORAGE_BUNDLE, forage));
         player.sendMessage(
-                Text.literal("River quality improved by " + evaluation.preview.uplift() + " points. Earned " + marks
+                Text.literal(ecosystem.style().qualityNoun() + " quality improved by " + evaluation.preview.uplift()
+                                + " points. Earned " + marks
                                 + " Restoration Marks"
                                 + (forage > 0
                                         ? " and " + forage + " Beaver Forage Bundle" + (forage == 1 ? "" : "s")
