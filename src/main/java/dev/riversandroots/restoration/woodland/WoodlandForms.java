@@ -4,6 +4,7 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import dev.riversandroots.RiversAndRoots;
 import java.io.InputStreamReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -126,22 +127,29 @@ public final class WoodlandForms {
                 continue;
             }
             try (var reader = new InputStreamReader(entry.getValue().getInputStream(), StandardCharsets.UTF_8)) {
-                var result = WoodlandForm.Data.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader));
-                var data = result.result();
-                if (data.isEmpty()) {
-                    RiversAndRoots.LOGGER.warn(
-                            "Keeping the built-in woodland form {}: {}",
-                            id,
-                            result.error().map(e -> e.message()).orElse("invalid"));
-                    continue;
-                }
-                loaded.put(id, data.get().form(id));
+                parse(id, reader).ifPresent(form -> loaded.put(id, form));
             } catch (Exception e) {
                 RiversAndRoots.LOGGER.warn("Keeping the built-in woodland form {}: {}", id, e.getMessage());
             }
         }
         forms = Map.copyOf(loaded);
         BIOMES.clear();
+    }
+
+    /** Reads one form file; an invalid file is logged and gives nothing. */
+    static Optional<WoodlandForm> parse(String id, Reader reader) {
+        try {
+            var result = WoodlandForm.Data.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader));
+            if (result.result().isPresent())
+                return Optional.of(result.result().get().form(id));
+            RiversAndRoots.LOGGER.warn(
+                    "Keeping the built-in woodland form {}: {}",
+                    id,
+                    result.error().map(e -> e.message()).orElse("invalid"));
+        } catch (RuntimeException e) {
+            RiversAndRoots.LOGGER.warn("Keeping the built-in woodland form {}: {}", id, e.getMessage());
+        }
+        return Optional.empty();
     }
 
     /** Restores the built-in forms, for tests. */

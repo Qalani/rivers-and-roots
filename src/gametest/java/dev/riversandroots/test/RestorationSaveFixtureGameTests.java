@@ -5,6 +5,7 @@ import dev.riversandroots.content.RestorationContent;
 import dev.riversandroots.ecology.RiverEcology;
 import dev.riversandroots.ecology.RiverForm;
 import dev.riversandroots.restoration.RiverSurveyTableBlockEntity;
+import dev.riversandroots.restoration.core.Ecosystems;
 import dev.riversandroots.restoration.survey.SurveyChallenges;
 import java.util.Set;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
@@ -168,7 +169,11 @@ public final class RestorationSaveFixtureGameTests implements FabricGameTest {
         var table = detachedTable();
         table.read(input, lookup);
         context.assertTrue(table.selected() == table.river(), "An unknown selection falls back to the river");
-        context.assertTrue(table.projects().size() == 1, "Only this build's ecosystems have projects");
+        context.assertTrue(
+                table.projects().size() == Ecosystems.all().size()
+                        && table.projects().stream()
+                                .noneMatch(p -> p.ecosystem().id().equals("moorland")),
+                "Only this build's ecosystems have projects");
         NbtCompound saved = table.createNbt(lookup);
         NbtCompound expected = new NbtCompound();
         expected.put("moorland", moorland);

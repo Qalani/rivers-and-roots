@@ -141,6 +141,55 @@ final class EcosystemLedgerTest {
     }
 
     @Test
+    void aWoodlandLedgerSavesAndReloadsWithItsOwnLimits() {
+        var state = new FieldJournalState();
+        var notes = state.notes(PLAYER);
+        notes.restorationMarks = 85;
+        var woodland = notes.ledger(Ecosystems.woodland());
+        assertEquals(Ecosystems.WOODLAND, woodland.ecosystem());
+        var patch = new FieldJournalState.RewardPatch(41, new long[] {0b11, 0, 0, 0}, 12_800);
+        woodland.rewardPatches().put("minecraft:overworld:5", patch);
+        var tasks = new FieldJournalState.TaskRewardPatch();
+        tasks.columns.put("woodland:deadwood", new long[] {0b1100, 0, 0, 0});
+        tasks.columns.put("woodland:not_a_kind", new long[] {1, 0, 0, 0});
+        woodland.taskRewardPatches().put("minecraft:overworld:5", tasks);
+        woodland.rewardedTasks().add("minecraft:overworld:woodland:deadwood:10:-4");
+        woodland.completedSites().add("minecraft:overworld:12:64:-30");
+        woodland.creditRemainder(500);
+        assertEquals(149, woodland.creditRemainder(), "Woodland keeps less than one Mark of 150 units");
+        for (int i = 0; i < FieldJournalState.MAX_REWARD_PATCHES; i++)
+            notes.rewardPatches.put(
+                    "minecraft:overworld:r" + i, new FieldJournalState.RewardPatch(5, new long[] {1, 0, 0, 0}, 0));
+
+        NbtCompound saved = state.writeNbt(new NbtCompound(), null);
+        var loaded = FieldJournalState.readNbt(saved, null).existing(PLAYER);
+        var again = loaded.ledger(Ecosystems.woodland());
+        assertEquals(85, loaded.restorationMarks, "One wallet");
+        assertEquals(FieldJournalState.MAX_REWARD_PATCHES, loaded.rewardPatches.size(), "A full river ledger...");
+        assertEquals(1, again.rewardPatches().size(), "...leaves room in the woodland ledger");
+        var reloaded = again.rewardPatches().get("minecraft:overworld:5");
+        assertEquals(41, reloaded.baselineQuality);
+        assertEquals(12_800, reloaded.creditedUnits);
+        assertArrayEquals(new long[] {0b11, 0, 0, 0}, reloaded.waterMask);
+        assertEquals(
+                List.of("woodland:deadwood"),
+                List.copyOf(again.taskRewardPatches()
+                        .get("minecraft:overworld:5")
+                        .columns
+                        .keySet()),
+                "Only woodland's own task kinds load");
+        assertEquals(java.util.Set.of("minecraft:overworld:woodland:deadwood:10:-4"), again.rewardedTasks());
+        assertEquals(java.util.Set.of("minecraft:overworld:12:64:-30"), again.completedSites());
+        assertEquals(149, again.creditRemainder());
+        assertEquals(List.of(loaded.ledger(Ecosystems.river()), again), loaded.ledgers());
+        assertFalse(
+                loaded.rewardPatches.containsKey("minecraft:overworld:5"), "Woodland records never reach the river's");
+        NbtCompound once = FieldJournalState.readNbt(saved, null).writeNbt(new NbtCompound(), null);
+        assertEquals(
+                once, FieldJournalState.readNbt(once, null).writeNbt(new NbtCompound(), null), "Stable after a load");
+    }
+
+    @Test
     void unknownLedgersAreKeptVerbatimBesideRiverRecords() {
         NbtCompound root = NbtFixtures.read("field_journal_schema1.snbt");
         NbtCompound keeper = root.getList("Players", NbtElement.COMPOUND_TYPE).getCompound(0);
