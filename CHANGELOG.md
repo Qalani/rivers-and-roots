@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Add woodland restoration to the River Survey Table, as a greybox with no new creatures, models or textures. See [the woodland guide](docs/WOODLAND_RESTORATION.md).
+  - An **Ecosystem** button switches a table between River and Woodland. Each ecosystem keeps its own project, size, plan and survey on the table. A new table starts on River when freshwater lies within 12 blocks, otherwise on Woodland when tree canopy does. Switching clears the task tracked from that table.
+  - The woodland survey follows connected canopy outwards from the table across whole chunks, in two-column cells. It crosses streams up to 3 cells wide and takes in enclosed glades. Sizes are Small (24 blocks), Medium (36), Large (48) and Huge (64), with final quality targets of 70, 73, 76 and 79.
+  - Woodland quality scores canopy and glades, understorey, field and ground layers, tree mix, dead wood, old trees and regeneration, and soft edges, minus barriers, against the wood's form: broadleaf, conifer, wet woodland or wood pasture, chosen by biome. Datapacks can tune the forms in `habitat_forms/woodland`; Mark values cannot be changed.
+  - Seven woodland tasks: Leave dead wood, Open a clearing, Thicken the understorey, Mix the tree species, Soften a hard edge, Shade the stream with bankside trees, and A living wood. They pay 5 and 10 Marks, as river tasks do.
+  - Woodland uplift pays 1 Mark per 150 cell quality points (rivers pay 1 per 50 water-column points), aiming to pay about as well as rivers for the same amount of work. The value is provisional until playtesting; the design document records the calibration.
+  - New forest chunks record their generated woodland quality and cells. A patch registers only once all of them are measured as woodland, at the higher of the generated and first measured quality, so felling a wood before surveying it creates no uplift. New woodland on plains or meadow never pays by area, a registered patch never grows, and a column paid by the river ledger is never paid by the woodland ledger, or the reverse.
+  - Completing a woodland plan records the site and grants a new **Living Wood** advancement. A Woodland Steward Plaque is deferred until it has art.
+- Generalise restoration behind one ecosystem-agnostic core: the ledger, credit arithmetic, table session, task tracking and reward shop no longer depend on rivers. River surveys, scores, plans, Marks and saved records are unchanged, and the tests pin them against recorded results.
+  - The journal keeps one wallet and a separate ledger for each ecosystem. River records stay where they were saved before, and ledgers of ecosystems a build does not know are kept unchanged.
+  - The table's network messages are now `restoration_view_v2`, `restoration_action_v2` and `restoration_tracking_v2`. Clients and the server must run the same build.
+  - **Back up before downgrading.** Opening a world saved by this build in 1.29.0 or older keeps river progress but drops woodland projects and woodland ledgers.
 - Replace the heron with an original grey heron model, rig and texture. The heron is edited in Blockbench (`art/heron.bbmodel`), with layered wing feathers, breast plumes, a swept crest and a tapering bill, and stands exactly on the ground.
 - Give each wing a wrist joint halfway along it. In flight the hands fold back and droop on the upstroke, straighten through the downstroke and bow in a glide, so wings no longer move as flat boards; the feather shake flutters them too.
 - Fold the heron's tail fan in line with its tail as it takes off and keep it folded in flight; it spreads again as a brake for landing.

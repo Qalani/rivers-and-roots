@@ -249,6 +249,10 @@ The **Fish** tab reads the actual discovered patches from loaded sustainable fis
 
 Select an improvement and click **Track**. After **Close & work** or Escape, its world highlights remain visible in the normal camera. A compact **top-right fieldwork panel** uses the same dark green, parchment and gold styling as the table and shows the task, current/required totals, a short instruction, nearest target coordinates/distance and update status. The server rechecks loaded task sites as you work and sends changes to both this panel and the table. Correct placements and other habitat changes update the count and completion state without requiring you to reopen the survey. Verified local tasks award 5 Marks automatically; the whole-reach Living River goal awards 10 after a fresh connected-river assessment. Quality-uplift credit remains separate. Paid contributions cannot be earned again by removing/replacing blocks or moving/overlapping tables. Press **J** to stop tracking; the key can be changed in Minecraft Controls. One task is tracked at a time.
 
+### Woodland restoration (greybox)
+
+The same table can also survey and restore **woodland**. The **Ecosystem** button at the top of the sidebar switches the table between River and Woodland; each keeps its own size, plan and survey. A new table starts on River when freshwater lies within 12 blocks, otherwise on Woodland when tree canopy does. The woodland survey follows connected canopy outwards in whole chunks and scores canopy and glades, understorey, field and ground layers, tree mix, dead wood, old trees and soft edges against the wood's own form (broadleaf, conifer, wet woodland or wood pasture). Its tasks ask for dead wood, clearings, shrubs, more kinds of tree, softer edges and bankside trees. Tasks pay the same 5 and 10 Marks as river tasks; quality uplift pays 1 Mark per 150 cell-points. One wallet serves both, a column is never paid by both ecosystems, and new woodland on open grassland never pays by area. Woodland has no new creatures, models or textures yet. See [the woodland guide](docs/WOODLAND_RESTORATION.md).
+
 ### Camera controls
 
 | Control | Action |
@@ -443,7 +447,7 @@ macOS/Linux:  ./gradlew build
 
 The remapped mod is written to `build/libs/rivers-and-roots-1.29.0.jar`. Use this jar for installation; the `-sources.jar` is for reading code.
 
-The build runs habitat, restoration, daily-schedule and animation policy tests, plus Minecraft server GameTests covering the actual blocks, entities, persistence and project rewards. To run just the gameplay suite use `./gradlew runGameTest`. Java sources are formatted with palantir-java-format: run `./gradlew spotlessApply` before committing, because `build` fails on unformatted code. GitHub Actions runs the full build, including every GameTest, on each push and pull request. Development launch commands are `./gradlew runClient` and `./gradlew runServer`. A normal development server has Minecraft's usual EULA requirement.
+The build runs habitat, restoration, daily-schedule and animation policy tests, plus Minecraft server GameTests covering the actual blocks, entities, persistence and project rewards. To run just the gameplay suite use `./gradlew runGameTest`; set `RR_CALIBRATION=1` as well to run the slow river-reach measurements behind woodland's Mark rate (several minutes). Java sources are formatted with palantir-java-format: run `./gradlew spotlessApply` before committing, because `build` fails on unformatted code. GitHub Actions runs the full build, including every GameTest, on each push and pull request. Development launch commands are `./gradlew runClient` and `./gradlew runServer`. A normal development server has Minecraft's usual EULA requirement.
 
 ## Validation and limitations
 

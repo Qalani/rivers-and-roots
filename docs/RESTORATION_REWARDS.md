@@ -4,6 +4,8 @@ Completing a verified local task automatically earns **5 Restoration Marks**. Th
 
 The Small, Medium, Large and Huge buttons choose how much connected river to survey; selecting a larger label does not itself grant a reward. Task criteria and the ecology score are unchanged.
 
+Woodland restoration uses the same wallet, shop and anti-replay rules, with its own conversion of 1 Mark per 150 cell quality points. See [the woodland guide](WOODLAND_RESTORATION.md) for its survey, tasks and baselines. The rest of this page describes rivers.
+
 ## The normal play loop
 
 1. Place a River Survey Table beside the river and choose the reach size. Finish the field survey so that the table has a trustworthy starting observation of the selected habitat.

@@ -278,6 +278,26 @@ Six local kinds and one whole-wood goal. Local tasks pay 5 Marks and the whole-w
 
 `woodland:stream_shade` is the clearest test of rule 4 ([6](#6-anti-exploit-rules)). Woodland pays for the trees on the bank's **land** columns. The river can still pay separately for "Restore patches of leafy shade" when leaves hang over its **water** columns, because that is different evidence on different columns.
 
+### 4.8 Phase 2 as built
+
+Phase 2 kept to this design, with these differences in detail:
+
+- **Canopy** is read from the sample column's first block below the `MOTION_BLOCKING` top: the cell has canopy when that block is leaves at least four blocks above the ground. This is the same test as a heightmap difference, without the second lookup.
+- **The downward walk** is capped at 48 blocks rather than 32, so the tallest jungle and dark oak canopies reach the ground. It passes through logs, roots, mushroom blocks, bee nests, vines and cocoa. Water or ice ends it, and mangrove roots standing in water count as water.
+- **The snag test** looks for leaves or continuing logs in the 3×3 columns around the trunk, from its top to two blocks above, rather than in the four columns beside it.
+- **The lattice neighbours** are the cells two blocks east and west and one block north and south, which is the lattice's own spacing, rather than the diagonal sample positions.
+- **The field-layer tag** lists `#minecraft:small_flowers`, `#minecraft:tall_flowers` and `minecraft:pink_petals` instead of `#minecraft:flowers`, because in 1.21.1 that tag also holds cherry leaves and flowering azalea, which belong to the canopy and the understorey.
+- **Short grass alone** does not make an edge cell scrub; any other field-layer plant, a shrub or a sapling does.
+- **The biome** of a cell is the chunk's stored biome at the ground (`getBiomeForNoiseGen`), so the survey reads the same biome that generation used, with no noise sampling.
+- **The generated mask** holds the cells the chunk's own sample finds in its wood. Enclosed clearings cannot be seen from one chunk, so they are left out. A chunk in a woodland biome with no woodland cells still gets a baseline, with an empty mask, so it can never register later as legacy terrain.
+- **Task evidence** counts each cell's own blocks. Influence (a shrub or a log counting for its four neighbours) applies only to the quality score, so one bush cannot complete five cells of a task.
+- **Losing cells** in a registered patch counts them as quality 0 rather than zeroing the patch (`CreditPolicy.zeroPatchWhenColumnMissing` is false for woodland), so felling some trees lowers the uplift in proportion.
+- **Switching a table's ecosystem** clears any task tracked from that table, since the tracked goal belongs to the other project.
+- **The outline** in the view payload reuses its `water` component for woodland: it holds both columns of each surveyed cell.
+- **The scanner reads terrain through `WoodlandScanner.Terrain`**: the loaded world in play, or generated chunks that are not in a world in the GameTests. Play is unchanged.
+
+**Tests added in Phase 2:** scoring of each form and component, the sapling cap, a single species, canopy bands, the edge rule, barriers and clipping (`WoodlandScoringTest`); the credit arithmetic and calibration (`WoodlandCreditCalibrationTest`); the shipped form files and rejected files (`WoodlandFormsTest`); a woodland ledger saved and reloaded beside a full river ledger (`EcosystemLedgerTest`). GameTests (`WoodlandGameTests`) survey generated forest on normal noise for seeds 0 and 6142 and measure a river reach on each, test rule 1 on that generated forest, rules 2 to 4, two players, and saving the ledger and the table's woodland project. `SustainableFisheryGameTests` checks that a river table set to woodland keeps its fishery licence.
+
 ---
 
 ## 5. Credit and units per Mark
@@ -336,6 +356,37 @@ The brief asks that a complete Huge woodland plan pay roughly what a complete Hu
 - 6,000 woodland cells × 40 points at W gives a number within ±10% of that.
 - W equals the documented constant.
 - A synthetic vanilla-like stand scores 35–45, and the same stand with the plan's work done scores at least 79. This ties the uplift assumption to the scoring model.
+
+#### Phase 2 measurement
+
+`WoodlandGameTests` generated vanilla normal-noise terrain, with every registered feature and this mod's world generation, for seeds 0 and 6142, apart from the test world.
+
+- **Woodland.** A real Huge woodland survey (`WoodlandScanner`, range 64) from the centre of the first plain forest chunk whose surroundings to 60 blocks are broadleaf. It runs in every build.
+- **River.** The first river found by the same search `NaturalRiverGenerationGameTests` uses, then connected surface water within 300 blocks of path and 300 blocks of the start, by the river scanner's connection rule (four neighbours, at most 2 blocks of height between them, no ocean). This is a re-implementation over generated chunks, not `ConnectedRiverScanner` itself, which reads only a loaded world. Starting quality is the generated quality of each chunk, weighted by its water columns. It takes several minutes, so it runs only with `RR_CALIBRATION=1`.
+
+| Seed | Woodland cells measured | Cells in patches that register | Starting quality | Uplift to 79 | Woodland units |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 5,256 | 4,779 (44 chunks) | 39 (generated 37) | 40 | 191,160 |
+| 6142 | 4,905 | 4,482 (41 chunks) | 36 (generated 33) | 43 | 192,726 |
+
+| Seed | River water columns | Chunks | Starting quality | Uplift to 79 | River units | Marks at 50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 17,867 | 140 | 51 | 28 | 500,276 | 10,005 |
+| 6142 | 23,123 | 147 | 82 | 0 | 0 | 0 |
+
+**Against the assumptions.**
+
+- Woodland is close to them: 5,080 cells measured on average (−15% against `Nw` = 6,000; 4,630 in patches that register, −23%), and an uplift of 41.5 (+4% against `Uw` = 40). About 9% of measured cells lie in chunks whose generated mask the survey does not fully reach, so those chunks never register.
+- Rivers are not. Both reaches measured 4.5–5.8 times `Nr` = 4,000 columns: these rivers average about 30 blocks of water across, with their side channels, over the full 300 blocks of path each way. Their starting quality was 51 and 82, against the assumed 59. The 82 river already exceeds the Huge target, so a complete plan there pays no uplift at all.
+
+**What this means for W.** Recomputed with the same formula, seed 0 gives W = 191,160 ÷ 10,005 ≈ **19**, and seed 6142 gives no answer, because its river plan pays nothing. Both are far outside the accepted 120–200. The formula's premise fails: equal total pay for a complete Huge plan is not a stable target, because a complete Huge river plan pays anything from 0 to about 10,000 Marks depending on the reach. The design's stated aim was equal pay for *similar effort*, and river effort grows with the water columns too. Measured per player action, using the effort table above:
+
+- **River, seed 0.** The table's rate (600–900 planting actions for 4,000 columns at an uplift of 20) gives about 2,700–4,000 planting actions for 17,867 columns, or 3,750–5,650 if planting grows with the larger uplift of 28, plus 100–150 local actions. 10,005 Marks for that is about **1.7–3.6 Marks per action**. Seed 6142's river pays no uplift, so it gives no rate.
+- **Woodland at W = 150.** The woodland table scaled to 4,630 registering cells and an uplift of 41.5 gives about 640–720 actions for 1,281 Marks: about **1.8–2.0 Marks per action**.
+
+Matching those rates points to W between about 75 and 175, with its middle near 110: a little below the accepted range's lower end of 120, and nowhere near 19.
+
+**Decision.** W stays at **150** for the greybox, inside the approved range and inside the per-action band. Whether to lower it towards 120 now is the owner's decision. Either way, timing real plans in the playtest ([`WOODLAND_PLAYTEST.md`](WOODLAND_PLAYTEST.md), section 6) should settle it before release. Two samples per ecosystem are few: by design, rivers vary widely in size and starting condition.
 
 **Other consequences.**
 
@@ -625,7 +676,7 @@ The cost is that the worst-case save size per player grows linearly with the num
 
 ### Q4. What should woodland's units per Mark be?
 
-**Recommendation: 150 (provisional).** It is derived in [5.2](#52-woodland-units-per-mark-150-provisional) so that a complete Huge woodland plan pays the same as a complete Huge river plan for a similar number of player actions. Phase 2 measures the inputs on generated terrain and adjusts within 120–200 if they differ by more than 25%. Once released, the value should be locked ([Q6](#q6-should-datapacks-be-allowed-to-override-reward-numbers-or-should-those-be-locked)).
+**Recommendation: 150 (provisional).** It is derived in [5.2](#52-woodland-units-per-mark-150-provisional) so that a complete Huge woodland plan pays the same as a complete Huge river plan for a similar number of player actions. Phase 2 measures the inputs on generated terrain and adjusts within 120–200 if they differ by more than 25%. *Phase 2 result:* the river inputs differed by far more than 25%, and the same formula would give about 19, outside the range; per player action, 150 is still fair. See [the measurement](#phase-2-measurement). W stays at 150 pending the owner's decision. Once released, the value should be locked ([Q6](#q6-should-datapacks-be-allowed-to-override-reward-numbers-or-should-those-be-locked)).
 
 ### Q5. How should saplings count, and how is sapling spam stopped?
 
@@ -658,7 +709,7 @@ The documentation will warn that changing woodland targets on a world already in
 
 | # | Risk | Mitigation |
 | --- | --- | --- |
-| R1 | The calibration inputs are estimates, and W scales linearly with each. | Phase 2 measures them; the accepted range is 120–200, and the result is recorded here. |
+| R1 | The calibration inputs are estimates, and W scales linearly with each. | Measured in Phase 2 ([5.2](#phase-2-measurement)): woodland matches the assumptions, but Huge river reaches measured 4.5–5.8 times the assumed columns, with starting quality from 51 to 82. Equal total pay is not a stable target; parity per action suggests about 75–175, with its middle near 110. W stays at 150 for the playtest, pending the owner's decision. |
 | R2 | Vanilla 1.21.1 woods are homogeneous and poor, so plans repeat. | Expected and recorded; degraded woodland generation is the next step ([11](#11-out-of-scope-where-it-plugs-in-later)). |
 | R3 | Datapack target changes shift scores against recorded baselines. | Documented; reward numbers are locked ([Q6](#q6-should-datapacks-be-allowed-to-override-reward-numbers-or-should-those-be-locked)). |
 | R4 | Legacy chunks (and forest chunks whose capture was skipped) take their baseline from the first survey, so felling before that survey creates uplift. | The same as rivers, and documented. A possible hardening is a bounded background sampler that records a "first seen" woodland score when a legacy forest chunk is first loaded after the update. Not proposed for greybox. |
