@@ -320,6 +320,27 @@ public final class SustainableFisheryGameTests implements FabricGameTest {
         });
     }
 
+    @GameTest(
+            templateName = "riversandroots-test:habitat",
+            batchId = "fishery_woodland_selector",
+            skyAccess = true,
+            tickLimit = 180)
+    public void aRiverTableSetToWoodlandKeepsItsFisheryLicence(TestContext context) {
+        Fixture fixture = river(context, 4);
+        fixture.table.accept(qualityEvidence(context, fixture.section, 80), 50);
+        fixture.table.beginScan(context.getWorld().getTime());
+        fixture.table.select(dev.riversandroots.restoration.core.Ecosystems.woodland());
+        context.runAtTick(110, () -> {
+            context.assertTrue(
+                    fixture.table.selected().ecosystem() == dev.riversandroots.restoration.core.Ecosystems.woodland(),
+                    "The table shows its woodland project");
+            context.assertTrue(
+                    fixture.fishery.quality() == 80 && fixture.fishery.active(),
+                    "The fishery still reads the river project and keeps its licence");
+            context.complete();
+        });
+    }
+
     private static RiverSection qualityEvidence(TestContext context, RiverSection source, int wanted) {
         for (int green = 0; green <= source.water().size(); green++) {
             var water = new ArrayList<RiverSection.WaterCell>();

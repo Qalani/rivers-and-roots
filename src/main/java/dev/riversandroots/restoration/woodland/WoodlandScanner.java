@@ -21,7 +21,6 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.chunk.WorldChunk;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -30,6 +29,32 @@ import org.jetbrains.annotations.Nullable;
  * unloaded chunk is unknown terrain, filled from earlier observations where there are any. No chunk is loaded.
  */
 public final class WoodlandScanner implements HabitatScanner {
+    /** Where a survey reads its terrain: a loaded world, or generated chunks in a test. */
+    public interface Terrain extends WoodlandReader.Access {
+        /** The game time that observations are stamped with. */
+        long time();
+
+        /** The world's loaded chunks; an unloaded chunk is unknown ground. */
+        static Terrain of(ServerWorld world) {
+            return new Terrain() {
+                @Override
+                public @Nullable Chunk chunk(int chunkX, int chunkZ) {
+                    return world.getChunkManager().getWorldChunk(chunkX, chunkZ);
+                }
+
+                @Override
+                public int bottomY() {
+                    return world.getBottomY();
+                }
+
+                @Override
+                public long time() {
+                    return world.getTime();
+                }
+            };
+        }
+    }
+
     /** Largest form gap, plus one: slack buckets run from 0 to this. */
     private static final int MAX_SLACK = 17;
     /** A crossing passes at most this many water cells. */
@@ -62,7 +87,7 @@ public final class WoodlandScanner implements HabitatScanner {
 
     private static final Probe UNKNOWN = new Unknown(), OUTSIDE = new Outside();
 
-    private final ServerWorld world;
+    private final Terrain terrain;
     private final BlockPos anchor;
     private final int range, capacity;
     private final boolean window;
@@ -111,7 +136,18 @@ public final class WoodlandScanner implements HabitatScanner {
             int range,
             int capacity,
             @Nullable WoodlandSection retainedSection) {
-        this(world, previousSeed == null ? table : previousSeed, range, capacity, retainedSection, false, 0);
+        this(Terrain.of(world), table, previousSeed, range, capacity, retainedSection);
+    }
+
+    /** A full survey read from any terrain, such as generated chunks that are not in a world. */
+    public WoodlandScanner(
+            Terrain terrain,
+            BlockPos table,
+            @Nullable BlockPos previousSeed,
+            int range,
+            int capacity,
+            @Nullable WoodlandSection retainedSection) {
+        this(terrain, previousSeed == null ? table : previousSeed, range, capacity, retainedSection, false, 0);
         int cx = anchor.getX() >> 4, cz = anchor.getZ() >> 4, reach = (range >> 4) + 1;
         for (int x = cx - reach; x <= cx + reach; x++)
             for (int z = cz - reach; z <= cz + reach; z++) {
@@ -135,7 +171,7 @@ public final class WoodlandScanner implements HabitatScanner {
      */
     public static WoodlandScanner forFieldwork(ServerWorld world, BlockPos center, int radius, WoodlandSection base) {
         int reach = Math.clamp(radius, 1, 16) + EDGE_STEPS * 2;
-        var scanner = new WoodlandScanner(world, center, reach * 4, 4096, null, true, reach);
+        var scanner = new WoodlandScanner(Terrain.of(world), center, reach * 4, 4096, null, true, reach);
         for (var cell : base.cells())
             if (scanner.inWindow(cell.pos().getX(), cell.pos().getZ())) {
                 long key = column(cell.pos());
@@ -146,21 +182,21 @@ public final class WoodlandScanner implements HabitatScanner {
     }
 
     private WoodlandScanner(
-            ServerWorld world,
+            Terrain terrain,
             BlockPos anchor,
             int range,
             int capacity,
             @Nullable WoodlandSection retainedSection,
             boolean window,
             int windowRadius) {
-        this.world = world;
+        this.terrain = terrain;
         this.anchor = new BlockPos(anchor.getX() & ~1, anchor.getY(), anchor.getZ());
         this.range = Math.clamp(range, 8, 256);
         this.capacity = Math.clamp(capacity, 16, 16384);
         this.window = window;
         this.windowRadius = windowRadius;
         for (int i = 0; i <= MAX_SLACK; i++) buckets[i] = new ArrayDeque<>();
-        priorSurveyTime = retainedSection == null ? world.getTime() : retainedSection.surveyedAt();
+        priorSurveyTime = retainedSection == null ? terrain.time() : retainedSection.surveyedAt();
         priorCells = retainedSection == null
                 ? java.util.Collections.emptyIterator()
                 : retainedSection.cells().iterator();
@@ -400,7 +436,7 @@ public final class WoodlandScanner implements HabitatScanner {
             limited = true;
             return OUTSIDE;
         }
-        WorldChunk chunk = world.getChunkManager().getWorldChunk(x >> 4, z >> 4);
+        Chunk chunk = terrain.chunk(x >> 4, z >> 4);
         if (chunk == null) {
             var cell = rememberedCells.get(key);
             if (cell != null) return new Land(cell, cell.eligible() ? cell.form() : null, true);
@@ -433,22 +469,9 @@ public final class WoodlandScanner implements HabitatScanner {
             missing.putIfAbsent(key, new BlockPos(x, anchor.getY(), z));
             return UNKNOWN;
         }
-        var reading = WoodlandReader.read(
-                new WoodlandReader.Access() {
-                    @Override
-                    public @Nullable Chunk chunk(int chunkX, int chunkZ) {
-                        return world.getChunkManager().getWorldChunk(chunkX, chunkZ);
-                    }
-
-                    @Override
-                    public int bottomY() {
-                        return world.getBottomY();
-                    }
-                },
-                x,
-                z);
+        var reading = WoodlandReader.read(terrain, x, z);
         if (reading == null) return UNKNOWN;
-        long now = world.getTime();
+        long now = terrain.time();
         if (reading.water()) return new Water(new WoodlandSection.WaterCell(new BlockPos(x, reading.y(), z), now));
         var form = WoodlandForms.classify(reading.biome()).orElse(null);
         var generated = baselines.computeIfAbsent(
@@ -513,7 +536,7 @@ public final class WoodlandScanner implements HabitatScanner {
                 new ArrayList<>(water.values()),
                 limited,
                 !missing.isEmpty(),
-                world.getTime(),
+                terrain.time(),
                 capacityLimited,
                 retained,
                 missing.size(),

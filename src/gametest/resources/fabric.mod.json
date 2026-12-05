@@ -17,6 +17,7 @@
       "dev.riversandroots.restoration.survey.ConnectedRiverGameTests",
       "dev.riversandroots.test.RestorationRewardGameTests",
       "dev.riversandroots.test.RestorationTrackingGameTests",
+      "dev.riversandroots.test.WoodlandGameTests",
       "dev.riversandroots.test.BeaverWildlifeGameTests",
       "dev.riversandroots.ecology.RiverGenerationGameTests",
       "dev.riversandroots.ecology.NaturalRiverGenerationGameTests",
